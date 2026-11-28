@@ -833,7 +833,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
           document.documentElement.dir = tgLanguage === "ar" ? "rtl" : "ltr";
           document.querySelectorAll("[data-i18n]").forEach(function(el) { el.textContent = tgText(el.getAttribute("data-i18n")); });
           document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el) { el.placeholder = tgText(el.getAttribute("data-i18n-placeholder")); });
-          const optionLabels = tgLanguage === "en" ? {
+          const optionLabels = {
             "كل الدول":"All countries","كل أنواع الوظائف":"All job types","كل المدن":"All cities","كل التخصصات":"All subjects",
             "كل مواعيد التقديم":"All deadlines","مواعيد سارية":"Active deadlines","مواعيد منتهية":"Expired deadlines",
             "كل تواريخ النشر":"All publication dates","آخر 7 أيام":"Last 7 days","آخر 30 يومًا":"Last 30 days","آخر 3 أشهر":"Last 3 months",
@@ -841,8 +841,11 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
             "بكالوريوس":"Bachelor's","ماجستير":"Master's","دكتوراه":"PhD","زمالة / أخرى":"Fellowship / Other",
             "كل أنواع التمويل":"All funding types","ممولة بالكامل":"Fully funded","ممولة جزئيًا":"Partially funded","تغطية الرسوم الدراسية":"Tuition only",
             "بدون تمويل":"Unfunded","التمويل غير محدد":"Funding not specified","كل الحالات":"All statuses","مفتوحة الآن":"Open now","قريبًا":"Upcoming","مغلقة":"Closed"
-          } : null;
-          if (optionLabels) document.querySelectorAll(".listing-toolbar option").forEach(function(option) { if (optionLabels[option.textContent]) option.textContent = optionLabels[option.textContent]; });
+          };
+          document.querySelectorAll(".listing-toolbar option").forEach(function(option) {
+            if (!option.dataset.arText) option.dataset.arText = option.textContent;
+            option.textContent = tgLanguage === "en" ? (optionLabels[option.dataset.arText] || option.dataset.arText) : option.dataset.arText;
+          });
           document.querySelectorAll(".listing-toolbar button").forEach(function(button) { button.textContent = tgLanguage === "en" ? "Reset filters" : "إعادة ضبط"; });
           const button = document.getElementById("languageToggle");
           if (button) { button.textContent = tgLanguage === "ar" ? "English" : "العربية"; button.setAttribute("aria-label", tgLanguage === "ar" ? "Switch to English" : "التبديل إلى العربية"); }
