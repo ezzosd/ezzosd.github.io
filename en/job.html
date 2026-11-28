@@ -39,7 +39,7 @@
 </style>
 </head>
 <body>
-  <header class="top"><a class="brand" href="/">TeachGrant</a><a href="/#jobs">جميع الوظائف</a></header>
+  <header class="top"><a class="brand" href="/en/">TeachGrant</a><a href="/en/#jobs">All jobs</a></header>
   <main>
     <div class="crumb"><a href="/en/">Home</a> / <a href="/en/#jobs">Teaching jobs</a> / Details</div>
     <article id="content"><div class="muted">Loading job details...</div></article>
@@ -51,7 +51,7 @@
  const SUPABASE_ANON_KEY='sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk';
  const root=document.getElementById('content');
  if(!window.supabase||typeof window.supabase.createClient!=='function'){
-   root.innerHTML='<div class="muted"><strong>Unable to load the job details service.</strong><br>Check your internet connection and reload the page. <button type="button" onclick="location.reload()">Try again</button><br><a href="/">Back to home</a></div>';
+   root.innerHTML='<div class="muted"><strong>Unable to load the job details service.</strong><br>Check your internet connection and reload the page. <button type="button" onclick="location.reload()">Try again</button><br><a href="/en/">Back to home</a></div>';
    return;
  }
  const client=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
@@ -67,7 +67,7 @@
   client.from('jobs').select('id,title,company,location,created_at').neq('id',currentId).order('created_at',{ascending:false}).limit(3).then(({data,error})=>{
    if(error||!data?.length)return;
    const html=data.map(item=>'<a class="related-item" href="/en/job.html?id='+encodeURIComponent(item.id)+'"><strong>'+esc(item.title||'Teaching job')+'</strong><span>'+esc(item.company||'Employer')+' · '+esc(item.location||'')+'</span></a>').join('');
-   root.insertAdjacentHTML('beforeend','<section class="related" aria-label="وظائف أخرى"><h2>وظائف أخرى قد تهمك</h2><div class="related-list">'+html+'</div></section>');
+   root.insertAdjacentHTML('beforeend','<section class="related" aria-label="Related jobs"><h2>Other jobs you may like</h2><div class="related-list">'+html+'</div></section>');
   });
  }
  function cleanRichText(value){
@@ -88,18 +88,18 @@
  }
  const params=new URLSearchParams(window.location.search),rawId=params.get('id'),id=Number(rawId);
  if(!rawId||!Number.isFinite(id)||id<=0){
-   root.innerHTML='<div class="muted"><strong>The job ID could not be read from the link.</strong><br>الرابط: <code>'+esc(window.location.href)+'</code><br><a href="/#jobs">Back to jobs</a></div>';return;
+   root.innerHTML='<div class="muted"><strong>The job ID could not be read from the link.</strong><br>URL: <code>'+esc(window.location.href)+'</code><br><a href="/en/#jobs">Back to jobs</a></div>';return;
  }
- Promise.race([client.from('jobs').select('*').eq('id',id).maybeSingle(),new Promise(resolve=>setTimeout(()=>resolve({data:null,error:{code:'TIMEOUT',message:'انتهت مهلة الاتصال بقاعدة البيانات. أعد المحاولة.'}}),15000))]).then(({data,error})=>{
-   if(error){console.error('TeachGrant job query failed:',error);root.innerHTML='<div class="muted"><strong>Unable to load job data.</strong><br>Error code: '+esc(error.code||'Unknown')+'<br>التفاصيل: '+esc(error.message||'No error details were returned')+'<br><a href="/#jobs">Back to jobs</a></div>';return}
-   if(!data){root.innerHTML='<div class="muted">No job was found with this ID ('+esc(id)+'). <a href="/#jobs">Back to jobs</a></div>';return}
+ Promise.race([client.from('jobs').select('*').eq('id',id).maybeSingle(),new Promise(resolve=>setTimeout(()=>resolve({data:null,error:{code:'TIMEOUT',message:'Database request timed out. Please try again.'}}),15000))]).then(({data,error})=>{
+   if(error){console.error('TeachGrant job query failed:',error);root.innerHTML='<div class="muted"><strong>Unable to load job data.</strong><br>Error code: '+esc(error.code||'Unknown')+'<br>Details: '+esc(error.message||'No error details were returned')+'<br><a href="/en/#jobs">Back to jobs</a></div>';return}
+   if(!data){root.innerHTML='<div class="muted">No job was found with this ID ('+esc(id)+'). <a href="/en/#jobs">Back to jobs</a></div>';return}
    const j=data,title=j.title_en||j.title||'Teaching job';
    const marker=String(j.description||'').match(/<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/);
    let meta={};if(marker){try{meta=JSON.parse(decodeURIComponent(escape(atob(marker[1]))))}catch(e){}}
    const description=String(j.description_en||j.description||'').replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g,'').trim();
    document.title=title+' | Requirements and how to apply | TeachGrant';
    const plain=String(description.replace(/<[^>]*>/g,' ').replace(/\s+/g,' '));
-   const desc=plain.slice(0,155)||('A job at '+(j.company||'Employer')+' عبر TeachGrant.');
+   const desc=plain.slice(0,155)||('A job at '+(j.company||'Employer')+' on TeachGrant.');
    document.querySelector('meta[name="description"]').content=desc;
    document.querySelector('meta[property="og:title"]').content=title+' | TeachGrant';
    document.querySelector('meta[property="og:description"]').content=desc;
@@ -110,10 +110,10 @@
    const apply=safeUrl(j.apply_link),source=safeUrl(meta.source);
    root.innerHTML='<span class="tag">Teaching job</span><h1>'+esc(title)+'</h1><div class="org">'+esc(j.company_en||j.company||'Employer not specified')+'</div>'+
     '<div class="facts"><div class="fact"><b>Country</b><span>'+esc(j.location_en||j.location||'Not specified')+'</span></div><div class="fact"><b>City</b><span>'+esc(meta.city_en||meta.city||'Not specified')+'</span></div><div class="fact"><b>Subject</b><span>'+esc(meta.specialty_en||meta.specialty||'Not specified')+'</span></div><div class="fact"><b>Job type</b><span>'+esc(j.type_en||j.type||'Not specified')+'</span></div><div class="fact"><b>Application deadline</b><span>'+esc(j.deadline||'Check with the employer')+'</span></div></div>'+
-    '<h2>وصف الوظيفة</h2><div class="copy">'+(cleanRichText(description)||'No detailed job description has been added yet.')+'</div>'+
-    '<h2>المؤهلات والمتطلبات</h2><div class="copy">'+(cleanRichText(j.requirements_en||j.requirements)||'Please review the employer requirements through the official application link.')+'</div>'+
+    '<h2>Job description</h2><div class="copy">'+(cleanRichText(description)||'No detailed job description has been added yet.')+'</div>'+
+    '<h2>Qualifications and requirements</h2><div class="copy">'+(cleanRichText(j.requirements_en||j.requirements)||'Please review the employer requirements through the official application link.')+'</div>'+
     (source?'<a class="source" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">View original job posting ↗</a>':'')+
-    '<div class="tg-page-ad" aria-label="مساحة إعلانية"><span class="tg-page-ad-label">Advertisement</span><div class="tg-page-ad-slot" id="tg-page-ad-slot"></div></div>'+
+    '<div class="tg-page-ad" aria-label="Advertisement area"><span class="tg-page-ad-label">Advertisement</span><div class="tg-page-ad-slot" id="tg-page-ad-slot"></div></div>'+
     (apply?'<a class="apply" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">Apply on the official website ↗</a>':'<p class="muted">No application link has been added yet.</p>');
    loadRelatedJobs(j.id);
    (function(){
@@ -156,7 +156,7 @@
    if(j.created_at)schema.datePosted=String(j.created_at).slice(0,10);
    if(apply)schema.directApply=true;
    const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify(schema);document.head.appendChild(ld);
- }).catch(error=>{console.error('TeachGrant details rendering failed:',error);root.innerHTML='<div class="muted"><strong>An error occurred while displaying the details.</strong><br>'+esc(error&&error.message||'Unexpected error')+'<br><button type="button" onclick="location.reload()">Try again</button><br><a href="/">Back to home</a></div>';});
+ }).catch(error=>{console.error('TeachGrant details rendering failed:',error);root.innerHTML='<div class="muted"><strong>An error occurred while displaying the details.</strong><br>'+esc(error&&error.message||'Unexpected error')+'<br><button type="button" onclick="location.reload()">Try again</button><br><a href="/en/">Back to home</a></div>';});
 })();
 </script>
 
