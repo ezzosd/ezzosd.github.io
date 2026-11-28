@@ -790,6 +790,59 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
+
+        const TG_TEXT = {
+          ar: {
+            navHome:"الرئيسية", navJobs:"الوظائف التعليمية", navScholarships:"المنح الدراسية", navServices:"مركز الخدمات", navDevelopment:"التطوير المهني", navAbout:"عن المنصة",
+            heroEyebrow:"منصة تعليمية ومهنية متكاملة", heroTitle:"فرصتك القادمة تصنع مستقبلك", heroDescription:"اكتشف الوظائف التعليمية والمنح الدراسية، واستفد من الأدوات والموارد التي تساعدك على التقدم أكاديميًا ومهنيًا.",
+            searchPlaceholder:"ابحث عن وظيفة أو منحة أو تخصص أو دولة...", searchButton:"ابحث الآن", heroJobs:"اكتشف الوظائف", heroScholarships:"استكشف المنح",
+            statJobs:"وظيفة تعليمية", statScholarships:"منحة دراسية", statCountries:"دولة / وجهة",
+            audienceEyebrow:"مصممة لتناسب طموحك", audienceTitle:"مساران، ومستقبل واحد مليء بالفرص", audienceDescription:"سواء كنت معلمًا تبحث عن خطوتك المهنية التالية أو طالبًا تسعى إلى فرصة تعليمية، ستجد نقطة البداية هنا.",
+            teachersTitle:"للمعلمين", teachersDescription:"وظائف تعليمية، فرص في المدارس الدولية، وموارد للتطوير المهني.", teachersCta:"استكشف فرص المعلمين ←",
+            studentsTitle:"للطلاب", studentsDescription:"منح دراسية، فرص جامعية، ومعلومات تساعدك على التقديم.", studentsCta:"اكتشف المنح الدراسية ←",
+            servicesEyebrow:"أكثر من مجرد دليل فرص", servicesTitle:"أدوات تساعدك على الوصول إلى هدفك", servicesDescription:"نعمل على بناء خدمات عملية تجعل رحلة البحث والتقديم والتطوير أسهل.",
+            serviceCv:"منشئ السيرة الذاتية", serviceCvDesc:"إعداد سيرة ذاتية احترافية للمعلمين والطلاب.", serviceLetter:"خطابات التقديم", serviceLetterDesc:"إنشاء خطابات تقديم ورسائل دافع منظمة.",
+            serviceFinder:"مساعد البحث عن المنح", serviceFinderDesc:"اكتشاف الفرص وفق المرحلة والتخصص وشروط الأهلية.", serviceInterview:"الاستعداد للمقابلات", serviceInterviewDesc:"التدرب على مقابلات الوظائف التعليمية.", comingSoon:"قريبًا",
+            developmentEyebrow:"تعلم مستمر • نمو مهني", developmentTitle:"استثمر في مهاراتك، وكن مستعدًا للفرصة القادمة", developmentDescription:"سيضم مركز التطوير المهني أدلة عملية ومقالات وموارد تعليمية تساعد المعلمين والطلاب على اتخاذ خطوات أكثر ثقة.", developmentSoon:"مركز التطوير قيد الإعداد",
+            communityTitle:"كن جزءًا من مجتمع TeachGrant", communityDescription:"تابع الفرص الجديدة والتحديثات عبر قنواتنا الرسمية.", communityCta:"انضم إلى مجتمعنا",
+            latestJobs:"أحدث الوظائف التعليمية", latestScholarships:"أحدث المنح الدراسية", contentLanguageNote:"تُعرض تفاصيل الفرص باللغة التي قدمتها الجهة الناشرة عند عدم توفر ترجمة معتمدة.",
+            whatsappLabel:"تواصل معنا عبر واتساب", footerIntro:"جسرك نحو مستقبل تعليمي أفضل. نجمع لك أفضل الفرص والمنح من جميع أنحاء العالم في مكان واحد.", footerQuickLinks:"روابط سريعة", footerContact:"تواصل معنا", privacy:"سياسة الخصوصية", terms:"الشروط والأحكام"
+          },
+          en: {
+            navHome:"Home", navJobs:"Teaching Jobs", navScholarships:"Scholarships", navServices:"Services", navDevelopment:"Professional Growth", navAbout:"About",
+            heroEyebrow:"An integrated education and career platform", heroTitle:"Your next opportunity shapes your future", heroDescription:"Discover teaching jobs and scholarships, and use practical tools and resources to move forward academically and professionally.",
+            searchPlaceholder:"Search jobs, scholarships, subjects or countries...", searchButton:"Search now", heroJobs:"Explore jobs", heroScholarships:"Browse scholarships",
+            statJobs:"Teaching jobs", statScholarships:"Scholarships", statCountries:"Countries / destinations",
+            audienceEyebrow:"Built around your ambitions", audienceTitle:"Two pathways. One future full of possibilities.", audienceDescription:"Whether you are a teacher looking for your next career move or a student seeking an educational opportunity, your journey starts here.",
+            teachersTitle:"For Teachers", teachersDescription:"Teaching vacancies, international school opportunities and professional development resources.", teachersCta:"Explore teacher opportunities →",
+            studentsTitle:"For Students", studentsDescription:"Scholarships, university opportunities and practical application guidance.", studentsCta:"Explore scholarships →",
+            servicesEyebrow:"More than an opportunity directory", servicesTitle:"Tools to help you reach your goals", servicesDescription:"We are building practical services to make searching, applying and developing your skills easier.",
+            serviceCv:"CV Builder", serviceCvDesc:"Create a professional CV for teachers and students.", serviceLetter:"Application Letters", serviceLetterDesc:"Prepare structured cover letters and motivation letters.",
+            serviceFinder:"Scholarship Finder", serviceFinderDesc:"Discover opportunities by degree, subject and eligibility.", serviceInterview:"Interview Preparation", serviceInterviewDesc:"Practice for teaching job interviews.", comingSoon:"Coming soon",
+            developmentEyebrow:"Continuous learning • Career growth", developmentTitle:"Invest in your skills and be ready for your next opportunity", developmentDescription:"Our professional development center will bring together practical guides, articles and learning resources for teachers and students.", developmentSoon:"Development center coming soon",
+            communityTitle:"Become part of the TeachGrant community", communityDescription:"Follow new opportunities and updates through our official channels.", communityCta:"Join our community",
+            latestJobs:"Latest Teaching Jobs", latestScholarships:"Latest Scholarships", contentLanguageNote:"Opportunity details remain in the publisher's original language when a verified translation is not available.",
+            whatsappLabel:"Contact us on WhatsApp", footerIntro:"Your bridge to a brighter educational future. Discover career and scholarship opportunities from around the world in one place.", footerQuickLinks:"Quick links", footerContact:"Contact us", privacy:"Privacy policy", terms:"Terms and conditions"
+          }
+        };
+        let tgLanguage = "ar";
+        function tgText(key) { return (TG_TEXT[tgLanguage] || TG_TEXT.ar)[key] || key; }
+        function applyTeachGrantLanguage(lang, save) {
+          tgLanguage = lang === "en" ? "en" : "ar";
+          document.documentElement.lang = tgLanguage;
+          document.documentElement.dir = tgLanguage === "ar" ? "rtl" : "ltr";
+          document.querySelectorAll("[data-i18n]").forEach(function(el) { el.textContent = tgText(el.getAttribute("data-i18n")); });
+          document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el) { el.placeholder = tgText(el.getAttribute("data-i18n-placeholder")); });
+          const button = document.getElementById("languageToggle");
+          if (button) { button.textContent = tgLanguage === "ar" ? "English" : "العربية"; button.setAttribute("aria-label", tgLanguage === "ar" ? "Switch to English" : "التبديل إلى العربية"); }
+          document.title = tgLanguage === "ar" ? "TeachGrant | منصة تعليمية ومهنية متكاملة" : "TeachGrant | Education & Career Platform";
+          const description = document.querySelector('meta[name="description"]');
+          if (description) description.content = tgLanguage === "ar" ? "TeachGrant منصة تعليمية ومهنية متكاملة للمعلمين والطلاب." : "TeachGrant is an education and career platform for teachers and students.";
+          if (save) { try { localStorage.setItem("teachgrant-language", tgLanguage); } catch (e) {} const u = new URL(location.href); if (tgLanguage === "en") u.searchParams.set("lang","en"); else u.searchParams.delete("lang"); history.replaceState({}, "", u.pathname + u.search + u.hash); }
+        }
+        function toggleLanguage() { applyTeachGrantLanguage(tgLanguage === "ar" ? "en" : "ar", true); renderPublicData(); }
+        (function() { let lang = ""; try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("teachgrant-language") || ""; } catch (e) {} applyTeachGrantLanguage(lang === "en" ? "en" : "ar", false); })();
+
         const SUPABASE_URL = "https://dutpuwqybdzhjbiwrvcc.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk";
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
