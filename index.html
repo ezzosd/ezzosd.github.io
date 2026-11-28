@@ -888,7 +888,13 @@ async function loadJobs() {
         function safeHttpUrl(value) {
             try {
                 const parsed = new URL(String(value || '').trim(), window.location.origin);
-                return ['http:', 'https:'].includes(p        function setSocialLink(id, value) {
+                return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : '';
+            } catch (error) {
+                return '';
+            }
+        }
+
+        function setSocialLink(id, value) {
             const link = document.getElementById(id);
             const safeUrl = safeHttpUrl(value);
             if (link) {
