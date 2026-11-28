@@ -962,7 +962,7 @@ async function loadJobs() {
               ${!isJob && eligibleCountries.length ? `<span><i class="fas fa-globe"></i> ${tgLanguage === 'en' ? 'Eligible nationalities: ' : 'الجنسيات المؤهلة: '}${escapeHtml(eligibleCountries.join(tgLanguage === 'en' ? ', ' : '، '))}</span>` : ''}
               <span><i class="fas fa-clock"></i> ${escapeHtml(item.type || '-')}</span>
               ${item.deadline ? `<span class="card-deadline"><i class="fas fa-calendar-alt"></i> ${tgLanguage === 'en' ? 'Deadline: ' : 'آخر موعد: '}${escapeHtml(item.deadline)}</span>` : ''}</div>
-              ${isJob ? `<a href="/job.html?id=${encodeURIComponent(item.id)}" class="btn-apply">${tgLanguage === 'en' ? 'View job and apply' : 'تفاصيل الوظيفة والتقديم'}</a>` : `<a href="/scholarship.html?id=${encodeURIComponent(item.id)}" class="btn-apply">${tgLanguage === 'en' ? 'View scholarship and apply' : 'تفاصيل المنحة والتقديم'}</a>`}</div>`;
+              ${isJob ? `<a href="${tgLanguage === 'en' ? '/en/job.html' : '/job.html'}?id=${encodeURIComponent(item.id)}" class="btn-apply">${tgLanguage === 'en' ? 'View job and apply' : 'تفاصيل الوظيفة والتقديم'}</a>` : `<a href="${tgLanguage === 'en' ? '/en/scholarship.html' : '/scholarship.html'}?id=${encodeURIComponent(item.id)}" class="btn-apply">${tgLanguage === 'en' ? 'View scholarship and apply' : 'تفاصيل المنحة والتقديم'}</a>`}</div>`;
         }
         function escapeHtml(text) {
             if (text === null || text === undefined) return '';
