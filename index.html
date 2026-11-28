@@ -644,7 +644,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
 <section class="container tg-community" id="community"><div><strong data-i18n="communityTitle">كن جزءًا من مجتمع TeachGrant</strong><p data-i18n="communityDescription">تابع الفرص الجديدة والتحديثات عبر قنواتنا الرسمية.</p></div><a href="#socialLinksFooter" data-i18n="communityCta">انضم إلى مجتمعنا</a></section>
 <div class="container">
             <section id="jobs" style="padding: 40px 0;">
-                <h2 class="section-title">أحدث الوظائف التعليمية</h2>
+                <h2 class="section-title" data-i18n="latestJobs">أحدث الوظائف التعليمية</h2>
                 <div class="listing-toolbar" aria-label="تصفية الوظائف">
                     <strong id="jobsCount" class="listing-count">جاري تحميل الوظائف...</strong>
                     <select id="jobsCountryFilter" aria-label="تصفية الوظائف حسب الدولة" onchange="renderPublicData()"><option value="">كل الدول</option></select>
@@ -670,7 +670,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
                 
             </div>
             <section id="scholarships" style="padding: 40px 0;">
-                <h2 class="section-title">أحدث المنح الدراسية</h2>
+                <h2 class="section-title" data-i18n="latestScholarships">أحدث المنح الدراسية</h2>
                 <div class="listing-toolbar" aria-label="تصفية المنح">
                     <strong id="scholarshipsCount" class="listing-count">جاري تحميل المنح...</strong>
                     <select id="scholarshipsCountryFilter" aria-label="تصفية المنح حسب الدولة" onchange="renderPublicData()"><option value="">كل الدول</option></select>
@@ -717,7 +717,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
         </main>
 
         <a id="tg-whatsapp-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب">
-            <i class="fab fa-whatsapp" aria-hidden="true"></i><span>تواصل معنا عبر واتساب</span>
+            <i class="fab fa-whatsapp" aria-hidden="true"></i><span data-i18n="whatsappLabel">تواصل معنا عبر واتساب</span>
         </a>
 
 
@@ -726,10 +726,10 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
                 <div class="footer-grid">
                     <div class="footer-col">
                         <h4>TeachGrant</h4>
-                        <p style="color: #CBD5E1; line-height: 1.8;">جسرك نحو مستقبل تعليمي أفضل. نجمع لك أفضل الفرص والمنح من جميع أنحاء العالم في مكان واحد.</p>
+                        <p style="color: #CBD5E1; line-height: 1.8;" data-i18n="footerIntro">جسرك نحو مستقبل تعليمي أفضل. نجمع لك أفضل الفرص والمنح من جميع أنحاء العالم في مكان واحد.</p>
                     </div>
                     <div class="footer-col">
-                        <h4>روابط سريعة</h4>
+                        <h4 data-i18n="footerQuickLinks">روابط سريعة</h4>
                         <ul>
                             <li><a href="#jobs">الوظائف التعليمية</a></li>
                             <li><a href="#scholarships">المنح الدراسية</a></li>
@@ -748,23 +748,23 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
                         </ul>
                     </div>
                     <div class="footer-col">
-                        <h4>تواصل معنا</h4>
+                        <h4 data-i18n="footerContact">تواصل معنا</h4>
                         <ul id="socialLinksFooter" class="social-list">
                             <li><a href="mailto:info@teachgrant.tech" aria-label="راسل TeachGrant عبر البريد الإلكتروني"><i class="fas fa-envelope"></i> <span dir="ltr">info@teachgrant.tech</span></a></li>
-                            <li><a id="link-fb" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> فيسبوك</a></li>
-                            <li><a id="link-li" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> لينكد إن</a></li>
-                            <li><a id="link-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> واتساب</a></li>
-                            <li><a id="link-tg" target="_blank" rel="noopener"><i class="fab fa-telegram"></i> تيليجرام</a></li>
-                            <li><a id="link-bot" target="_blank" rel="noopener"><i class="fas fa-robot"></i> البوت</a></li>
-                            <li><a id="link-ig" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> إنستجرام</a></li>
+                            <li><a id="link-fb" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> <span data-i18n="facebook">فيسبوك</span></a></li>
+                            <li><a id="link-li" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> <span data-i18n="linkedin">لينكد إن</span></a></li>
+                            <li><a id="link-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> <span data-i18n="whatsapp">واتساب</span></a></li>
+                            <li><a id="link-tg" target="_blank" rel="noopener"><i class="fab fa-telegram"></i> <span data-i18n="telegram">تيليجرام</span></a></li>
+                            <li><a id="link-bot" target="_blank" rel="noopener"><i class="fas fa-robot"></i> <span data-i18n="bot">البوت</span></a></li>
+                            <li><a id="link-ig" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> <span data-i18n="instagram">إنستجرام</span></a></li>
                         </ul>
                     </div>
                 </div>
                 <div class="footer-bottom">
                     <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin-bottom:12px;">
                         <a href="/about/" style="color:#CBD5E1;">من نحن</a>
-                        <a href="/privacy-policy/" style="color:#CBD5E1;">سياسة الخصوصية</a>
-                        <a href="/terms/" style="color:#CBD5E1;">الشروط والأحكام</a>
+                        <a href="/privacy-policy/" style="color:#CBD5E1;" data-i18n="privacy">سياسة الخصوصية</a>
+                        <a href="/terms/" style="color:#CBD5E1;" data-i18n="terms">الشروط والأحكام</a>
                     </div>
                     &copy; <span id="year"></span> TeachGrant. جميع الحقوق محفوظة.
                 </div>
@@ -1253,7 +1253,7 @@ async function loadJobs() {
                         if (!jobsGrid.children.length) {
                             jobsGrid.innerHTML = "<p style='text-align:center;width:100%;color:gray;'>لا توجد وظائف تطابق عوامل البحث والتصفية.</p>";
                         }
-                        document.getElementById('jobsCount').textContent = 'عرض ' + jobsGrid.querySelectorAll('.card').length + ' من أصل ' + jobsData.length + ' وظيفة';
+                        document.getElementById('jobsCount').textContent = tgLanguage === 'en' ? 'Showing ' + jobsGrid.querySelectorAll('.card').length + ' of ' + jobsData.length + ' jobs' : 'عرض ' + jobsGrid.querySelectorAll('.card').length + ' من أصل ' + jobsData.length + ' وظيفة';
                     } catch (jobsRenderError) {
                         console.error('TeachGrant jobs rendering error:', jobsRenderError);
                         jobsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض الوظائف. يرجى تحديث الصفحة.</p>';
@@ -1276,7 +1276,7 @@ async function loadJobs() {
                         if (!scholarshipsGrid.children.length) {
                             scholarshipsGrid.innerHTML = "<p style='text-align:center;width:100%;color:gray;'>لا توجد منح تطابق عوامل البحث والتصفية.</p>";
                         }
-                        document.getElementById('scholarshipsCount').textContent = 'عرض ' + scholarshipsGrid.querySelectorAll('.card').length + ' من أصل ' + scholarshipsData.length + ' منحة';
+                        document.getElementById('scholarshipsCount').textContent = tgLanguage === 'en' ? 'Showing ' + scholarshipsGrid.querySelectorAll('.card').length + ' of ' + scholarshipsData.length + ' scholarships' : 'عرض ' + scholarshipsGrid.querySelectorAll('.card').length + ' من أصل ' + scholarshipsData.length + ' منحة';
                     } catch (scholarshipsRenderError) {
                         console.error('TeachGrant scholarships rendering error:', scholarshipsRenderError);
                         scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض المنح. يرجى تحديث الصفحة.</p>';
