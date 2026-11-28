@@ -1097,47 +1097,106 @@ STYLE','IFRAME','OBJECT','EMBED','FORM','INPUT','BUTTON','SVG','MATH','TEMPLATE'
         async function renderPublicData(filterText = document.getElementById('searchInput')?.value.trim() || '') {
             const jobsGrid = document.getElementById('jobsGrid');
             const scholarshipsGrid = document.getElementById('scholarshipsGrid');
+            if (!jobsGrid || !scholarshipsGrid) {
+                console.error('TeachGrant: listing containers are missing.');
+                return;
+            }
             const requestId = ++publicRenderRequestId;
             jobsGrid.innerHTML = '<p class="loading-text">جاري تحميل الوظائف...</p>';
             scholarshipsGrid.innerHTML = '<p class="loading-text">جاري تحميل المنح...</p>';
-            const [jobsResult, scholarshipsResult, socialsResult] = await Promise.allSettled([
-                loadJobs(), loadScholarships(), loadSocials()
-            ]);
-            if (requestId !== publicRenderRequestId) return;
-            if (jobsResult.status === 'fulfilled') jobsData = jobsResult.value;
-            else {
-                jobsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر تحميل الوظائف حاليًا. أعد تحميل الصفحة للمحاولة مجددًا.</p>';
-                document.getElementById('jobsCount').textContent = 'تعذر تحميل الوظائف';
+
+            try {
+                const [jobsResult, scholarshipsResult, socialsResult] = await Promise.allSettled([
+                    loadJobs(), loadScholarships(), loadSocials()
+                ]);
+                if (requestId !== publicRenderRequestId) return;
+
+                if (jobsResult.status === 'fulfilled') {
+                    jobsData = Array.isArray(jobsResult.value) ? jobsResult.value : [];
+                } else {
+                    jobsData = [];
+                    console.error('TeachGrant jobs load failed:', jobsResult.reason);
+                    document.getElementById('jobsCount').textContent = 'تعذر تحميل الوظائف';
+                }
+
+                if (scholarshipsResult.status === 'fulfilled') {
+                    scholarshipsData = Array.isArray(scholarshipsResult.value) ? scholarshipsResult.value : [];
+                } else {
+                    scholarshipsData = [];
+                    console.error('TeachGrant scholarships load failed:', scholarshipsResult.reason);
+                    document.getElementById('scholarshipsCount').textContent = 'تعذر تحميل المنح';
+                }
+
+                if (socialsResult.status === 'rejected') {
+                    console.warn('تعذر تحميل روابط التواصل:', socialsResult.reason);
+                }
+
+                try {
+                    updateListingFilterOptions();
+                } catch (filterOptionsError) {
+                    console.error('TeachGrant filter options error:', filterOptionsError);
+                }
+
+                const q = String(filterText || '').toLocaleLowerCase('ar');
+
+                if (jobsResult.status === 'fulfilled') {
+                    try {
+                        const fJobs = filterListing(jobsData, 'jobs', q);
+                        jobsGrid.innerHTML = '';
+                        fJobs.forEach((job, index) => {
+                            try {
+                                jobsGrid.insertAdjacentHTML('beforeend', createCard(job, true));
+                            } catch (cardError) {
+                                console.error('تعذر عرض الوظيفة رقم ' + index, cardError, job);
+                            }
+                        });
+                        if (!jobsGrid.children.length) {
+                            jobsGrid.innerHTML = "<p style='text-align:center;width:100%;color:gray;'>لا توجد وظائف تطابق عوامل البحث والتصفية.</p>";
+                        }
+                        document.getElementById('jobsCount').textContent = 'عرض ' + jobsGrid.querySelectorAll('.card').length + ' من أصل ' + jobsData.length + ' وظيفة';
+                    } catch (jobsRenderError) {
+                        console.error('TeachGrant jobs rendering error:', jobsRenderError);
+                        jobsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض الوظائف. يرجى تحديث الصفحة.</p>';
+                    }
+                } else {
+                    jobsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر تحميل الوظائف حاليًا. أعد تحميل الصفحة للمحاولة مجددًا.</p>';
+                }
+
+                if (scholarshipsResult.status === 'fulfilled') {
+                    try {
+                        const fScholarships = filterListing(scholarshipsData, 'scholarships', q);
+                        scholarshipsGrid.innerHTML = '';
+                        fScholarships.forEach((scholarship, index) => {
+                            try {
+                                scholarshipsGrid.insertAdjacentHTML('beforeend', createCard(scholarship, false));
+                            } catch (cardError) {
+                                console.error('تعذر عرض المنحة رقم ' + index, cardError, scholarship);
+                            }
+                        });
+                        if (!scholarshipsGrid.children.length) {
+                            scholarshipsGrid.innerHTML = "<p style='text-align:center;width:100%;color:gray;'>لا توجد منح تطابق عوامل البحث والتصفية.</p>";
+                        }
+                        document.getElementById('scholarshipsCount').textContent = 'عرض ' + scholarshipsGrid.querySelectorAll('.card').length + ' من أصل ' + scholarshipsData.length + ' منحة';
+                    } catch (scholarshipsRenderError) {
+                        console.error('TeachGrant scholarships rendering error:', scholarshipsRenderError);
+                        scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض المنح. يرجى تحديث الصفحة.</p>';
+                    }
+                } else {
+                    scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر تحميل المنح حاليًا. أعد تحميل الصفحة للمحاولة مجددًا.</p>';
+                }
+
+                setSocialLink('link-fb', socialsData.fb);
+                setSocialLink('link-li', socialsData.li);
+                setSocialLink('link-wa', socialsData.wa);
+                setSocialLink('link-tg', socialsData.tg);
+                setSocialLink('link-bot', socialsData.bot);
+                setSocialLink('link-ig', socialsData.ig);
+                bindCardEvents();
+            } catch (renderError) {
+                console.error('TeachGrant page rendering failed:', renderError);
+                jobsGrid.innerHTML = '<p class="loading-text" role="alert">حدث خطأ أثناء عرض الوظائف: ' + escapeHtml(renderError.message || renderError) + '</p>';
+                scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">حدث خطأ أثناء عرض المنح: ' + escapeHtml(renderError.message || renderError) + '</p>';
             }
-            if (scholarshipsResult.status === 'fulfilled') scholarshipsData = scholarshipsResult.value;
-            else {
-                scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر تحميل المنح حاليًا. أعد تحميل الصفحة للمحاولة مجددًا.</p>';
-                document.getElementById('scholarshipsCount').textContent = 'تعذر تحميل المنح';
-            }
-            if (socialsResult.status === 'rejected') console.warn('تعذر تحميل روابط التواصل:', socialsResult.reason);
-            updateListingFilterOptions();
-            const q = String(filterText || '').toLocaleLowerCase('ar');
-            if (jobsResult.status === 'fulfilled') {
-                jobsGrid.innerHTML = '';
-                const fJobs = filterListing(jobsData, 'jobs', q);
-                fJobs.forEach(j => jobsGrid.innerHTML += createCard(j, true));
-                if (!fJobs.length) jobsGrid.innerHTML = "<p style='text-align:center;width:100%;color:gray;'>لا توجد وظائف تطابق عوامل البحث والتصفية.</p>";
-                document.getElementById('jobsCount').textContent = 'عرض ' + fJobs.length + ' من أصل ' + jobsData.length + ' وظيفة';
-            }
-            if (scholarshipsResult.status === 'fulfilled') {
-                scholarshipsGrid.innerHTML = '';
-                const fSchs = filterListing(scholarshipsData, 'scholarships', q);
-                fSchs.forEach(s => scholarshipsGrid.innerHTML += createCard(s, false));
-                if (!fSchs.length) scholarshipsGrid.innerHTML = "<p style='text-align:center;width:100%;color:gray;'>لا توجد منح تطابق عوامل البحث والتصفية.</p>";
-                document.getElementById('scholarshipsCount').textContent = 'عرض ' + fSchs.length + ' من أصل ' + scholarshipsData.length + ' منحة';
-            }
-            setSocialLink('link-fb', socialsData.fb);
-            setSocialLink('link-li', socialsData.li);
-            setSocialLink('link-wa', socialsData.wa);
-            setSocialLink('link-tg', socialsData.tg);
-            setSocialLink('link-bot', socialsData.bot);
-            setSocialLink('link-ig', socialsData.ig);
-            bindCardEvents();
         }
 
         function searchData() {
