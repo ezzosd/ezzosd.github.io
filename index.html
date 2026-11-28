@@ -920,7 +920,11 @@ async function loadJobs() {
                 }
             }
         }
-STYLE','IFRAME','OBJECT','EMBED','FORM','INPUT','BUTTON','SVG','MATH','TEMPLATE']);
+        function sanitizeRichText(html) {
+            const template = document.createElement('template');
+            template.innerHTML = String(html || '');
+            const allowed = new Set(['P','BR','B','STRONG','I','EM','U','UL','OL','LI','A','H2','H3','H4','BLOCKQUOTE','HR']);
+            const forbidden = new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','FORM','INPUT','BUTTON','SVG','MATH','TEMPLATE']);
             function clean(parent) {
                 Array.from(parent.childNodes).forEach(node => {
                     if (node.nodeType === Node.TEXT_NODE) return;
@@ -949,16 +953,30 @@ STYLE','IFRAME','OBJECT','EMBED','FORM','INPUT','BUTTON','SVG','MATH','TEMPLATE'
 
         function setSocialLink(id, value) {
             const link = document.getElementById(id);
-            if (!link) return;
             const safeUrl = safeHttpUrl(value);
-            if (!safeUrl) {
-                link.removeAttribute('href');
-                link.style.display = 'none';
-                return;
+            if (link) {
+                if (!safeUrl) {
+                    link.removeAttribute('href');
+                    link.style.display = 'none';
+                } else {
+                    link.href = safeUrl;
+                    link.rel = 'noopener noreferrer';
+                    link.style.display = '';
+                }
             }
-            link.href = safeUrl;
-            link.rel = 'noopener noreferrer';
-            link.style.display = '';
+            if (id === 'link-wa') {
+                const floatingWhatsApp = document.getElementById('tg-whatsapp-float');
+                if (floatingWhatsApp) {
+                    if (safeUrl) {
+                        floatingWhatsApp.href = safeUrl;
+                        floatingWhatsApp.rel = 'noopener noreferrer';
+                        floatingWhatsApp.style.display = 'inline-flex';
+                    } else {
+                        floatingWhatsApp.removeAttribute('href');
+                        floatingWhatsApp.style.display = 'none';
+                    }
+                }
+            }
         }
 
         function openModal(item) {
