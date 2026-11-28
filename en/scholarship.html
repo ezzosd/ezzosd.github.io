@@ -75,7 +75,7 @@
   const rawId=params.get('id');
   const id=Number(rawId);
   if(!rawId || !Number.isFinite(id) || id<=0){
-    root.innerHTML='<div class="muted"><strong>The scholarship ID could not be read from the link.</strong><br>Page URL: <code>'+esc(window.location.href)+'</code><br>Query parameters: <code>'+esc(window.location.search||'(فارغ)')+'</code><br>Extracted ID: <code>'+esc(rawId??'(غير موجود)')+'</code><br><a href="/en/#scholarships">Back to scholarships</a></div>';
+    root.innerHTML='<div class="muted"><strong>The scholarship ID could not be read from the link.</strong><br>Page URL: <code>'+esc(window.location.href)+'</code><br>Query parameters: <code>'+esc(window.location.search||'(empty)')+'</code><br>Extracted ID: <code>'+esc(rawId??'(missing)')+'</code><br><a href="/en/#scholarships">Back to scholarships</a></div>';
     return;
   }
  Promise.race([client.from('scholarships').select('*').eq('id',id).maybeSingle(),new Promise(resolve=>setTimeout(()=>resolve({data:null,error:{code:'TIMEOUT',message:'Database request timed out. Please try again.'}}),15000))]).then(({data,error})=>{
@@ -96,7 +96,7 @@
      return;
    }
    document.title=title+' | Scholarship details and application requirements | TeachGrant';
-   const desc=String(s.description||s.requirements||'تفاصيل وشروط التقديم للمنحة الدراسية عبر TeachGrant.').replace(/\s+/g,' ').slice(0,155);
+   const desc=String(s.description_en||s.description||s.requirements_en||s.requirements||'Scholarship details and application requirements on TeachGrant.').replace(/\s+/g,' ').slice(0,155);
    document.querySelector('meta[name="description"]').content=desc;
    document.querySelector('meta[property="og:title"]').content=title+' | TeachGrant';
    document.querySelector('meta[property="og:description"]').content=desc;
