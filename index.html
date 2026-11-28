@@ -371,7 +371,33 @@
         html { scroll-behavior:auto; }
         *,*::before,*::after { transition-duration:.01ms !important;animation-duration:.01ms !important; }
       }
-    </style>
+    
+      /* Clearer social links and a dedicated floating WhatsApp contact button */
+      #socialLinksFooter { gap: 12px; }
+      #socialLinksFooter li { margin: 0; }
+      #socialLinksFooter li a {
+        display: flex; align-items: center; gap: 11px; width: 100%;
+        min-height: 46px; padding: 10px 15px; border: 1px solid rgba(255,255,255,.2);
+        border-radius: 12px; background: rgba(255,255,255,.1); color: #fff;
+        font-size: 1rem; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,.08);
+      }
+      #socialLinksFooter li a i { width: 22px; text-align: center; font-size: 1.25rem; }
+      #socialLinksFooter li a:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.45); transform: translateY(-2px); }
+      #tg-whatsapp-float {
+        position: fixed; right: 20px; bottom: 20px; z-index: 840;
+        display: none; align-items: center; justify-content: center; gap: 10px;
+        min-height: 54px; padding: 12px 20px; border-radius: 999px;
+        background: #20bd5a; color: #fff; font: 800 1rem 'Cairo',sans-serif;
+        text-decoration: none; box-shadow: 0 7px 22px rgba(32,189,90,.38);
+        border: 2px solid rgba(255,255,255,.9); transition: transform .2s, box-shadow .2s;
+      }
+      #tg-whatsapp-float i { font-size: 1.55rem; }
+      #tg-whatsapp-float:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(32,189,90,.48); }
+      @media (max-width: 600px) {
+        #socialLinksFooter li a { min-height: 48px; }
+        #tg-whatsapp-float { right: 14px; bottom: 14px; min-height: 52px; padding: 10px 17px; }
+      }
+</style>
 
     <style id="teachgrant-listing-filters">
       .listing-toolbar {
@@ -640,7 +666,11 @@
                         <option value="">كل مواعيد التقديم</option><option value="active">مواعيد سارية</option><option value="expired">مواعيد منتهية</option>
                     </select>
                     <select id="scholarshipsPublishedFilter" aria-label="تصفية المنح حسب تاريخ النشر" onchange="renderPublicData()">
-                        <option value="">كل تواريخ النشر</option><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يومًا</option><option value="90">آخر 3 أشهر</option>
+                        <option value="">كل تواريخ النشر</option><option value="7">آخر 7 أيام</option><option va        <a id="tg-whatsapp-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i><span>تواصل معنا عبر واتساب</span>
+        </a>
+
+lue="30">آخر 30 يومًا</option><option value="90">آخر 3 أشهر</option>
                     </select>
                     <button type="button" onclick="resetListingFilters('scholarships')">إعادة ضبط</button>
                 </div>
@@ -857,17 +887,33 @@ async function loadJobs() {
         function safeHttpUrl(value) {
             try {
                 const parsed = new URL(String(value || '').trim(), window.location.origin);
-                return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : '';
-            } catch (_) {
-                return '';
+                return ['http:', 'https:'].includes(p        function setSocialLink(id, value) {
+            const link = document.getElementById(id);
+            const safeUrl = safeHttpUrl(value);
+            if (link) {
+                if (!safeUrl) {
+                    link.removeAttribute('href');
+                    link.style.display = 'none';
+                } else {
+                    link.href = safeUrl;
+                    link.rel = 'noopener noreferrer';
+                    link.style.display = '';
+                }
+            }
+            if (id === 'link-wa') {
+                const floatingWhatsApp = document.getElementById('tg-whatsapp-float');
+                if (floatingWhatsApp) {
+                    if (safeUrl) {
+                        floatingWhatsApp.href = safeUrl;
+                        floatingWhatsApp.style.display = 'inline-flex';
+                    } else {
+                        floatingWhatsApp.removeAttribute('href');
+                        floatingWhatsApp.style.display = 'none';
+                    }
+                }
             }
         }
-
-        function sanitizeRichText(value) {
-            const template = document.createElement('template');
-            template.innerHTML = String(value || '');
-            const allowed = new Set(['P','BR','STRONG','B','EM','I','U','UL','OL','LI','H2','H3','H4','BLOCKQUOTE','A','SPAN','DIV']);
-            const forbidden = new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','FORM','INPUT','BUTTON','SVG','MATH','TEMPLATE']);
+STYLE','IFRAME','OBJECT','EMBED','FORM','INPUT','BUTTON','SVG','MATH','TEMPLATE']);
             function clean(parent) {
                 Array.from(parent.childNodes).forEach(node => {
                     if (node.nodeType === Node.TEXT_NODE) return;
