@@ -256,7 +256,24 @@
             .search-box input, .search-box button { width: 100%; border-radius: 10px; }
             #offersFloatBtn { bottom: 20px; right: 15px; padding: 10px 16px; font-size: 0.85rem; }
         }
-    </style>
+    
+        .tg-opportunity-card{padding:24px;min-height:100%;gap:0;border-radius:18px;overflow:hidden}
+        .tg-opportunity-card h3{font-size:1.18rem;line-height:1.65;margin:15px 0 8px;min-height:3.3em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .tg-card-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+        .tg-opportunity-card .card-type{position:static;display:inline-flex;align-items:center;padding:5px 12px;white-space:nowrap}
+        .tg-status-pill{display:inline-flex;align-items:center;border-radius:30px;padding:4px 11px;font-size:.76rem;font-weight:800;background:#e8f5ee;color:#16734d}
+        .tg-status-upcoming{background:#fff5df;color:#946200}.tg-status-closed{background:#fff0f0;color:#b42318}
+        .tg-opportunity-card .card-company{min-height:28px;margin-bottom:8px}
+        .tg-card-summary{color:var(--text-muted);font-size:.9rem;line-height:1.8;margin:8px 0 14px;min-height:3.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .tg-opportunity-card .card-details{gap:9px 14px;margin:0 0 18px;padding-top:12px;border-top:1px solid var(--border-color);font-size:.84rem}
+        .tg-opportunity-card .card-details span{align-items:flex-start}
+        .tg-card-footer{margin-top:auto;padding-top:14px;border-top:1px solid var(--border-color);display:flex;flex-direction:column;gap:12px}
+        .tg-card-deadline{font-size:.83rem;font-weight:700;color:var(--text-muted);display:flex;gap:7px;align-items:center}
+        .tg-card-deadline i{color:var(--primary-light)}.tg-no-deadline{font-weight:500}
+        .tg-opportunity-card .btn-apply{width:100%;padding:13px 16px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px}
+        .tg-opportunity-card .btn-apply span{font-size:1.1rem;transition:transform .2s}.tg-opportunity-card .btn-apply:hover span{transform:translateX(-3px)}
+        @media(max-width:600px){.grid-container{grid-template-columns:1fr;gap:16px}.tg-opportunity-card{padding:20px}.tg-opportunity-card h3{min-height:0}}
+</style>
 
     <!-- TeachGrant visual refresh: additive overrides; existing layout and scripts are preserved. -->
     <style id="teachgrant-design-refresh">
@@ -937,33 +954,47 @@ async function loadJobs() {
         }
 
         function createCard(item, isJob) {
-            const typeClass = isJob ? 'type-job' : 'type-scholarship';
-            const badge = isJob ? (tgLanguage === 'en' ? 'Job' : 'وظيفة') : (tgLanguage === 'en' ? 'Scholarship' : 'منحة');
-            const title = tgLanguage === 'en' && item.title_en ? item.title_en : item.title;
-            const company = tgLanguage === 'en' && item.company_en ? item.company_en : item.company;
-            const location = tgLanguage === 'en' && item.location_en ? item.location_en : item.location;
-            const meta = isJob ? getJobMeta(item.description) : {};
-            const city = meta.city || '';
-            const specialty = meta.specialty || '';
-            const levels = tgLanguage === 'en' ? {high_school:'High school',vocational:'Vocational',bachelor:"Bachelor's",masters:"Master's",phd:'PhD',other:'Fellowship / Other'} : {high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'بكالوريوس',masters:'ماجستير',phd:'دكتوراه',other:'زمالة / أخرى'};
-            const funding = tgLanguage === 'en' ? {fully_funded:'Fully funded',partially_funded:'Partially funded',tuition_only:'Tuition only',unfunded:'Unfunded',unknown:'Not specified'} : {fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'التمويل غير محدد'};
-            const statuses = tgLanguage === 'en' ? {open:'Open',upcoming:'Upcoming',closed:'Closed'} : {open:'مفتوحة الآن',upcoming:'قريبًا',closed:'مغلقة'};
-            const today = new Date(); today.setHours(0,0,0,0);
-            const effectiveStatus = !isJob ? (item.status === 'closed' || (item.deadline && new Date(String(item.deadline).slice(0,10)+'T00:00:00') < today) ? 'closed' : (item.status || 'open')) : '';
-            const eligibleCountries = !isJob && Array.isArray(item.eligible_countries) ? item.eligible_countries : [];
-            return `<div class="card"><span class="card-type ${typeClass}">${badge}</span>
-              <h3>${escapeHtml(title)}</h3><div class="card-company"><i class="fas fa-building"></i> ${escapeHtml(company)}</div>
-              <div class="card-details"><span><i class="fas fa-globe"></i> ${escapeHtml(location || (tgLanguage === 'en' ? 'Not specified' : '-'))}</span>
-              ${isJob && city ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(city)}</span>` : ''}
-              ${isJob && specialty ? `<span><i class="fas fa-book"></i> ${escapeHtml(specialty)}</span>` : ''}
-              ${!isJob && item.study_level ? `<span><i class="fas fa-graduation-cap"></i> ${escapeHtml(levels[item.study_level] || item.study_level)}</span>` : ''}
-              ${!isJob && item.funding_type ? `<span><i class="fas fa-coins"></i> ${escapeHtml(funding[item.funding_type] || item.funding_type)}</span>` : ''}
-              ${!isJob ? `<span><i class="fas fa-circle-info"></i> ${escapeHtml(statuses[effectiveStatus] || (tgLanguage === 'en' ? 'Not specified' : 'الحالة غير محددة'))}</span>` : ''}
-              ${!isJob && eligibleCountries.length ? `<span><i class="fas fa-globe"></i> ${tgLanguage === 'en' ? 'Eligible nationalities: ' : 'الجنسيات المؤهلة: '}${escapeHtml(eligibleCountries.join(tgLanguage === 'en' ? ', ' : '، '))}</span>` : ''}
-              <span><i class="fas fa-clock"></i> ${escapeHtml(item.type || '-')}</span>
-              ${item.deadline ? `<span class="card-deadline"><i class="fas fa-calendar-alt"></i> ${tgLanguage === 'en' ? 'Deadline: ' : 'آخر موعد: '}${escapeHtml(item.deadline)}</span>` : ''}</div>
-              ${isJob ? `<a href="${tgLanguage === 'en' ? '/en/job.html' : '/job.html'}?id=${encodeURIComponent(item.id)}" class="btn-apply">${tgLanguage === 'en' ? 'View job and apply' : 'تفاصيل الوظيفة والتقديم'}</a>` : `<a href="${tgLanguage === 'en' ? '/en/scholarship.html' : '/scholarship.html'}?id=${encodeURIComponent(item.id)}" class="btn-apply">${tgLanguage === 'en' ? 'View scholarship and apply' : 'تفاصيل المنحة والتقديم'}</a>`}</div>`;
-        }
+  const typeClass = isJob ? 'type-job' : 'type-scholarship';
+  const badge = isJob ? (tgLanguage === 'en' ? 'Teaching job' : 'وظيفة تعليمية') : (tgLanguage === 'en' ? 'Scholarship' : 'منحة دراسية');
+  const title = tgLanguage === 'en' && item.title_en ? item.title_en : item.title;
+  const company = tgLanguage === 'en' && item.company_en ? item.company_en : item.company;
+  const location = tgLanguage === 'en' && item.location_en ? item.location_en : item.location;
+  const meta = isJob ? getJobMeta(item.description) : {};
+  const city = tgLanguage === 'en' && meta.city_en ? meta.city_en : (meta.city || '');
+  const specialty = tgLanguage === 'en' && meta.specialty_en ? meta.specialty_en : (meta.specialty || '');
+  const levels = tgLanguage === 'en' ? {high_school:'High school',vocational:'Vocational',bachelor:"Bachelor's",masters:"Master's",phd:'PhD',other:'Fellowship / Other'} : {high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'بكالوريوس',masters:'ماجستير',phd:'دكتوراه',other:'زمالة / أخرى'};
+  const funding = tgLanguage === 'en' ? {fully_funded:'Fully funded',partially_funded:'Partially funded',tuition_only:'Tuition only',unfunded:'Unfunded',unknown:'Not specified'} : {fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'التمويل غير محدد'};
+  const statuses = tgLanguage === 'en' ? {open:'Open',upcoming:'Upcoming',closed:'Closed'} : {open:'مفتوحة الآن',upcoming:'قريبًا',closed:'مغلقة'};
+  const today = new Date(); today.setHours(0,0,0,0);
+  const deadlineDate = item.deadline ? new Date(String(item.deadline).slice(0,10)+'T00:00:00') : null;
+  const effectiveStatus = !isJob ? (item.status === 'closed' || (deadlineDate && deadlineDate < today) ? 'closed' : (item.status || 'open')) : '';
+  const eligibleCountries = !isJob && Array.isArray(item.eligible_countries) ? item.eligible_countries : [];
+  const summarySource = tgLanguage === 'en' ? (isJob ? (item.description_en || item.description) : (item.description_en || item.description || item.requirements_en || item.requirements)) : (isJob ? item.description : (item.description || item.requirements));
+  const summary = String(isJob ? stripJobMeta(summarySource) : (summarySource || '')).replace(/<!--TG_JOB_META:[\s\S]*?-->/g,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim().slice(0,165);
+  const deadlineLabel = tgLanguage === 'en' ? 'Deadline' : 'آخر موعد للتقديم';
+  const deadlineText = item.deadline ? (tgLanguage === 'en' ? 'Deadline: ' : 'آخر موعد: ') + item.deadline : '';
+  const link = isJob ? (tgLanguage === 'en' ? '/en/job.html' : '/job.html') : (tgLanguage === 'en' ? '/en/scholarship.html' : '/scholarship.html');
+  const cta = isJob ? (tgLanguage === 'en' ? 'View job details' : 'عرض تفاصيل الوظيفة') : (tgLanguage === 'en' ? 'View scholarship details' : 'عرض تفاصيل المنحة');
+  const statusText = statuses[effectiveStatus] || (tgLanguage === 'en' ? 'Not specified' : 'الحالة غير محددة');
+  return `<article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type ${typeClass}">${badge}</span>${!isJob ? `<span class="tg-status-pill tg-status-${effectiveStatus}">${escapeHtml(statusText)}</span>` : ''}</div>
+    <h3>${escapeHtml(title || (tgLanguage === 'en' ? 'Opportunity' : 'فرصة متاحة'))}</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> ${escapeHtml(company || (tgLanguage === 'en' ? 'Organization not specified' : 'الجهة غير محددة'))}</div>
+    ${summary ? `<p class="tg-card-summary">${escapeHtml(summary)}${summary.length >= 165 ? '…' : ''}</p>` : ''}
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> ${escapeHtml(location || (tgLanguage === 'en' ? 'Not specified' : 'غير محدد'))}</span>
+      ${isJob && city ? `<span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${escapeHtml(city)}</span>` : ''}
+      ${isJob && specialty ? `<span><i class="fas fa-book" aria-hidden="true"></i> ${escapeHtml(specialty)}</span>` : ''}
+      ${!isJob && item.study_level ? `<span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ${escapeHtml(levels[item.study_level] || item.study_level)}</span>` : ''}
+      ${!isJob && item.funding_type ? `<span><i class="fas fa-coins" aria-hidden="true"></i> ${escapeHtml(funding[item.funding_type] || item.funding_type)}</span>` : ''}
+      ${!isJob && eligibleCountries.length ? `<span><i class="fas fa-users" aria-hidden="true"></i> ${tgLanguage === 'en' ? 'Eligible: ' : 'المؤهلون: '}${escapeHtml(eligibleCountries.slice(0,3).join(tgLanguage === 'en' ? ', ' : '، '))}${eligibleCountries.length > 3 ? (tgLanguage === 'en' ? ' +' + (eligibleCountries.length-3) : ' +' + (eligibleCountries.length-3)) : ''}</span>` : ''}
+      ${item.type ? `<span><i class="fas fa-clock" aria-hidden="true"></i> ${escapeHtml(item.type)}</span>` : ''}
+    </div>
+    <div class="tg-card-footer">${item.deadline ? `<span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> ${escapeHtml(deadlineText)}</span>` : `<span class="tg-card-deadline tg-no-deadline">${tgLanguage === 'en' ? 'Check the official announcement for dates' : 'راجع الإعلان الرسمي للمواعيد'}</span>`}
+      <a href="${link}?id=${encodeURIComponent(item.id)}" class="btn-apply">${cta}<span aria-hidden="true"> ${tgLanguage === 'en' ? '→' : '←'}</span></a>
+    </div>
+  </article>`;
+}
         function escapeHtml(text) {
             if (text === null || text === undefined) return '';
             return String(text).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
