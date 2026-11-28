@@ -17,12 +17,12 @@
 <section class="hero"><div class="wrap"><span class="eyebrow">Education & Career Tools</span><h1>Practical tools for your next step</h1><p>Build your CV, prepare application letters, discover relevant scholarships and practise for teaching interviews — free, all in one place.</p></div></section>
 <main class="wrap" id="tools">
 <div class="tool-tabs" role="tablist" aria-label="TeachGrant tools">
-<button class="tab" role="tab" aria-selected="true" aria-controls="cvPanel" data-tab="cv"><span class="ico">CV</span><strong>CV Builder</strong><small>For teachers and students</small></button>
-<button class="tab" role="tab" aria-selected="false" aria-controls="letterPanel" data-tab="letter"><span class="ico">✉</span><strong>Application Letters</strong><small>Cover letters and motivation letters</small></button>
-<button class="tab" role="tab" aria-selected="false" aria-controls="scholarPanel" data-tab="scholar"><span class="ico">⌕</span><strong>Scholarship Finder</strong><small>Opportunities matching your criteria</small></button>
-<button class="tab" role="tab" aria-selected="false" aria-controls="interviewPanel" data-tab="interview"><span class="ico">◎</span><strong>Interview Preparation</strong><small>Practical training for teachers</small></button>
+<button class="tab" role="tab" aria-selected="true" aria-controls="cv" data-tab="cv"><span class="ico">CV</span><strong>CV Builder</strong><small>For teachers and students</small></button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="letter" data-tab="letter"><span class="ico">✉</span><strong>Application Letters</strong><small>Cover letters and motivation letters</small></button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="scholar" data-tab="scholar"><span class="ico">⌕</span><strong>Scholarship Finder</strong><small>Opportunities matching your criteria</small></button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="interview" data-tab="interview"><span class="ico">◎</span><strong>Interview Preparation</strong><small>Practical training for teachers</small></button>
 </div>
-<section class="panel active" id="cvPanel" role="tabpanel">
+<section class="panel active" id="cv" role="tabpanel">
 <div class="panel-head"><h2>منشئ السيرة الذاتية</h2><p>Enter your details, preview your CV, then print or save it as a PDF.</p></div>
 <div class="form-grid">
 <div class="field"><label for="cvName">Full name *</label><input id="cvName" autocomplete="name" placeholder="Your name as it should appear"></div>
@@ -40,7 +40,7 @@
 <div class="notice">Your privacy matters: this information is not sent to TeachGrant or stored on our servers. Keep your own downloaded copy.</div>
 <div class="preview" id="cvPreview" aria-live="polite"><h3>CV Preview</h3><p>Enter your details and select “Update preview”.</p></div>
 </section>
-<section class="panel" id="letterPanel" role="tabpanel">
+<section class="panel" id="letter" role="tabpanel">
 <div class="panel-head"><h2>Cover Letter & Motivation Letter Builder</h2><p>Create a structured draft, edit it, then print or save it as a PDF.</p></div>
 <div class="form-grid">
 <div class="field"><label for="letterType">Letter type</label><select id="letterType"><option value="job">Teaching job cover letter</option><option value="scholarship">Scholarship motivation letter</option></select></div>
@@ -56,7 +56,7 @@
 <div class="field" style="margin-top:18px"><label for="letterOutput">Editable draft</label><textarea id="letterOutput" style="min-height:300px" placeholder="Your draft will appear here. Edit it before printing..."></textarea></div>
 <div class="notice">Review all details, names and requirements before sending. This is an assisted draft, not a guarantee of admission or employment.</div>
 </section>
-<section class="panel" id="scholarPanel" role="tabpanel">
+<section class="panel" id="scholar" role="tabpanel">
 <div class="panel-head"><h2>مساعد البحث عن المنح</h2><p>Search verified scholarships published on TeachGrant and filter by degree level, funding and country.</p></div>
 <div class="form-grid">
 <div class="field"><label for="schQuery">Keywords or subject</label><input id="schQuery" placeholder="e.g. Medicine, Engineering, Education, Science"></div>
@@ -68,7 +68,7 @@
 <div class="notice">This tool lists open scholarships whose details and eligibility have been verified in TeachGrant. A match does not guarantee eligibility; always check the official requirements.</div>
 <p id="schStatus" role="status" aria-live="polite"></p><div class="results" id="schResults"></div>
 </section>
-<section class="panel" id="interviewPanel" role="tabpanel">
+<section class="panel" id="interview" role="tabpanel">
 <div class="panel-head"><h2>Teaching Interview Preparation</h2><p>Practise common teacher interview questions. Think through your answer before revealing suggested talking points.</p></div>
 <div class="form-grid">
 <div class="field"><label for="interviewCategory">Interview area</label><select id="interviewCategory"><option value="all">All questions</option><option value="teaching">Teaching & classroom management</option><option value="behavior">Scenarios & behaviour</option><option value="professional">Experience & professional development</option><option value="english">International schools</option></select></div>
@@ -89,9 +89,9 @@ function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',function(){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b===btn)));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$(btn.getAttribute('aria-controls')).classList.add('active');}));
 function cvText(id){return $(id).value.trim();}
 function renderCv(){
-const name=cvText('cvName')||'الاسم الكامل',role=cvText('cvRole'),email=cvText('cvEmail'),phone=cvText('cvPhone'),loc=cvText('cvLocation'),summary=cvText('cvSummary'),edu=cvText('cvEducation'),exp=cvText('cvExperience'),skills=cvText('cvSkills'),langs=cvText('cvLanguages');
+const name=cvText('cvName')||'Full name',role=cvText('cvRole'),email=cvText('cvEmail'),phone=cvText('cvPhone'),loc=cvText('cvLocation'),summary=cvText('cvSummary'),edu=cvText('cvEducation'),exp=cvText('cvExperience'),skills=cvText('cvSkills'),langs=cvText('cvLanguages');
 const section=(title,body,list)=>body?'<section><h4>'+title+'</h4>'+(list?'<ul>'+body.split(/\n|,/).filter(Boolean).map(x=>'<li>'+esc(x.trim())+'</li>').join('')+'</ul>':'<p>'+esc(body).replace(/\n/g,'<br>')+'</p>')+'</section>':'';
-$('cvPreview').innerHTML='<p class="cv-name">'+esc(name)+'</p><p style="color:#2563eb;font-weight:700">'+esc(role)+'</p><div class="cv-contact">'+[email,phone,loc].filter(Boolean).map(esc).join(' · ')+'</div>'+section('النبذة المهنية / الهدف',summary)+section('التعليم والمؤهلات',edu)+section('الخبرات والتدريب',exp)+section('المهارات',skills,true)+section('اللغات',langs);
+$('cvPreview').innerHTML='<p class="cv-name">'+esc(name)+'</p><p style="color:#2563eb;font-weight:700">'+esc(role)+'</p><div class="cv-contact">'+[email,phone,loc].filter(Boolean).map(esc).join(' · ')+'</div>'+section('Professional Summary / Objective',summary)+section('Education',edu)+section('Experience',exp)+section('Skills',skills,true)+section('Languages',langs);
 }
 $('buildCv').addEventListener('click',renderCv);$('printCv').addEventListener('click',function(){renderCv();document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$('cvPanel').classList.add('active');window.print();});$('clearCv').addEventListener('click',function(){['cvName','cvRole','cvEmail','cvPhone','cvLocation','cvSummary','cvEducation','cvExperience','cvSkills','cvLanguages'].forEach(id=>$(id).value='');$('cvPreview').innerHTML='<h3>معاينة السيرة الذاتية</h3><p>أدخل بياناتك ثم اضغط «تحديث المعاينة».</p>';});
 function makeLetter(){
@@ -123,7 +123,7 @@ const hay=[x.title,x.title_en,x.description,x.description_en,x.requirements,x.re
 const eligible=Array.isArray(x.eligible_countries)?x.eligible_countries.join(' ').toLowerCase():String(x.eligible_countries||'').toLowerCase();
 return (!q||hay.includes(q))&&(!level||x.study_level===level)&&(!fund||x.funding_type===fund)&&(!country||eligible.includes(country)||String(x.location||'').toLowerCase().includes(country)||String(x.location_en||'').toLowerCase().includes(country));
 });
-$('schResults').innerHTML=results.length?results.map(x=>'<article class="result-card"><span class="pill">'+esc(levelNames[x.study_level]||x.study_level||'منحة دراسية')+'</span><h3>'+esc(x.title||'منحة دراسية')+'</h3><p>'+esc(x.location||'Location not specified')+' · '+esc(fundNames[x.funding_type]||'Funding details')+'</p><p>'+(x.deadline?'Deadline: '+esc(x.deadline):'راجع الإعلان الرسمي للمواعيد')+'</p><a href="/scholarship.html?id='+encodeURIComponent(x.id)+'">View scholarship details →</a></article>').join(''):'<div class="notice">No scholarships match these filters. Remove some filters or browse all scholarships.</div>';
+$('schResults').innerHTML=results.length?results.map(x=>'<article class="result-card"><span class="pill">'+esc(levelNames[x.study_level]||x.study_level||'منحة دراسية')+'</span><h3>'+esc(x.title_en||x.title||'Scholarship')+'</h3><p>'+esc(x.location||'Location not specified')+' · '+esc(fundNames[x.funding_type]||'Funding details')+'</p><p>'+(x.deadline?'Deadline: '+esc(x.deadline):'راجع الإعلان الرسمي للمواعيد')+'</p><a href="/scholarship.html?id='+encodeURIComponent(x.id)+'">View scholarship details →</a></article>').join(''):'<div class="notice">No scholarships match these filters. Remove some filters or browse all scholarships.</div>';
 $('schStatus').textContent='Matching results: '+results.length;
 }
 $('findScholarships').addEventListener('click',function(){if(!scholarshipRows.length){loadScholarships().then(findScholarships);}else findScholarships();});
@@ -143,7 +143,7 @@ const questions=[
 {c:'english',q:'How do you communicate learning progress to parents?',a:['Share specific evidence of progress.','Balance strengths with clear development areas.','Agree on practical next steps.','Maintain respectful, regular and confidential communication.']}
 ];
 let currentQuestion=null;
-$('nextQuestion').addEventListener('click',function(){const cat=$('interviewCategory').value;let pool=questions.filter(q=>cat==='all'||q.c===cat);if(!pool.length)pool=questions;currentQuestion=pool[Math.floor(Math.random()*pool.length)];$('questionCard').querySelector('.pill').textContent=({teaching:'التدريس',behavior:'المواقف والسلوك',professional:'التطوير المهني',english:'International schools'})[currentQuestion.c];$('questionCard').querySelector('h3').textContent=currentQuestion.q;$('answerBox').className='answer';$('answerBox').innerHTML='<strong>Suggested talking points:</strong><ul>'+currentQuestion.a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';});
+$('nextQuestion').addEventListener('click',function(){const cat=$('interviewCategory').value;let pool=questions.filter(q=>cat==='all'||q.c===cat);if(!pool.length)pool=questions;currentQuestion=pool[Math.floor(Math.random()*pool.length)];$('questionCard').querySelector('.pill').textContent=({teaching:'Teaching',behavior:'Scenarios & behaviour',professional:'Professional development',english:'International schools'})[currentQuestion.c];$('questionCard').querySelector('h3').textContent=currentQuestion.q;$('answerBox').className='answer';$('answerBox').innerHTML='<strong>Suggested talking points:</strong><ul>'+currentQuestion.a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';});
 $('showAnswer').addEventListener('click',function(){if(!currentQuestion){$('nextQuestion').click();} $('answerBox').classList.toggle('show');});
 })();
 </script>
