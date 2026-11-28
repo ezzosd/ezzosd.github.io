@@ -70,8 +70,8 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
  const safeUrl=v=>{try{const u=new URL(String(v||''));return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}};
  function addJsonLd(value){const node=document.createElement('script');node.type='application/ld+json';node.textContent=JSON.stringify(value);document.head.appendChild(node)}
  function addBreadcrumbs(title,url){addJsonLd({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
-  {'@type':'ListItem','position':1,'name':'Home','item':'https://teachgrant.tech/'},
-  {'@type':'ListItem','position':2,'name':'Teaching jobs','item':'https://teachgrant.tech/#jobs'},
+  {'@type':'ListItem','position':1,'name':'Home','item':'https://teachgrant.tech/en/'},
+  {'@type':'ListItem','position':2,'name':'Teaching jobs','item':'https://teachgrant.tech/en/#jobs'},
   {'@type':'ListItem','position':3,'name':title,'item':url}
  ]})}
  function loadRelatedJobs(currentId){
