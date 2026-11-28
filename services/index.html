@@ -17,12 +17,12 @@
 <section class="hero"><div class="wrap"><span class="eyebrow">مركز الخدمات التعليمية والمهنية</span><h1>أدوات عملية لخطوتك القادمة</h1><p>أنشئ سيرتك الذاتية، جهّز خطاب تقديمك، اكتشف المنح المناسبة، وتدرّب على مقابلات الوظائف التعليمية — مجانًا ومن مكان واحد.</p></div></section>
 <main class="wrap" id="tools">
 <div class="tool-tabs" role="tablist" aria-label="أدوات TeachGrant">
-<button class="tab" role="tab" aria-selected="true" aria-controls="cvPanel" data-tab="cv"><span class="ico">CV</span><strong>منشئ السيرة الذاتية</strong><small>للمعلمين والطلاب</small></button>
-<button class="tab" role="tab" aria-selected="false" aria-controls="letterPanel" data-tab="letter"><span class="ico">✉</span><strong>خطابات التقديم</strong><small>خطاب وظيفي ورسالة دافع</small></button>
-<button class="tab" role="tab" aria-selected="false" aria-controls="scholarPanel" data-tab="scholar"><span class="ico">⌕</span><strong>مساعد البحث عن المنح</strong><small>فرص وفق معاييرك</small></button>
-<button class="tab" role="tab" aria-selected="false" aria-controls="interviewPanel" data-tab="interview"><span class="ico">◎</span><strong>الاستعداد للمقابلات</strong><small>تدريب عملي للمعلمين</small></button>
+<button class="tab" role="tab" aria-selected="true" aria-controls="cv" data-tab="cv"><span class="ico">CV</span><strong>منشئ السيرة الذاتية</strong><small>للمعلمين والطلاب</small></button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="letter" data-tab="letter"><span class="ico">✉</span><strong>خطابات التقديم</strong><small>خطاب وظيفي ورسالة دافع</small></button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="scholar" data-tab="scholar"><span class="ico">⌕</span><strong>مساعد البحث عن المنح</strong><small>فرص وفق معاييرك</small></button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="interview" data-tab="interview"><span class="ico">◎</span><strong>الاستعداد للمقابلات</strong><small>تدريب عملي للمعلمين</small></button>
 </div>
-<section class="panel active" id="cvPanel" role="tabpanel">
+<section class="panel active" id="cv" role="tabpanel">
 <div class="panel-head"><h2>منشئ السيرة الذاتية</h2><p>املأ بياناتك وشاهد معاينة مباشرة، ثم اطبعها أو احفظها بصيغة PDF من نافذة الطباعة.</p></div>
 <div class="form-grid">
 <div class="field"><label for="cvName">الاسم الكامل *</label><input id="cvName" autocomplete="name" placeholder="الاسم كما تريد ظهوره"></div>
@@ -40,7 +40,7 @@
 <div class="notice">خصوصيتك مهمة: لا تُرسل هذه البيانات إلى TeachGrant ولا تُحفظ على خوادمنا. احتفظ بنسختك بعد تنزيلها.</div>
 <div class="preview" id="cvPreview" aria-live="polite"><h3>معاينة السيرة الذاتية</h3><p>أدخل بياناتك ثم اضغط «تحديث المعاينة».</p></div>
 </section>
-<section class="panel" id="letterPanel" role="tabpanel">
+<section class="panel" id="letter" role="tabpanel">
 <div class="panel-head"><h2>منشئ خطابات التقديم ورسائل الدافع</h2><p>كوّن مسودة منظمة، عدّلها بنفسك، ثم اطبعها أو احفظها PDF.</p></div>
 <div class="form-grid">
 <div class="field"><label for="letterType">نوع الخطاب</label><select id="letterType"><option value="job">خطاب تقديم لوظيفة تعليمية</option><option value="scholarship">رسالة دافع لمنحة دراسية</option></select></div>
@@ -56,7 +56,7 @@
 <div class="field" style="margin-top:18px"><label for="letterOutput">المسودة قابلة للتعديل</label><textarea id="letterOutput" style="min-height:300px" placeholder="ستظهر المسودة هنا ويمكنك تعديلها قبل الطباعة..."></textarea></div>
 <div class="notice">راجع المعلومات والأسماء والمتطلبات قبل إرسال الخطاب. هذه مسودة مساعدة وليست ضمانًا للقبول أو التوظيف.</div>
 </section>
-<section class="panel" id="scholarPanel" role="tabpanel">
+<section class="panel" id="scholar" role="tabpanel">
 <div class="panel-head"><h2>مساعد البحث عن المنح</h2><p>ابحث داخل المنح المنشورة والمتحقق منها في TeachGrant، وضيّق النتائج حسب المرحلة والتمويل والدولة.</p></div>
 <div class="form-grid">
 <div class="field"><label for="schQuery">كلمات مفتاحية أو تخصص</label><input id="schQuery" placeholder="مثال: طب، هندسة، تعليم، علوم"></div>
@@ -68,7 +68,7 @@
 <div class="notice">تعرض الأداة المنح التي حالتها مفتوحة وتم تأكيد بياناتها وأهليتها في قاعدة TeachGrant. تطابق النتائج لا يعني ضمان الأهلية؛ راجع الشروط الرسمية لكل منحة.</div>
 <p id="schStatus" role="status" aria-live="polite"></p><div class="results" id="schResults"></div>
 </section>
-<section class="panel" id="interviewPanel" role="tabpanel">
+<section class="panel" id="interview" role="tabpanel">
 <div class="panel-head"><h2>الاستعداد للمقابلات التعليمية</h2><p>تدرّب على أسئلة شائعة في مقابلات المعلمين، وفكّر في إجابتك قبل عرض عناصر الإجابة المقترحة.</p></div>
 <div class="form-grid">
 <div class="field"><label for="interviewCategory">مجال المقابلة</label><select id="interviewCategory"><option value="all">كل الأسئلة</option><option value="teaching">التدريس وإدارة الصف</option><option value="behavior">المواقف والسلوك</option><option value="professional">الخبرة والتطوير المهني</option><option value="english">مقابلات المدارس الدولية</option></select></div>
