@@ -71,8 +71,8 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
  const safeUrl=v=>{try{const u=new URL(String(v||''));return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}};
  function addJsonLd(value){const node=document.createElement('script');node.type='application/ld+json';node.textContent=JSON.stringify(value);document.head.appendChild(node)}
  function addBreadcrumbs(title,url){addJsonLd({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
-  {'@type':'ListItem','position':1,'name':'Home','item':'https://teachgrant.tech/'},
-  {'@type':'ListItem','position':2,'name':'Scholarships','item':'https://teachgrant.tech/#scholarships'},
+  {'@type':'ListItem','position':1,'name':'Home','item':'https://teachgrant.tech/en/'},
+  {'@type':'ListItem','position':2,'name':'Scholarships','item':'https://teachgrant.tech/en/#scholarships'},
   {'@type':'ListItem','position':3,'name':title,'item':url}
  ]})}
  function loadRelatedScholarships(currentId){
@@ -137,7 +137,7 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
      adScript.src='https://bauval.org/22/78266c4832fe41249a5bd02e3f9ee8cd';
      slot.appendChild(adScript);
    })();
-   addJsonLd({'@context':'https://schema.org','@type':'WebPage','name':title,'description':desc,'url':canonical,'inLanguage':'ar','isPartOf':{'@type':'WebSite','name':'TeachGrant','url':'https://teachgrant.tech/'}});
+   addJsonLd({'@context':'https://schema.org','@type':'WebPage','name':title,'description':desc,'url':canonical,'inLanguage':'en','isPartOf':{'@type':'WebSite','name':'TeachGrant','url':'https://teachgrant.tech/'}});
  }).catch(error=>{console.error('TeachGrant details rendering failed:',error);root.innerHTML='<div class="muted"><strong>An error occurred while displaying the details.</strong><br>'+esc(error&&error.message||'Unexpected error')+'<br><button type="button" onclick="location.reload()">Try again</button><br><a href="/en/">Back to home</a></div>';});
 })();
 </script>
