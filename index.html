@@ -840,7 +840,16 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
           if (description) description.content = tgLanguage === "ar" ? "TeachGrant منصة تعليمية ومهنية متكاملة للمعلمين والطلاب." : "TeachGrant is an education and career platform for teachers and students.";
           if (save) { try { localStorage.setItem("teachgrant-language", tgLanguage); } catch (e) {} const u = new URL(location.href); if (tgLanguage === "en") u.searchParams.set("lang","en"); else u.searchParams.delete("lang"); history.replaceState({}, "", u.pathname + u.search + u.hash); }
         }
-        function toggleLanguage() { applyTeachGrantLanguage(tgLanguage === "ar" ? "en" : "ar", true); renderPublicData(); }
+        function updatePlatformStats() {
+            const jobsEl = document.getElementById('tgStatJobs');
+            const scholarshipsEl = document.getElementById('tgStatScholarships');
+            const countriesEl = document.getElementById('tgStatCountries');
+            const locale = tgLanguage === 'en' ? 'en' : 'ar';
+            if (jobsEl) jobsEl.textContent = jobsData.length.toLocaleString(locale);
+            if (scholarshipsEl) scholarshipsEl.textContent = scholarshipsData.length.toLocaleString(locale);
+            if (countriesEl) { const locations = jobsData.concat(scholarshipsData).map(x => String(x.location || '').trim()).filter(Boolean); countriesEl.textContent = new Set(locations).size.toLocaleString(locale); }
+        }
+        function toggleLanguage() { applyTeachGrantLanguage(tgLanguage === "ar" ? "en" : "ar", true); renderPublicData(); updatePlatformStats(); }
         (function() { let lang = ""; try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("teachgrant-language") || ""; } catch (e) {} applyTeachGrantLanguage(lang === "en" ? "en" : "ar", false); })();
 
         const SUPABASE_URL = "https://dutpuwqybdzhjbiwrvcc.supabase.co";
@@ -915,35 +924,32 @@ async function loadJobs() {
 
         function createCard(item, isJob) {
             const typeClass = isJob ? 'type-job' : 'type-scholarship';
-            const badge = isJob ? 'وظيفة' : 'منحة';
+            const badge = isJob ? (tgLanguage === 'en' ? 'Job' : 'وظيفة') : (tgLanguage === 'en' ? 'Scholarship' : 'منحة');
+            const title = tgLanguage === 'en' && item.title_en ? item.title_en : item.title;
+            const company = tgLanguage === 'en' && item.company_en ? item.company_en : item.company;
+            const location = tgLanguage === 'en' && item.location_en ? item.location_en : item.location;
             const meta = isJob ? getJobMeta(item.description) : {};
             const city = meta.city || '';
             const specialty = meta.specialty || '';
-            const levelLabels = {high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'بكالوريوس',masters:'ماجستير',phd:'دكتوراه',other:'زمالة / أخرى'};
-            const fundingLabels = {fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'التمويل غير محدد'};
-            const statusLabels = {open:'مفتوحة الآن',upcoming:'قريبًا',closed:'مغلقة'};
+            const levels = tgLanguage === 'en' ? {high_school:'High school',vocational:'Vocational',bachelor:"Bachelor's",masters:"Master's",phd:'PhD',other:'Fellowship / Other'} : {high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'بكالوريوس',masters:'ماجستير',phd:'دكتوراه',other:'زمالة / أخرى'};
+            const funding = tgLanguage === 'en' ? {fully_funded:'Fully funded',partially_funded:'Partially funded',tuition_only:'Tuition only',unfunded:'Unfunded',unknown:'Not specified'} : {fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'التمويل غير محدد'};
+            const statuses = tgLanguage === 'en' ? {open:'Open',upcoming:'Upcoming',closed:'Closed'} : {open:'مفتوحة الآن',upcoming:'قريبًا',closed:'مغلقة'};
             const today = new Date(); today.setHours(0,0,0,0);
             const effectiveStatus = !isJob ? (item.status === 'closed' || (item.deadline && new Date(String(item.deadline).slice(0,10)+'T00:00:00') < today) ? 'closed' : (item.status || 'open')) : '';
             const eligibleCountries = !isJob && Array.isArray(item.eligible_countries) ? item.eligible_countries : [];
-            return `<div class="card">
-                <span class="card-type ${typeClass}">${badge}</span>
-                <h3>${escapeHtml(item.title)}</h3>
-                <div class="card-company"><i class="fas fa-building"></i> ${escapeHtml(item.company)}</div>
-                <div class="card-details">
-                    <span><i class="fas fa-globe"></i> ${escapeHtml(item.location || '-')}</span>
-                    ${isJob && city ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(city)}</span>` : ''}
-                    ${isJob && specialty ? `<span><i class="fas fa-book"></i> ${escapeHtml(specialty)}</span>` : ''}
-                    ${!isJob && item.study_level ? `<span><i class="fas fa-graduation-cap"></i> ${escapeHtml(levelLabels[item.study_level] || item.study_level)}</span>` : ''}
-                    ${!isJob && item.funding_type ? `<span><i class="fas fa-coins"></i> ${escapeHtml(fundingLabels[item.funding_type] || item.funding_type)}</span>` : ''}
-                    ${!isJob ? `<span><i class="fas fa-circle-info"></i> ${escapeHtml(statusLabels[effectiveStatus] || 'الحالة غير محددة')}</span>` : ''}
-                    ${!isJob && eligibleCountries.length ? `<span><i class="fas fa-globe"></i> الجنسيات المؤهلة: ${escapeHtml(eligibleCountries.join('، '))}</span>` : ''}
-                    <span><i class="fas fa-clock"></i> ${escapeHtml(item.type || '-')}</span>
-                    ${item.deadline ? `<span class="card-deadline"><i class="fas fa-calendar-alt"></i> آخر موعد: ${escapeHtml(item.deadline)}</span>` : ''}
-                </div>
-                ${isJob ? `<a href="/job.html?id=${encodeURIComponent(item.id)}" class="btn-apply">تفاصيل الوظيفة والتقديم</a>` : `<a href="/scholarship.html?id=${encodeURIComponent(item.id)}" class="btn-apply">تفاصيل المنحة والتقديم</a>`}
-            </div>`;
+            return `<div class="card"><span class="card-type ${typeClass}">${badge}</span>
+              <h3>${escapeHtml(title)}</h3><div class="card-company"><i class="fas fa-building"></i> ${escapeHtml(company)}</div>
+              <div class="card-details"><span><i class="fas fa-globe"></i> ${escapeHtml(location || (tgLanguage === 'en' ? 'Not specified' : '-'))}</span>
+              ${isJob && city ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(city)}</span>` : ''}
+              ${isJob && specialty ? `<span><i class="fas fa-book"></i> ${escapeHtml(specialty)}</span>` : ''}
+              ${!isJob && item.study_level ? `<span><i class="fas fa-graduation-cap"></i> ${escapeHtml(levels[item.study_level] || item.study_level)}</span>` : ''}
+              ${!isJob && item.funding_type ? `<span><i class="fas fa-coins"></i> ${escapeHtml(funding[item.funding_type] || item.funding_type)}</span>` : ''}
+              ${!isJob ? `<span><i class="fas fa-circle-info"></i> ${escapeHtml(statuses[effectiveStatus] || (tgLanguage === 'en' ? 'Not specified' : 'الحالة غير محددة'))}</span>` : ''}
+              ${!isJob && eligibleCountries.length ? `<span><i class="fas fa-globe"></i> ${tgLanguage === 'en' ? 'Eligible nationalities: ' : 'الجنسيات المؤهلة: '}${escapeHtml(eligibleCountries.join(tgLanguage === 'en' ? ', ' : '، '))}</span>` : ''}
+              <span><i class="fas fa-clock"></i> ${escapeHtml(item.type || '-')}</span>
+              ${item.deadline ? `<span class="card-deadline"><i class="fas fa-calendar-alt"></i> ${tgLanguage === 'en' ? 'Deadline: ' : 'آخر موعد: '}${escapeHtml(item.deadline)}</span>` : ''}</div>
+              ${isJob ? `<a href="/job.html?id=${encodeURIComponent(item.id)}" class="btn-apply">${tgLanguage === 'en' ? 'View job and apply' : 'تفاصيل الوظيفة والتقديم'}</a>` : `<a href="/scholarship.html?id=${encodeURIComponent(item.id)}" class="btn-apply">${tgLanguage === 'en' ? 'View scholarship and apply' : 'تفاصيل المنحة والتقديم'}</a>`}</div>`;
         }
-
         function escapeHtml(text) {
             if (text === null || text === undefined) return '';
             return String(text).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
@@ -1279,6 +1285,7 @@ async function loadJobs() {
                     scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر تحميل المنح حاليًا. أعد تحميل الصفحة للمحاولة مجددًا.</p>';
                 }
 
+                updatePlatformStats();
                 setSocialLink('link-fb', socialsData.fb);
                 setSocialLink('link-li', socialsData.li);
                 setSocialLink('link-wa', socialsData.wa);
