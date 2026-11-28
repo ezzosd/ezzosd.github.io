@@ -863,8 +863,8 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
             if (scholarshipsEl) scholarshipsEl.textContent = scholarshipsData.length.toLocaleString(locale);
             if (countriesEl) { const locations = jobsData.concat(scholarshipsData).map(x => String(x.location || '').trim()).filter(Boolean); countriesEl.textContent = new Set(locations).size.toLocaleString(locale); }
         }
-        function toggleLanguage() { applyTeachGrantLanguage(tgLanguage === "ar" ? "en" : "ar", true); renderPublicData(); updatePlatformStats(); }
-        (function() { let lang = ""; try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("teachgrant-language") || ""; } catch (e) {} applyTeachGrantLanguage(lang === "en" ? "en" : "ar", false); })();
+        function toggleLanguage() { const target = tgLanguage === "ar" ? "/en/" : "/"; window.location.href = target + window.location.hash; }
+        (function() { let lang = location.pathname.indexOf("/en/") === 0 ? "en" : ""; if (!lang) { try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("teachgrant-language") || ""; } catch (e) {} } applyTeachGrantLanguage(lang === "en" ? "en" : "ar", false); })();
 
         const SUPABASE_URL = "https://dutpuwqybdzhjbiwrvcc.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk";
