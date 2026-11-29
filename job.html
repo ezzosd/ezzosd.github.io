@@ -78,7 +78,7 @@ body{background:#f3f6fb;color:#172b43}.top{position:sticky;top:0;z-index:20;box-
  function loadRelatedJobs(currentId){
   client.from('jobs').select('*').neq('id',currentId).order('created_at',{ascending:false}).limit(3).then(({data,error})=>{
    if(error||!data?.length)return;
-   const html=data.map(item=>'<a class="related-item" href="/job.html?id='+encodeURIComponent(item.id)+'"><strong>'+esc(item.title||'وظيفة تعليمية')+'</strong><span>'+esc(item.company||'جهة العمل')+' · '+esc(item.location||'')+'</span></a>').join('');
+   const html=data.map(item=>'<a class="related-item" href="/job/'+encodeURIComponent(item.id)+'/"><strong>'+esc(item.title||'وظيفة تعليمية')+'</strong><span>'+esc(item.company||'جهة العمل')+' · '+esc(item.location||'')+'</span></a>').join('');
    root.insertAdjacentHTML('beforeend','<section class="related" aria-label="وظائف أخرى"><h2>وظائف أخرى قد تهمك</h2><div class="related-list">'+html+'</div></section>');
   });
  }
@@ -115,7 +115,7 @@ body{background:#f3f6fb;color:#172b43}.top{position:sticky;top:0;z-index:20;box-
    document.querySelector('meta[name="description"]').content=desc;
    document.querySelector('meta[property="og:title"]').content=title+' | TeachGrant';
    document.querySelector('meta[property="og:description"]').content=desc;
-   const canonical=location.origin+location.pathname+'?id='+encodeURIComponent(j.id);
+   const canonical=location.origin+'/job/'+encodeURIComponent(j.id)+'/';
    document.querySelector('link[rel="canonical"]').href=canonical;
    document.querySelector('meta[property="og:url"]').content=canonical;
    addBreadcrumbs(title,canonical);
