@@ -157,7 +157,8 @@ function renderPage(kind, item, allRows = []) {
   if (!summary) summary = isJob
     ? 'تفاصيل الوظيفة التعليمية وشروط التقديم عبر TeachGrant.'
     : 'تفاصيل المنحة الدراسية وشروط التقديم عبر TeachGrant.';
-  const seoTitle = title.length > 44 ? title.slice(0, 43).trimEnd() + '…' : title;
+  // Keep the brand suffix inside a concise title length for search results.
+  const seoTitle = title.length > 40 ? title.slice(0, 39).trimEnd() + '…' : title;
   const meta = isJob ? jobMeta(item.description) : {};
   const apply = safeUrl(item.apply_link || item.link);
   const source = isJob ? safeUrl(meta.source) : safeUrl(item.verification_url);
