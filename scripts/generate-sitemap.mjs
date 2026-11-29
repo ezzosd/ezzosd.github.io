@@ -86,7 +86,7 @@ function entry(kind, row, priority) {
   const id = encodeURIComponent(String(row.id));
   const date = row.created_at ? String(row.created_at).slice(0, 10) : '';
   const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `<lastmod>${date}</lastmod>` : '';
-  return `  <url><loc>${SITE}/${kind}.html?id=${id}</loc>${lastmod}<changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
+  return `  <url><loc>${SITE}/${kind}/${id}/</loc>${lastmod}<changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
 }
 
 const xml = await readFile(SITEMAP, 'utf8');
