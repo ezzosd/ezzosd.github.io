@@ -25,6 +25,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Generate static opportunity pages
+        run: node scripts/generate-static-opportunities.mjs
+
       - name: Generate sitemap.xml
         run: node scripts/generate-sitemap.mjs
 
