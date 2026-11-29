@@ -93,7 +93,9 @@ const xml = await readFile(SITEMAP, 'utf8');
 const urlBlocks = xml.match(/^[ \t]*<url>[\s\S]*?<\/url>[ \t]*$/gm) || [];
 if (urlBlocks.length === 0) fail('No <url> entries found in sitemap.xml');
 
-const staticBlocks = urlBlocks.filter((b) => !ID_ENTRY.test(b));
+// Detail templates without an id are not individual opportunities and should not be indexed.
+const TEMPLATE_ENTRY = /<loc>https:\/\/teachgrant\.tech\/(?:en\/)?(?:job|scholarship)\.html<\/loc>/;
+const staticBlocks = urlBlocks.filter((b) => !ID_ENTRY.test(b) && !TEMPLATE_ENTRY.test(b));
 const oldIdCount = urlBlocks.length - staticBlocks.length;
 
 const { jobs, scholarships } = await loadData();
