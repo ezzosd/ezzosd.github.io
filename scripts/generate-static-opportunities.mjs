@@ -133,7 +133,10 @@ function renderPage(kind, item) {
   const canonical = SITE + '/' + kind + '/' + id + '/';
   const descriptionRaw = isJob ? stripJobMeta(item.description) : String(item.description || '');
   const requirements = String(item.requirements || '');
-  const fundingText = isJob ? '' : plainText(item.funding);\n  const summaryParts = [plainText(descriptionRaw), plainText(requirements), fundingText].filter(Boolean);\n  const summary = (summaryParts.join(' — ') || (isJob ? 'تفاصيل الوظيفة التعليمية وشروط التقديم عبر TeachGrant.' : 'تفاصيل المنحة الدراسية وشروط التقديم عبر TeachGrant.')).slice(0, 155);\n  const seoTitle = title.length > 44 ? title.slice(0, 43).trimEnd() + '…' : title;
+  const fundingText = isJob ? '' : plainText(item.funding);
+  const summaryParts = [plainText(descriptionRaw), plainText(requirements), fundingText].filter(Boolean);
+  const summary = (summaryParts.join(' — ') || (isJob ? 'تفاصيل الوظيفة التعليمية وشروط التقديم عبر TeachGrant.' : 'تفاصيل المنحة الدراسية وشروط التقديم عبر TeachGrant.')).slice(0, 155);
+  const seoTitle = title.length > 44 ? title.slice(0, 43).trimEnd() + '…' : title;
   const meta = isJob ? jobMeta(item.description) : {};
   const apply = safeUrl(item.apply_link || item.link);
   const source = isJob ? safeUrl(meta.source) : safeUrl(item.verification_url);
