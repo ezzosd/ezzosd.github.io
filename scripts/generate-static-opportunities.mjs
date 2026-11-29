@@ -133,7 +133,7 @@ function renderPage(kind, item) {
   const canonical = SITE + '/' + kind + '/' + id + '/';
   const descriptionRaw = isJob ? stripJobMeta(item.description) : String(item.description || '');
   const requirements = String(item.requirements || '');
-  const summary = (plainText(descriptionRaw) || plainText(requirements) || (isJob ? 'تفاصيل الوظيفة التعليمية وشروط التقديم عبر TeachGrant.' : 'تفاصيل المنحة الدراسية وشروط التقديم عبر TeachGrant.')).slice(0, 155);
+  const fundingText = isJob ? '' : plainText(item.funding);\n  const summaryParts = [plainText(descriptionRaw), plainText(requirements), fundingText].filter(Boolean);\n  const summary = (summaryParts.join(' — ') || (isJob ? 'تفاصيل الوظيفة التعليمية وشروط التقديم عبر TeachGrant.' : 'تفاصيل المنحة الدراسية وشروط التقديم عبر TeachGrant.')).slice(0, 155);\n  const seoTitle = title.length > 44 ? title.slice(0, 43).trimEnd() + '…' : title;
   const meta = isJob ? jobMeta(item.description) : {};
   const apply = safeUrl(item.apply_link || item.link);
   const source = isJob ? safeUrl(meta.source) : safeUrl(item.verification_url);
@@ -175,12 +175,12 @@ function renderPage(kind, item) {
     '<meta name="description" content="' + escapeHtml(summary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<meta property="og:type" content="article"><meta property="og:site_name" content="TeachGrant">',
-    '<meta property="og:title" content="' + escapeHtml(title + ' | TeachGrant') + '">',
+    '<meta property="og:title" content="' + escapeHtml(seoTitle + ' | TeachGrant') + '">',
     '<meta property="og:description" content="' + escapeHtml(summary) + '"><meta property="og:url" content="' + canonical + '">',
     '<meta property="og:image" content="' + SITE + '/teachgrant-banner.png?v=2">',
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
     '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
-    '<title>' + escapeHtml(title + (isJob ? ' | الشروط وطريقة التقديم | TeachGrant' : ' | تفاصيل المنحة وشروط التقديم | TeachGrant')) + '</title>',
+    '<title>' + escapeHtml(seoTitle + ' | TeachGrant') + '</title>',
     '<style>' + CSS + '</style>' + jsonLd + '</head><body>',
     '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + backPath + '">' + (isJob ? 'جميع الوظائف' : 'جميع المنح') + '</a><a href="' + enPath + '" lang="en" hreflang="en">English</a></nav></header>',
     '<main><div class="crumb"><a href="/">الرئيسية</a><span>‹</span><a href="' + backPath + '">' + (isJob ? 'الوظائف' : 'المنح') + '</a><span>‹</span><span>التفاصيل</span></div>',
