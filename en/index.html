@@ -39,6 +39,7 @@
     <title>TeachGrant | Education & Career Platform</title>
 
     
+    <link rel="preload" as="image" href="/teachgrant-banner.png?v=2" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -636,7 +637,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
         </div>
 
         <header class="tg-header"><div class="container header-content">
-<a href="/" class="logo" id="siteLogo" aria-label="TeachGrant home"><img src="/teachgrant-banner.png?v=2" alt="TeachGrant" width="240" height="60" style="height:60px;width:auto;object-fit:contain;"></a>
+<a href="/" class="logo" id="siteLogo" aria-label="TeachGrant home"><img src="/teachgrant-banner.png?v=2" alt="TeachGrant" width="240" height="60" fetchpriority="high" decoding="async" style="height:60px;width:auto;object-fit:contain;"></a>
 <nav aria-label="Main navigation"><ul><li><a href="/" class="active" data-i18n="navHome">الرئيسية</a></li><li><a href="#jobs" data-i18n="navJobs">الوظائف التعليمية</a></li><li><a href="#scholarships" data-i18n="navScholarships">المنح الدراسية</a></li><li><a href="#platform-services" data-i18n="navServices">مركز الخدمات</a></li><li><a href="#professional-development" data-i18n="navDevelopment">التطوير المهني</a></li><li><a href="/en/about/" data-i18n="navAbout">عن المنصة</a></li></ul></nav>
 <div class="header-actions"><button type="button" id="languageToggle" class="tg-language-toggle" onclick="toggleLanguage()" aria-label="Switch language">English</button></div>
 </div></header>
@@ -888,7 +889,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
         let scholarshipsData = [];
         let socialsData = { fb: "#", li: "#", wa: "#", tg: "#", bot: "#", ig: "#" };
 async function loadJobs() {
-            const { data, error } = await supabaseClient.from('jobs').select('*').order('created_at', { ascending: false });
+            const { data, error } = await supabaseClient.from('jobs').select('id,title,title_en,company,company_en,location,location_en,type,type_en,description,description_en,requirements,requirements_en,deadline,apply_link,created_at').order('created_at', { ascending: false });
             if (error) {
                 console.error('خطأ في تحميل الوظائف:', error);
                 throw new Error('تعذر تحميل الوظائف. تحقق من الاتصال وحاول مرة أخرى.');
@@ -897,7 +898,7 @@ async function loadJobs() {
         }
 
         async function loadScholarships() {
-            const { data, error } = await supabaseClient.from('scholarships').select('*').order('created_at', { ascending: false });
+            const { data, error } = await supabaseClient.from('scholarships').select('id,title,title_en,company,company_en,location,location_en,type,type_en,description,description_en,requirements,requirements_en,deadline,apply_link,created_at,study_level,funding_type,funding,eligible_countries,status,is_verified,eligibility_confirmed,link,verification_url').order('created_at', { ascending: false });
             if (error) {
                 console.error('خطأ في تحميل المنح:', error);
                 throw new Error('تعذر تحميل المنح. تحقق من الاتصال وحاول مرة أخرى.');

@@ -100,7 +100,7 @@ body{background:#f3f6fb;color:#172b43}.top{position:sticky;top:0;z-index:20;box-
  if(!rawId||!Number.isFinite(id)||id<=0){
    root.innerHTML='<div class="muted"><strong>تعذر قراءة رقم الوظيفة من الرابط.</strong><br>الرابط: <code>'+esc(window.location.href)+'</code><br><a href="/#jobs">العودة إلى قائمة الوظائف</a></div>';return;
  }
- Promise.race([client.from('jobs').select('*').eq('id',id).maybeSingle(),new Promise(resolve=>setTimeout(()=>resolve({data:null,error:{code:'TIMEOUT',message:'انتهت مهلة الاتصال بقاعدة البيانات. أعد المحاولة.'}}),15000))]).then(({data,error})=>{
+ Promise.race([client.from('jobs').select('id,title,company,location,type,description,requirements,deadline,apply_link,created_at').eq('id',id).maybeSingle(),new Promise(resolve=>setTimeout(()=>resolve({data:null,error:{code:'TIMEOUT',message:'انتهت مهلة الاتصال بقاعدة البيانات. أعد المحاولة.'}}),15000))]).then(({data,error})=>{
    if(error){console.error('TeachGrant job query failed:',error);root.innerHTML='<div class="muted"><strong>تعذر تحميل بيانات الوظيفة.</strong><br>رمز الخطأ: '+esc(error.code||'غير معروف')+'<br>التفاصيل: '+esc(error.message||'لم تصل تفاصيل الخطأ')+'<br><a href="/#jobs">العودة إلى قائمة الوظائف</a></div>';return}
    if(!data){root.innerHTML='<div class="muted">لم يتم العثور على وظيفة بهذا الرقم ('+esc(id)+'). <a href="/#jobs">العودة إلى قائمة الوظائف</a></div>';return}
    const j=data,title=j.title||'وظيفة تعليمية';
