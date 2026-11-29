@@ -1,0 +1,118 @@
+// Regenerates the job / scholarship detail URLs in sitemap.xml from Supabase.
+//
+// - Static entries (home, about, country pages, ...) are kept exactly as they are.
+// - Only "/job.html?id=" and "/scholarship.html?id=" entries are rebuilt.
+// - Scholarships follow the same rule as scholarship.html: verified, eligibility
+//   confirmed, status "open" and deadline not passed. Anything else would be a
+//   soft 404 for Google.
+// - If Supabase fails or returns suspiciously little data, the file is left untouched.
+//
+// Usage:  node scripts/generate-sitemap.mjs
+// Test:   SITEMAP_FIXTURE=path/to/data.json node scripts/generate-sitemap.mjs
+//         (fixture format: { "jobs": [...], "scholarships": [...] })
+
+import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SITEMAP = path.join(ROOT, 'sitemap.xml');
+const SITE = 'https://teachgrant.tech';
+
+// Public (publishable) values, the same ones already shipped in index.html.
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://dutpuwqybdzhjbiwrvcc.supabase.co';
+const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk';
+
+const ID_ENTRY = /\/(job|scholarship)\.html\?id=/;
+
+function fail(message) {
+  console.error('ERROR: ' + message);
+  process.exit(1);
+}
+
+async function fetchAll(table, columns) {
+  const rows = [];
+  const pageSize = 1000;
+  for (let from = 0; ; from += pageSize) {
+    const url = `${SUPABASE_URL}/rest/v1/${table}?select=${columns}&order=created_at.desc`;
+    const res = await fetch(url, {
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        Range: `${from}-${from + pageSize - 1}`,
+        'Range-Unit': 'items',
+      },
+    });
+    if (!res.ok) fail(`Supabase "${table}" request failed with HTTP ${res.status}`);
+    const page = await res.json();
+    if (!Array.isArray(page)) fail(`Unexpected response for "${table}"`);
+    rows.push(...page);
+    if (page.length < pageSize) break;
+  }
+  return rows;
+}
+
+async function loadData() {
+  if (process.env.SITEMAP_FIXTURE) {
+    const fixture = JSON.parse(await readFile(process.env.SITEMAP_FIXTURE, 'utf8'));
+    return { jobs: fixture.jobs || [], scholarships: fixture.scholarships || [] };
+  }
+  const [jobs, scholarships] = await Promise.all([
+    fetchAll('jobs', 'id,created_at'),
+    fetchAll('scholarships', 'id,created_at,is_verified,eligibility_confirmed,status,deadline'),
+  ]);
+  return { jobs, scholarships };
+}
+
+function todayLocal() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function isPublicScholarship(s) {
+  if (s.is_verified !== true || s.eligibility_confirmed !== true || s.status !== 'open') return false;
+  return !s.deadline || String(s.deadline).slice(0, 10) >= todayLocal();
+}
+
+function entry(kind, row, priority) {
+  const id = encodeURIComponent(String(row.id));
+  const date = row.created_at ? String(row.created_at).slice(0, 10) : '';
+  const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `<lastmod>${date}</lastmod>` : '';
+  return `  <url><loc>${SITE}/${kind}.html?id=${id}</loc>${lastmod}<changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
+}
+
+const xml = await readFile(SITEMAP, 'utf8');
+const urlBlocks = xml.match(/^[ \t]*<url>[\s\S]*?<\/url>[ \t]*$/gm) || [];
+if (urlBlocks.length === 0) fail('No <url> entries found in sitemap.xml');
+
+const staticBlocks = urlBlocks.filter((b) => !ID_ENTRY.test(b));
+const oldIdCount = urlBlocks.length - staticBlocks.length;
+
+const { jobs, scholarships } = await loadData();
+const publicScholarships = scholarships.filter(isPublicScholarship);
+
+const newIdCount = jobs.length + publicScholarships.length;
+if (newIdCount === 0) fail('Supabase returned no jobs and no scholarships; leaving sitemap.xml untouched.');
+if (oldIdCount >= 20 && newIdCount < oldIdCount * 0.5) {
+  fail(`Only ${newIdCount} detail URLs came back (sitemap had ${oldIdCount}); refusing to shrink by more than half.`);
+}
+
+const header = xml.slice(0, xml.indexOf(urlBlocks[0])).replace(/\s+$/, '');
+const output =
+  header +
+  '\n' +
+  [
+    ...staticBlocks.map((b) => b.replace(/\s+$/, '')),
+    ...jobs.map((j) => entry('job', j, '0.8')),
+    ...publicScholarships.map((s) => entry('scholarship', s, '0.8')),
+  ].join('\n') +
+  '\n</urlset>\n';
+
+if (output === xml) {
+  console.log('sitemap.xml is already up to date.');
+} else {
+  await writeFile(SITEMAP, output, 'utf8');
+  console.log(
+    `sitemap.xml updated: ${staticBlocks.length} static, ${jobs.length} jobs, ${publicScholarships.length} scholarships (was ${oldIdCount} detail URLs).`,
+  );
+}
