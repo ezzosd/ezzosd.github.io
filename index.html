@@ -41,6 +41,9 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://dutpuwqybdzhjbiwrvcc.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -695,8 +698,8 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
                     <select id="scholarshipsLevelFilter" aria-label="تصفية المنح حسب المرحلة الدراسية" onchange="renderPublicData()"><option value="">كل المراحل الدراسية</option><option value="high_school">الثانوية العامة</option><option value="vocational">التعليم المهني</option><option value="bachelor">بكالوريوس</option><option value="masters">ماجستير</option><option value="phd">دكتوراه</option><option value="other">زمالة / أخرى</option></select>
                     <select id="scholarshipsFundingFilter" aria-label="تصفية المنح حسب التمويل" onchange="renderPublicData()"><option value="">كل أنواع التمويل</option><option value="fully_funded">ممولة بالكامل</option><option value="partially_funded">ممولة جزئيًا</option><option value="tuition_only">تغطية الرسوم الدراسية</option><option value="unfunded">بدون تمويل</option><option value="unknown">التمويل غير محدد</option></select>
                     <select id="scholarshipsStatusFilter" aria-label="تصفية المنح حسب حالة التقديم" onchange="renderPublicData()"><option value="">كل الحالات</option><option value="open">مفتوحة الآن</option><option value="upcoming">قريبًا</option><option value="closed">مغلقة</option></select>
-                    <input type="search" id="scholarshipsEligibilityFilter" placeholder="الدول أو الجنسيات المؤهلة..." aria-label="البحث حسب أهلية الجنسية" oninput="renderPublicData()">
-                    <input type="search" id="scholarshipsSpecialtyFilter" placeholder="مجال الدراسة أو التخصص..." aria-label="البحث في المنح حسب مجال الدراسة" oninput="renderPublicData()">
+                    <input type="search" id="scholarshipsEligibilityFilter" placeholder="الدول أو الجنسيات المؤهلة..." aria-label="البحث حسب أهلية الجنسية" oninput="schedulePublicRender()">
+                    <input type="search" id="scholarshipsSpecialtyFilter" placeholder="مجال الدراسة أو التخصص..." aria-label="البحث في المنح حسب مجال الدراسة" oninput="schedulePublicRender()">
                     <select id="scholarshipsDeadlineFilter" aria-label="تصفية المنح حسب موعد التقديم" onchange="renderPublicData()">
                         <option value="">كل مواعيد التقديم</option><option value="active">مواعيد سارية</option><option value="expired">مواعيد منتهية</option>
                     </select>
@@ -1239,6 +1242,9 @@ async function loadJobs() {
         }
 
         let publicRenderRequestId = 0;
+        // Reuse the first successful/settled public data request for all local filtering.
+        let publicDataLoadPromise = null;
+        let publicFilterTimer = null;
 
         async function renderPublicData(filterText = document.getElementById('searchInput')?.value.trim() || '') {
             const jobsGrid = document.getElementById('jobsGrid');
@@ -1248,13 +1254,14 @@ async function loadJobs() {
                 return;
             }
             const requestId = ++publicRenderRequestId;
-            jobsGrid.innerHTML = '<p class="loading-text">جاري تحميل الوظائف...</p>';
-            scholarshipsGrid.innerHTML = '<p class="loading-text">جاري تحميل المنح...</p>';
+            if (!publicDataLoadPromise) {
+                jobsGrid.innerHTML = '<p class="loading-text">جاري تحميل الوظائف...</p>';
+                scholarshipsGrid.innerHTML = '<p class="loading-text">جاري تحميل المنح...</p>';
+                publicDataLoadPromise = Promise.allSettled([loadJobs(), loadScholarships(), loadSocials()]);
+            }
 
             try {
-                const [jobsResult, scholarshipsResult, socialsResult] = await Promise.allSettled([
-                    loadJobs(), loadScholarships(), loadSocials()
-                ]);
+                const [jobsResult, scholarshipsResult, socialsResult] = await publicDataLoadPromise;
                 if (requestId !== publicRenderRequestId) return;
 
                 if (jobsResult.status === 'fulfilled') {
@@ -1349,6 +1356,12 @@ async function loadJobs() {
         function searchData() {
             renderPublicData(document.getElementById('searchInput').value.trim());
             document.getElementById('jobs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Avoid rebuilding both listings on every keystroke in text filters.
+        function schedulePublicRender() {
+            if (publicFilterTimer) clearTimeout(publicFilterTimer);
+            publicFilterTimer = setTimeout(() => renderPublicData(), 180);
         }
         document.getElementById('searchInput').addEventListener('keypress', function (e) { if (e.key === 'Enter') searchData(); });
 
