@@ -23,7 +23,7 @@ const SITE = 'https://teachgrant.tech';
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://dutpuwqybdzhjbiwrvcc.supabase.co';
 const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk';
 
-const ID_ENTRY = /\\/(job|scholarship)\\.html\\?id=|\\/(job|scholarship)\\/\\d+\\//;
+const ID_ENTRY = /\/(job|scholarship)\.html\?id=|\/(job|scholarship)\/\d+\//;
 
 function fail(message) {
   console.error('ERROR: ' + message);
