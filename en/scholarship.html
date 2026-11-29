@@ -78,7 +78,7 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
   {'@type':'ListItem','position':3,'name':title,'item':url}
  ]})}
  function loadRelatedScholarships(currentId){
-  client.from('scholarships').select('id,title,company,country,location,funding,created_at').neq('id',currentId).order('created_at',{ascending:false}).limit(3).then(({data,error})=>{
+  client.from('scholarships').select('*').neq('id',currentId).order('created_at',{ascending:false}).limit(3).then(({data,error})=>{
    if(error||!data?.length)return;
    const html=data.map(item=>'<a class="related-item" href="/en/scholarship.html?id='+encodeURIComponent(item.id)+'"><strong>'+esc(item.title||'Scholarship')+'</strong><span>'+esc(item.company||'Scholarship provider')+' · '+esc(item.country||item.location||'')+'</span></a>').join('');
    root.insertAdjacentHTML('beforeend','<section class="related" aria-label="Related scholarships"><h2>Other scholarships you may like</h2><div class="related-list">'+html+'</div></section>');
@@ -91,7 +91,7 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
     root.innerHTML='<div class="muted"><strong>The scholarship ID could not be read from the link.</strong><br>Page URL: <code>'+esc(window.location.href)+'</code><br>Query parameters: <code>'+esc(window.location.search||'(empty)')+'</code><br>Extracted ID: <code>'+esc(rawId??'(missing)')+'</code><br><a href="/en/#scholarships">Back to scholarships</a></div>';
     return;
   }
- Promise.race([client.from('scholarships').select('id,title,title_en,company,company_en,location,location_en,type,type_en,deadline,study_level,funding_type,funding,funding_en,eligible_countries,description,description_en,requirements,requirements_en,status,is_verified,eligibility_confirmed,apply_link,link,verification_url').eq('id',id).maybeSingle(),new Promise(resolve=>setTimeout(()=>resolve({data:null,error:{code:'TIMEOUT',message:'Database request timed out. Please try again.'}}),15000))]).then(({data,error})=>{
+ Promise.race([client.from('scholarships').select('*').eq('id',id).maybeSingle(),new Promise(resolve=>setTimeout(()=>resolve({data:null,error:{code:'TIMEOUT',message:'Database request timed out. Please try again.'}}),15000))]).then(({data,error})=>{
    if(error){
      console.error('TeachGrant scholarship query failed:',error);
      root.innerHTML='<div class="muted"><strong>Unable to load scholarship data.</strong><br>Error code: '+esc(error.code||'Unknown')+'<br>Details: '+esc(error.message||'No error details were returned')+'<br><a href="/en/#scholarships">Back to scholarships</a></div>';
