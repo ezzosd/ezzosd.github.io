@@ -1242,9 +1242,18 @@ async function loadJobs() {
         }
 
         let publicRenderRequestId = 0;
-        // Reuse the first successful/settled public data request for all local filtering.
-        let publicDataLoadPromise = null;
+        // Cache each successful public request; failed requests remain retryable.
+        const publicDataRequests = Object.create(null);
         let publicFilterTimer = null;
+        function getCachedPublicRequest(key, loader) {
+            if (!publicDataRequests[key]) {
+                publicDataRequests[key] = loader().catch(error => {
+                    delete publicDataRequests[key];
+                    throw error;
+                });
+            }
+            return publicDataRequests[key];
+        }
 
         async function renderPublicData(filterText = document.getElementById('searchInput')?.value.trim() || '') {
             const jobsGrid = document.getElementById('jobsGrid');
@@ -1254,14 +1263,17 @@ async function loadJobs() {
                 return;
             }
             const requestId = ++publicRenderRequestId;
-            if (!publicDataLoadPromise) {
-                jobsGrid.innerHTML = '<p class="loading-text">جاري تحميل الوظائف...</p>';
-                scholarshipsGrid.innerHTML = '<p class="loading-text">جاري تحميل المنح...</p>';
-                publicDataLoadPromise = Promise.allSettled([loadJobs(), loadScholarships(), loadSocials()]);
+            if (!publicDataRequests.jobs || !publicDataRequests.scholarships || !publicDataRequests.socials) {
+                if (!jobsData.length) jobsGrid.innerHTML = '<p class="loading-text">جاري تحميل الوظائف...</p>';
+                if (!scholarshipsData.length) scholarshipsGrid.innerHTML = '<p class="loading-text">جاري تحميل المنح...</p>';
             }
 
             try {
-                const [jobsResult, scholarshipsResult, socialsResult] = await publicDataLoadPromise;
+                const [jobsResult, scholarshipsResult, socialsResult] = await Promise.allSettled([
+                    getCachedPublicRequest('jobs', loadJobs),
+                    getCachedPublicRequest('scholarships', loadScholarships),
+                    getCachedPublicRequest('socials', loadSocials)
+                ]);
                 if (requestId !== publicRenderRequestId) return;
 
                 if (jobsResult.status === 'fulfilled') {
