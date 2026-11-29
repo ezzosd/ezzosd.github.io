@@ -137,7 +137,7 @@ function renderPage(kind, item, allRows = []) {
   // Lead with the actual opportunity title and location, then add factual source text.
   // This keeps search snippets identifiable even when the source description is long.
   const summaryParts = [title, location !== 'غير محددة' ? location : '', plainText(descriptionRaw), plainText(requirements), fundingText]
-    .map((part) => String(part || '').replace(/\\s+/g, ' ').trim())
+    .map((part) => String(part || '').replace(/\s+/g, ' ').trim())
     .filter((part, index, all) => part && all.indexOf(part) === index);
   let summary = '';
   for (const part of summaryParts) {
