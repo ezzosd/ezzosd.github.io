@@ -134,8 +134,29 @@ function renderPage(kind, item, allRows = []) {
   const descriptionRaw = isJob ? stripJobMeta(item.description) : String(item.description || '');
   const requirements = String(item.requirements || '');
   const fundingText = isJob ? '' : plainText(item.funding);
-  const summaryParts = [plainText(descriptionRaw), plainText(requirements), fundingText].filter(Boolean);
-  const summary = (summaryParts.join(' — ') || (isJob ? 'تفاصيل الوظيفة التعليمية وشروط التقديم عبر TeachGrant.' : 'تفاصيل المنحة الدراسية وشروط التقديم عبر TeachGrant.')).slice(0, 155);
+  // Lead with the actual opportunity title and location, then add factual source text.
+  // This keeps search snippets identifiable even when the source description is long.
+  const summaryParts = [title, location !== 'غير محددة' ? location : '', plainText(descriptionRaw), plainText(requirements), fundingText]
+    .map((part) => String(part || '').replace(/\\s+/g, ' ').trim())
+    .filter((part, index, all) => part && all.indexOf(part) === index);
+  let summary = '';
+  for (const part of summaryParts) {
+    const separator = summary ? ' — ' : '';
+    const remaining = 155 - summary.length - separator.length;
+    if (remaining <= 0) break;
+    if (part.length <= remaining) {
+      summary += separator + part;
+      continue;
+    }
+    const fragment = part.slice(0, remaining);
+    const boundary = fragment.lastIndexOf(' ');
+    const shortened = (boundary > 35 ? fragment.slice(0, boundary) : fragment).trim();
+    if (shortened) summary += separator + shortened;
+    break;
+  }
+  if (!summary) summary = isJob
+    ? 'تفاصيل الوظيفة التعليمية وشروط التقديم عبر TeachGrant.'
+    : 'تفاصيل المنحة الدراسية وشروط التقديم عبر TeachGrant.';
   const seoTitle = title.length > 44 ? title.slice(0, 43).trimEnd() + '…' : title;
   const meta = isJob ? jobMeta(item.description) : {};
   const apply = safeUrl(item.apply_link || item.link);
