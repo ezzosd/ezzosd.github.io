@@ -101,7 +101,7 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
  if(!rawId||!Number.isFinite(id)||id<=0){
    root.innerHTML='<div class="muted"><strong>The job ID could not be read from the link.</strong><br>URL: <code>'+esc(window.location.href)+'</code><br><a href="/en/#jobs">Back to jobs</a></div>';return;
  }
- Promise.race([client.from('jobs').select('*').eq('id',id).maybeSingle(),new Promise(resolve=>setTimeout(()=>resolve({data:null,error:{code:'TIMEOUT',message:'Database request timed out. Please try again.'}}),15000))]).then(({data,error})=>{
+ Promise.race([client.from('jobs').select('id,title,title_en,company,company_en,location,location_en,type,type_en,description,description_en,requirements,requirements_en,deadline,apply_link,created_at').eq('id',id).maybeSingle(),new Promise(resolve=>setTimeout(()=>resolve({data:null,error:{code:'TIMEOUT',message:'Database request timed out. Please try again.'}}),15000))]).then(({data,error})=>{
    if(error){console.error('TeachGrant job query failed:',error);root.innerHTML='<div class="muted"><strong>Unable to load job data.</strong><br>Error code: '+esc(error.code||'Unknown')+'<br>Details: '+esc(error.message||'No error details were returned')+'<br><a href="/en/#jobs">Back to jobs</a></div>';return}
    if(!data){root.innerHTML='<div class="muted">No job was found with this ID ('+esc(id)+'). <a href="/en/#jobs">Back to jobs</a></div>';return}
    const j=data,title=j.title_en||j.title||'Teaching job';
