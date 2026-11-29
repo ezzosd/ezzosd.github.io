@@ -977,7 +977,7 @@ async function loadJobs() {
   const deadlineDateText = item.deadline ? (()=>{const parts=String(item.deadline).slice(0,10).split('-').map(Number);const date=parts.length===3&&parts.every(Number.isFinite)?new Date(parts[0],parts[1]-1,parts[2]):new Date(item.deadline);return Number.isNaN(date.getTime())?String(item.deadline):new Intl.DateTimeFormat(tgLanguage==='en'?'en-US':'ar-EG',{year:'numeric',month:'short',day:'numeric'}).format(date);})() : '';
   const deadlineText = item.deadline ? (tgLanguage === 'en' ? 'Deadline: ' : 'آخر موعد: ') + deadlineDateText : '';
   const opportunityType = tgLanguage === 'en' && item.type_en ? item.type_en : item.type;
-  const link = isJob ? (tgLanguage === 'en' ? '/en/job.html' : '/job.html') : (tgLanguage === 'en' ? '/en/scholarship.html' : '/scholarship.html');
+  const link = isJob ? (tgLanguage === 'en' ? '/en/job.html?id=' + encodeURIComponent(item.id) : '/job/' + encodeURIComponent(item.id) + '/') : (tgLanguage === 'en' ? '/en/scholarship.html?id=' + encodeURIComponent(item.id) : '/scholarship/' + encodeURIComponent(item.id) + '/');
   const cta = isJob ? (tgLanguage === 'en' ? 'View job details' : 'عرض تفاصيل الوظيفة') : (tgLanguage === 'en' ? 'View scholarship details' : 'عرض تفاصيل المنحة');
   const statusText = statuses[effectiveStatus] || (tgLanguage === 'en' ? 'Not specified' : 'الحالة غير محددة');
   return `<article class="card tg-opportunity-card">
@@ -995,7 +995,7 @@ async function loadJobs() {
       ${item.type ? `<span><i class="fas fa-clock" aria-hidden="true"></i> ${escapeHtml(opportunityType)}</span>` : ''}
     </div>
     <div class="tg-card-footer">${item.deadline ? `<span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> ${escapeHtml(deadlineText)}</span>` : `<span class="tg-card-deadline tg-no-deadline">${tgLanguage === 'en' ? 'Check the official announcement for dates' : 'راجع الإعلان الرسمي للمواعيد'}</span>`}
-      <a href="${link}?id=${encodeURIComponent(item.id)}" class="btn-apply">${cta}<span aria-hidden="true"> ${tgLanguage === 'en' ? '→' : '←'}</span></a>
+      <a href="${link}" class="btn-apply">${cta}<span aria-hidden="true"> ${tgLanguage === 'en' ? '→' : '←'}</span></a>
     </div>
   </article>`;
 }

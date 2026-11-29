@@ -23,7 +23,7 @@ const SITE = 'https://teachgrant.tech';
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://dutpuwqybdzhjbiwrvcc.supabase.co';
 const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk';
 
-const ID_ENTRY = /\/(job|scholarship)\.html\?id=/;
+const ID_ENTRY = /\/(job|scholarship)\.html\?id=|\/(job|scholarship)\/\d+\//;
 
 function fail(message) {
   console.error('ERROR: ' + message);
@@ -86,7 +86,7 @@ function entry(kind, row, priority) {
   const id = encodeURIComponent(String(row.id));
   const date = row.created_at ? String(row.created_at).slice(0, 10) : '';
   const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `<lastmod>${date}</lastmod>` : '';
-  return `  <url><loc>${SITE}/${kind}.html?id=${id}</loc>${lastmod}<changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
+  return `  <url><loc>${SITE}/${kind}/${id}/</loc>${lastmod}<changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
 }
 
 const xml = await readFile(SITEMAP, 'utf8');
