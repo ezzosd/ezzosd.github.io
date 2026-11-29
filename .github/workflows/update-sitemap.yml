@@ -1,7 +1,7 @@
 name: Update sitemap
 
 # Rebuilds the job / scholarship detail URLs in sitemap.xml from Supabase.
-# Only sitemap.xml is ever committed. No page, ad or script on the site is touched.
+# Generated detail pages and sitemap.xml are committed. Source records and admin data are never changed.
 
 on:
   push:
