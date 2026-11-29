@@ -893,7 +893,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
         let scholarshipsData = [];
         let socialsData = { fb: "#", li: "#", wa: "#", tg: "#", bot: "#", ig: "#" };
 async function loadJobs() {
-            const { data, error } = await supabaseClient.from('jobs').select('id,title,title_en,company,company_en,location,location_en,type,type_en,description,description_en,requirements,requirements_en,deadline,apply_link,created_at').order('created_at', { ascending: false });
+            const { data, error } = await supabaseClient.from('jobs').select('*').order('created_at', { ascending: false });
             if (error) {
                 console.error('خطأ في تحميل الوظائف:', error);
                 throw new Error('تعذر تحميل الوظائف. تحقق من الاتصال وحاول مرة أخرى.');
@@ -902,7 +902,7 @@ async function loadJobs() {
         }
 
         async function loadScholarships() {
-            const { data, error } = await supabaseClient.from('scholarships').select('id,title,title_en,company,company_en,location,location_en,type,type_en,description,description_en,requirements,requirements_en,deadline,apply_link,created_at,study_level,funding_type,funding,eligible_countries,status,is_verified,eligibility_confirmed,link,verification_url').order('created_at', { ascending: false });
+            const { data, error } = await supabaseClient.from('scholarships').select('*').order('created_at', { ascending: false });
             if (error) {
                 console.error('خطأ في تحميل المنح:', error);
                 throw new Error('تعذر تحميل المنح. تحقق من الاتصال وحاول مرة أخرى.');
