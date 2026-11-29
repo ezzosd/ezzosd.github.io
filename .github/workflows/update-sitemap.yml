@@ -4,6 +4,8 @@ name: Update sitemap
 # Only sitemap.xml is ever committed. No page, ad or script on the site is touched.
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '0 2 * * *'   # every day at 02:00 UTC
   workflow_dispatch:       # lets you run it manually from the Actions tab
