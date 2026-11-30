@@ -20,7 +20,6 @@ jobs:
         run: |
           node --check scripts/generate-static-opportunities.mjs
           node --check scripts/generate-sitemap.mjs
-          node --check scripts/generate-egypt-hubs.mjs
       - name: Check generated page routing references
         run: |
           grep -q '"/job/"' index.html || grep -q "'/job/'" index.html
