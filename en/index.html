@@ -925,7 +925,8 @@ async function loadJobs() {
             }
             const map = {};
             (data || []).forEach(row => map[row.key] = row.value);
-            socialsData.fb = map.fb || "#";
+            // Facebook link is pinned to the official Page (the settings table still holds the personal profile). To use the settings value again, delete the next line and restore "map.fb || '#'".
+            socialsData.fb = "https://www.facebook.com/teachgrant.tech";
             socialsData.li = map.li || "#";
             socialsData.wa = map.wa || "#";
             socialsData.tg = map.tg || "#";
