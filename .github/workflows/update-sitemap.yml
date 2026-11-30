@@ -30,17 +30,20 @@ jobs:
       - name: Generate static opportunity pages
         run: node scripts/generate-static-opportunities.mjs
 
+      - name: Generate Egypt hub pages
+        run: node scripts/generate-egypt-hubs.mjs
+
       - name: Generate sitemap.xml
         run: node scripts/generate-sitemap.mjs
 
       - name: Commit if changed
         run: |
-          if git diff --quiet -- sitemap.xml job scholarship; then
+          if git diff --quiet -- sitemap.xml job scholarship jobs/egypt scholarships/egypt && [ -z "$(git ls-files --others --exclude-standard jobs scholarships)" ]; then
             echo "No changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml job scholarship
+          git add sitemap.xml job scholarship jobs/egypt scholarships/egypt
           git commit -m "chore: update sitemap.xml"
           git push
