@@ -630,6 +630,13 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
 @media(max-width:768px){.tg-header .header-content{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.tg-header .logo{justify-self:start;margin:0}.tg-header .logo img{height:48px!important;max-width:48vw}.tg-header .header-actions{justify-self:end}.tg-header nav{grid-column:1/-1;order:initial;width:100%}.tg-header nav ul{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:7px}.tg-header nav a{display:block;padding:8px 11px;background:#f1f5f9;border-radius:9px;font-size:.82rem}.tg-hero{padding:42px 0 48px;text-align:center}.tg-hero-layout{grid-template-columns:1fr;gap:30px}.tg-hero-copy{margin:auto}.tg-hero h1,.tg-hero p{margin-inline:auto}.tg-search-box{flex-direction:column;margin:0 auto;width:100%}.tg-search-box button{width:100%;min-height:48px}.tg-hero-actions{justify-content:center}.tg-hero-visual{min-height:235px}.tg-visual-orbit{width:210px;height:210px}.tg-visual-main{width:175px;height:165px}.tg-visual-logo{width:148px;height:148px}.tg-visual-card{font-size:.78rem;padding:9px 11px}.tg-visual-card-one{top:8px}.tg-visual-card-two{bottom:9px}.tg-stats{gap:8px;margin-top:-15px}.tg-stat{padding:13px 7px}.tg-stat strong{font-size:1.35rem}.tg-stat span{font-size:.72rem}.tg-platform-section{padding-top:52px}.tg-audience-grid{grid-template-columns:1fr}.tg-audience-card{padding:18px;gap:13px}.tg-services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tg-service-card{padding:15px;min-height:195px}.tg-development{grid-template-columns:1fr;margin-top:48px;text-align:center}.tg-development-art{width:125px;height:125px;font-size:3rem;grid-row:1}.tg-community{flex-direction:column;text-align:center;padding:21px}.tg-community>a{width:100%}.tg-listing-note{margin:-13px 0 15px}}
 @media(max-width:420px){.tg-services-grid{grid-template-columns:1fr}.tg-stat span{font-size:.67rem}.tg-stat strong{font-size:1.2rem}.tg-hero-actions a{flex:1}.tg-visual-card{font-size:.7rem}}
 </style>
+<style id="tg-home-ux">
+.tg-hero-filter{max-width:720px;margin-top:16px}.tg-hero-tabs{display:inline-flex;background:rgba(255,255,255,.14);border-radius:12px;padding:4px;gap:4px;margin-bottom:10px}.tg-hero-tabs button{border:0;background:transparent;color:#fff;font:inherit;font-weight:800;padding:9px 22px;border-radius:9px;cursor:pointer}.tg-hero-tabs button.active{background:#fff;color:var(--tg-navy)}
+.tg-hero-selects{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}.tg-hero-selects select{min-width:0;width:100%;padding:12px 10px;border-radius:11px;border:1px solid rgba(255,255,255,.5);background:#fff;color:#172b43;font:inherit;font-weight:700;min-height:48px}.tg-hero-selects button{border:0;border-radius:11px;background:var(--tg-gold);color:#172b43;font:inherit;font-weight:900;padding:0 20px;min-height:48px;cursor:pointer}
+.tg-latest{padding-top:34px}.tg-latest-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 0 12px}.tg-latest-head h2{font-size:1.35rem;margin:0;color:var(--tg-navy)}.tg-latest-head a{font-weight:800;font-size:.92rem;color:var(--tg-navy);white-space:nowrap}
+.tg-rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}.tg-rail>.card{flex:0 0 min(84vw,340px);scroll-snap-align:start;margin:0}
+@media(max-width:768px){.tg-hero-visual{display:none!important}.tg-hero{padding-bottom:44px!important}.tg-stats{margin-top:-22px!important}.tg-hero-filter{margin-inline:auto;text-align:center}.tg-hero-selects{grid-template-columns:1fr 1fr}.tg-hero-selects button{grid-column:1/-1}}
+</style>
 </head>
 <body>
 
@@ -652,19 +659,10 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
 <span class="tg-eyebrow" data-i18n="heroEyebrow">منصة تعليمية ومهنية متكاملة</span><h1 data-i18n="heroTitle">فرصتك القادمة تصنع مستقبلك</h1>
 <p data-i18n="heroDescription">اكتشف الوظائف التعليمية والمنح الدراسية، واستفد من الأدوات والموارد التي تساعدك على التقدم أكاديميًا ومهنيًا.</p>
 <div class="search-box tg-search-box"><input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن وظيفة أو منحة أو تخصص أو دولة..." aria-label="Search jobs and scholarships"><button type="button" onclick="searchData()" data-i18n="searchButton">ابحث الآن</button></div>
-<div class="hero-actions tg-hero-actions"><a href="#jobs" data-i18n="heroJobs">اكتشف الوظائف</a><a href="#scholarships" data-i18n="heroScholarships">استكشف المنح</a></div></div>
+<div class="tg-hero-filter" id="heroFilter"><div class="tg-hero-tabs" role="tablist"><button type="button" class="active" id="heroTabJobs" role="tab" aria-selected="true" onclick="heroSetTab('jobs')" data-i18n="heroTabJobs">وظائف</button><button type="button" id="heroTabSch" role="tab" aria-selected="false" onclick="heroSetTab('scholarships')" data-i18n="heroTabSch">منح دراسية</button></div><div class="tg-hero-selects"><select id="heroCountry" aria-label="Country"><option value="" data-i18n="heroAllCountries">كل الدول</option></select><select id="heroType" aria-label="Type"><option value="" data-i18n="heroAllTypes">كل الأنواع</option></select><button type="button" onclick="heroGo()" data-i18n="heroGo">عرض النتائج</button></div></div></div>
 <div class="tg-hero-visual" aria-hidden="true"><div class="tg-visual-orbit"></div><div class="tg-visual-main"><img class="tg-visual-logo" src="/teachgrant-logo-transparent.svg?v=1" alt="TeachGrant" width="186" height="186" decoding="async"></div><div class="tg-visual-card tg-visual-card-one"><i class="fas fa-briefcase"></i><span data-i18n="visualJobs">فرص مهنية</span></div><div class="tg-visual-card tg-visual-card-two"><i class="fas fa-award"></i><span data-i18n="visualScholarships">منح أكاديمية</span></div></div></div></section>
 <section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs">—</strong><span data-i18n="statJobs">وظيفة تعليمية</span></div><div class="tg-stat"><strong id="tgStatScholarships">—</strong><span data-i18n="statScholarships">منحة دراسية</span></div><div class="tg-stat"><strong id="tgStatCountries">—</strong><span data-i18n="statCountries">دولة / وجهة</span></div></section>
-<section class="container tg-platform-section" id="audience"><div class="tg-section-heading"><span class="tg-eyebrow-light" data-i18n="audienceEyebrow">مصممة لتناسب طموحك</span><h2 data-i18n="audienceTitle">مساران، ومستقبل واحد مليء بالفرص</h2><p data-i18n="audienceDescription">سواء كنت معلمًا تبحث عن خطوتك المهنية التالية أو طالبًا تسعى إلى فرصة تعليمية، ستجد نقطة البداية هنا.</p></div>
-<div class="tg-audience-grid"><a class="tg-audience-card" href="#jobs"><span class="tg-audience-icon"><i class="fas fa-chalkboard-teacher"></i></span><span class="tg-audience-content"><strong data-i18n="teachersTitle">للمعلمين</strong><small data-i18n="teachersDescription">وظائف تعليمية، فرص في المدارس الدولية، وموارد للتطوير المهني.</small><b data-i18n="teachersCta">استكشف فرص المعلمين ←</b></span></a>
-<a class="tg-audience-card" href="#scholarships"><span class="tg-audience-icon tg-student-icon"><i class="fas fa-user-graduate"></i></span><span class="tg-audience-content"><strong data-i18n="studentsTitle">للطلاب</strong><small data-i18n="studentsDescription">منح دراسية، فرص جامعية، ومعلومات تساعدك على التقديم.</small><b data-i18n="studentsCta">اكتشف المنح الدراسية ←</b></span></a></div></section>
-<section class="container tg-platform-section" id="platform-services"><div class="tg-section-heading"><span class="tg-eyebrow-light" data-i18n="servicesEyebrow">أكثر من مجرد دليل فرص</span><h2 data-i18n="servicesTitle">أدوات تساعدك على الوصول إلى هدفك</h2><p data-i18n="servicesDescription">نعمل على بناء خدمات عملية تجعل رحلة البحث والتقديم والتطوير أسهل.</p></div>
-<div class="tg-services-grid"><a class="tg-service-card" href="/services/cv/"><span><i class="fas fa-file-alt"></i></span><h3 data-i18n="serviceCv">منشئ السيرة الذاتية</h3><p data-i18n="serviceCvDesc">إعداد سيرة ذاتية احترافية للمعلمين والطلاب.</p><em data-i18n="serviceOpen">ابدأ الآن ←</em></a>
-<a class="tg-service-card" href="/services/cover-letter/"><span><i class="fas fa-pen-nib"></i></span><h3 data-i18n="serviceLetter">خطابات التقديم</h3><p data-i18n="serviceLetterDesc">إنشاء خطابات تقديم ورسائل دافع منظمة.</p><em data-i18n="serviceOpen">ابدأ الآن ←</em></a>
-<a class="tg-service-card" href="/services/scholarship-finder/"><span><i class="fas fa-search"></i></span><h3 data-i18n="serviceFinder">مساعد البحث عن المنح</h3><p data-i18n="serviceFinderDesc">اكتشاف الفرص وفق المرحلة والتخصص وشروط الأهلية.</p><em data-i18n="serviceOpen">ابدأ الآن ←</em></a>
-<a class="tg-service-card" href="/services/interview-prep/"><span><i class="fas fa-comments"></i></span><h3 data-i18n="serviceInterview">الاستعداد للمقابلات</h3><p data-i18n="serviceInterviewDesc">التدرب على مقابلات الوظائف التعليمية.</p><em data-i18n="serviceOpen">ابدأ الآن ←</em></a></div></section>
-<section class="container tg-development" id="professional-development"><div class="tg-development-copy"><span class="tg-eyebrow" data-i18n="developmentEyebrow">تعلم مستمر • نمو مهني</span><h2 data-i18n="developmentTitle">استثمر في مهاراتك، وكن مستعدًا للفرصة القادمة</h2><p data-i18n="developmentDescription">سيضم مركز التطوير المهني أدلة عملية ومقالات وموارد تعليمية تساعد المعلمين والطلاب على اتخاذ خطوات أكثر ثقة.</p></div><div class="tg-development-art" aria-hidden="true"><i class="fas fa-book-open"></i><span></span><b></b></div></section>
-<section class="container tg-community" id="community"><div><strong data-i18n="communityTitle">كن جزءًا من مجتمع TeachGrant</strong><p data-i18n="communityDescription">تابع الفرص الجديدة والتحديثات عبر قنواتنا الرسمية.</p></div><a href="#socialLinksFooter" data-i18n="communityCta">انضم إلى مجتمعنا</a></section>
+<section class="container tg-latest" id="latest"><div class="tg-latest-head"><h2 data-i18n="latestJobsHome">أحدث الوظائف</h2><a href="#jobs" data-i18n="viewAllJobs">عرض كل الوظائف ←</a></div><div class="tg-rail" id="latestJobsRail"><p class="loading-text" data-i18n="loadingShort">جاري التحميل...</p></div><div class="tg-latest-head"><h2 data-i18n="latestSchHome">أحدث المنح الدراسية</h2><a href="#scholarships" data-i18n="viewAllSch">عرض كل المنح ←</a></div><div class="tg-rail" id="latestScholarshipsRail"><p class="loading-text" data-i18n="loadingShort">جاري التحميل...</p></div></section>
 <div class="container">
             <section id="jobs" style="padding: 40px 0;">
                 <h2 class="section-title" data-i18n="latestJobs">أحدث الوظائف التعليمية</h2>
@@ -716,7 +714,17 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
 
         </div>
 
-        <div class="teachgrant-desktop-ad" id="tg-ad-bottom" aria-label="إعلان">
+        <section class="container tg-platform-section" id="audience"><div class="tg-section-heading"><span class="tg-eyebrow-light" data-i18n="audienceEyebrow">مصممة لتناسب طموحك</span><h2 data-i18n="audienceTitle">مساران، ومستقبل واحد مليء بالفرص</h2><p data-i18n="audienceDescription">سواء كنت معلمًا تبحث عن خطوتك المهنية التالية أو طالبًا تسعى إلى فرصة تعليمية، ستجد نقطة البداية هنا.</p></div>
+<div class="tg-audience-grid"><a class="tg-audience-card" href="#jobs"><span class="tg-audience-icon"><i class="fas fa-chalkboard-teacher"></i></span><span class="tg-audience-content"><strong data-i18n="teachersTitle">للمعلمين</strong><small data-i18n="teachersDescription">وظائف تعليمية، فرص في المدارس الدولية، وموارد للتطوير المهني.</small><b data-i18n="teachersCta">استكشف فرص المعلمين ←</b></span></a>
+<a class="tg-audience-card" href="#scholarships"><span class="tg-audience-icon tg-student-icon"><i class="fas fa-user-graduate"></i></span><span class="tg-audience-content"><strong data-i18n="studentsTitle">للطلاب</strong><small data-i18n="studentsDescription">منح دراسية، فرص جامعية، ومعلومات تساعدك على التقديم.</small><b data-i18n="studentsCta">اكتشف المنح الدراسية ←</b></span></a></div></section>
+<section class="container tg-platform-section" id="platform-services"><div class="tg-section-heading"><span class="tg-eyebrow-light" data-i18n="servicesEyebrow">أكثر من مجرد دليل فرص</span><h2 data-i18n="servicesTitle">أدوات تساعدك على الوصول إلى هدفك</h2><p data-i18n="servicesDescription">نعمل على بناء خدمات عملية تجعل رحلة البحث والتقديم والتطوير أسهل.</p></div>
+<div class="tg-services-grid"><a class="tg-service-card" href="/services/cv/"><span><i class="fas fa-file-alt"></i></span><h3 data-i18n="serviceCv">منشئ السيرة الذاتية</h3><p data-i18n="serviceCvDesc">إعداد سيرة ذاتية احترافية للمعلمين والطلاب.</p><em data-i18n="serviceOpen">ابدأ الآن ←</em></a>
+<a class="tg-service-card" href="/services/cover-letter/"><span><i class="fas fa-pen-nib"></i></span><h3 data-i18n="serviceLetter">خطابات التقديم</h3><p data-i18n="serviceLetterDesc">إنشاء خطابات تقديم ورسائل دافع منظمة.</p><em data-i18n="serviceOpen">ابدأ الآن ←</em></a>
+<a class="tg-service-card" href="/services/scholarship-finder/"><span><i class="fas fa-search"></i></span><h3 data-i18n="serviceFinder">مساعد البحث عن المنح</h3><p data-i18n="serviceFinderDesc">اكتشاف الفرص وفق المرحلة والتخصص وشروط الأهلية.</p><em data-i18n="serviceOpen">ابدأ الآن ←</em></a>
+<a class="tg-service-card" href="/services/interview-prep/"><span><i class="fas fa-comments"></i></span><h3 data-i18n="serviceInterview">الاستعداد للمقابلات</h3><p data-i18n="serviceInterviewDesc">التدرب على مقابلات الوظائف التعليمية.</p><em data-i18n="serviceOpen">ابدأ الآن ←</em></a></div></section>
+<section class="container tg-development" id="professional-development"><div class="tg-development-copy"><span class="tg-eyebrow" data-i18n="developmentEyebrow">تعلم مستمر • نمو مهني</span><h2 data-i18n="developmentTitle">استثمر في مهاراتك، وكن مستعدًا للفرصة القادمة</h2><p data-i18n="developmentDescription">سيضم مركز التطوير المهني أدلة عملية ومقالات وموارد تعليمية تساعد المعلمين والطلاب على اتخاذ خطوات أكثر ثقة.</p></div><div class="tg-development-art" aria-hidden="true"><i class="fas fa-book-open"></i><span></span><b></b></div></section>
+<section class="container tg-community" id="community"><div><strong data-i18n="communityTitle">كن جزءًا من مجتمع TeachGrant</strong><p data-i18n="communityDescription">تابع الفرص الجديدة والتحديثات عبر قنواتنا الرسمية.</p></div><a href="#socialLinksFooter" data-i18n="communityCta">انضم إلى مجتمعنا</a></section>
+<div class="teachgrant-desktop-ad" id="tg-ad-bottom" aria-label="إعلان">
             <span class="ad-label">إعلان</span>
             
         </div>
@@ -825,7 +833,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
             serviceFinder:"مساعد البحث عن المنح", serviceFinderDesc:"اكتشاف الفرص وفق المرحلة والتخصص وشروط الأهلية.", serviceInterview:"الاستعداد للمقابلات", serviceInterviewDesc:"التدرب على مقابلات الوظائف التعليمية.", serviceOpen:"ابدأ الآن ←", comingSoon:"قريبًا",
             developmentEyebrow:"تعلم مستمر • نمو مهني", developmentTitle:"استثمر في مهاراتك، وكن مستعدًا للفرصة القادمة", developmentDescription:"سيضم مركز التطوير المهني أدلة عملية ومقالات وموارد تعليمية تساعد المعلمين والطلاب على اتخاذ خطوات أكثر ثقة.",
             communityTitle:"كن جزءًا من مجتمع TeachGrant", communityDescription:"تابع الفرص الجديدة والتحديثات عبر قنواتنا الرسمية.", communityCta:"انضم إلى مجتمعنا", facebook:"فيسبوك", linkedin:"لينكد إن", whatsapp:"واتساب", telegram:"تيليجرام", instagram:"إنستجرام",
-            latestJobs:"أحدث الوظائف التعليمية", latestScholarships:"أحدث المنح الدراسية", contentLanguageNote:"تُعرض تفاصيل الفرص باللغة التي قدمتها الجهة الناشرة عند عدم توفر ترجمة معتمدة.",
+            heroTabJobs:"وظائف", heroTabSch:"منح دراسية", heroAllCountries:"كل الدول", heroAllTypes:"كل الأنواع", heroAllLevels:"كل المراحل", heroGo:"عرض النتائج", latestJobsHome:"أحدث الوظائف", latestSchHome:"أحدث المنح الدراسية", viewAllJobs:"عرض كل الوظائف ←", viewAllSch:"عرض كل المنح ←", loadingShort:"جاري التحميل...", latestJobs:"أحدث الوظائف التعليمية", latestScholarships:"أحدث المنح الدراسية", contentLanguageNote:"تُعرض تفاصيل الفرص باللغة التي قدمتها الجهة الناشرة عند عدم توفر ترجمة معتمدة.",
             whatsappLabel:"تواصل معنا عبر واتساب", footerIntro:"جسرك نحو مستقبل تعليمي أفضل. نجمع لك أفضل الفرص والمنح من جميع أنحاء العالم في مكان واحد.", footerQuickLinks:"روابط سريعة", footerContact:"تواصل معنا", privacy:"سياسة الخصوصية", terms:"الشروط والأحكام"
           },
           en: {
@@ -841,7 +849,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
             serviceFinder:"Scholarship Finder", serviceFinderDesc:"Discover opportunities by degree, subject and eligibility.", serviceInterview:"Interview Preparation", serviceInterviewDesc:"Practice for teaching job interviews.", comingSoon:"Coming soon",
             developmentEyebrow:"Continuous learning • Career growth", developmentTitle:"Invest in your skills and be ready for your next opportunity", developmentDescription:"Our professional development center will bring together practical guides, articles and learning resources for teachers and students.",
             communityTitle:"Become part of the TeachGrant community", communityDescription:"Follow new opportunities and updates through our official channels.", communityCta:"Join our community", facebook:"Facebook", linkedin:"LinkedIn", whatsapp:"WhatsApp", telegram:"Telegram", instagram:"Instagram",
-            latestJobs:"Latest Teaching Jobs", latestScholarships:"Latest Scholarships", contentLanguageNote:"Opportunity details remain in the publisher's original language when a verified translation is not available.",
+            heroTabJobs:"Jobs", heroTabSch:"Scholarships", heroAllCountries:"All countries", heroAllTypes:"All types", heroAllLevels:"All levels", heroGo:"Show results", latestJobsHome:"Latest jobs", latestSchHome:"Latest scholarships", viewAllJobs:"View all jobs →", viewAllSch:"View all scholarships →", loadingShort:"Loading...", latestJobs:"Latest Teaching Jobs", latestScholarships:"Latest Scholarships", contentLanguageNote:"Opportunity details remain in the publisher's original language when a verified translation is not available.",
             whatsappLabel:"Contact us on WhatsApp", footerIntro:"Your bridge to a brighter educational future. Discover career and scholarship opportunities from around the world in one place.", footerQuickLinks:"Quick links", footerContact:"Contact us", privacy:"Privacy policy", terms:"Terms and conditions"
           }
         };
@@ -874,7 +882,49 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
           if (description) description.content = tgLanguage === "ar" ? "TeachGrant منصة تعليمية ومهنية متكاملة للمعلمين والطلاب." : "TeachGrant is an education and career platform for teachers and students.";
           if (save) { try { localStorage.setItem("teachgrant-language", tgLanguage); } catch (e) {} const u = new URL(location.href); if (tgLanguage === "en") u.searchParams.set("lang","en"); else u.searchParams.delete("lang"); history.replaceState({}, "", u.pathname + u.search + u.hash); }
         }
+
+        let heroTab = 'jobs';
+        function heroSetTab(tab) {
+            heroTab = tab;
+            const j = document.getElementById('heroTabJobs'), c = document.getElementById('heroTabSch');
+            if (j && c) { j.classList.toggle('active', tab === 'jobs'); c.classList.toggle('active', tab !== 'jobs'); j.setAttribute('aria-selected', tab === 'jobs'); c.setAttribute('aria-selected', tab !== 'jobs'); }
+            heroFillSelects();
+        }
+        function heroCopyOptions(target, source, emptyKey) {
+            if (!target || !source) return;
+            const keep = target.value;
+            target.innerHTML = '';
+            const first = document.createElement('option'); first.value = ''; first.textContent = tgText(emptyKey); target.appendChild(first);
+            Array.from(source.options).forEach(function(o) { if (o.value) { const n = document.createElement('option'); n.value = o.value; n.textContent = o.textContent; target.appendChild(n); } });
+            if (keep) target.value = keep;
+        }
+        function heroFillSelects() {
+            const jobs = heroTab === 'jobs';
+            heroCopyOptions(document.getElementById('heroCountry'), document.getElementById(jobs ? 'jobsCountryFilter' : 'scholarshipsCountryFilter'), 'heroAllCountries');
+            heroCopyOptions(document.getElementById('heroType'), document.getElementById(jobs ? 'jobsTypeFilter' : 'scholarshipsLevelFilter'), jobs ? 'heroAllTypes' : 'heroAllLevels');
+        }
+        function heroGo() {
+            const jobs = heroTab === 'jobs';
+            const country = document.getElementById(jobs ? 'jobsCountryFilter' : 'scholarshipsCountryFilter');
+            const type = document.getElementById(jobs ? 'jobsTypeFilter' : 'scholarshipsLevelFilter');
+            if (country) country.value = document.getElementById('heroCountry').value;
+            if (type) type.value = document.getElementById('heroType').value;
+            renderPublicData(document.getElementById('searchInput').value.trim());
+            const target = document.getElementById(jobs ? 'jobs' : 'scholarships');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function renderLatestRails() {
+            const fill = function(id, items, isJob) {
+                const el = document.getElementById(id); if (!el || !items.length) return;
+                const sorted = items.slice().sort(function(a, b) { return String(b.created_at || '').localeCompare(String(a.created_at || '')); }).slice(0, 6);
+                el.innerHTML = '';
+                sorted.forEach(function(item) { try { el.insertAdjacentHTML('beforeend', createCard(item, isJob)); } catch (e) { console.error(e); } });
+            };
+            fill('latestJobsRail', jobsData, true);
+            fill('latestScholarshipsRail', scholarshipsData, false);
+        }
         function updatePlatformStats() {
+            try { renderLatestRails(); heroFillSelects(); } catch (e) { console.error(e); }
             const jobsEl = document.getElementById('tgStatJobs');
             const scholarshipsEl = document.getElementById('tgStatScholarships');
             const countriesEl = document.getElementById('tgStatCountries');
