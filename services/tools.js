@@ -1,0 +1,382 @@
+/* TeachGrant tools: CV builder, cover letters, scholarship finder, interview prep.
+   Runs fully in the browser. No AI, no tracking. Data stays on the device (localStorage). */
+(function () {
+'use strict';
+var LANG = document.documentElement.lang === 'en' ? 'en' : 'ar';
+var root = document.getElementById('app');
+if (!root) return;
+var TOOL = root.getAttribute('data-tool');
+function $(id) { return document.getElementById(id); }
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+function h(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
+function store(key, val) { try { if (val === undefined) { var r = localStorage.getItem('tg_' + key); return r ? JSON.parse(r) : null; } localStorage.setItem('tg_' + key, JSON.stringify(val)); } catch (e) { return null; } }
+function t(o) { return o && typeof o === 'object' && !Array.isArray(o) && ('ar' in o || 'en' in o) ? o[LANG] : o; }
+function downloadDoc(filename, innerHtml, dir) {
+  var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;direction:' + dir + '}h1{font-size:20pt;margin:0}h2{font-size:12pt;border-bottom:1px solid #999;margin:12pt 0 3pt}p,li{margin:2pt 0}</style></head><body>' + innerHtml + '</body></html>';
+  var blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function field(id, label, opts) {
+  opts = opts || {};
+  var inner = opts.type === 'textarea' ? '<textarea id="' + id + '" placeholder="' + esc(opts.ph || '') + '">' + '</textarea>' : opts.type === 'select' ? '<select id="' + id + '">' + opts.options.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('') + '</select>' : '<input id="' + id + '" type="' + (opts.type || 'text') + '" placeholder="' + esc(opts.ph || '') + '"' + (opts.auto ? ' autocomplete="' + opts.auto + '"' : '') + '>';
+  return '<div class="field' + (opts.full ? ' full' : '') + '"><label for="' + id + '">' + label + '</label>' + inner + (opts.hint ? '<span class="hint">' + opts.hint + '</span>' : '') + '</div>';
+}
+
+/* ====================================================== CV BUILDER */
+var CV = {
+  ar: { dir: 'rtl', h: { summary: 'النبذة المهنية', edu: 'التعليم والمؤهلات', exp: 'الخبرات', skills: 'المهارات', langs: 'اللغات', extra: 'دورات وشهادات' } },
+  en: { dir: 'ltr', h: { summary: 'Professional Summary', edu: 'Education', exp: 'Experience', skills: 'Skills', langs: 'Languages', extra: 'Courses & Certificates' } }
+};
+var CV_UI = {
+  ar: { preset: 'نوع السيرة', pTeacher: 'معلم / مدرّس', pStudent: 'طالب / خريج جديد (منح)', pGeneral: 'عام', tpl: 'القالب', tClassic: 'كلاسيكي', tModern: 'عصري', tCompact: 'مختصر (صفحة واحدة)', lang: 'لغة السيرة', name: 'الاسم الكامل *', role: 'المسمى المستهدف', email: 'البريد الإلكتروني', phone: 'رقم الهاتف', loc: 'المدينة، الدولة', link: 'رابط (LinkedIn أو ملف أعمال)', sum: 'نبذة مهنية أو هدف أكاديمي', edu: 'التعليم والمؤهلات', exp: 'الخبرات والتدريب', skills: 'المهارات', langs: 'اللغات', extra: 'دورات وشهادات (اختياري)', degree: 'المؤهل / التخصص', inst: 'الجهة التعليمية', year: 'السنة أو الفترة', title: 'المسمى الوظيفي', org: 'جهة العمل', period: 'الفترة (مثال: 2021 - 2024)', bullets: 'أبرز المهام والإنجازات (كل سطر نقطة)', addEdu: '+ إضافة مؤهل', addExp: '+ إضافة خبرة', remove: 'حذف', print: 'طباعة / حفظ PDF', word: 'تنزيل Word', clear: 'مسح كل البيانات', saved: 'يتم حفظ بياناتك تلقائيًا على جهازك فقط.', cl: 'قائمة المراجعة', clDone: 'مكتملة', previewT: 'المعاينة', chipsT: 'اضغط لإضافة مهارة:', skillsHint: 'افصل بفواصل أو سطر لكل مهارة', sample: 'تعبئة مثال تجريبي' },
+  en: { preset: 'CV type', pTeacher: 'Teacher / Educator', pStudent: 'Student / Graduate (scholarships)', pGeneral: 'General', tpl: 'Template', tClassic: 'Classic', tModern: 'Modern', tCompact: 'Compact (one page)', lang: 'CV language', name: 'Full name *', role: 'Target title', email: 'Email', phone: 'Phone', loc: 'City, Country', link: 'Link (LinkedIn or portfolio)', sum: 'Professional summary or academic goal', edu: 'Education', exp: 'Experience & training', skills: 'Skills', langs: 'Languages', extra: 'Courses & certificates (optional)', degree: 'Degree / major', inst: 'Institution', year: 'Year or period', title: 'Job title', org: 'Organisation', period: 'Period (e.g. 2021 - 2024)', bullets: 'Key duties and achievements (one per line)', addEdu: '+ Add education', addExp: '+ Add experience', remove: 'Remove', print: 'Print / Save PDF', word: 'Download Word', clear: 'Clear all data', saved: 'Your data is saved automatically on your device only.', cl: 'Checklist', clDone: 'complete', previewT: 'Preview', chipsT: 'Tap to add a skill:', skillsHint: 'Separate with commas or one per line', sample: 'Fill sample data' }
+};
+var PRESETS = {
+  teacher: {
+    role: { ar: 'مثال: معلم لغة إنجليزية', en: 'e.g. English Teacher' },
+    sum: { ar: 'معلم/ة بخبرة ... سنوات في تدريس ... للمرحلة ... أركّز على التعلم النشط وقياس أثر التعلم.', en: 'Teacher with ... years of experience teaching ... at ... level. Focused on active learning and measurable student progress.' },
+    bullets: { ar: 'تخطيط وتنفيذ دروس لـ ... طالبًا\nرفع نسبة النجاح من ... إلى ...\nاستخدام تقييمات تكوينية وتغذية راجعة', en: 'Planned and delivered lessons for ... students\nImproved pass rate from ... to ...\nUsed formative assessment and feedback' },
+    chips: { ar: ['إدارة الصف', 'تخطيط الدروس', 'التقييم التكويني', 'التعلم النشط', 'توظيف التكنولوجيا', 'التعليم المتمايز', 'التواصل مع أولياء الأمور', 'مناهج كامبريدج', 'Google Classroom'], en: ['Classroom management', 'Lesson planning', 'Formative assessment', 'Active learning', 'Educational technology', 'Differentiated instruction', 'Parent communication', 'Cambridge curriculum', 'Google Classroom'] }
+  },
+  student: {
+    role: { ar: 'مثال: طالب هندسة / متقدم لمنحة ماجستير', en: 'e.g. Engineering graduate / Master\'s applicant' },
+    sum: { ar: 'خريج/ة ... بمعدل ... أسعى للالتحاق بـ ... في مجال ...، ولدي خبرة في ...', en: 'Graduate in ... with a GPA of ... seeking ... in the field of ..., with experience in ...' },
+    bullets: { ar: 'مشروع التخرج: ... (النتيجة)\nمشاركة في ... (المدة)\nتدريب في ... (ما تعلمته)', en: 'Graduation project: ... (result)\nParticipated in ... (duration)\nInternship at ... (what you learned)' },
+    chips: { ar: ['البحث العلمي', 'كتابة أكاديمية', 'تحليل البيانات', 'العمل الجماعي', 'القيادة والتطوع', 'Microsoft Office', 'Python', 'العرض والتقديم'], en: ['Academic research', 'Academic writing', 'Data analysis', 'Teamwork', 'Leadership & volunteering', 'Microsoft Office', 'Python', 'Presentation'] }
+  },
+  general: {
+    role: { ar: 'المسمى المستهدف', en: 'Target title' },
+    sum: { ar: 'نبذة قصيرة عن خبرتك وأهدافك...', en: 'A short summary of your experience and goals...' },
+    bullets: { ar: 'أهم المهام والإنجازات...', en: 'Key duties and achievements...' },
+    chips: { ar: ['التواصل', 'العمل الجماعي', 'حل المشكلات', 'إدارة الوقت', 'Microsoft Office'], en: ['Communication', 'Teamwork', 'Problem solving', 'Time management', 'Microsoft Office'] }
+  }
+};
+function initCV() {
+  var U = CV_UI[LANG];
+  var state = store('cv') || { preset: 'teacher', tpl: 'classic', lang: LANG, f: {}, edu: [{}], exp: [{}] };
+  if (!state.edu || !state.edu.length) state.edu = [{}];
+  if (!state.exp || !state.exp.length) state.exp = [{}];
+  root.innerHTML = '<div class="panel active"><div class="cols"><div class="noprint">' +
+    '<div class="form-grid">' +
+    field('cvPreset', U.preset, { type: 'select', options: [['teacher', U.pTeacher], ['student', U.pStudent], ['general', U.pGeneral]] }) +
+    field('cvLang', U.lang, { type: 'select', options: [['ar', 'العربية'], ['en', 'English']] }) +
+    '<div class="field full"><label>' + U.tpl + '</label><div class="seg" id="cvTpl"><button type="button" data-v="classic">' + U.tClassic + '</button><button type="button" data-v="modern">' + U.tModern + '</button><button type="button" data-v="compact">' + U.tCompact + '</button></div></div>' +
+    field('cvName', U.name, { auto: 'name' }) + field('cvRole', U.role) + field('cvEmail', U.email, { type: 'email', auto: 'email' }) + field('cvPhone', U.phone, { type: 'tel', auto: 'tel' }) +
+    field('cvLoc', U.loc) + field('cvLink', U.link) +
+    field('cvSummary', U.sum, { type: 'textarea', full: true }) + '</div>' +
+    '<h3 class="h3s">' + U.edu + '</h3><div id="eduList"></div><button type="button" class="btn secondary" id="addEdu">' + U.addEdu + '</button>' +
+    '<h3 class="h3s">' + U.exp + '</h3><div id="expList"></div><button type="button" class="btn secondary" id="addExp">' + U.addExp + '</button>' +
+    '<div class="form-grid" style="margin-top:16px">' + field('cvSkills', U.skills, { type: 'textarea', full: true, hint: U.skillsHint }) +
+    '<div class="field full"><span class="hint">' + U.chipsT + '</span><div class="chips" id="chips"></div></div>' +
+    field('cvLangs', U.langs, { full: true }) + field('cvExtra', U.extra, { type: 'textarea', full: true }) + '</div>' +
+    '<div class="notice">' + U.saved + '</div></div>' +
+    '<div><div class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 class="h3s" style="margin:0">' + U.previewT + '</h3><div class="actions" style="margin:0"><button class="btn green" type="button" id="cvPrint">' + U.print + '</button><button class="btn" type="button" id="cvWord">' + U.word + '</button></div></div>' +
+    '<div class="notice noprint" id="cvCheck" style="margin-top:12px"></div><div id="cvPrev" style="margin-top:12px"></div>' +
+    '<div class="actions noprint"><button class="btn secondary" type="button" id="cvSample">' + U.sample + '</button><button class="btn secondary" type="button" id="cvClear">' + U.clear + '</button></div></div></div></div>';
+  var ids = { cvName: 'name', cvRole: 'role', cvEmail: 'email', cvPhone: 'phone', cvLoc: 'loc', cvLink: 'link', cvSummary: 'sum', cvSkills: 'skills', cvLangs: 'langs', cvExtra: 'extra' };
+  function rowHtml(kind, i) {
+    if (kind === 'edu') return '<div class="card-in" data-k="edu" data-i="' + i + '"><button type="button" class="rm">' + U.remove + '</button><div class="form-grid">' +
+      '<div class="field"><label>' + U.degree + '</label><input data-f="a"></div><div class="field"><label>' + U.inst + '</label><input data-f="b"></div><div class="field full"><label>' + U.year + '</label><input data-f="c"></div></div></div>';
+    return '<div class="card-in" data-k="exp" data-i="' + i + '"><button type="button" class="rm">' + U.remove + '</button><div class="form-grid">' +
+      '<div class="field"><label>' + U.title + '</label><input data-f="a"></div><div class="field"><label>' + U.org + '</label><input data-f="b"></div><div class="field full"><label>' + U.period + '</label><input data-f="c"></div>' +
+      '<div class="field full"><label>' + U.bullets + '</label><textarea data-f="d"></textarea></div></div></div>';
+  }
+  function renderRows() {
+    ['edu', 'exp'].forEach(function (k) {
+      var box = $(k + 'List'); box.innerHTML = state[k].map(function (_, i) { return rowHtml(k, i); }).join('');
+      box.querySelectorAll('.card-in').forEach(function (c, i) { c.querySelectorAll('[data-f]').forEach(function (el) { el.value = state[k][i][el.getAttribute('data-f')] || ''; }); });
+    });
+    applyPlaceholders();
+  }
+  function applyPlaceholders() {
+    var p = PRESETS[state.preset];
+    $('cvRole').placeholder = t(p.role); $('cvSummary').placeholder = t(p.sum);
+    document.querySelectorAll('#expList textarea').forEach(function (el) { el.placeholder = t(p.bullets); });
+    $('chips').innerHTML = t(p.chips).map(function (c) { return '<button type="button" class="chip">' + esc(c) + '</button>'; }).join('');
+  }
+  function setValues() {
+    Object.keys(ids).forEach(function (id) { $(id).value = state.f[ids[id]] || ''; });
+    $('cvPreset').value = state.preset; $('cvLang').value = state.lang;
+    document.querySelectorAll('#cvTpl button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === state.tpl); });
+  }
+  function lines(s) { return String(s || '').split(/\n/).map(function (x) { return x.replace(/^[\-•\u2022*\s]+/, '').trim(); }).filter(Boolean); }
+  function build(forDoc) {
+    var f = state.f, H = CV[state.lang].h, dir = CV[state.lang].dir;
+    var ct = [f.email, f.phone, f.loc, f.link].filter(Boolean).map(esc).join(' · ');
+    var eduH = state.edu.filter(function (e) { return e.a || e.b || e.c; }).map(function (e) { return '<div class="it"><b>' + esc(e.a) + '</b>' + (e.b || e.c ? '<i>' + [e.b, e.c].filter(Boolean).map(esc).join(' · ') + '</i>' : '') + '</div>'; }).join('');
+    var expH = state.exp.filter(function (e) { return e.a || e.b || e.c || e.d; }).map(function (e) { var b = lines(e.d); return '<div class="it"><b>' + esc(e.a) + (e.a && e.b ? ' - ' : '') + esc(e.b) + '</b>' + (e.c ? '<i>' + esc(e.c) + '</i>' : '') + (b.length ? '<ul>' + b.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>'; }).join('');
+    var sk = String(f.skills || '').split(/[\n,،;]/).map(function (x) { return x.trim(); }).filter(Boolean);
+    function sec(title, body) { return body ? '<h2>' + title + '</h2>' + body : ''; }
+    var body = sec(H.summary, f.sum ? '<p>' + esc(f.sum) + '</p>' : '') + sec(H.exp, expH) + sec(H.edu, eduH) + sec(H.skills, sk.length ? '<p>' + sk.map(esc).join(' · ') + '</p>' : '') + sec(H.langs, f.langs ? '<p>' + esc(f.langs) + '</p>' : '') + sec(H.extra, f.extra ? '<ul>' + lines(f.extra).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '');
+    var head = '<h1>' + esc(f.name || (state.lang === 'en' ? 'Your Name' : 'الاسم الكامل')) + '</h1>' + (f.role ? '<div class="role">' + esc(f.role) + '</div>' : '') + '<div class="ct">' + ct + '</div>';
+    if (forDoc) return { dir: dir, html: head + body };
+    return '<div class="cvp ' + state.tpl + ' ' + (dir === 'rtl' ? 'rtl' : 'ltr') + '" dir="' + dir + '">' + (state.tpl === 'modern' ? '<div class="hd">' + head + '</div><div class="bd">' + body + '</div>' : '<div class="hd">' + head + '</div>' + body) + '</div>';
+  }
+  function checklist() {
+    var f = state.f, sk = String(f.skills || '').split(/[\n,،;]/).filter(function (x) { return x.trim(); }).length;
+    var items = [
+      [!!f.name, LANG === 'ar' ? 'الاسم' : 'Name'], [!!(f.email && /@/.test(f.email)), LANG === 'ar' ? 'بريد إلكتروني صحيح' : 'Valid email'], [!!f.phone, LANG === 'ar' ? 'رقم الهاتف' : 'Phone'],
+      [(f.sum || '').length >= 60, LANG === 'ar' ? 'نبذة من 60 حرفًا على الأقل' : 'Summary of at least 60 characters'],
+      [state.edu.some(function (e) { return e.a; }), LANG === 'ar' ? 'مؤهل واحد على الأقل' : 'At least one education entry'],
+      [state.exp.some(function (e) { return e.a && lines(e.d).length >= 2; }), LANG === 'ar' ? 'خبرة واحدة بنقطتين على الأقل' : 'One experience with at least 2 bullets'],
+      [sk >= 5, LANG === 'ar' ? '5 مهارات على الأقل' : 'At least 5 skills'], [!!f.langs, LANG === 'ar' ? 'اللغات' : 'Languages']
+    ];
+    var done = items.filter(function (i) { return i[0]; }).length;
+    $('cvCheck').innerHTML = '<strong>' + U.cl + ': ' + done + '/' + items.length + ' ' + U.clDone + '</strong><div class="pbar"><i style="width:' + Math.round(done / items.length * 100) + '%"></i></div><ul class="check">' + items.map(function (i) { return '<li class="' + (i[0] ? 'ok' : 'no') + '">' + (i[0] ? '✓ ' : '○ ') + i[1] + '</li>'; }).join('') + '</ul>';
+  }
+  function update() { $('cvPrev').innerHTML = build(); checklist(); store('cv', state); }
+  root.addEventListener('input', function (e) {
+    var el = e.target;
+    if (ids[el.id]) { state.f[ids[el.id]] = el.value; }
+    else if (el.hasAttribute('data-f')) { var c = el.closest('.card-in'); state[c.getAttribute('data-k')][+c.getAttribute('data-i')][el.getAttribute('data-f')] = el.value; }
+    update();
+  });
+  root.addEventListener('change', function (e) {
+    if (e.target.id === 'cvPreset') { state.preset = e.target.value; applyPlaceholders(); update(); }
+    if (e.target.id === 'cvLang') { state.lang = e.target.value; update(); }
+  });
+  root.addEventListener('click', function (e) {
+    var el = e.target;
+    if (el.closest('#cvTpl button')) { state.tpl = el.closest('button').getAttribute('data-v'); document.querySelectorAll('#cvTpl button').forEach(function (b) { b.classList.toggle('on', b === el.closest('button')); }); update(); }
+    else if (el.classList.contains('chip')) { var cur = $('cvSkills').value.trim(); $('cvSkills').value = cur ? cur.replace(/[,،]\s*$/, '') + ', ' + el.textContent : el.textContent; state.f.skills = $('cvSkills').value; update(); }
+    else if (el.classList.contains('rm')) { var c = el.closest('.card-in'), k = c.getAttribute('data-k'); state[k].splice(+c.getAttribute('data-i'), 1); if (!state[k].length) state[k] = [{}]; renderRows(); update(); }
+    else if (el.id === 'addEdu') { state.edu.push({}); renderRows(); update(); }
+    else if (el.id === 'addExp') { state.exp.push({}); renderRows(); update(); }
+    else if (el.id === 'cvPrint') { window.print(); }
+    else if (el.id === 'cvWord') { var d = build(true); downloadDoc((state.f.name || 'CV').replace(/[^\w\u0600-\u06FF ]+/g, '').trim().replace(/\s+/g, '_') + '_CV.doc', d.html, d.dir); }
+    else if (el.id === 'cvClear') { if (confirm(LANG === 'ar' ? 'مسح كل البيانات المحفوظة؟' : 'Clear all saved data?')) { state = { preset: state.preset, tpl: state.tpl, lang: state.lang, f: {}, edu: [{}], exp: [{}] }; setValues(); renderRows(); update(); } }
+    else if (el.id === 'cvSample') {
+      var en = state.lang === 'en';
+      state.f = en ? { name: 'Sara Ahmed', role: 'English Teacher', email: 'sara@example.com', phone: '+20 100 000 0000', loc: 'Cairo, Egypt', sum: 'English teacher with 5 years of experience teaching secondary students. Focused on active learning and clear, measurable progress.', skills: 'Classroom management, Lesson planning, Formative assessment, Google Classroom, Parent communication', langs: 'Arabic: native, English: advanced' } : { name: 'سارة أحمد', role: 'معلمة لغة إنجليزية', email: 'sara@example.com', phone: '+20 100 000 0000', loc: 'القاهرة، مصر', sum: 'معلمة لغة إنجليزية بخبرة 5 سنوات في تدريس طلاب المرحلة الثانوية، أركّز على التعلم النشط وقياس تقدم الطلاب بوضوح.', skills: 'إدارة الصف، تخطيط الدروس، التقييم التكويني، Google Classroom، التواصل مع أولياء الأمور', langs: 'العربية: اللغة الأم، الإنجليزية: متقدم' };
+      state.edu = [en ? { a: 'BA in English Language Teaching', b: 'Cairo University', c: '2018' } : { a: 'بكالوريوس تربية - لغة إنجليزية', b: 'جامعة القاهرة', c: '2018' }];
+      state.exp = [en ? { a: 'English Teacher', b: 'Nile International School', c: '2021 - 2026', d: 'Taught 120 students across 4 classes\nRaised class pass rate from 78% to 91%' } : { a: 'معلمة لغة إنجليزية', b: 'مدرسة النيل الدولية', c: '2021 - 2026', d: 'تدريس 120 طالبًا في 4 فصول\nرفع نسبة النجاح من 78% إلى 91%' }];
+      setValues(); renderRows(); update();
+    }
+  });
+  setValues(); renderRows(); update();
+}
+
+/* ====================================================== COVER LETTERS */
+var LET_UI = {
+  ar: { sit: 'نوع الخطاب', tone: 'النبرة', lang: 'لغة الخطاب', formal: 'رسمية', warm: 'ودّية ومباشرة', name: 'اسمك', rec: 'الجهة أو الشخص المُخاطَب', pos: 'اسم الوظيفة / المنحة / البرنامج', org: 'المدرسة / الجامعة / الجهة المانحة', bg: 'مؤهلك وخبرتك', yrs: 'سنوات الخبرة (اختياري)', str: 'أهم إنجازاتك (اكتب كل إنجاز في سطر، يفضل بأرقام)', mot: 'لماذا هذه الفرصة بالذات؟', goal: 'هدفك بعد الحصول عليها (اختياري)', gen: 'إنشاء الخطاب', copy: 'نسخ', print: 'طباعة / حفظ PDF', word: 'تنزيل Word', out: 'الخطاب (قابل للتعديل)', tips: 'نصائح لهذا النوع', words: 'كلمة', copied: 'تم النسخ', note: 'مسودة منظمة من بياناتك فقط. لا نضيف أي معلومات من عندنا، فراجعها وعدّلها بصوتك قبل الإرسال.', ph: 'سيظهر الخطاب هنا...', refName: 'اسم من تطلب منه التوصية', refRel: 'علاقتك به (مثال: مشرفي في الدراسة)' },
+  en: { sit: 'Letter type', tone: 'Tone', lang: 'Letter language', formal: 'Formal', warm: 'Warm and direct', name: 'Your name', rec: 'Recipient (person or committee)', pos: 'Job / scholarship / programme title', org: 'School / university / funder', bg: 'Your qualifications and experience', yrs: 'Years of experience (optional)', str: 'Top achievements (one per line, numbers help)', mot: 'Why this opportunity specifically?', goal: 'Your goal after getting it (optional)', gen: 'Generate letter', copy: 'Copy', print: 'Print / Save PDF', word: 'Download Word', out: 'Letter (editable)', tips: 'Tips for this type', words: 'words', copied: 'Copied', note: 'A structured draft built only from what you typed. We add no facts of our own, so review it and put it in your own voice before sending.', ph: 'Your letter will appear here...', refName: 'Name of the person you are asking', refRel: 'Your relationship (e.g. my thesis supervisor)' }
+};
+var SITS = {
+  teach: { l: { ar: 'وظيفة تدريس (محلية أو بالخارج)', en: 'Teaching job (local or abroad)' }, tips: { ar: ['ابدأ باسم الوظيفة والمدرسة في أول سطر.', 'اذكر رقمًا واحدًا على الأقل (عدد الطلاب، نسبة تحسن).', 'اذكر المرحلة والمنهج الذي درّسته (وطني، كامبريدج، IB).', 'اجعل الخطاب أقل من صفحة.'], en: ['Name the post and the school in the first line.', 'Include at least one number (students taught, improvement).', 'Mention the level and curriculum (national, Cambridge, IB).', 'Keep it under one page.'] } },
+  first: { l: { ar: 'أول وظيفة / حديث التخرج', en: 'First job / recent graduate' }, tips: { ar: ['ركّز على التدريب العملي والمشاريع والتطوع.', 'اربط مهاراتك بما تطلبه الوظيفة.', 'لا تعتذر عن قلة الخبرة، أبرز الاستعداد للتعلم.'], en: ['Focus on internships, projects and volunteering.', 'Link your skills to what the job asks for.', 'Do not apologise for little experience; show readiness to learn.'] } },
+  schol: { l: { ar: 'رسالة دافع لمنحة (بكالوريوس)', en: 'Scholarship motivation letter (Bachelor)' }, tips: { ar: ['اشرح لماذا هذا التخصص ولماذا هذه المنحة.', 'اذكر إنجازًا أكاديميًا أو تطوعيًا محددًا.', 'وضّح كيف ستفيد مجتمعك بعد التخرج.', 'اقرأ شروط المنحة وأعد استخدام كلماتها المفتاحية.'], en: ['Explain why this major and why this scholarship.', 'Mention one specific academic or volunteer achievement.', 'Show how you will benefit your community afterwards.', 'Read the scholarship criteria and echo its key words.'] } },
+  grad: { l: { ar: 'خطاب دراسات عليا (ماجستير / دكتوراه)', en: 'Graduate statement (Master\'s / PhD)' }, tips: { ar: ['حدّد اهتمامك البحثي وسؤالًا بحثيًا أوليًا.', 'اذكر أستاذًا أو مجموعة بحثية في الجامعة إن أمكن.', 'اربط خلفيتك بالبرنامج بدقة.'], en: ['State your research interest and a first research question.', 'Name a professor or research group at the university if you can.', 'Connect your background to the programme precisely.'] } },
+  rec: { l: { ar: 'طلب خطاب توصية', en: 'Request a recommendation letter' }, tips: { ar: ['اطلب قبل الموعد بثلاثة أسابيع على الأقل.', 'أرفق سيرتك الذاتية ووصف الفرصة وآخر موعد.', 'ذكّره بمشروع أو مادة نجحتَ فيها معه.'], en: ['Ask at least three weeks before the deadline.', 'Attach your CV, the opportunity description and the deadline.', 'Remind them of a project or course you did well in with them.'] } }
+};
+function buildLetter(v) {
+  var en = v.lang === 'en', warm = v.tone === 'warm', P = [], s = v.sit;
+  var name = v.name || (en ? '[Your name]' : '[اسمك]'), pos = v.pos || (en ? 'this opportunity' : 'هذه الفرصة'), org = v.org;
+  var ach = String(v.str || '').split(/\n/).map(function (x) { return x.replace(/^[\-•*\s]+/, '').trim(); }).filter(Boolean);
+  var rec = v.rec || (s === 'rec' ? '' : (en ? 'Hiring Committee' : 'لجنة الاختيار'));
+  function achText() { if (!ach.length) return ''; return en ? (ach.length === 1 ? 'One achievement I am proud of: ' + ach[0] + '.' : 'Among my achievements: ' + ach.join('; ') + '.') : (ach.length === 1 ? 'ومن إنجازاتي التي أعتز بها: ' + ach[0] + '.' : 'ومن أبرز إنجازاتي: ' + ach.join('، ') + '.'); }
+  var yrs = v.yrs ? (en ? ' with ' + v.yrs + ' years of experience' : ' بخبرة ' + v.yrs + ' سنوات') : '';
+  if (en) {
+    P.push((warm ? 'Hello ' : 'Dear ') + (rec || 'Professor') + ',');
+    if (s === 'rec') {
+      P.push('I hope you are well. I am applying for ' + pos + (org ? ' at ' + org : '') + ' and would be very grateful if you could write a recommendation letter for me' + (v.refRel ? ', as ' + v.refRel : '') + '.');
+      if (v.bg) P.push('A short summary of my background: ' + v.bg + '.');
+      if (achText()) P.push(achText());
+      if (v.mot) P.push('I am applying because ' + v.mot + '.');
+      P.push('I will send my CV, the description and the deadline. If you need anything else, please tell me. Thank you for your time and support.');
+    } else {
+      P.push((warm ? 'I would love to apply for ' : 'I am writing to apply for ') + pos + (org ? ' at ' + org : '') + '.' + (v.bg ? ' I hold ' + v.bg + yrs + '.' : ''));
+      if (achText()) P.push(achText());
+      if (s === 'teach') P.push('In the classroom, I aim for a supportive, inclusive environment where every student can take part and make visible progress.');
+      if (s === 'first') P.push('I am at the start of my career, and I bring energy, a willingness to learn and the practical experience listed above.');
+      if (s === 'schol') P.push('This scholarship would allow me to pursue my studies and to contribute to my community afterwards.');
+      if (s === 'grad') P.push('I would like to continue my studies at the graduate level and to contribute to research in my field.');
+      if (v.mot) P.push('I am especially drawn to this opportunity because ' + v.mot + '.');
+      if (v.goal) P.push('After this, my goal is ' + v.goal + '.');
+      P.push(warm ? 'Thank you for reading, and I would be glad to share anything else you need.' : 'Thank you for your time and consideration. I would welcome the opportunity to provide any further information.');
+    }
+    P.push((warm ? 'Best regards,\n' : 'Sincerely,\n') + name);
+  } else {
+    P.push((warm ? 'تحية طيبة، ' : 'السادة/ ') + (rec || 'الأستاذ الفاضل') + (warm ? '' : ' المحترمين') + '،');
+    if (s === 'rec') {
+      P.push('أرجو أن تكونوا بخير. أتقدم إلى ' + pos + (org ? ' في ' + org : '') + '، ويشرفني أن تكتبوا لي خطاب توصية' + (v.refRel ? ' بصفتكم ' + v.refRel : '') + '.');
+      if (v.bg) P.push('نبذة مختصرة عن خلفيتي: ' + v.bg + '.');
+      if (achText()) P.push(achText());
+      if (v.mot) P.push('وسبب تقديمي أن ' + v.mot + '.');
+      P.push('سأرسل لكم سيرتي الذاتية ووصف الفرصة وآخر موعد للتقديم، وأي معلومة تحتاجونها أنا جاهز لتقديمها. أشكركم على وقتكم ودعمكم.');
+    } else {
+      P.push((warm ? 'يسعدني التقدم إلى ' : 'أتقدم إليكم بطلبي للحصول على ') + pos + (org ? ' في ' + org : '') + '.' + (v.bg ? ' أحمل ' + v.bg + yrs + '.' : ''));
+      if (achText()) P.push(achText());
+      if (s === 'teach') P.push('في الفصل الدراسي أحرص على بيئة داعمة وشاملة، يشارك فيها كل طالب ويحقق تقدمًا ملحوظًا.');
+      if (s === 'first') P.push('أنا في بداية مساري المهني، وأقدّم حماسًا واستعدادًا للتعلم مع الخبرات العملية المذكورة أعلاه.');
+      if (s === 'schol') P.push('ستتيح لي هذه المنحة إكمال دراستي، ثم المساهمة في خدمة مجتمعي.');
+      if (s === 'grad') P.push('أرغب في مواصلة دراستي في مرحلة الدراسات العليا والمساهمة في البحث العلمي في مجالي.');
+      if (v.mot) P.push('وما يجذبني إلى هذه الفرصة تحديدًا أن ' + v.mot + '.');
+      if (v.goal) P.push('وهدفي بعد ذلك ' + v.goal + '.');
+      P.push(warm ? 'شكرًا لوقتكم، ويسعدني تزويدكم بأي معلومات إضافية.' : 'أشكركم على وقتكم واهتمامكم، ويسعدني تزويدكم بأي معلومات إضافية تحتاجونها.');
+    }
+    P.push((warm ? 'مع خالص التحية،\n' : 'وتفضلوا بقبول فائق الاحترام،\n') + name);
+  }
+  return P.join('\n\n');
+}
+function initLetter() {
+  var U = LET_UI[LANG];
+  root.innerHTML = '<div class="panel active"><div class="cols"><div class="noprint"><div class="form-grid">' +
+    field('lSit', U.sit, { type: 'select', full: true, options: Object.keys(SITS).map(function (k) { return [k, t(SITS[k].l)]; }) }) +
+    field('lLang', U.lang, { type: 'select', options: [['ar', 'العربية'], ['en', 'English']] }) + field('lTone', U.tone, { type: 'select', options: [['formal', U.formal], ['warm', U.warm]] }) +
+    field('lName', U.name, { auto: 'name' }) + field('lRec', U.rec) + field('lPos', U.pos) + field('lOrg', U.org) +
+    field('lBg', U.bg, { full: true }) + '<div id="lRefRow" class="field full hidden">' + '<label for="lRel">' + U.refRel + '</label><input id="lRel"></div>' + field('lYrs', U.yrs, { type: 'number' }) + field('lGoal', U.goal) +
+    field('lStr', U.str, { type: 'textarea', full: true }) + field('lMot', U.mot, { type: 'textarea', full: true }) + '</div>' +
+    '<div class="actions"><button class="btn" id="lGen" type="button">' + U.gen + '</button></div><div class="notice">' + U.note + '</div><div class="seo" style="margin:12px 0 0;padding:14px"><strong>' + U.tips + '</strong><ul id="lTips"></ul></div></div>' +
+    '<div><label for="lOut" class="noprint" style="font-weight:800">' + U.out + '</label><textarea id="lOut" class="letter-out" style="width:100%;min-height:440px;margin-top:6px;border:1px solid #d6e0ec;border-radius:10px;padding:14px;line-height:1.9;font:inherit" placeholder="' + esc(U.ph) + '"></textarea><div class="wc noprint" id="lWc"></div>' +
+    '<div class="actions noprint"><button class="btn green" id="lPrint" type="button">' + U.print + '</button><button class="btn" id="lWord" type="button">' + U.word + '</button><button class="btn secondary" id="lCopy" type="button">' + U.copy + '</button></div></div></div></div>';
+  var saved = store('letter') || {}; var ids = ['lSit', 'lLang', 'lTone', 'lName', 'lRec', 'lPos', 'lOrg', 'lBg', 'lRel', 'lYrs', 'lGoal', 'lStr', 'lMot'];
+  ids.forEach(function (i) { if (saved[i] != null) $(i).value = saved[i]; else if (i === 'lLang') $(i).value = LANG; });
+  function vals() { return { sit: $('lSit').value, lang: $('lLang').value, tone: $('lTone').value, name: $('lName').value.trim(), rec: $('lRec').value.trim(), pos: $('lPos').value.trim(), org: $('lOrg').value.trim(), bg: $('lBg').value.trim(), refRel: $('lRel').value.trim(), yrs: $('lYrs').value.trim(), goal: $('lGoal').value.trim(), str: $('lStr').value, mot: $('lMot').value.trim() }; }
+  function sync() {
+    var s = $('lSit').value; $('lRefRow').classList.toggle('hidden', s !== 'rec');
+    $('lTips').innerHTML = t(SITS[s].tips).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var o = {}; ids.forEach(function (i) { o[i] = $(i).value; }); store('letter', o);
+  }
+  function wc() { var x = $('lOut').value.trim(); var n = x ? x.split(/\s+/).length : 0; $('lWc').textContent = n + ' ' + U.words; var l = $('lLang').value; $('lOut').style.direction = l === 'en' ? 'ltr' : 'rtl'; }
+  function gen() { $('lOut').value = buildLetter(vals()); wc(); }
+  root.addEventListener('input', function (e) { if (e.target.id === 'lOut') wc(); else sync(); });
+  root.addEventListener('change', function () { sync(); });
+  root.addEventListener('click', function (e) {
+    var id = e.target.id;
+    if (id === 'lGen') { gen(); }
+    else if (id === 'lCopy') { var o = $('lOut'); o.select(); try { navigator.clipboard.writeText(o.value); } catch (x) { document.execCommand('copy'); } e.target.textContent = U.copied; setTimeout(function () { e.target.textContent = U.copy; }, 1500); }
+    else if (id === 'lPrint') { if (!$('lOut').value.trim()) gen(); window.print(); }
+    else if (id === 'lWord') { if (!$('lOut').value.trim()) gen(); var l = $('lLang').value; downloadDoc('Cover_Letter.doc', '<div>' + esc($('lOut').value).replace(/\n/g, '<br>') + '</div>', l === 'en' ? 'ltr' : 'rtl'); }
+  });
+  sync(); wc();
+}
+
+/* ====================================================== SCHOLARSHIP FINDER */
+var SB = 'https://dutpuwqybdzhjbiwrvcc.supabase.co', SBK = 'sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk';
+var FIND_UI = {
+  ar: { q: 'كلمات مفتاحية أو تخصص', qph: 'مثال: هندسة، طب، تعليم، AI', level: 'المرحلة', allLevels: 'كل المراحل', country: 'بلد الدراسة أو جنسيتك', cph: 'مثال: مصر، تركيا، Germany', fund: 'التمويل', allFund: 'كل أنواع التمويل', sort: 'الترتيب', sDead: 'الأقرب موعدًا', sNew: 'الأحدث', unk: 'أظهر المنح التي لم تحدد الدول أو المرحلة', reset: 'إعادة ضبط', load: 'جارٍ تحميل المنح...', err: 'تعذر تحميل المنح حاليًا. جرّب لاحقًا أو تصفح قائمة المنح من الصفحة الرئيسية.', count: 'منحة مطابقة من أصل', none: 'لا توجد نتائج. جرّب حذف فلتر أو تفعيل خيار إظهار المنح غير المحددة.', open: 'عرض التفاصيل ←', dl: 'آخر موعد', days: 'يوم متبقٍ', today: 'ينتهي اليوم', noDl: 'الموعد غير محدد، راجع الإعلان الرسمي', any: 'لم تُذكر دول محددة، راجع الشروط', share: 'نسخ رابط البحث', shared: 'تم نسخ الرابط', soon: 'قريبًا' },
+  en: { q: 'Keywords or field of study', qph: 'e.g. engineering, medicine, education, AI', level: 'Level', allLevels: 'All levels', country: 'Study country or your nationality', cph: 'e.g. Egypt, Turkey, Germany', fund: 'Funding', allFund: 'All funding types', sort: 'Sort', sDead: 'Nearest deadline', sNew: 'Newest', unk: 'Include listings that do not state countries or level', reset: 'Reset', load: 'Loading scholarships...', err: 'Could not load scholarships right now. Try again later or browse the list on the home page.', count: 'matching out of', none: 'No results. Try removing a filter or turning on the unstated-listings option.', open: 'View details →', dl: 'Deadline', days: 'days left', today: 'Ends today', noDl: 'No deadline given, check the official notice', any: 'No countries listed, check the criteria', share: 'Copy search link', shared: 'Link copied', soon: 'Soon' }
+};
+var LV = { high_school: { ar: 'الثانوية العامة', en: 'High school' }, vocational: { ar: 'التعليم المهني', en: 'Vocational' }, bachelor: { ar: 'بكالوريوس', en: 'Bachelor' }, masters: { ar: 'ماجستير', en: 'Master\'s' }, phd: { ar: 'دكتوراه', en: 'PhD' }, other: { ar: 'زمالة / أخرى', en: 'Fellowship / other' } };
+var FD = { fully_funded: { ar: 'ممولة بالكامل', en: 'Fully funded' }, partially_funded: { ar: 'ممولة جزئيًا', en: 'Partially funded' }, tuition_only: { ar: 'تغطية الرسوم', en: 'Tuition only' }, unfunded: { ar: 'بدون تمويل', en: 'Unfunded' } };
+var SYN = [['هندسه', 'engineering', 'engineer'], ['طب', 'medicine', 'medical', 'health', 'صحه'], ['تعليم', 'education', 'teaching', 'teacher', 'تدريس', 'تربيه', 'معلم'], ['علوم', 'science', 'sciences'], ['حاسب', 'computer', 'computing', 'informatics', 'تكنولوجيا', 'technology', 'برمجه', 'software', 'ai', 'ذكاء'], ['اداره', 'business', 'management', 'mba', 'اعمال'], ['قانون', 'law', 'legal'], ['زراعه', 'agriculture', 'agri'], ['فنون', 'art', 'arts', 'design', 'تصميم'], ['اقتصاد', 'economics', 'economy', 'تمويل', 'finance'], ['ماجستير', 'master', 'masters'], ['دكتوراه', 'phd', 'doctorate', 'doctoral'], ['بكالوريوس', 'bachelor', 'undergraduate'], ['مصر', 'egypt'], ['السعوديه', 'saudi', 'saudi arabia'], ['تركيا', 'turkey', 'turkiye'], ['المانيا', 'germany'], ['بريطانيا', 'uk', 'united kingdom', 'britain', 'england'], ['امريكا', 'usa', 'united states', 'us', 'america'], ['كندا', 'canada'], ['الصين', 'china'], ['اليابان', 'japan'], ['كوريا', 'korea', 'south korea'], ['فرنسا', 'france'], ['ايطاليا', 'italy'], ['استراليا', 'australia'], ['هنغاريا', 'hungary', 'المجر'], ['اوروبا', 'europe', 'european']];
+function norm(s) {
+  return String(s == null ? '' : s).toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+}
+function stem(w) { return w.length > 4 && w.indexOf('ال') === 0 ? w.slice(2) : w; }
+function variants(word) {
+  var w = stem(norm(word)), out = [w];
+  SYN.forEach(function (g) { if (g.some(function (x) { return x === w || (w.length > 3 && (x.indexOf(w) === 0 || w.indexOf(x) === 0 && x.length > 3)); })) out = out.concat(g); });
+  return out.filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+}
+function hay(x) { return norm([x.title, x.title_en, x.description, x.description_en, x.requirements, x.requirements_en, x.location, x.location_en, x.field_of_study, x.subject, x.university, x.provider, x.organization].join(' ')); }
+function daysLeft(d) { if (!d) return null; var a = new Date(String(d).slice(0, 10) + 'T00:00:00'); var n = new Date(); n.setHours(0, 0, 0, 0); return Math.round((a - n) / 86400000); }
+function initFinder() {
+  var U = FIND_UI[LANG], rows = [];
+  root.innerHTML = '<div class="panel active"><div class="form-grid">' +
+    field('fQ', U.q, { ph: U.qph }) + field('fCountry', U.country, { ph: U.cph }) +
+    field('fLevel', U.level, { type: 'select', options: [['', U.allLevels]].concat(Object.keys(LV).map(function (k) { return [k, t(LV[k])]; })) }) +
+    field('fFund', U.fund, { type: 'select', options: [['', U.allFund]].concat(Object.keys(FD).map(function (k) { return [k, t(FD[k])]; })) }) +
+    field('fSort', U.sort, { type: 'select', options: [['deadline', U.sDead], ['new', U.sNew]] }) +
+    '<div class="field" style="justify-content:flex-end"><label style="font-weight:600"><input type="checkbox" id="fUnk" checked style="width:auto"> ' + U.unk + '</label></div></div>' +
+    '<div class="actions"><button class="btn secondary" id="fReset" type="button">' + U.reset + '</button><button class="btn secondary" id="fShare" type="button">' + U.share + '</button></div>' +
+    '<p id="fStatus" role="status" aria-live="polite" style="font-weight:700;color:var(--navy)">' + U.load + '</p><div class="results" id="fRes"></div></div>';
+  var P = ['q', 'country', 'level', 'fund', 'sort']; var map = { q: 'fQ', country: 'fCountry', level: 'fLevel', fund: 'fFund', sort: 'fSort' };
+  var sp = new URLSearchParams(location.search);
+  P.forEach(function (k) { if (sp.get(k)) $(map[k]).value = sp.get(k); });
+  if (sp.get('unk') === '0') $('fUnk').checked = false;
+  function match(x) {
+    var q = $('fQ').value.trim(), c = $('fCountry').value.trim(), lv = $('fLevel').value, fd = $('fFund').value, unk = $('fUnk').checked;
+    var H = hay(x), HC = H;
+    if (q) { var words = q.split(/[\s,،]+/).filter(Boolean); var ok = words.every(function (w) { return variants(w).some(function (v) { return H.indexOf(v) > -1; }); }); if (!ok) return false; }
+    if (fd && x.funding_type !== fd) return false;
+    if (lv) { if (x.study_level) { if (x.study_level !== lv) return false; } else if (!unk) return false; }
+    if (c) {
+      var el = Array.isArray(x.eligible_countries) ? x.eligible_countries.join(' ') : String(x.eligible_countries || '');
+      var E = norm(el), L = norm([x.location, x.location_en].join(' '));
+      var vs = variants(c);
+      var hit = vs.some(function (v) { return (E && E.indexOf(v) > -1) || L.indexOf(v) > -1; });
+      if (!hit) { if (!(E === '' && unk)) return false; }
+    }
+    return true;
+  }
+  function card(x) {
+    var d = daysLeft(x.deadline), badges = '';
+    if (x.funding_type) badges += '<span class="badge">' + esc(t(FD[x.funding_type]) || '') + '</span>';
+    if (x.study_level && LV[x.study_level]) badges += '<span class="badge gray">' + esc(t(LV[x.study_level])) + '</span>';
+    if (d != null) badges += '<span class="badge ' + (d <= 14 ? 'red' : d <= 45 ? 'warn' : 'gray') + '">' + (d === 0 ? U.today : d + ' ' + U.days) + '</span>';
+    var el = Array.isArray(x.eligible_countries) ? x.eligible_countries : (x.eligible_countries ? [x.eligible_countries] : []);
+    var title = LANG === 'en' ? (x.title_en || x.title) : (x.title || x.title_en);
+    var loc = LANG === 'en' ? (x.location_en || x.location) : (x.location || x.location_en);
+    return '<article class="result-card"><h3>' + esc(title || '') + '</h3><div class="meta">' + badges + '</div><p>' + esc(loc || '') + '</p><p>' + (x.deadline ? U.dl + ': ' + esc(String(x.deadline).slice(0, 10)) : U.noDl) + '</p>' + (el.length ? '' : '<p class="hint">' + U.any + '</p>') + '<a href="' + (LANG === 'en' ? '/scholarship/' : '/scholarship/') + encodeURIComponent(x.id) + '/">' + U.open + '</a></article>';
+  }
+  function run() {
+    var res = rows.filter(match);
+    if ($('fSort').value === 'deadline') res.sort(function (a, b) { var A = a.deadline ? String(a.deadline).slice(0, 10) : '9999', B = b.deadline ? String(b.deadline).slice(0, 10) : '9999'; return A < B ? -1 : A > B ? 1 : 0; });
+    $('fRes').innerHTML = res.length ? res.map(card).join('') : '<div class="notice" style="grid-column:1/-1">' + U.none + '</div>';
+    $('fStatus').textContent = res.length + ' ' + U.count + ' ' + rows.length;
+    var u = new URLSearchParams(); P.forEach(function (k) { var v = $(map[k]).value.trim(); if (v && !(k === 'sort' && v === 'deadline')) u.set(k, v); }); if (!$('fUnk').checked) u.set('unk', '0');
+    try { history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : '')); } catch (e) { }
+  }
+  root.addEventListener('input', function () { if (rows.length) run(); }); root.addEventListener('change', function () { if (rows.length) run(); });
+  root.addEventListener('click', function (e) {
+    if (e.target.id === 'fReset') { ['fQ', 'fCountry', 'fLevel', 'fFund'].forEach(function (i) { $(i).value = ''; }); $('fSort').value = 'deadline'; $('fUnk').checked = true; run(); }
+    if (e.target.id === 'fShare') { try { navigator.clipboard.writeText(location.href); e.target.textContent = U.shared; setTimeout(function () { e.target.textContent = U.share; }, 1500); } catch (x) { } }
+  });
+  var today = new Date(); today = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  fetch(SB + '/rest/v1/scholarships?select=*&order=created_at.desc&limit=500', { headers: { apikey: SBK, Authorization: 'Bearer ' + SBK } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+    rows = (data || []).filter(function (x) { return x.is_verified === true && x.eligibility_confirmed === true && x.status === 'open' && (!x.deadline || String(x.deadline).slice(0, 10) >= today); });
+    run();
+  }).catch(function (e) { console.error('TeachGrant finder', e); $('fStatus').textContent = U.err; });
+}
+
+/* ====================================================== INTERVIEW PREP */
+var IV_UI = {
+  ar: { cat: 'المجال', lvl: 'المستوى', all: 'الكل', basic: 'أساسي', adv: 'متقدم', time: 'وقت الإجابة', start: 'ابدأ الجلسة', next: 'السؤال التالي', show: 'عناصر الإجابة', hide: 'إخفاء', good: 'أجبت جيدًا', weak: 'أحتاج مراجعة', weakList: 'أسئلتي الضعيفة', review: 'راجع الأسئلة الضعيفة', none: 'لا أسئلة ضعيفة محفوظة بعد.', star: 'طريقة STAR للإجابة', starT: ['الموقف (Situation): ما السياق؟ جملة أو اثنتان.', 'المهمة (Task): ما المطلوب منك تحديدًا؟', 'الإجراء (Action): ماذا فعلتَ أنت بالتفصيل؟', 'النتيجة (Result): ما الأثر؟ يفضل رقم، وماذا تعلمت.'], progress: 'تقدمك', q: 'سؤال', of: 'من', done: 'انتهت الجلسة. راجع أسئلتك الضعيفة أو ابدأ جلسة جديدة.', ready: 'اضغط «ابدأ الجلسة» وستحصل على أسئلة بدون تكرار.', sec: 'ث', clearW: 'مسح القائمة', hint: 'فكّر في إجابتك بصوت عالٍ قبل عرض العناصر.', note: 'العناصر نقاط إرشادية وليست نصًا للحفظ. استخدم أمثلة حقيقية من تجربتك.' },
+  en: { cat: 'Category', lvl: 'Level', all: 'All', basic: 'Basic', adv: 'Advanced', time: 'Answer time', start: 'Start session', next: 'Next question', show: 'Answer points', hide: 'Hide', good: 'I answered well', weak: 'Needs review', weakList: 'My weak questions', review: 'Review weak questions', none: 'No weak questions saved yet.', star: 'The STAR method', starT: ['Situation: what was the context? One or two sentences.', 'Task: what exactly were you responsible for?', 'Action: what did you do, in detail?', 'Result: what changed? A number helps, plus what you learned.'], progress: 'Progress', q: 'Question', of: 'of', done: 'Session finished. Review your weak questions or start a new session.', ready: 'Press "Start session" and you get questions without repeats.', sec: 's', clearW: 'Clear list', hint: 'Say your answer out loud before you reveal the points.', note: 'The points are guidance, not a script. Use real examples from your own experience.' }
+};
+var IV_CATS = { teaching: { ar: 'التدريس والتخطيط', en: 'Teaching & planning' }, mgmt: { ar: 'إدارة الصف والسلوك', en: 'Classroom management' }, subject: { ar: 'اللغة والمادة', en: 'Subject & language' }, intl: { ar: 'مدارس دولية وخارجية', en: 'International schools' }, pro: { ar: 'المواقف المهنية', en: 'Professional situations' }, schol: { ar: 'مقابلة المنح والفيزا', en: 'Scholarship & visa' } };
+function initInterview() {
+  var U = IV_UI[LANG], BANK = window.TG_IV || [];
+  var weak = store('iv_weak') || [];
+  root.innerHTML = '<div class="panel active"><div class="cols"><div class="noprint"><div class="form-grid">' +
+    field('iCat', U.cat, { type: 'select', options: [['all', U.all]].concat(Object.keys(IV_CATS).map(function (k) { return [k, t(IV_CATS[k])]; })) }) +
+    field('iLvl', U.lvl, { type: 'select', options: [['all', U.all], ['1', U.basic], ['2', U.adv]] }) +
+    field('iTime', U.time, { type: 'select', options: [['60', '1 ' + (LANG === 'ar' ? 'دقيقة' : 'min')], ['90', '90 ' + U.sec], ['120', '2 ' + (LANG === 'ar' ? 'دقيقة' : 'min')], ['180', '3 ' + (LANG === 'ar' ? 'دقائق' : 'min')]] }) +
+    '</div><div class="actions"><button class="btn" id="iStart" type="button">' + U.start + '</button><button class="btn secondary" id="iReview" type="button">' + U.review + '</button></div>' +
+    '<div class="seo" style="margin:16px 0 0;padding:14px"><strong>' + U.star + '</strong><ul>' + U.starT.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+    '<div class="notice">' + U.note + '</div></div>' +
+    '<div><div class="pbar"><i id="iBar"></i></div><div class="question-card" id="iCard"><span class="pill" id="iPill">' + U.progress + '</span><h3 id="iQ">' + U.ready + '</h3><div class="timer" id="iTimer" aria-live="off"></div><p class="hint" id="iHint"></p>' +
+    '<div class="answer" id="iAns"></div><div class="actions" id="iBtns" style="display:none"><button class="btn secondary" id="iShow" type="button">' + U.show + '</button><button class="btn green" id="iGood" type="button">' + U.good + '</button><button class="btn secondary" id="iWeak" type="button">' + U.weak + '</button><button class="btn" id="iNext" type="button">' + U.next + '</button></div></div>' +
+    '<h3 class="h3s">' + U.weakList + ' <button type="button" class="chip" id="iClearW">' + U.clearW + '</button></h3><ul id="iWeakList" class="check"></ul></div></div></div>';
+  var deck = [], idx = -1, cur = null, tmr = null, left = 0;
+  function renderWeak() { var items = weak.map(function (id) { return BANK.filter(function (b) { return b.id === id; })[0]; }).filter(Boolean); $('iWeakList').innerHTML = items.length ? items.map(function (b) { return '<li class="no">○ ' + esc(t(b.q)) + '</li>'; }).join('') : '<li>' + U.none + '</li>'; }
+  function stopTimer() { clearInterval(tmr); tmr = null; }
+  function fmt(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function show(i) {
+    stopTimer(); idx = i;
+    if (i >= deck.length) { $('iQ').textContent = U.done; $('iTimer').textContent = ''; $('iHint').textContent = ''; $('iAns').className = 'answer'; $('iBtns').style.display = 'none'; $('iBar').style.width = '100%'; $('iPill').textContent = U.progress; return; }
+    cur = deck[i]; $('iPill').textContent = U.q + ' ' + (i + 1) + ' ' + U.of + ' ' + deck.length + ' · ' + t(IV_CATS[cur.c]);
+    $('iQ').textContent = t(cur.q); $('iHint').textContent = U.hint; $('iBar').style.width = Math.round(i / deck.length * 100) + '%';
+    $('iAns').className = 'answer'; $('iAns').innerHTML = '<ul>' + t(cur.a).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; $('iBtns').style.display = 'flex'; $('iShow').textContent = U.show;
+    left = +$('iTime').value; $('iTimer').className = 'timer'; $('iTimer').textContent = fmt(left);
+    tmr = setInterval(function () { left--; $('iTimer').textContent = fmt(Math.max(left, 0)); if (left <= 10) $('iTimer').classList.add('low'); if (left <= 0) stopTimer(); }, 1000);
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function start(pool) { deck = shuffle(pool).slice(0, 10); if (!deck.length) { $('iQ').textContent = U.none; return; } show(0); }
+  root.addEventListener('click', function (e) {
+    var id = e.target.id;
+    if (id === 'iStart') { var c = $('iCat').value, l = $('iLvl').value; start(BANK.filter(function (b) { return (c === 'all' || b.c === c) && (l === 'all' || String(b.l) === l); })); }
+    else if (id === 'iReview') { start(BANK.filter(function (b) { return weak.indexOf(b.id) > -1; })); }
+    else if (id === 'iNext') { show(idx + 1); }
+    else if (id === 'iShow') { var a = $('iAns'); a.classList.toggle('show'); e.target.textContent = a.classList.contains('show') ? U.hide : U.show; }
+    else if (id === 'iGood') { weak = weak.filter(function (w) { return w !== cur.id; }); store('iv_weak', weak); renderWeak(); show(idx + 1); }
+    else if (id === 'iWeak') { if (weak.indexOf(cur.id) < 0) weak.push(cur.id); store('iv_weak', weak); renderWeak(); show(idx + 1); }
+    else if (id === 'iClearW') { weak = []; store('iv_weak', weak); renderWeak(); }
+  });
+  renderWeak();
+}
+
+var inits = { cv: initCV, letter: initLetter, finder: initFinder, interview: initInterview };
+if (inits[TOOL]) inits[TOOL]();
+})();
