@@ -44,7 +44,7 @@
     '#tg-owl .o-act a.gold{background:#ffcd3c;color:#0a2864}' +
     '#tg-owl .o-x{position:absolute;top:4px;' + (en ? 'right' : 'left') + ':6px;width:24px;height:24px;border:0;border-radius:50%;background:#eef4fc;color:#0a2864;cursor:pointer;font-size:14px;line-height:24px;padding:0}' +
     '#tg-owl .o-feather{position:absolute;left:50%;top:40%;width:9px;height:16px;border-radius:60% 60% 60% 60%/80% 80% 40% 40%;background:#6aa8e8;opacity:0;pointer-events:none}' +
-    '#tg-owl.flapping .o-img{animation:tgBob .34s ease-in-out infinite}' +
+    '#tg-owl .o-fly{position:absolute;left:-56%;top:-34%;width:212%;max-width:none;height:auto;display:none;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(10,40,100,.28));opacity:1}#tg-owl .o-fly.b{opacity:0;transition:opacity .09s linear}#tg-owl.flapping .o-fly{display:block}#tg-owl.flapping .o-img,#tg-owl.flapping .o-img2{visibility:hidden}#tg-owl.flapping .o-btn{overflow:visible}' +
     '#tg-owl .o-img2{position:absolute;left:0;top:0;opacity:0;pointer-events:none;animation:none!important}#tg-owl .o-btn{touch-action:pan-y;-webkit-user-select:none;user-select:none}#tg-owl .o-img{-webkit-user-drag:none}' +
     '#tg-owl .o-btn{transition:transform .2s}#tg-owl.hop .o-btn{animation:tgHop .5s ease-out}#tg-owl.wave .o-btn{animation:tgWave 1.2s ease-in-out 2}' +
     '@keyframes tgHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}70%{transform:translateY(0)}85%{transform:translateY(-4px)}}@keyframes tgWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}' +
@@ -59,7 +59,7 @@
 
   var root = document.createElement('div'); root.id = 'tg-owl'; root.className = 'idle';
   root.innerHTML = '<div class="o-bubble" role="dialog" aria-live="polite"><button type="button" class="o-x" aria-label="' + T.close + '">×</button><p class="o-msg"></p><div class="o-act"></div></div>' +
-    '<button type="button" class="o-btn" aria-label="' + T.aria + '"><img class="o-img" alt="" width="200" height="246" decoding="async"><img class="o-img o-img2" alt="" aria-hidden="true" decoding="async"><span class="o-shadow"></span></button>';
+    '<button type="button" class="o-btn" aria-label="' + T.aria + '"><img class="o-img" alt="" width="200" height="246" decoding="async"><img class="o-img o-img2" alt="" aria-hidden="true" decoding="async"><img class="o-fly a" alt="" aria-hidden="true" decoding="async"><img class="o-fly b" alt="" aria-hidden="true" decoding="async"><span class="o-shadow"></span></button>';
   document.body.appendChild(root);
   var img = root.querySelector('.o-img'), img2 = root.querySelector('.o-img2'), btn = root.querySelector('.o-btn'), bub = root.querySelector('.o-bubble'),
       msg = root.querySelector('.o-msg'), act = root.querySelector('.o-act');
@@ -107,10 +107,20 @@
     (function nx() { if (i >= seq.length) return; setYaw(seq[i++]); later(nx, 200); })();
   }
   function spin() { if (reduce || dragging) return; yaw = norm(yaw); if (yaw > 180) yaw -= 360; yawT = yaw + 360; setYaw(yawT); later(function () { snapHome(); }, 1300); }
-  function startFlap() { if (reduce) return; root.classList.add('flapping'); }
-  function stopFlap() { root.classList.remove('flapping'); snapHome(); }
+  var FLY = ['f1', 'f2', 'f3', 'f4', 'f3', 'f2'], flyOk = true, flapT = null, flapI = 0, fa = root.querySelector('.o-fly.a'), fb = root.querySelector('.o-fly.b');
+  function startFlap() {
+    if (reduce || !flyOk || flapT) return;
+    var pre = 0; FLY.forEach(function (k) { var i = new Image(); i.onerror = function () { flyOk = false; }; i.src = base + k + '.webp'; });
+    fa.src = base + FLY[0] + '.webp'; fb.style.opacity = '0'; root.classList.add('flapping');
+    flapT = setInterval(function () {
+      flapI = (flapI + 1) % FLY.length;
+      fb.src = base + FLY[flapI] + '.webp'; fb.style.opacity = '1';
+      setTimeout(function () { if (flapT) { fa.src = fb.src; fb.style.opacity = '0'; } }, 95);
+    }, 100);
+  }
+  function stopFlap() { root.classList.remove('flapping'); if (flapT) { clearInterval(flapT); flapT = null; } fb.style.opacity = '0'; snapHome(); }
   // 3D helper: perspective + tilt toward travel direction + scale for depth
-  function tf(x, y, rot, sc, ry) { return 'perspective(520px) translate3d(' + x + 'px,' + y + 'px,0) rotateZ(' + rot + 'deg) rotateY(' + ((ry || 0) * 0.25) + 'deg) scale(' + sc + ')'; }
+  function tf(x, y, rot, sc, ry) { return 'perspective(520px) translate3d(' + x + 'px,' + y + 'px,0) rotateZ(' + rot + 'deg) rotateY(' + ((ry || 0) * 0.5) + 'deg) scale(' + sc + ')'; }
   function waHref() {
     var a = document.getElementById('tg-whatsapp-float');
     var h = a && a.getAttribute('href');
@@ -153,8 +163,6 @@
       prev = p[0];
     });
     kf[kf.length - 1].transform = tf(0, 0, 0, 1, 0);
-    var seg = 7000 / n, pv = 0;
-    pts.forEach(function (p, i) { var d = p[0] >= pv ? 90 : 270; pv = p[0]; later(function () { if (flying) setYaw(d); }, i * seg * 0.9); });
     var a = root.animate(kf, { duration: 7000, easing: 'ease-in-out' });
     var sh = root.querySelector('.o-shadow');
     if (sh) sh.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: .25, transform: 'translateY(14px) scale(.55)', offset: .3 }, { opacity: .25, transform: 'translateY(14px) scale(.55)', offset: .8 }, { opacity: 1, transform: 'scale(1)' }], { duration: 7000 });
@@ -177,7 +185,7 @@
     root.classList.remove('open', 'idle'); flying = true; root.classList.add('gone');
     pose('t4');
     if (reduce) { root.style.opacity = '0'; later(comeBack, 1500); return; }
-    startFlap(); feathers(); setYaw(180);
+    startFlap(); feathers();
     var up = -(root.getBoundingClientRect().bottom + 140), dir = Math.random() < 0.5 ? -1 : 1, side = dir * 170;
     var a = root.animate([
       { transform: tf(0, 0, 0, 1, 0), opacity: 1, offset: 0 },
@@ -190,7 +198,7 @@
     root.style.visibility = 'visible'; root.style.opacity = '1';
     root.getAnimations().forEach(function (x) { x.cancel(); });
     if (!reduce) {
-      startFlap(); setYaw(norm(yaw) > 180 ? 270 : 90);
+      startFlap();
       var from = (Math.random() < 0.5 ? -1 : 1) * (innerWidth * 0.5), d = from > 0 ? 1 : -1;
       root.animate([
         { transform: tf(from, -(innerHeight * 0.5), d * 25, 0.4, d * 55), opacity: 0, offset: 0 },
