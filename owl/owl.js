@@ -101,7 +101,7 @@
     if (!yawRaf) yawRaf = requestAnimationFrame(step);
   }
   function snapHome() { var k = Math.round(yaw / 360); yaw = yaw - k * 360; yawT = 0; setYaw(0); }
-  loadView('y000', function () { render(); setTimeout(function () { VIEWS.forEach(function (v) { loadView(v[1]); }); }, 600); });
+  loadView('y000', function () { render(); setTimeout(function () { var go=function(){ VIEWS.forEach(function (v) { loadView(v[1]); }); }; if (window.requestIdleCallback) requestIdleCallback(go,{timeout:6000}); else go(); }, 3500); });
   // mood poses map to turn angles
   function pose(k) {
     if (dragging) return;
@@ -129,7 +129,7 @@
     var cur = p[parseInt(k.charAt(1), 10) - 1];
     cur.style.transform = 'perspective(380px) rotateY(' + ry.toFixed(1) + 'deg) translateY(' + fy + 'px) scale(' + (1 - fy * 0.004) + ',' + (1 + fy * 0.006) + ')';
   }
-  if (!reduce) setTimeout(flyPool, 3000);
+  if (!reduce) setTimeout(function(){ if (window.requestIdleCallback) requestIdleCallback(flyPool,{timeout:8000}); else flyPool(); }, 7000);
   function startFlap() {
     if (reduce || !flyOk || flapT) return;
     flyPool(); flapI = 0; showFrame(0); root.classList.add('flapping');
