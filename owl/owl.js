@@ -32,9 +32,9 @@
   var css = '' +
     '#tg-owl{position:fixed;left:10px;bottom:70px;z-index:9990;width:62px;direction:ltr;-webkit-tap-highlight-color:transparent}' +
     '#tg-owl .o-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;position:relative;outline-offset:4px}' +
-    '#tg-owl .o-img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(10,40,100,.28)) drop-shadow(0 0 1px rgba(255,255,255,.6));transform-origin:50% 90%;will-change:transform;transition:transform .25s}' +
-    '#tg-owl.idle .o-img{animation:tgBob 3.2s ease-in-out infinite}' +
-    '#tg-owl .o-btn:hover .o-img{transform:scale(1.1) rotate(-4deg)}' +
+    '#tg-owl .o-img{display:block;width:100%;height:auto;}#tg-owl .o-rig{position:relative;filter:drop-shadow(0 6px 8px rgba(10,40,100,.28)) drop-shadow(0 0 1px rgba(255,255,255,.6));transform-origin:50% 90%;will-change:transform;transition:transform .25s}#tg-owl .o-br{position:relative;transform-origin:50% 95%}#tg-owl .o-head{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;transform-origin:50% 43%;-webkit-mask-image:linear-gradient(to bottom,#000 42%,transparent 48%);mask-image:linear-gradient(to bottom,#000 42%,transparent 48%)}#tg-owl .o-br>.o-img{-webkit-mask-image:linear-gradient(to bottom,transparent 38%,#000 46%);mask-image:linear-gradient(to bottom,transparent 38%,#000 46%)}#tg-owl .o-head img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}#tg-owl .o-head .h2{opacity:0}#tg-owl .o-lid{position:absolute;top:25%;width:10%;height:10%;border-radius:50%;background:radial-gradient(ellipse at 50% 25%,#f7f2ee,#e6ded7);border-bottom:2px solid #23396a;transform:scaleY(0);transform-origin:50% 0;opacity:0}#tg-owl .o-lid.l{left:35.4%}#tg-owl .o-lid.r{left:55.2%}#tg-owl.flapping .o-rig{visibility:hidden}' +
+    '#tg-owl.idle .o-rig{animation:tgBob 3.2s ease-in-out infinite}' +
+    '#tg-owl .o-btn:hover .o-rig{transform:scale(1.1) rotate(-4deg)}' +
     '#tg-owl .o-shadow{position:absolute;left:18%;right:18%;bottom:-4px;height:7px;border-radius:50%;background:rgba(10,40,100,.18);filter:blur(3px)}' +
     '#tg-owl .o-bubble{position:absolute;bottom:calc(100% + 8px);left:0;width:230px;max-width:calc(100vw - 28px);background:#fff;color:#0a2864;border:1px solid #cfe0f5;border-radius:16px 16px 16px 4px;box-shadow:0 10px 30px rgba(10,40,100,.22);padding:12px 12px 10px;font:600 .88rem/1.6 Cairo,Arial,sans-serif;display:none;direction:' + (en ? 'ltr' : 'rtl') + ';text-align:' + (en ? 'left' : 'right') + '}' +
     '#tg-owl.open .o-bubble{display:block;animation:tgPop .25s ease-out}' +
@@ -57,16 +57,18 @@
     '@keyframes tgPop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}' +
     '@media(min-width:769px){#tg-owl{width:82px;left:18px;bottom:78px}#tg-owl .o-bubble{width:260px}}' +
     '@media print{#tg-owl{display:none}}' +
-    '@media(prefers-reduced-motion:reduce){#tg-owl.idle .o-img{animation:none}#tg-owl .o-btn:hover .o-img{transform:none}}' +
+    '@media(prefers-reduced-motion:reduce){#tg-owl.idle .o-rig{animation:none}#tg-owl .o-btn:hover .o-rig{transform:none}}' +
     '.tg-owl-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#64748b;padding:18px 8px;width:100%;grid-column:1/-1}.tg-owl-empty img{width:110px;height:auto}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var root = document.createElement('div'); root.id = 'tg-owl'; root.className = 'idle';
   root.innerHTML = '<div class="o-bubble" role="dialog" aria-live="polite"><button type="button" class="o-x" aria-label="' + T.close + '">×</button><p class="o-msg"></p><div class="o-act"></div></div>' +
-    '<button type="button" class="o-btn" aria-label="' + T.aria + '"><img class="o-img" alt="" width="200" height="246" decoding="async"><img class="o-img o-img2" alt="" aria-hidden="true" decoding="async"><img class="o-fly a" alt="" aria-hidden="true" decoding="async"><img class="o-fly b" alt="" aria-hidden="true" decoding="async"><span class="o-shadow"></span></button>';
+    '<button type="button" class="o-btn" aria-label="' + T.aria + '"><div class="o-rig"><div class="o-br"><img class="o-img" alt="" width="200" height="246" decoding="async"><img class="o-img o-img2" alt="" aria-hidden="true" decoding="async"><div class="o-head" aria-hidden="true"><img class="h1" alt="" decoding="async"><img class="h2" alt="" decoding="async"><i class="o-lid l"></i><i class="o-lid r"></i></div></div></div><img class="o-fly a" alt="" aria-hidden="true" decoding="async"><img class="o-fly b" alt="" aria-hidden="true" decoding="async"><span class="o-shadow"></span></button>';
   document.body.appendChild(root);
   var img = root.querySelector('.o-img'), img2 = root.querySelector('.o-img2'), btn = root.querySelector('.o-btn'), bub = root.querySelector('.o-bubble'),
-      msg = root.querySelector('.o-msg'), act = root.querySelector('.o-act');
+      msg = root.querySelector('.o-msg'), act = root.querySelector('.o-act'),
+      rig = root.querySelector('.o-rig'), br = root.querySelector('.o-br'), head = root.querySelector('.o-head'),
+      h1 = head.querySelector('.h1'), h2 = head.querySelector('.h2'), lidL = head.querySelector('.o-lid.l'), lidR = head.querySelector('.o-lid.r');
   // ---- v4: real 3D turn. 8 pre-rendered views around the owl, blended by yaw angle ----
   var VIEWS = [[0, 'y000'], [20, 'y020'], [40, 'y040'], [90, 'y090'], [180, 'y180'], [270, 'y270'], [320, 'y320'], [340, 'y340']];
   var vOk = true, loaded = {};
@@ -83,6 +85,9 @@
     if (!loaded[v1[1]]) return;
     if (shown1 !== v1[1]) { img.src = base + v1[1] + '.webp'; shown1 = v1[1]; }
     if (loaded[v2[1]]) { if (shown2 !== v2[1]) { img2.src = base + v2[1] + '.webp'; shown2 = v2[1]; } img2.style.opacity = w < 0.02 ? '0' : String(w.toFixed(2)); }
+    if (h1.getAttribute('src') !== img.getAttribute('src')) h1.src = img.getAttribute('src');
+    if (img2.getAttribute('src') && h2.getAttribute('src') !== img2.getAttribute('src')) h2.src = img2.getAttribute('src');
+    h2.style.opacity = img2.style.opacity || '0';
   }
   function step() {
     yawRaf = 0;
@@ -111,13 +116,14 @@
     (function nx() { if (i >= seq.length) return; setYaw(seq[i++]); later(nx, 200); })();
   }
   function spin() { if (reduce || dragging) return; yaw = norm(yaw); if (yaw > 180) yaw -= 360; yawT = yaw + 360; setYaw(yawT); later(function () { snapHome(); }, 1300); }
-  var FLY = ['f1', 'f2', 'f3', 'f4', 'f3', 'f2'], flyOk = true, flapT = null, flapI = 0, fa = root.querySelector('.o-fly.a'), fb = root.querySelector('.o-fly.b');
+  var FLYY = [0, -2, -4, -1, 1, 2], FLY = ['f1', 'f2', 'f3', 'f4', 'f3', 'f2'], flyOk = true, flapT = null, flapI = 0, fa = root.querySelector('.o-fly.a'), fb = root.querySelector('.o-fly.b');
   function startFlap() {
     if (reduce || !flyOk || flapT) return;
     var pre = 0; FLY.forEach(function (k) { var i = new Image(); i.onerror = function () { flyOk = false; }; i.src = base + k + '.webp'; });
     fa.src = base + FLY[0] + '.webp'; fb.style.opacity = '0'; root.classList.add('flapping');
     flapT = setInterval(function () {
       flapI = (flapI + 1) % FLY.length;
+      var fy = FLYY[flapI]; fa.style.transform = fb.style.transform = 'translateY(' + fy + 'px) scale(' + (1 - fy * 0.004) + ',' + (1 + fy * 0.006) + ')';
       fb.src = base + FLY[flapI] + '.webp'; fb.style.opacity = '1';
       setTimeout(function () { if (flapT) { fa.src = fb.src; fb.style.opacity = '0'; } }, 95);
     }, 100);
@@ -224,13 +230,35 @@
     muted = true; // only the bubble closes; the owl stays and a tap reopens the chat
   });
 
+  // ---- v5: living motion: breathing, head sway, blinking (layered on the same art) ----
+  var t0 = performance.now(), lastF = 0, blinkAt = t0 + 2200, blinkStart = 0, blinkDbl = false;
+  function frontish() { var a = norm(yaw); return a < 8 || a > 352; }
+  function lids(v) { var o = v > 0.02 ? '1' : '0', tr = 'scaleY(' + v.toFixed(2) + ')'; lidL.style.opacity = lidR.style.opacity = o; lidL.style.transform = lidR.style.transform = tr; }
+  function alive(now) {
+    requestAnimationFrame(alive);
+    if (now - lastF < 33) return; lastF = now;
+    if (hidden || flying || document.hidden) return;
+    var t = (now - t0) / 1000, s = Math.sin(t * 6.283 / 3.4);
+    br.style.transform = 'scale(' + (1 - 0.012 * s).toFixed(4) + ',' + (1 + 0.026 * s).toFixed(4) + ')';
+    var ang = 3.2 * Math.sin(t * 0.8) + 1.8 * Math.sin(t * 1.9 + 1), dy = -1.2 * Math.sin(t * 6.283 / 3.4 - 0.9);
+    head.style.transform = 'translate(' + (1.2 * Math.sin(t * 0.8 + 0.5)).toFixed(2) + 'px,' + dy.toFixed(2) + 'px) rotate(' + ang.toFixed(2) + 'deg)';
+    if (!frontish()) { lids(0); return; }
+    if (now >= blinkAt && !blinkStart) { blinkStart = now; }
+    if (blinkStart) {
+      var u = (now - blinkStart) / 170;
+      if (u >= 1) { lids(0); blinkStart = 0; if (!blinkDbl && Math.random() < 0.2) { blinkDbl = true; blinkAt = now + 150; } else { blinkDbl = false; blinkAt = now + 2500 + Math.random() * 3500; } }
+      else lids(Math.sin(u * Math.PI));
+    }
+  }
+  if (!reduce) requestAnimationFrame(alive);
+
   // reactions: scroll and search
   var lastY = scrollY, scrollTipShown = false, tiltT;
   addEventListener('scroll', function () {
     if (flying || reduce) return;
     var dy = scrollY - lastY; lastY = scrollY;
-    img.style.transform = 'rotate(' + Math.max(-14, Math.min(14, dy * 0.3)) + 'deg)';
-    clearTimeout(tiltT); tiltT = setTimeout(function () { img.style.transform = ''; }, 250);
+    rig.style.transform = 'rotate(' + Math.max(-14, Math.min(14, dy * 0.3)) + 'deg)';
+    clearTimeout(tiltT); tiltT = setTimeout(function () { rig.style.transform = ''; }, 250);
     if (!scrollTipShown && scrollY > innerHeight * 0.9 && !root.classList.contains('open')) {
       scrollTipShown = true; openBubble(T.scrollTip, 't4');
       later(function () { if (!root.matches(':hover')) closeBubble(); }, 5000);
