@@ -25,8 +25,7 @@
     tipJobs: 'نصيحة: صفِّ النتائج حسب الدولة ثم اضغط «عرض المزيد».', tipSch: 'نصيحة: راجع الموعد النهائي وشروط الأهلية قبل التقديم.', none: 'لا توجد نتائج. جرّب كلمة أو دولة أخرى.', found: 'وجدتُ نتائج لك (%n)!', leave: 'قبل أن تغادر، هل تودّ الاطلاع على أحدث الوظائف؟', idle: 'هل تحتاج إلى مساعدة؟'
   };
   try {
-    var off = parseInt(localStorage.getItem('tg_owl_off') || '0', 10);
-    if (off && Date.now() - off < 86400000) return;
+    localStorage.removeItem('tg_owl_off');
   } catch (e) {}
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var base = '/owl/';
@@ -139,7 +138,8 @@
   }
   var flying = false, timers = [], hidden = false;
   function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
-  function openBubble(text, p) { if (hidden) return; msg.textContent = text; buildActions(); root.classList.add('open'); pose(p || 't4'); }
+  var muted = false;
+  function openBubble(text, p, force) { if (hidden || (muted && !force)) return; msg.textContent = text; buildActions(); root.classList.add('open'); pose(p || 't4'); }
   var guideOn = false;
   function closeBubble() { if (guideOn) return; root.classList.remove('open'); bub.classList.remove('guide'); pose('t1'); }
 
@@ -217,13 +217,11 @@
       openBubble(T.back, 't4');
     }, reduce ? 0 : 1600);
   }
-  btn.addEventListener('click', function () { if (guideOn) return; flutterAway(); });
+  btn.addEventListener('click', function () { if (guideOn) return; if (!root.classList.contains('open')) { muted = false; openBubble(T.hello, 't4', true); return; } flutterAway(); });
 
   root.querySelector('.o-x').addEventListener('click', function (e) {
     e.stopPropagation(); guideOn = false; closeBubble();
-    // second dismiss option: long hide for a day
-    try { localStorage.setItem('tg_owl_off', String(Date.now())); } catch (er) {}
-    root.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 1 : 300, fill: 'forwards' }).onfinish = function () { hidden = true; root.remove(); timers.forEach(clearTimeout); };
+    muted = true; // only the bubble closes; the owl stays and a tap reopens the chat
   });
 
   // reactions: scroll and search
@@ -249,7 +247,7 @@
   function bumpAuto() { try { sessionStorage.setItem('tg_owl_n', String(nAuto() + 1)); } catch (e) {} }
   function seenOnce(k) { try { if (sessionStorage.getItem('tg_owl_' + k)) return true; sessionStorage.setItem('tg_owl_' + k, '1'); } catch (e) {} return false; }
   function say(text, p, ms, actions) {
-    if (hidden || flying || root.classList.contains('open') || nAuto() >= 6) return false;
+    if (hidden || muted || flying || root.classList.contains('open') || nAuto() >= 6) return false;
     bumpAuto(); openBubble(text, p || 't4');
     if (!actions) act.innerHTML = '';
     later(function () { if (!root.matches(':hover') && !root.contains(document.activeElement)) closeBubble(); }, ms || 5000);
