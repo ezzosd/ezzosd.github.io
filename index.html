@@ -1233,7 +1233,9 @@ async function loadJobs() {
             const previous = select.value;
             const unique = [...new Set(values.filter(Boolean).map(v => String(v).trim()).filter(Boolean))]
                 .sort((a,b) => a.localeCompare(b, 'ar'));
-            select.innerHTML = '<option value="">'+ escapeHtml(emptyLabel) +'</option>' +
+            const tgEmptyEn = {'كل الدول':'All countries','كل أنواع الوظائف':'All job types','كل المدن':'All cities','كل التخصصات':'All subjects','كل أنواع التمويل':'All funding types'};
+            const emptyShown = (tgLanguage === 'en' && tgEmptyEn[emptyLabel]) || emptyLabel;
+            select.innerHTML = '<option value="">'+ escapeHtml(emptyShown) +'</option>' +
                 unique.map(value => '<option value="'+ escapeHtml(value) +'">'+ escapeHtml(value) +'</option>').join('');
             if (unique.includes(previous)) select.value = previous;
         }
