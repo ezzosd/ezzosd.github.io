@@ -63,7 +63,7 @@
 
   var root = document.createElement('div'); root.id = 'tg-owl'; root.className = 'idle';
   root.innerHTML = '<div class="o-bubble" role="dialog" aria-live="polite"><button type="button" class="o-x" aria-label="' + T.close + '">×</button><p class="o-msg"></p><div class="o-act"></div></div>' +
-    '<button type="button" class="o-btn" aria-label="' + T.aria + '"><div class="o-rig"><div class="o-br"><img class="o-img" alt="" width="200" height="246" decoding="async"><img class="o-img o-img2" alt="" aria-hidden="true" decoding="async"><div class="o-head" aria-hidden="true"><img class="h1" alt="" decoding="async"><img class="h2" alt="" decoding="async"><i class="o-lid l"></i><i class="o-lid r"></i></div></div></div><img class="o-fly a" alt="" aria-hidden="true" decoding="async"><img class="o-fly b" alt="" aria-hidden="true" decoding="async"><span class="o-shadow"></span></button>';
+    '<button type="button" class="o-btn" aria-label="' + T.aria + '"><div class="o-rig"><div class="o-br"><img class="o-img" alt="" width="200" height="246" decoding="async"><img class="o-img o-img2" alt="" aria-hidden="true" decoding="async"><div class="o-head" aria-hidden="true"><img class="h1" alt="" decoding="async"><img class="h2" alt="" decoding="async"><i class="o-lid l"></i><i class="o-lid r"></i></div></div></div><span class="o-shadow"></span></button>';
   document.body.appendChild(root);
   var img = root.querySelector('.o-img'), img2 = root.querySelector('.o-img2'), btn = root.querySelector('.o-btn'), bub = root.querySelector('.o-bubble'),
       msg = root.querySelector('.o-msg'), act = root.querySelector('.o-act'),
@@ -116,19 +116,26 @@
     (function nx() { if (i >= seq.length) return; setYaw(seq[i++]); later(nx, 200); })();
   }
   function spin() { if (reduce || dragging) return; yaw = norm(yaw); if (yaw > 180) yaw -= 360; yawT = yaw + 360; setYaw(yawT); later(function () { snapHome(); }, 1300); }
-  var FLYY = [0, -2, -4, -1, 1, 2], FLY = ['f1', 'f2', 'f3', 'f4', 'f3', 'f2'], flyOk = true, flapT = null, flapI = 0, fa = root.querySelector('.o-fly.a'), fb = root.querySelector('.o-fly.b');
+  var FLYY = [0, -2, -4, -1, 1, 2], FLY = ['f1', 'f2', 'f3', 'f4', 'f3', 'f2'], flyOk = true, flapT = null, flapI = 0, pool = null;
+  // one image per flap frame, shown one at a time (a hard cut, never two frames on top of each other)
+  function flyPool() {
+    if (pool) return pool;
+    pool = ['f1', 'f2', 'f3', 'f4'].map(function (k) { var i = document.createElement('img'); i.className = 'o-fly'; i.alt = ''; i.setAttribute('aria-hidden', 'true'); i.decoding = 'async'; i.style.visibility = 'hidden'; i.onerror = function () { flyOk = false; }; i.src = base + k + '.webp'; btn.appendChild(i); return i; });
+    return pool;
+  }
+  function showFrame(n) {
+    var p = flyPool(), k = FLY[n], fy = FLYY[n], ry = 12 * Math.sin(Date.now() / 330);
+    for (var j = 0; j < p.length; j++) p[j].style.visibility = ('f' + (j + 1) === k) ? 'visible' : 'hidden';
+    var cur = p[parseInt(k.charAt(1), 10) - 1];
+    cur.style.transform = 'perspective(380px) rotateY(' + ry.toFixed(1) + 'deg) translateY(' + fy + 'px) scale(' + (1 - fy * 0.004) + ',' + (1 + fy * 0.006) + ')';
+  }
+  if (!reduce) setTimeout(flyPool, 3000);
   function startFlap() {
     if (reduce || !flyOk || flapT) return;
-    var pre = 0; FLY.forEach(function (k) { var i = new Image(); i.onerror = function () { flyOk = false; }; i.src = base + k + '.webp'; });
-    fa.src = base + FLY[0] + '.webp'; fb.style.opacity = '0'; root.classList.add('flapping');
-    flapT = setInterval(function () {
-      flapI = (flapI + 1) % FLY.length;
-      var fy = FLYY[flapI]; fa.style.transform = fb.style.transform = 'translateY(' + fy + 'px) scale(' + (1 - fy * 0.004) + ',' + (1 + fy * 0.006) + ')';
-      fb.src = base + FLY[flapI] + '.webp'; fb.style.opacity = '1';
-      setTimeout(function () { if (flapT) { fa.src = fb.src; fb.style.opacity = '0'; } }, 95);
-    }, 100);
+    flyPool(); flapI = 0; showFrame(0); root.classList.add('flapping');
+    flapT = setInterval(function () { flapI = (flapI + 1) % FLY.length; showFrame(flapI); }, 100);
   }
-  function stopFlap() { root.classList.remove('flapping'); if (flapT) { clearInterval(flapT); flapT = null; } fb.style.opacity = '0'; snapHome(); }
+  function stopFlap() { root.classList.remove('flapping'); if (flapT) { clearInterval(flapT); flapT = null; } if (pool) pool.forEach(function (i) { i.style.visibility = 'hidden'; }); snapHome(); }
   // 3D helper: perspective + tilt toward travel direction + scale for depth
   function tf(x, y, rot, sc, ry) { return 'perspective(520px) translate3d(' + x + 'px,' + y + 'px,0) rotateZ(' + rot + 'deg) rotateY(' + ((ry || 0) * 0.5) + 'deg) scale(' + sc + ')'; }
   function waHref() {
