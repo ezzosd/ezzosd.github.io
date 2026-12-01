@@ -15,7 +15,7 @@
 <main class="wrap main"><div class="filter"><input id="q" type="search" placeholder="ابحث باسم الوظيفة أو الدولة أو الجهة"><select id="country"><option value="">كل الدول</option></select></div>
 <p class="count" id="count">تحميل الوظائف...</p><div class="grid" id="grid"><p>جارٍ التحميل...</p></div><button type="button" class="more" id="more" hidden>عرض المزيد</button>
 <section class="note"><h2>قبل التقديم</h2><p>راجع شروط جهة العمل ومؤهلاتها من الإعلان الرسمي قبل التقديم؛ فقد تتغير التفاصيل والمواعيد.</p></section></main>
-<footer><div class="wrap">TeachGrant · <a href="/">العودة للموقع</a> · <a href="https://t.me/TeachGrant">تيليجرام</a></div></footer>
+<footer><div class="wrap">TeachGrant · <a href="/">العودة للموقع</a> · <a href="https://t.me/TeachGrant">تيليجرام</a></div><p class="tg-tm" style="margin:10px 0 0;font-size:12px;line-height:1.7;opacity:.72;text-align:center">© TeachGrant. تيجي™ علامة خاصة بـ TeachGrant، وجميع حقوقها محفوظة.</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 (()=>{const sb=supabase.createClient("https://dutpuwqybdzhjbiwrvcc.supabase.co","sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk"),PAGE=12,norm=x=>String(x||"").toLocaleLowerCase("ar").normalize("NFKC").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي"),safe=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));let data=[],limit=PAGE,loc=[],tf=[],tl="";
 const clean=d=>String(d||"").replace(/<!--TG_JOB_META:[\s\S]*?-->/g," ").replace(/<[^>]*>/g," ").replace(/&nbsp;/gi," ").replace(/\s+/g," ").trim();

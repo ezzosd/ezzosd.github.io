@@ -82,7 +82,7 @@ ${extra}</head>
 }
 function foot(lang, scripts) {
   const U = UI[lang];
-  return `<footer class="footer"><div class="wrap">TeachGrant · <a href="${lang === 'en' ? '/en/' : '/'}">${U.home}</a> · <a href="${U.pre}/privacy-policy/">${U.priv}</a> · <a href="${U.pre}/terms/">${U.terms}</a><p>${U.foot}</p></div></footer>
+  return `<footer class="footer"><div class="wrap">TeachGrant · <a href="${lang === 'en' ? '/en/' : '/'}">${U.home}</a> · <a href="${U.pre}/privacy-policy/">${U.priv}</a> · <a href="${U.pre}/terms/">${U.terms}</a><p>${U.foot}</p>${lang === 'en' ? '<p class="tg-tm" style="margin:10px 0 0;font-size:12px;line-height:1.7;opacity:.72;text-align:center">© TeachGrant. Tegy™ is a trademark of TeachGrant. All rights reserved.</p>' : '<p class="tg-tm" style="margin:10px 0 0;font-size:12px;line-height:1.7;opacity:.72;text-align:center">© TeachGrant. تيجي™ علامة خاصة بـ TeachGrant، وجميع حقوقها محفوظة.</p>'}</div></footer>
 ${scripts}</body></html>
 `;
 }

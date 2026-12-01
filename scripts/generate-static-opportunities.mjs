@@ -279,7 +279,7 @@ function renderPage(kind, item, allRows = []) {
     adMarkup(),
     (apply ? '<a class="apply" href="' + escapeHtml(apply) + '" target="_blank" rel="noopener noreferrer">التقديم عبر الموقع الرسمي ↗</a>' : '<p>لم يتم إضافة رابط التقديم بعد.</p>'),
     relatedMarkup,
-    '</article></main><footer>TeachGrant — فرص تعليمية ومنح دراسية حول العالم</footer>',
+    '</article></main><footer>TeachGrant — فرص تعليمية ومنح دراسية حول العالم<p class="tg-tm" style="margin:10px 0 0;font-size:12px;line-height:1.7;opacity:.72;text-align:center">© TeachGrant. تيجي™ علامة خاصة بـ TeachGrant، وجميع حقوقها محفوظة.</p></footer>',
     '<script>function sharePage(){var u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).catch(function(){window.prompt("انسخ الرابط:",u);});}else{window.prompt("انسخ الرابط:",u);}}</script>',
     '</body></html>',
   ].join('\n');
