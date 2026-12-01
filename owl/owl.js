@@ -11,14 +11,16 @@
     jobs: 'Find a job', sch: 'Find a scholarship', wa: 'WhatsApp us',
     close: 'Hide the owl', aria: 'TeachGrant owl guide. Tap to make it fly.',
     jobsUrl: '/jobs/', schUrl: '/scholarships/',
-    scrollTip: 'See the latest jobs below!', search: 'Searching...'
+    scrollTip: 'See the latest jobs below!', search: 'Searching...',
+    tipJobs: 'Tip: filter by country, then tap Show more.', tipSch: 'Tip: check the deadline and eligibility before applying.', none: 'Nothing found. Try another word or country.', found: 'Found %n for you!', leave: 'Before you go: see the latest jobs?', idle: 'Need a hand?'
   } : {
     hello: 'أهلاً! أنا بومة TeachGrant. بتدور على وظيفة تدريس أو منحة؟',
     back: 'رجعت! تحب نروح فين؟',
     jobs: 'دوّر على وظيفة', sch: 'دوّر على منحة', wa: 'كلمنا واتساب',
     close: 'إخفاء البومة', aria: 'بومة TeachGrant المرشدة. اضغط عليها لتطير.',
     jobsUrl: '/jobs/', schUrl: '/scholarships/',
-    scrollTip: 'شوف أحدث الوظائف تحت!', search: 'بدوّر...'
+    scrollTip: 'شوف أحدث الوظائف تحت!', search: 'بدوّر...',
+    tipJobs: 'نصيحة: فلتر بالدولة وبعدها اضغط عرض المزيد.', tipSch: 'نصيحة: راجع الموعد النهائي وشروط الأهلية قبل ما تقدّم.', none: 'مفيش نتائج. جرّب كلمة أو دولة تانية.', found: 'لقيت %n نتيجة ليك!', leave: 'قبل ما تمشي، تحب تشوف أحدث الوظائف؟', idle: 'محتاج مساعدة؟'
   };
   try {
     var off = parseInt(localStorage.getItem('tg_owl_off') || '0', 10);
@@ -27,7 +29,7 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var base = '/owl/';
   var css = '' +
-    '#tg-owl{position:fixed;left:10px;bottom:72px;z-index:9990;width:70px;direction:ltr;-webkit-tap-highlight-color:transparent}' +
+    '#tg-owl{position:fixed;left:10px;bottom:70px;z-index:9990;width:50px;direction:ltr;-webkit-tap-highlight-color:transparent}' +
     '#tg-owl .o-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;position:relative;outline-offset:4px}' +
     '#tg-owl .o-img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(10,40,100,.28)) drop-shadow(0 0 1px rgba(255,255,255,.6));transform-origin:50% 90%;will-change:transform;transition:transform .25s}' +
     '#tg-owl.idle .o-img{animation:tgBob 3.2s ease-in-out infinite}' +
@@ -43,10 +45,13 @@
     '#tg-owl .o-x{position:absolute;top:4px;' + (en ? 'right' : 'left') + ':6px;width:24px;height:24px;border:0;border-radius:50%;background:#eef4fc;color:#0a2864;cursor:pointer;font-size:14px;line-height:24px;padding:0}' +
     '#tg-owl .o-feather{position:absolute;left:50%;top:40%;width:9px;height:16px;border-radius:60% 60% 60% 60%/80% 80% 40% 40%;background:#6aa8e8;opacity:0;pointer-events:none}' +
     '#tg-owl.flapping .o-img{width:210%;max-width:none;margin:-34% 0 0 -55%;height:auto}#tg-owl.flapping .o-btn{overflow:visible}' +
+    '#tg-owl .o-img2{position:absolute;left:0;top:0;opacity:0;display:none;pointer-events:none;animation:none!important;transition:opacity .09s linear}#tg-owl.flapping .o-img2{display:block;width:210%;max-width:none;margin:-34% 0 0 -55%;height:auto}' +
+    '#tg-owl .o-btn{transition:transform .2s}#tg-owl.hop .o-btn{animation:tgHop .5s ease-out}#tg-owl.wave .o-btn{animation:tgWave 1.2s ease-in-out 2}' +
+    '@keyframes tgHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}70%{transform:translateY(0)}85%{transform:translateY(-4px)}}@keyframes tgWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}' +
     '#tg-owl.gone .o-btn{pointer-events:none}' +
     '@keyframes tgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}' +
     '@keyframes tgPop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}' +
-    '@media(min-width:769px){#tg-owl{width:92px;left:18px;bottom:80px}#tg-owl .o-bubble{width:260px}}' +
+    '@media(min-width:769px){#tg-owl{width:66px;left:18px;bottom:78px}#tg-owl .o-bubble{width:260px}}' +
     '@media print{#tg-owl{display:none}}' +
     '@media(prefers-reduced-motion:reduce){#tg-owl.idle .o-img{animation:none}#tg-owl .o-btn:hover .o-img{transform:none}}' +
     '.tg-owl-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#64748b;padding:18px 8px;width:100%;grid-column:1/-1}.tg-owl-empty img{width:110px;height:auto}';
@@ -54,21 +59,25 @@
 
   var root = document.createElement('div'); root.id = 'tg-owl'; root.className = 'idle';
   root.innerHTML = '<div class="o-bubble" role="dialog" aria-live="polite"><button type="button" class="o-x" aria-label="' + T.close + '">×</button><p class="o-msg"></p><div class="o-act"></div></div>' +
-    '<button type="button" class="o-btn" aria-label="' + T.aria + '"><img class="o-img" alt="" width="271" height="420" decoding="async"><span class="o-shadow"></span></button>';
+    '<button type="button" class="o-btn" aria-label="' + T.aria + '"><img class="o-img" alt="" width="271" height="420" decoding="async"><img class="o-img o-img2" alt="" aria-hidden="true" decoding="async"><span class="o-shadow"></span></button>';
   document.body.appendChild(root);
-  var img = root.querySelector('.o-img'), btn = root.querySelector('.o-btn'), bub = root.querySelector('.o-bubble'),
+  var img = root.querySelector('.o-img'), img2 = root.querySelector('.o-img2'), btn = root.querySelector('.o-btn'), bub = root.querySelector('.o-bubble'),
       msg = root.querySelector('.o-msg'), act = root.querySelector('.o-act');
-  var poses = { t1: base + 't1.webp', t2: base + 't2.webp', t4: base + 't4.webp' };
+  var poses = { t1: base + 't1.webp', t2: base + 't2.webp', t3: base + 't3.webp', t4: base + 't4.webp' };
   Object.keys(poses).forEach(function (k) { var i = new Image(); i.src = poses[k]; });
   var FLY = ['f1', 'f2', 'f3', 'f4', 'f3', 'f2'], flyOk = true, flapT = null, flapI = 0;
   FLY.forEach(function (k) { var i = new Image(); i.onerror = function () { flyOk = false; }; i.src = base + k + '.webp'; });
   function pose(k) { img.src = poses[k]; }
   function startFlap() {
     if (reduce || !flyOk || flapT) return;
-    flapT = setInterval(function () { flapI = (flapI + 1) % FLY.length; img.src = base + FLY[flapI] + '.webp'; }, 110);
-    img.src = base + FLY[0] + '.webp'; root.classList.add('flapping');
+    root.classList.add('flapping'); img.src = base + FLY[0] + '.webp';
+    flapT = setInterval(function () {
+      flapI = (flapI + 1) % FLY.length;
+      img2.src = base + FLY[flapI] + '.webp'; img2.style.opacity = '1';
+      setTimeout(function () { if (flapT) { img.src = img2.src; img2.style.opacity = '0'; } }, 95);
+    }, 100);
   }
-  function stopFlap() { root.classList.remove('flapping'); if (flapT) { clearInterval(flapT); flapT = null; } pose(root.classList.contains('open') ? 't4' : 't1'); }
+  function stopFlap() { img2.style.opacity = '0'; root.classList.remove('flapping'); if (flapT) { clearInterval(flapT); flapT = null; } pose(root.classList.contains('open') ? 't4' : 't1'); }
   // 3D helper: perspective + tilt toward travel direction + scale for depth
   function tf(x, y, rot, sc, ry) { return 'perspective(520px) translate3d(' + x + 'px,' + y + 'px,0) rotateZ(' + rot + 'deg) rotateY(' + (ry || 0) + 'deg) scale(' + sc + ')'; }
   pose('t1');
@@ -188,4 +197,66 @@
     si.addEventListener('focus', function () { if (!root.classList.contains('open')) pose('t2'); });
     si.addEventListener('blur', function () { if (!root.classList.contains('open')) pose('t1'); });
   }
+
+  // ---- v3: polite extras (capped per session, never while flying or when the bubble is open) ----
+  function nAuto() { try { return parseInt(sessionStorage.getItem('tg_owl_n') || '0', 10); } catch (e) { return 0; } }
+  function bumpAuto() { try { sessionStorage.setItem('tg_owl_n', String(nAuto() + 1)); } catch (e) {} }
+  function seenOnce(k) { try { if (sessionStorage.getItem('tg_owl_' + k)) return true; sessionStorage.setItem('tg_owl_' + k, '1'); } catch (e) {} return false; }
+  function say(text, p, ms, actions) {
+    if (hidden || flying || root.classList.contains('open') || nAuto() >= 6) return false;
+    bumpAuto(); openBubble(text, p || 't4');
+    if (!actions) act.innerHTML = '';
+    later(function () { if (!root.matches(':hover') && !root.contains(document.activeElement)) closeBubble(); }, ms || 5000);
+    return true;
+  }
+  // head/body follows the pointer or touch with a small 3D turn
+  var btnEl = btn, lookRaf = 0, lx = 0, ly = 0;
+  function look(x, y) {
+    if (reduce || flying || root.classList.contains('open')) return;
+    lx = x; ly = y;
+    if (lookRaf) return;
+    lookRaf = requestAnimationFrame(function () {
+      lookRaf = 0;
+      var r = root.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * 0.3;
+      var dx = Math.max(-1, Math.min(1, (lx - cx) / 300)), dy = Math.max(-1, Math.min(1, (ly - cy) / 300));
+      btnEl.style.transform = 'perspective(400px) rotateY(' + (dx * 22).toFixed(1) + 'deg) rotateX(' + (-dy * 10).toFixed(1) + 'deg)';
+    });
+  }
+  addEventListener('pointermove', function (e) { look(e.clientX, e.clientY); touch(); }, { passive: true });
+  addEventListener('pointerdown', function (e) { look(e.clientX, e.clientY); touch(); }, { passive: true });
+  addEventListener('pointerleave', function () { btnEl.style.transform = ''; });
+  // idle wave after 30s of no activity (once per page)
+  var lastAct = Date.now(), waved = false;
+  function touch() { lastAct = Date.now(); }
+  addEventListener('keydown', touch); addEventListener('scroll', touch, { passive: true });
+  if (!reduce) setInterval(function () {
+    if (waved || document.hidden || flying || root.classList.contains('open')) return;
+    if (Date.now() - lastAct > 30000 && say(T.idle, 't4', 5000, true)) {
+      waved = true; root.classList.add('wave'); later(function () { root.classList.remove('wave'); }, 2600);
+    }
+  }, 3000);
+  // exit intent (desktop only, once per session)
+  if (matchMedia('(hover:hover)').matches) document.addEventListener('mouseout', function (e) {
+    if (e.relatedTarget || e.clientY > 0 || seenOnce('leave')) return;
+    if (!say(T.leave, 't4', 7000, true)) { try { sessionStorage.removeItem('tg_owl_leave'); } catch (er) {} }
+    else if (!reduce) { root.classList.add('wave'); later(function () { root.classList.remove('wave'); }, 2600); }
+  });
+  // short tips on the hub pages
+  if (/^\/jobs\/?$/.test(path) || /^\/scholarships\/?$/.test(path)) {
+    later(function () { if (!seenOnce('tip' + path)) say(/^\/jobs/.test(path) ? T.tipJobs : T.tipSch, 't4', 6000, false); }, 6000);
+  }
+  // react to search results (hub pages) and empty results (home)
+  function resultCount() {
+    var el = document.getElementById('count'); if (!el) return null;
+    var m = el.textContent.match(/[0-9]+/); return m ? parseInt(m[0], 10) : null;
+  }
+  var qIn = document.getElementById('q') || document.getElementById('searchInput'), qT;
+  if (qIn) qIn.addEventListener('input', function () {
+    clearTimeout(qT); qT = setTimeout(function () {
+      if (!qIn.value.trim() || flying) return;
+      var n = resultCount();
+      if (n === 0 || (n === null && document.querySelector('.tg-owl-empty'))) { if (!root.classList.contains('open')) { pose('t3'); say(T.none, 't3', 4500, false); } }
+      else if (n > 0) { root.classList.add('hop'); later(function () { root.classList.remove('hop'); }, 600); say(T.found.replace('%n', n), 't1', 3500, false); }
+    }, 700);
+  });
 })();
