@@ -29,7 +29,7 @@
   var css = '' +
     '#tg-owl{position:fixed;left:10px;bottom:72px;z-index:9990;width:70px;direction:ltr;-webkit-tap-highlight-color:transparent}' +
     '#tg-owl .o-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;position:relative;outline-offset:4px}' +
-    '#tg-owl .o-img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(10,40,100,.28));transform-origin:50% 90%;transition:transform .25s}' +
+    '#tg-owl .o-img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(10,40,100,.28)) drop-shadow(0 0 1px rgba(255,255,255,.6));transform-origin:50% 90%;will-change:transform;transition:transform .25s}' +
     '#tg-owl.idle .o-img{animation:tgBob 3.2s ease-in-out infinite}' +
     '#tg-owl .o-btn:hover .o-img{transform:scale(1.1) rotate(-4deg)}' +
     '#tg-owl .o-shadow{position:absolute;left:18%;right:18%;bottom:-4px;height:7px;border-radius:50%;background:rgba(10,40,100,.18);filter:blur(3px)}' +
@@ -59,7 +59,17 @@
       msg = root.querySelector('.o-msg'), act = root.querySelector('.o-act');
   var poses = { t1: base + 't1.webp', t2: base + 't2.webp', t4: base + 't4.webp' };
   Object.keys(poses).forEach(function (k) { var i = new Image(); i.src = poses[k]; });
+  var FLY = ['f1', 'f2', 'f3', 'f4', 'f3', 'f2'], flyOk = true, flapT = null, flapI = 0;
+  FLY.forEach(function (k) { var i = new Image(); i.onerror = function () { flyOk = false; }; i.src = base + k + '.webp'; });
   function pose(k) { img.src = poses[k]; }
+  function startFlap() {
+    if (reduce || !flyOk || flapT) return;
+    flapT = setInterval(function () { flapI = (flapI + 1) % FLY.length; img.src = base + FLY[flapI] + '.webp'; }, 110);
+    img.src = base + FLY[0] + '.webp';
+  }
+  function stopFlap() { if (flapT) { clearInterval(flapT); flapT = null; } pose(root.classList.contains('open') ? 't4' : 't1'); }
+  // 3D helper: perspective + tilt toward travel direction + scale for depth
+  function tf(x, y, rot, sc, ry) { return 'perspective(520px) translate3d(' + x + 'px,' + y + 'px,0) rotateZ(' + rot + 'deg) rotateY(' + (ry || 0) + 'deg) scale(' + sc + ')'; }
   pose('t1');
 
   function waHref() {
@@ -95,15 +105,18 @@
   }
   function flyAround() {
     if (reduce || flying || root.classList.contains('open') || document.hidden) return;
-    flying = true; root.classList.remove('idle');
-    var pts = pathPoints(), kf = [{ transform: 'translate(0,0) rotate(0)' }], prev = 0;
+    flying = true; root.classList.remove('idle'); startFlap();
+    var pts = pathPoints(), kf = [{ transform: tf(0, 0, 0, 1, 0), offset: 0 }], prev = 0, n = pts.length;
     pts.forEach(function (p, i) {
-      kf.push({ transform: 'translate(' + p[0] + 'px,' + p[1] + 'px) rotate(' + (p[0] > prev ? 10 : -10) + 'deg)' });
+      var dir = p[0] > prev ? 1 : -1, depth = i % 2 === 0 ? 1.25 : 0.85;
+      kf.push({ transform: tf(p[0], p[1] + Math.sin(i) * 14, dir * 9, depth, dir * 28), offset: (i + 1) / n });
       prev = p[0];
     });
-    kf[kf.length - 1].transform = 'translate(0,0) rotate(0)';
+    kf[kf.length - 1].transform = tf(0, 0, 0, 1, 0);
     var a = root.animate(kf, { duration: 7000, easing: 'ease-in-out' });
-    a.onfinish = a.oncancel = function () { flying = false; root.classList.add('idle'); };
+    var sh = root.querySelector('.o-shadow');
+    if (sh) sh.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: .25, transform: 'translateY(14px) scale(.55)', offset: .3 }, { opacity: .25, transform: 'translateY(14px) scale(.55)', offset: .8 }, { opacity: 1, transform: 'scale(1)' }], { duration: 7000 });
+    a.onfinish = a.oncancel = function () { flying = false; root.classList.add('idle'); stopFlap(); };
   }
   if (!reduce) setInterval(function () { if (Math.random() < 0.7) flyAround(); }, 16000);
 
@@ -118,33 +131,35 @@
   }
   function flutterAway() {
     if (flying && root.classList.contains('gone')) return;
+    root.getAnimations().forEach(function (x) { x.cancel(); });
     root.classList.remove('open', 'idle'); flying = true; root.classList.add('gone');
     pose('t4');
     if (reduce) { root.style.opacity = '0'; later(comeBack, 1500); return; }
-    feathers();
-    var up = -(root.getBoundingClientRect().bottom + 120), side = (Math.random() < 0.5 ? -1 : 1) * 160;
+    startFlap(); feathers();
+    var up = -(root.getBoundingClientRect().bottom + 140), dir = Math.random() < 0.5 ? -1 : 1, side = dir * 170;
     var a = root.animate([
-      { transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 },
-      { transform: 'translate(' + side * 0.3 + 'px,-30px) rotate(' + (side > 0 ? 14 : -14) + 'deg) scale(1.05)', opacity: 1, offset: 0.25 },
-      { transform: 'translate(' + side + 'px,' + up + 'px) rotate(' + (side > 0 ? 40 : -40) + 'deg) scale(.45)', opacity: 0 }
-    ], { duration: 1300, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'forwards' });
-    a.onfinish = function () { root.style.visibility = 'hidden'; later(comeBack, 2600); };
+      { transform: tf(0, 0, 0, 1, 0), opacity: 1, offset: 0 },
+      { transform: tf(side * 0.25, -34, dir * 10, 1.25, dir * 30), opacity: 1, offset: 0.25 },
+      { transform: tf(side, up, dir * 22, 0.35, dir * 55), opacity: 0, offset: 1 }
+    ], { duration: 1400, easing: 'cubic-bezier(.45,0,.75,.55)', fill: 'forwards' });
+    a.onfinish = function () { root.style.visibility = 'hidden'; stopFlap(); later(comeBack, 2600); };
   }
   function comeBack() {
     root.style.visibility = 'visible'; root.style.opacity = '1';
     root.getAnimations().forEach(function (x) { x.cancel(); });
     if (!reduce) {
-      var from = (Math.random() < 0.5 ? -1 : 1) * (innerWidth * 0.5);
+      startFlap();
+      var from = (Math.random() < 0.5 ? -1 : 1) * (innerWidth * 0.5), d = from > 0 ? 1 : -1;
       root.animate([
-        { transform: 'translate(' + from + 'px,-' + (innerHeight * 0.5) + 'px) rotate(' + (from > 0 ? 35 : -35) + 'deg) scale(.5)', opacity: 0 },
-        { transform: 'translate(' + from * 0.3 + 'px,-40px) rotate(-12deg) scale(1.08)', opacity: 1, offset: 0.7 },
-        { transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 }
-      ], { duration: 1500, easing: 'ease-out' });
+        { transform: tf(from, -(innerHeight * 0.5), d * 25, 0.4, d * 55), opacity: 0, offset: 0 },
+        { transform: tf(from * 0.3, -40, -d * 8, 1.3, -d * 25), opacity: 1, offset: 0.7 },
+        { transform: tf(0, 0, 0, 1, 0), opacity: 1, offset: 1 }
+      ], { duration: 1600, easing: 'ease-out' });
     }
     later(function () {
-      root.classList.remove('gone'); root.classList.add('idle'); flying = false;
+      stopFlap(); root.classList.remove('gone'); root.classList.add('idle'); flying = false;
       openBubble(T.back, 't4');
-    }, reduce ? 0 : 1500);
+    }, reduce ? 0 : 1600);
   }
   btn.addEventListener('click', flutterAway);
 
