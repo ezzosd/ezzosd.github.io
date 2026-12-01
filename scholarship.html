@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://dutpuwqybdzhjbiwrvcc.supabase.co" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/tg-windows.js"></script>
   <style>
     *{box-sizing:border-box}body{margin:0;font-family:Cairo,Arial,sans-serif;background:#f3f6fb;color:#172b43;line-height:1.9}
     a{color:inherit;text-decoration:none}.top{background:#102b46;color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -116,16 +117,17 @@ body{background:#f3f6fb;color:#172b43}.top{position:sticky;top:0;z-index:20;box-
    document.querySelector('link[rel="canonical"]').href=canonical;
    document.querySelector('meta[property="og:url"]').content=canonical;
    addBreadcrumbs(title,canonical);
+   const W=window.tgWin?tgWin(s.id,'ar'):null;
    const apply=safeUrl(s.apply_link||s.link);
    const verification=safeUrl(s.verification_url);
    root.innerHTML='<span class="tag">منحة دراسية</span><h1>'+esc(title)+'</h1><div class="org">'+esc(s.company||'الجهة المانحة غير محددة')+'</div>'+
     '<div class="tg-detail-actions"><button type="button" class="tg-share" onclick="shareOpportunity()">مشاركة المنحة</button><button type="button" onclick="window.print()">طباعة</button><span id="tgShareStatus" role="status" aria-live="polite"></span></div>'+
-    '<div class="facts"><div class="fact"><b>الدولة</b><span>'+esc(s.location||'غير محددة')+'</span></div><div class="fact"><b>المرحلة الدراسية</b><span>'+esc(({high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'بكالوريوس',masters:'ماجستير',phd:'دكتوراه',other:'زمالة / أخرى'})[s.study_level]||s.type||'غير محددة')+'</span></div><div class="fact"><b>نوع التمويل</b><span>'+esc(({fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'تفاصيل التمويل وفق الإعلان'})[s.funding_type]||s.funding||'راجع التفاصيل')+'</span></div><div class="fact"><b>حالة التقديم</b><span>'+esc(s.status==='closed'||(s.deadline&&new Date(String(s.deadline).slice(0,10)+'T00:00:00')<new Date(new Date().setHours(0,0,0,0)))?'مغلقة':s.status==='upcoming'?'قريبًا':'مفتوحة الآن')+'</span></div><div class="fact"><b>آخر موعد للتقديم</b><span>'+esc(s.deadline||'راجع الموقع الرسمي')+'</span></div></div>'+
+    '<div class="facts"><div class="fact"><b>الدولة</b><span>'+esc(s.location||'غير محددة')+'</span></div><div class="fact"><b>المرحلة الدراسية</b><span>'+esc(({high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'بكالوريوس',masters:'ماجستير',phd:'دكتوراه',other:'زمالة / أخرى'})[s.study_level]||s.type||'غير محددة')+'</span></div><div class="fact"><b>نوع التمويل</b><span>'+esc(({fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'تفاصيل التمويل وفق الإعلان'})[s.funding_type]||s.funding||'راجع التفاصيل')+'</span></div><div class="fact"><b>حالة التقديم</b><span>'+esc(W?W.status:(s.status==='closed'||(s.deadline&&new Date(String(s.deadline).slice(0,10)+'T00:00:00')<new Date(new Date().setHours(0,0,0,0)))?'مغلقة':s.status==='upcoming'?'قريبًا':'مفتوحة الآن'))+'</span></div><div class="fact"><b>'+(W?'نوافذ التقديم':'آخر موعد للتقديم')+'</b><span>'+esc(W?W.windowsText:(s.deadline||'راجع الموقع الرسمي'))+'</span></div></div>'+
      (Array.isArray(s.eligible_countries)&&s.eligible_countries.length?'<h2>الدول والجنسيات المؤهلة</h2><div class="copy">'+esc(s.eligible_countries.join('، '))+'</div>':'')+
-    '<h2>نبذة عن المنحة</h2><div class="copy">'+esc(s.description||'لم تتم إضافة وصف تفصيلي لهذه المنحة بعد.')+'</div>'+
+    (W?'<div class="copy" style="background:#fff7e6;border:1px solid #f1d8a0;border-radius:12px;padding:12px 16px;margin:14px 0">'+esc(W.note)+'</div>':'')+'<h2>نبذة عن المنحة</h2><div class="copy">'+esc(s.description||'لم تتم إضافة وصف تفصيلي لهذه المنحة بعد.')+'</div>'+
     '<h2>شروط ومتطلبات التقديم</h2><div class="copy">'+esc(s.requirements||'يرجى مراجعة شروط القبول المنشورة لدى الجهة المانحة.')+'</div>'+
     '<div class="tg-page-ad" aria-label="مساحة إعلانية"><span class="tg-page-ad-label">إعلان</span><div class="tg-page-ad-slot" id="tg-page-ad-slot"></div></div>'+
-    (verification?'<p class="muted">تمت مراجعة شروط الأهلية وفق المصدر الرسمي: <a href="'+esc(verification)+'" target="_blank" rel="noopener noreferrer">عرض المصدر الرسمي ↗</a></p>':'')+(apply?'<a class="apply" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">التقديم عبر الموقع الرسمي ↗</a>':'<p class="muted">لم يتم إضافة رابط التقديم بعد.</p>');
+    (verification?'<p class="muted">تمت مراجعة شروط الأهلية وفق المصدر الرسمي: <a href="'+esc(verification)+'" target="_blank" rel="noopener noreferrer">عرض المصدر الرسمي ↗</a></p>':'')+(apply?'<a class="apply" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">'+(W?W.applyLabel:'التقديم عبر الموقع الرسمي ↗')+'</a>':'<p class="muted">لم يتم إضافة رابط التقديم بعد.</p>');
    loadRelatedScholarships(s.id);
    (function(){
      if(sessionStorage.getItem('tb_admin_mode')==='1')return;

@@ -5,6 +5,8 @@
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const { tgWin } = createRequire(import.meta.url)('../tg-windows.js');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://teachgrant.tech';
@@ -175,6 +177,7 @@ function renderPage(kind, item, allRows = []) {
   const meta = isJob ? jobMeta(item.description) : {};
   const apply = safeUrl(item.apply_link || item.link);
   const source = isJob ? safeUrl(meta.source) : safeUrl(item.verification_url);
+  const W = isJob ? null : tgWin(item.id, 'ar', todayCairo());
   const facts = isJob
     ? [
         ['الدولة', location], ['المدينة', meta.city || 'غير محددة'], ['التخصص', meta.specialty || 'غير محدد'],
@@ -184,7 +187,7 @@ function renderPage(kind, item, allRows = []) {
         ['الدولة', location],
         ['المرحلة الدراسية', ({high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'بكالوريوس',masters:'ماجستير',phd:'دكتوراه',other:'زمالة / أخرى'})[item.study_level] || item.type || 'غير محددة'],
         ['نوع التمويل', ({fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'تفاصيل التمويل وفق الإعلان'})[item.funding_type] || item.funding || 'راجع التفاصيل'],
-        ['حالة التقديم', 'مفتوحة الآن'], ['آخر موعد للتقديم', deadlineLabel(item.deadline, 'راجع الموقع الرسمي')],
+        ['حالة التقديم', W ? W.status : 'مفتوحة الآن'], [W ? 'نوافذ التقديم' : 'آخر موعد للتقديم', W ? W.windowsText : deadlineLabel(item.deadline, 'راجع الموقع الرسمي')],
       ];
   const factsHtml = facts.map((fact) => '<div class="fact"><b>' + escapeHtml(fact[0]) + '</b><span>' + escapeHtml(fact[1]) + '</span></div>').join('');
   const eligible = !isJob && Array.isArray(item.eligible_countries) && item.eligible_countries.length
@@ -195,7 +198,7 @@ function renderPage(kind, item, allRows = []) {
   const steps = isJob
     ? ['جهّز سيرة ذاتية محدثة بالإنجليزية (وبالعربية إن طلبت الجهة ذلك) وصورة من شهاداتك وخبراتك.', 'اقرأ المؤهلات المذكورة أعلاه وتأكد أنك تستوفيها قبل التقديم، وراجع موعد الإغلاق.', 'قدّم من الرابط الرسمي للجهة فقط، ولا تدفع أي مبلغ مقابل التقديم أو الاستلام.', 'احتفظ بنسخة من طلبك ورسائل المتابعة، وتابع بريدك الإلكتروني بعد التقديم.']
     : ['اقرأ شروط الجنسية والمرحلة الدراسية في الموقع الرسمي للمنحة وتأكد أنك مؤهل.', 'جهّز المستندات المعتادة: كشف الدرجات، الشهادة، جواز السفر، شهادة اللغة، وخطابات التوصية إن طُلبت.', 'قدّم من الرابط الرسمي قبل الموعد بأيام، لأن الأعطال تحدث غالبًا في اليوم الأخير.', 'لا تدفع لأي وسيط مقابل منحة؛ التقديم الرسمي مجاني في الغالب.'];
-  const extra = '<section class="howto"><h2>كيف تقدّم</h2><ol>' + steps.map((step) => '<li>' + step + '</li>').join('') + '</ol>' +
+  const extra = '<section class="howto"><h2>كيف تقدّم</h2>' + (W ? '<p>' + escapeHtml(W.note) + '</p>' : '') + '<ol>' + steps.map((step) => '<li>' + step + '</li>').join('') + '</ol>' +
     '<p>' + (isJob ? 'تبحث عن المزيد؟ <a href="/#jobs">تصفح جميع الوظائف</a>' : 'تبحث عن المزيد؟ <a href="/#scholarships">تصفح جميع المنح</a>') + '</p></section>';
   // Overview paragraph built only from fields present in the record; thin records get hedged wording.
   const ov = [];
@@ -214,7 +217,7 @@ function renderPage(kind, item, allRows = []) {
     if (item.study_level && levelNames[item.study_level]) ov.push('المرحلة الدراسية المستهدفة: ' + levelNames[item.study_level] + '.');
     if (item.funding_type && fundNames[item.funding_type]) ov.push('نوع التمويل: ' + fundNames[item.funding_type] + (fundingText ? ' (' + short(fundingText, 130) + ')' : '') + '.');
     else if (fundingText) ov.push('التمويل: ' + short(fundingText, 150) + '.');
-    if (left) ov.push('آخر موعد للتقديم هو ' + left + '.');
+    if (W) ov.push(W.windowsText + '.'); else if (left) ov.push('آخر موعد للتقديم هو ' + left + '.');
     ov.push(Array.isArray(item.eligible_countries) && item.eligible_countries.length ? 'الدول المؤهلة مذكورة أدناه.' : 'لم تُحدَّد الدول المؤهلة هنا، فتحقق من شرط الجنسية في الموقع الرسمي قبل التقديم.');
     ov.push('تتغير مواعيد المنح وشروطها بين دورة وأخرى، فاعتمد دائمًا على الموقع الرسمي للتأكد.');
   }
@@ -277,7 +280,7 @@ function renderPage(kind, item, allRows = []) {
     '<div class="facts">' + factsHtml + '</div>' + overviewHtml + content + extra,
     (source ? '<a class="source" href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">' + (isJob ? 'عرض المصدر الأصلي للإعلان' : 'عرض المصدر الرسمي للتحقق') + ' ↗</a>' : ''),
     adMarkup(),
-    (apply ? '<a class="apply" href="' + escapeHtml(apply) + '" target="_blank" rel="noopener noreferrer">التقديم عبر الموقع الرسمي ↗</a>' : '<p>لم يتم إضافة رابط التقديم بعد.</p>'),
+    (apply ? '<a class="apply" href="' + escapeHtml(apply) + '" target="_blank" rel="noopener noreferrer">' + (W ? W.applyLabel : 'التقديم عبر الموقع الرسمي ↗') + '</a>' : '<p>لم يتم إضافة رابط التقديم بعد.</p>'),
     relatedMarkup,
     '</article></main><footer>TeachGrant — فرص تعليمية ومنح دراسية حول العالم<p class="tg-tm" style="margin:10px 0 0;font-size:12px;line-height:1.7;opacity:.72;text-align:center">© TeachGrant. تيجي™ علامة خاصة بـ TeachGrant، وجميع حقوقها محفوظة.</p></footer>',
     '<script>function sharePage(){var u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).catch(function(){window.prompt("انسخ الرابط:",u);});}else{window.prompt("انسخ الرابط:",u);}}</script>',

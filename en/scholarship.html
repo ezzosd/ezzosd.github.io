@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://dutpuwqybdzhjbiwrvcc.supabase.co" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/tg-windows.js"></script>
   <style>
     *{box-sizing:border-box}body{margin:0;font-family:Cairo,Arial,sans-serif;background:#f3f6fb;color:#172b43;line-height:1.9}
     a{color:inherit;text-decoration:none}.top{background:#102b46;color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -117,16 +118,17 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
    document.querySelector('link[rel="canonical"]').href=canonical;
    document.querySelector('meta[property="og:url"]').content=canonical;
    addBreadcrumbs(title,canonical);
+   const W=window.tgWin?tgWin(s.id,'en'):null;
    const apply=safeUrl(s.apply_link||s.link);
    const verification=safeUrl(s.verification_url);
    root.innerHTML='<span class="tag">Scholarship</span><h1>'+esc(title)+'</h1><div class="org">'+esc(s.company_en||s.company||'Provider not specified')+'</div>'+
     '<div class="tg-detail-actions"><button type="button" class="tg-share" onclick="shareOpportunity()">Share this scholarship</button><button type="button" onclick="window.print()">Print</button><span id="tgShareStatus" role="status" aria-live="polite"></span></div>'+
-    '<div class="facts"><div class="fact"><b>Country</b><span>'+esc(s.location_en||s.location||'Not specified')+'</span></div><div class="fact"><b>Study level</b><span>'+esc(({high_school:'High school',vocational:'Vocational',bachelor:'Bachelor\'s',masters:'Master\'s',phd:'PhD',other:'Fellowship / Other'})[s.study_level]||s.type_en||s.type||'Not specified')+'</span></div><div class="fact"><b>Funding type</b><span>'+esc(({fully_funded:'Fully funded',partially_funded:'Partially funded',tuition_only:'Tuition only',unfunded:'Unfunded',unknown:'See announcement'})[s.funding_type]||s.funding_en||s.funding||'See announcement')+'</span></div><div class="fact"><b>Application status</b><span>'+esc(s.status==='closed'||(s.deadline&&new Date(String(s.deadline).slice(0,10)+'T00:00:00')<new Date(new Date().setHours(0,0,0,0)))?'Closed':s.status==='upcoming'?'Upcoming':'Open now')+'</span></div><div class="fact"><b>Application deadline</b><span>'+esc(s.deadline||'Check the official website')+'</span></div></div>'+
+    '<div class="facts"><div class="fact"><b>Country</b><span>'+esc(s.location_en||s.location||'Not specified')+'</span></div><div class="fact"><b>Study level</b><span>'+esc(({high_school:'High school',vocational:'Vocational',bachelor:'Bachelor\'s',masters:'Master\'s',phd:'PhD',other:'Fellowship / Other'})[s.study_level]||s.type_en||s.type||'Not specified')+'</span></div><div class="fact"><b>Funding type</b><span>'+esc(({fully_funded:'Fully funded',partially_funded:'Partially funded',tuition_only:'Tuition only',unfunded:'Unfunded',unknown:'See announcement'})[s.funding_type]||s.funding_en||s.funding||'See announcement')+'</span></div><div class="fact"><b>Application status</b><span>'+esc(W?W.status:(s.status==='closed'||(s.deadline&&new Date(String(s.deadline).slice(0,10)+'T00:00:00')<new Date(new Date().setHours(0,0,0,0)))?'Closed':s.status==='upcoming'?'Upcoming':'Open now'))+'</span></div><div class="fact"><b>'+(W?'Application windows':'Application deadline')+'</b><span>'+esc(W?W.windowsText:(s.deadline||'Check the official website'))+'</span></div></div>'+
      (Array.isArray(s.eligible_countries)&&s.eligible_countries.length?'<h2>Eligible countries and nationalities</h2><div class="copy">'+esc(s.eligible_countries.join(', '))+'</div>':'')+
-    '<h2>About the scholarship</h2><div class="copy">'+esc(s.description_en||s.description||'No detailed description has been added yet.')+'</div>'+
+    (W?'<div class="copy" style="background:#fff7e6;border:1px solid #f1d8a0;border-radius:12px;padding:12px 16px;margin:14px 0">'+esc(W.note)+'</div>':'')+'<h2>About the scholarship</h2><div class="copy">'+esc(s.description_en||s.description||'No detailed description has been added yet.')+'</div>'+
     '<h2>Application requirements</h2><div class="copy">'+esc(s.requirements_en||s.requirements||'Please review the eligibility requirements published by the scholarship provider.')+'</div>'+
     '<div class="tg-page-ad" aria-label="Advertisement area"><span class="tg-page-ad-label">Advertisement</span><div class="tg-page-ad-slot" id="tg-page-ad-slot"></div></div>'+
-    (verification?'<p class="muted">Eligibility requirements were reviewed against the official source: <a href="'+esc(verification)+'" target="_blank" rel="noopener noreferrer">View official source ↗</a></p>':'')+(apply?'<a class="apply" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">Apply on the official website ↗</a>':'<p class="muted">No application link has been added yet.</p>');
+    (verification?'<p class="muted">Eligibility requirements were reviewed against the official source: <a href="'+esc(verification)+'" target="_blank" rel="noopener noreferrer">View official source ↗</a></p>':'')+(apply?'<a class="apply" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">'+(W?W.applyLabel:'Apply on the official website ↗')+'</a>':'<p class="muted">No application link has been added yet.</p>');
    loadRelatedScholarships(s.id);
    (function(){
      if(sessionStorage.getItem('tb_admin_mode')==='1')return;

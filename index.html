@@ -819,6 +819,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
     </div>
 
 
+    <script src="/tg-windows.js"></script>
     <script>
 
         const TG_TEXT = {
@@ -1039,12 +1040,13 @@ async function loadJobs() {
   const statuses = tgLanguage === 'en' ? {open:'Open',upcoming:'Upcoming',closed:'Closed'} : {open:'مفتوحة الآن',upcoming:'قريبًا',closed:'مغلقة'};
   const today = new Date(); today.setHours(0,0,0,0);
   const deadlineDate = item.deadline ? new Date(String(item.deadline).slice(0,10)+'T00:00:00') : null;
-  const effectiveStatus = !isJob ? (item.status === 'closed' || (deadlineDate && deadlineDate < today) ? 'closed' : (item.status || 'open')) : '';
+  const tgW = !isJob && window.tgWin ? tgWin(item.id, tgLanguage) : null;
+  const effectiveStatus = !isJob ? (tgW ? tgW.state : (item.status === 'closed' || (deadlineDate && deadlineDate < today) ? 'closed' : (item.status || 'open'))) : '';
   const eligibleCountries = !isJob && Array.isArray(item.eligible_countries) ? item.eligible_countries : [];
   const summarySource = tgLanguage === 'en' ? (isJob ? (item.description_en || item.description) : (item.description_en || item.description || item.requirements_en || item.requirements)) : (isJob ? item.description : (item.description || item.requirements));
   const summary = String(isJob ? stripJobMeta(summarySource) : (summarySource || '')).replace(/<!--TG_JOB_META:[\s\S]*?-->/g,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim().slice(0,165);
   const deadlineDateText = item.deadline ? (()=>{const parts=String(item.deadline).slice(0,10).split('-').map(Number);const date=parts.length===3&&parts.every(Number.isFinite)?new Date(parts[0],parts[1]-1,parts[2]):new Date(item.deadline);return Number.isNaN(date.getTime())?String(item.deadline):new Intl.DateTimeFormat(tgLanguage==='en'?'en-US':'ar-EG',{year:'numeric',month:'short',day:'numeric'}).format(date);})() : '';
-  const deadlineText = item.deadline ? (tgLanguage === 'en' ? 'Deadline: ' : 'آخر موعد: ') + deadlineDateText : '';
+  const deadlineText = tgW && tgW.cardDeadline ? tgW.cardDeadline : (item.deadline ? (tgLanguage === 'en' ? 'Deadline: ' : 'آخر موعد: ') + deadlineDateText : '');
   const opportunityType = tgLanguage === 'en' && item.type_en ? item.type_en : item.type;
   const link = isJob ? (tgLanguage === 'en' ? '/en/job.html?id=' + encodeURIComponent(item.id) : '/job/' + encodeURIComponent(item.id) + '/') : (tgLanguage === 'en' ? '/en/scholarship.html?id=' + encodeURIComponent(item.id) : '/scholarship/' + encodeURIComponent(item.id) + '/');
   const cta = isJob ? (tgLanguage === 'en' ? 'View job details' : 'عرض تفاصيل الوظيفة') : (tgLanguage === 'en' ? 'View scholarship details' : 'عرض تفاصيل المنحة');
@@ -1274,7 +1276,8 @@ async function loadJobs() {
                 if (prefix === 'scholarships') {
                     if (scholarshipLevel && item.study_level !== scholarshipLevel) return false;
                     if (scholarshipFunding && item.funding_type !== scholarshipFunding) return false;
-                    const effectiveStatus = item.status === 'closed' || (item.deadline && new Date(String(item.deadline).slice(0,10) + 'T00:00:00') < today) ? 'closed' : (item.status || 'open');
+                    const tgWf = window.tgWin ? tgWin(item.id, 'ar') : null;
+                    const effectiveStatus = tgWf ? tgWf.state : (item.status === 'closed' || (item.deadline && new Date(String(item.deadline).slice(0,10) + 'T00:00:00') < today) ? 'closed' : (item.status || 'open'));
                     if (scholarshipStatus && effectiveStatus !== scholarshipStatus) return false;
                     const eligible = Array.isArray(item.eligible_countries) ? item.eligible_countries.join(' ').toLocaleLowerCase('ar') : '';
                     if (scholarshipEligibility && !eligible.includes(scholarshipEligibility)) return false;
