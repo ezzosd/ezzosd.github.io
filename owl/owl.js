@@ -6,19 +6,21 @@
   var path = location.pathname;
   var en = /^\/en(\/|$)/.test(path) || document.documentElement.lang === 'en';
   var T = en ? {
-    hello: 'Hi! I am the TeachGrant owl. Looking for a teaching job or a scholarship?',
+    hello: 'Hi! I am Tegy, the TeachGrant owl. Looking for a teaching job or a scholarship?',
     back: 'I am back! Where to?',
     jobs: 'Find a job', sch: 'Find a scholarship', wa: 'WhatsApp us',
-    close: 'Hide the owl', aria: 'TeachGrant owl guide. Tap to make it fly.',
+    close: 'Hide the owl', aria: 'Tegy, the TeachGrant owl guide. Tap to make it fly.',
     jobsUrl: '/jobs/', schUrl: '/scholarships/',
+    g: { start: 'Help me find a job', q1: 'What do you teach?', q2: 'Which country?', any: 'Any', anyC: 'Any country', other: 'Other subject', ph: 'Type a subject', go: 'Go', load: 'One moment, checking the latest jobs...', err: 'Could not load jobs right now.', all: 'See all %n jobs', res: 'Found %n jobs for you:', res1: 'Found 1 job for you:', none: 'No jobs match that right now. Try another subject or country.', again: 'Start over', back: 'Back', subj: [['Math', 'math'], ['Science', 'sci'], ['English', 'eng'], ['Arabic', 'ara'], ['Primary / KG', 'pri'], ['Computer', 'cs']], cn: { 'الإمارات': 'UAE', 'قطر': 'Qatar', 'السعودية': 'Saudi Arabia', 'عمان': 'Oman', 'البحرين': 'Bahrain', 'الكويت': 'Kuwait', 'مصر': 'Egypt', 'الأردن': 'Jordan' } },
     scrollTip: 'See the latest jobs below!', search: 'Searching...',
     tipJobs: 'Tip: filter by country, then tap Show more.', tipSch: 'Tip: check the deadline and eligibility before applying.', none: 'Nothing found. Try another word or country.', found: 'Found %n for you!', leave: 'Before you go: see the latest jobs?', idle: 'Need a hand?'
   } : {
-    hello: 'أهلاً! أنا بومة TeachGrant. بتدور على وظيفة تدريس أو منحة؟',
+    hello: 'أهلاً! أنا تيجي، بومة TeachGrant. بتدور على وظيفة تدريس أو منحة؟',
     back: 'رجعت! تحب نروح فين؟',
     jobs: 'دوّر على وظيفة', sch: 'دوّر على منحة', wa: 'كلمنا واتساب',
-    close: 'إخفاء البومة', aria: 'بومة TeachGrant المرشدة. اضغط عليها لتطير.',
+    close: 'إخفاء البومة', aria: 'تيجي، بومة TeachGrant المرشدة. اضغط عليها لتطير.',
     jobsUrl: '/jobs/', schUrl: '/scholarships/',
+    g: { start: 'ساعدني ألاقي وظيفة', q1: 'بتدرّس إيه؟', q2: 'عايز أي دولة؟', any: 'أي مادة', anyC: 'أي دولة', other: 'مادة تانية', ph: 'اكتب المادة', go: 'تمام', load: 'ثانية، براجع أحدث الوظائف...', err: 'مش قادر أحمّل الوظائف دلوقتي.', all: 'شوف كل الـ %n وظيفة', res: 'لقيت لك %n وظيفة مناسبة:', res1: 'لقيت لك وظيفة مناسبة:', none: 'مفيش وظائف مطابقة دلوقتي. جرّب مادة أو دولة تانية.', again: 'ابدأ من جديد', back: 'رجوع', subj: [['رياضيات', 'math'], ['علوم', 'sci'], ['إنجليزي', 'eng'], ['عربي', 'ara'], ['ابتدائي / رياض', 'pri'], ['حاسب', 'cs']], cn: {} },
     scrollTip: 'شوف أحدث الوظائف تحت!', search: 'بدوّر...',
     tipJobs: 'نصيحة: فلتر بالدولة وبعدها اضغط عرض المزيد.', tipSch: 'نصيحة: راجع الموعد النهائي وشروط الأهلية قبل ما تقدّم.', none: 'مفيش نتائج. جرّب كلمة أو دولة تانية.', found: 'لقيت %n نتيجة ليك!', leave: 'قبل ما تمشي، تحب تشوف أحدث الوظائف؟', idle: 'محتاج مساعدة؟'
   };
@@ -49,6 +51,9 @@
     '#tg-owl .o-btn{transition:transform .2s}#tg-owl.hop .o-btn{animation:tgHop .5s ease-out}#tg-owl.wave .o-btn{animation:tgWave 1.2s ease-in-out 2}' +
     '@keyframes tgHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}70%{transform:translateY(0)}85%{transform:translateY(-4px)}}@keyframes tgWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}' +
     '#tg-owl.gone .o-btn{pointer-events:none}' +
+    '#tg-owl .o-bubble.guide{max-height:62vh;overflow:auto}#tg-owl .o-chips{display:flex;flex-wrap:wrap;gap:6px}#tg-owl .o-chips button,#tg-owl .o-act button.gd{border:1px solid #cfe0f5;background:#eef4fc;color:#0a2864;border-radius:18px;padding:7px 12px;font:700 .82rem Cairo,Arial,sans-serif;cursor:pointer}#tg-owl .o-chips button:hover{background:#dcebfb}#tg-owl .o-act button.gd.gold{background:#ffcd3c;border-color:#ffcd3c;border-radius:10px;padding:8px 10px;font-weight:800;font-size:.88rem}' +
+    '#tg-owl .o-gin{display:flex;gap:6px;margin-top:8px}#tg-owl .o-gin[hidden]{display:none}#tg-owl .o-gin input{flex:1;min-width:0;border:1px solid #cfe0f5;border-radius:10px;padding:7px 10px;font:600 .85rem Cairo,Arial,sans-serif;direction:inherit}#tg-owl .o-gin button{border:0;border-radius:10px;background:#1e6fd0;color:#fff;padding:0 14px;font:800 .85rem Cairo,Arial,sans-serif;cursor:pointer}' +
+    '#tg-owl .o-act a.o-jl{display:block;text-align:start;padding:8px 10px;border-radius:10px;background:#f4f8fd;border:1px solid #e1ecf8;color:#0a2864;text-decoration:none;font-weight:700;font-size:.82rem;line-height:1.5}#tg-owl .o-act a.o-jl:hover{background:#e6f0fb}#tg-owl .o-act a.o-jl small{display:block;color:#5b6f8f;font-weight:600;font-size:.74rem}#tg-owl .o-lnk{background:none;border:0;color:#1e6fd0;font:700 .8rem Cairo,Arial,sans-serif;cursor:pointer;padding:4px 2px;margin-top:2px}' +
     '@keyframes tgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}' +
     '@keyframes tgPop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}' +
     '@media(min-width:769px){#tg-owl{width:82px;left:18px;bottom:78px}#tg-owl .o-bubble{width:260px}}' +
@@ -127,7 +132,7 @@
     return h && h !== '#' ? h : '';
   }
   function buildActions() {
-    var h = '<a class="gold" href="' + T.jobsUrl + '">' + T.jobs + '</a><a href="' + T.schUrl + '">' + T.sch + '</a>';
+    var h = '<button type="button" class="gd gold" data-g="start">' + T.g.start + '</button><a href="' + T.jobsUrl + '">' + T.jobs + '</a><a href="' + T.schUrl + '">' + T.sch + '</a>';
     var w = waHref();
     if (w) h += '<a class="wa" href="' + w.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">' + T.wa + '</a>';
     act.innerHTML = h;
@@ -135,7 +140,8 @@
   var flying = false, timers = [], hidden = false;
   function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
   function openBubble(text, p) { if (hidden) return; msg.textContent = text; buildActions(); root.classList.add('open'); pose(p || 't4'); }
-  function closeBubble() { root.classList.remove('open'); pose('t1'); }
+  var guideOn = false;
+  function closeBubble() { if (guideOn) return; root.classList.remove('open'); bub.classList.remove('guide'); pose('t1'); }
 
   if (!reduce) later(function () { if (!flying && !seenOnce('intro')) spin(); }, 900);
   // first greeting
@@ -211,10 +217,10 @@
       openBubble(T.back, 't4');
     }, reduce ? 0 : 1600);
   }
-  btn.addEventListener('click', flutterAway);
+  btn.addEventListener('click', function () { if (guideOn) return; flutterAway(); });
 
   root.querySelector('.o-x').addEventListener('click', function (e) {
-    e.stopPropagation(); closeBubble();
+    e.stopPropagation(); guideOn = false; closeBubble();
     // second dismiss option: long hide for a day
     try { localStorage.setItem('tg_owl_off', String(Date.now())); } catch (er) {}
     root.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 1 : 300, fill: 'forwards' }).onfinish = function () { hidden = true; root.remove(); timers.forEach(clearTimeout); };
@@ -325,4 +331,77 @@
       else if (n > 0) { root.classList.add('hop'); later(function () { root.classList.remove('hop'); }, 600); say(T.found.replace('%n', n), 't1', 3500, false); }
     }, 700);
   });
+
+  // ---- v5: guide mode. Ask subject, then country, then show matching jobs from the live listings ----
+  var SUPA = 'https://dutpuwqybdzhjbiwrvcc.supabase.co/rest/v1/jobs?select=id,title,company,location,type,description&order=created_at.desc&limit=500';
+  var SKEY = 'sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk', jobsData = null, gSubj = null, gSubjLabel = '';
+  var SYN = {
+    math: ['رياضيات', 'math'], sci: ['علوم', 'science', 'فيزياء', 'كيمياء', 'احياء', 'physics', 'chemistry', 'biology'],
+    eng: ['انجليزي', 'english', 'esl', 'efl', 'ielts'], ara: ['عربيه', 'عربي', 'arabic', 'اسلاميه', 'islamic'],
+    pri: ['ابتدائي', 'صفوف', 'primary', 'homeroom', 'kg', 'رياض', 'طفوله', 'eyfs', 'kindergarten', 'early years'], cs: ['حاسب', 'كمبيوتر', 'computer', 'تكنولوجيا', 'coding', 'programming']
+  };
+  function gn(x) { return String(x || '').toLowerCase().replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]*>/g, ' ').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي'); }
+  var COUNTRIES = [['الإمارات', ['الامارات', 'dubai', 'uae', 'دبي', 'ابوظبي', 'الشارقه']], ['قطر', ['قطر', 'qatar', 'الدوحه']], ['السعودية', ['السعوديه', 'saudi', 'الرياض', 'جده']], ['عمان', ['سلطنه عمان', 'oman', 'مسقط']], ['البحرين', ['البحرين', 'bahrain', 'المنامه']], ['الكويت', ['الكويت', 'kuwait']], ['مصر', ['مصر', 'egypt', 'القاهره']], ['الأردن', ['الاردن', 'jordan']]];
+  function subjMatch(j) {
+    if (!gSubj) return true;
+    var t = gn(j.title + ' ' + (j.type || ''));
+    return gSubj.some(function (w) { return new RegExp('(^|[^\\u0600-\\u06FFa-z0-9])(ال)?' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(t); });
+  }
+  function ctyMatch(j, c) { if (!c) return true; var l = gn(j.location); return c[1].some(function (w) { return l.indexOf(w) > -1; }); }
+  function cname(c) { return en && T.g.cn[c[0]] ? T.g.cn[c[0]] : c[0]; }
+  function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function gset(q, html) { guideOn = true; msg.textContent = q; act.innerHTML = html; bub.classList.add('guide'); root.classList.add('open'); }
+  function gchips(items) { return '<div class="o-chips">' + items.join('') + '</div>'; }
+  function chip(label, data) { return '<button type="button" data-g="' + esc(data) + '">' + esc(label) + '</button>'; }
+  function gLoad(cb) {
+    if (jobsData) return cb(true);
+    gset(T.g.load, '');
+    var done = false, to = setTimeout(function () { if (!done) { done = true; cb(false); } }, 9000);
+    fetch(SUPA, { headers: { apikey: SKEY, Authorization: 'Bearer ' + SKEY } }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (done) return; done = true; clearTimeout(to); jobsData = d || []; cb(true); }).catch(function () { if (!done) { done = true; clearTimeout(to); cb(false); } });
+  }
+  function gStep1() {
+    gSubj = null; pose('t4');
+    var list = T.g.subj.map(function (s) { return chip(s[0], 's:' + s[1] + ':' + s[0]); });
+    list.push(chip(T.g.any, 's:any:' + T.g.any)); list.push(chip(T.g.other, 'other'));
+    gset(T.g.q1, gchips(list) + '<div class="o-gin" hidden><input type="text" maxlength="40" placeholder="' + esc(T.g.ph) + '" aria-label="' + esc(T.g.ph) + '"><button type="button" data-g="otherGo">' + T.g.go + '</button></div>');
+  }
+  function gStep2() {
+    var subjJobs = jobsData.filter(subjMatch), cs = [];
+    COUNTRIES.forEach(function (c, i) { var n = subjJobs.filter(function (j) { return ctyMatch(j, c); }).length; if (n) cs.push([n, i]); });
+    cs.sort(function (a, b) { return b[0] - a[0]; });
+    var list = cs.slice(0, 6).map(function (x) { return chip(cname(COUNTRIES[x[1]]) + ' (' + x[0] + ')', 'c:' + x[1]); });
+    list.push(chip(T.g.anyC + ' (' + subjJobs.length + ')', 'c:-1'));
+    gset(T.g.q2, gchips(list) + '<button type="button" class="o-lnk" data-g="again">' + T.g.back + '</button>');
+    pose('t4');
+  }
+  function gResult(ci) {
+    var c = ci >= 0 ? COUNTRIES[ci] : null, arr = jobsData.filter(function (j) { return subjMatch(j) && ctyMatch(j, c); }), n = arr.length;
+    if (!n) { gset(T.g.none, '<button type="button" class="gd gold" data-g="again">' + T.g.again + '</button>'); pose('t3'); return; }
+    var h = arr.slice(0, 3).map(function (j) {
+      return '<a class="o-jl" href="/job/' + encodeURIComponent(j.id) + '/">' + esc(String(j.title || '').slice(0, 90)) + '<small>' + esc(String(j.company || '').slice(0, 50)) + (j.location ? ' · ' + esc(j.location) : '') + '</small></a>';
+    }).join('');
+    var qs = [];
+    if (gSubj) { qs.push('t=' + encodeURIComponent(gSubj.join(','))); qs.push('tl=' + encodeURIComponent(gSubjLabel)); }
+    if (c) qs.push('loc=' + encodeURIComponent(c[0]));
+    h += '<a class="gold" href="/jobs/' + (qs.length ? '?' + qs.join('&') : '') + '" style="display:block;text-align:center;padding:8px 10px;border-radius:10px;background:#ffcd3c;color:#0a2864;font-weight:800;text-decoration:none;margin-top:4px">' + T.g.all.replace('%n', n) + '</a><button type="button" class="o-lnk" data-g="again">' + T.g.again + '</button>';
+    gset(n === 1 ? T.g.res1 : T.g.res.replace('%n', n), h);
+    if (!reduce) { root.classList.add('hop'); later(function () { root.classList.remove('hop'); }, 600); spin(); }
+  }
+  function gStart() {
+    gLoad(function (ok) {
+      if (!ok) { gset(T.g.err, '<a class="gold" href="' + T.jobsUrl + '" style="display:block;text-align:center;padding:8px 10px;border-radius:10px;background:#ffcd3c;color:#0a2864;font-weight:800;text-decoration:none">' + T.jobs + '</a>'); return; }
+      gStep1();
+    });
+  }
+  act.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-g]'); if (!b) return;
+    var d = b.getAttribute('data-g');
+    if (d === 'start') gStart();
+    else if (d.indexOf('s:') === 0) { var p = d.split(':'); gSubj = p[1] === 'any' ? null : SYN[p[1]]; gSubjLabel = gSubj ? SYN[p[1]][0] : ''; gStep2(); }
+    else if (d === 'other') { var box = act.querySelector('.o-gin'); box.hidden = false; box.querySelector('input').focus(); }
+    else if (d === 'otherGo') { var inp = act.querySelector('.o-gin input'), v = gn(inp.value).trim(); if (v.length < 2) return; gSubj = [v]; gSubjLabel = inp.value.trim(); gStep2(); }
+    else if (d.indexOf('c:') === 0) gResult(parseInt(d.slice(2), 10));
+    else if (d === 'again') gStep1();
+  });
+  act.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); var b = act.querySelector('[data-g=otherGo]'); if (b) b.click(); } });
 })();
