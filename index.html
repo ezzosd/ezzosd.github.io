@@ -19,8 +19,8 @@
     <link rel="alternate" hreflang="en" href="https://teachgrant.tech/?lang=en">
     <link rel="alternate" hreflang="x-default" href="https://teachgrant.tech/">
 
-    <link rel="icon" type="image/png" href="/teachgrant-banner.png?v=2">
-    <link rel="apple-touch-icon" href="/teachgrant-banner.png?v=2">
+    <link rel="icon" type="image/png" sizes="48x48" href="/owl/favicon-48.png?v=1"><link rel="icon" type="image/png" sizes="192x192" href="/owl/favicon-192.png?v=1">
+    <link rel="apple-touch-icon" href="/owl/favicon-192.png?v=1">
     <link rel="shortcut icon" href="/teachgrant-banner.png?v=2">
 
     <meta property="og:type" content="website">
@@ -29,7 +29,7 @@
     <meta property="og:title" content="TeachGrant | وظائف ومنح للمعلمين حول العالم">
     <meta property="og:description" content="منصة تجمع أفضل الوظائف التعليمية والمنح الدراسية للمعلمين حول العالم.">
     <meta property="og:url" content="https://teachgrant.tech/">
-    <meta property="og:image" content="https://teachgrant.tech/teachgrant-banner.png?v=2">
+    <meta property="og:image" content="https://teachgrant.tech/owl/og.png?v=1">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="TeachGrant | وظائف ومنح للمعلمين حول العالم">
@@ -639,6 +639,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
 </style>
 <style>.tg-more{display:block;margin:20px auto 0;padding:12px 32px;border:0;border-radius:12px;background:var(--tg-gold,#d9a441);color:#172b43;font:inherit;font-weight:800;cursor:pointer}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://teachgrant.tech/#org","name":"TeachGrant","url":"https://teachgrant.tech/","logo":"https://teachgrant.tech/teachgrant-banner.png","sameAs":["https://t.me/TeachGrant"]},{"@type":"WebSite","name":"TeachGrant","url":"https://teachgrant.tech/","publisher":{"@id":"https://teachgrant.tech/#org"},"inLanguage":["ar","en"]}]}</script>
+<style id="tg-owl-css">.tg-hero-owl{position:absolute;left:-26px;bottom:-14px;width:150px;height:auto;z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28));pointer-events:none}@media(prefers-reduced-motion:no-preference){.tg-hero-owl{animation:tgHeroOwl 4s ease-in-out infinite}}@keyframes tgHeroOwl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.tg-owl-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#64748b;padding:18px 8px;width:100%;grid-column:1/-1}.tg-owl-empty img{width:110px;height:auto}</style>
 </head>
 <body>
 
@@ -662,7 +663,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
 <p data-i18n="heroDescription">اكتشف الوظائف التعليمية والمنح الدراسية، واستفد من الأدوات والموارد التي تساعدك على التقدم أكاديميًا ومهنيًا.</p>
 <div class="search-box tg-search-box"><input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن وظيفة أو منحة أو تخصص أو دولة..." aria-label="Search jobs and scholarships"><button type="button" onclick="searchData()" data-i18n="searchButton">ابحث الآن</button></div>
 <div class="tg-hero-filter" id="heroFilter"><div class="tg-hero-tabs" role="tablist"><button type="button" class="active" id="heroTabJobs" role="tab" aria-selected="true" onclick="heroSetTab('jobs')" data-i18n="heroTabJobs">وظائف</button><button type="button" id="heroTabSch" role="tab" aria-selected="false" onclick="heroSetTab('scholarships')" data-i18n="heroTabSch">منح دراسية</button></div><div class="tg-hero-selects"><select id="heroCountry" aria-label="Country"><option value="" data-i18n="heroAllCountries">كل الدول</option></select><select id="heroType" aria-label="Type"><option value="" data-i18n="heroAllTypes">كل الأنواع</option></select><button type="button" onclick="heroGo()" data-i18n="heroGo">عرض النتائج</button></div></div></div>
-<div class="tg-hero-visual" aria-hidden="true"><div class="tg-visual-orbit"></div><div class="tg-visual-main"><img class="tg-visual-logo" src="/teachgrant-logo-transparent.svg?v=1" alt="TeachGrant" width="186" height="186" decoding="async"></div><div class="tg-visual-card tg-visual-card-one"><i class="fas fa-briefcase"></i><span data-i18n="visualJobs">فرص مهنية</span></div><div class="tg-visual-card tg-visual-card-two"><i class="fas fa-award"></i><span data-i18n="visualScholarships">منح أكاديمية</span></div></div></div></section>
+<div class="tg-hero-visual" aria-hidden="true"><img class="tg-hero-owl" src="/owl/t4.webp" alt="" width="150" height="163" loading="eager" decoding="async"><div class="tg-visual-orbit"></div><div class="tg-visual-main"><img class="tg-visual-logo" src="/teachgrant-logo-transparent.svg?v=1" alt="TeachGrant" width="186" height="186" decoding="async"></div><div class="tg-visual-card tg-visual-card-one"><i class="fas fa-briefcase"></i><span data-i18n="visualJobs">فرص مهنية</span></div><div class="tg-visual-card tg-visual-card-two"><i class="fas fa-award"></i><span data-i18n="visualScholarships">منح أكاديمية</span></div></div></div></section>
 <section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs">—</strong><span data-i18n="statJobs">وظيفة تعليمية</span></div><div class="tg-stat"><strong id="tgStatScholarships">—</strong><span data-i18n="statScholarships">منحة دراسية</span></div><div class="tg-stat"><strong id="tgStatCountries">—</strong><span data-i18n="statCountries">دولة / وجهة</span></div></section>
 <section class="container tg-latest" id="latest"><div class="tg-latest-head"><h2 data-i18n="latestJobsHome">أحدث الوظائف</h2><a href="/jobs/" data-i18n="viewAllJobs">عرض كل الوظائف ←</a></div><div class="tg-rail" id="latestJobsRail"><p class="loading-text" data-i18n="loadingShort">جاري التحميل...</p></div><div class="tg-latest-head"><h2 data-i18n="latestSchHome">أحدث المنح الدراسية</h2><a href="/scholarships/" data-i18n="viewAllSch">عرض كل المنح ←</a></div><div class="tg-rail" id="latestScholarshipsRail"><p class="loading-text" data-i18n="loadingShort">جاري التحميل...</p></div></section>
 <div class="container">
@@ -1381,7 +1382,7 @@ async function loadJobs() {
                             }
                         });
                         if (!jobsGrid.children.length) {
-                            jobsGrid.innerHTML = "<p style='text-align:center;width:100%;color:gray;'>لا توجد وظائف تطابق عوامل البحث والتصفية.</p>";
+                            jobsGrid.innerHTML = "<div class='tg-owl-empty'><img src='/owl/t3.webp' alt='' width='110' height='165' loading='lazy'><p>لا توجد وظائف تطابق عوامل البحث والتصفية.</p></div>";
                         }
                         tgMore(jobsGrid, fJobs.length, 'jobs'); document.getElementById('jobsCount').textContent = tgLanguage === 'en' ? 'Showing ' + jobsGrid.querySelectorAll('.card').length + ' of ' + jobsData.length + ' jobs' : 'عرض ' + jobsGrid.querySelectorAll('.card').length + ' من أصل ' + jobsData.length + ' وظيفة';
                     } catch (jobsRenderError) {
@@ -1404,7 +1405,7 @@ async function loadJobs() {
                             }
                         });
                         if (!scholarshipsGrid.children.length) {
-                            scholarshipsGrid.innerHTML = "<p style='text-align:center;width:100%;color:gray;'>لا توجد منح تطابق عوامل البحث والتصفية.</p>";
+                            scholarshipsGrid.innerHTML = "<div class='tg-owl-empty'><img src='/owl/t3.webp' alt='' width='110' height='165' loading='lazy'><p>لا توجد منح تطابق عوامل البحث والتصفية.</p></div>";
                         }
                         tgMore(scholarshipsGrid, fScholarships.length, 'scholarships'); document.getElementById('scholarshipsCount').textContent = tgLanguage === 'en' ? 'Showing ' + scholarshipsGrid.querySelectorAll('.card').length + ' of ' + scholarshipsData.length + ' scholarships' : 'عرض ' + scholarshipsGrid.querySelectorAll('.card').length + ' من أصل ' + scholarshipsData.length + ' منحة';
                     } catch (scholarshipsRenderError) {
@@ -1600,5 +1601,6 @@ var w=document.getElementById('tg-visitor-ad'),t=document.getElementById('tg-vis
 
 
 
+<script src="/owl/owl.js" defer></script>
 </body>
 </html>
