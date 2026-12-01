@@ -9,7 +9,7 @@
     hello: 'Hi! I am Tegy, the TeachGrant owl. Looking for a teaching job or a scholarship?',
     back: 'I am back! Where to?',
     jobs: 'Find a job', sch: 'Find a scholarship', wa: 'WhatsApp us',
-    close: 'Hide the owl', aria: 'Tegy, the TeachGrant owl guide. Tap to make it fly.',
+    close: 'Hide the owl', dlg: 'Tegy, TeachGrant assistant', aria: 'Tegy, the TeachGrant owl guide. Tap to make it fly.',
     jobsUrl: '/jobs/', schUrl: '/scholarships/',
     g: { start: 'Help me find a job', q1: 'What do you teach?', q2: 'Which country?', any: 'Any', anyC: 'Any country', other: 'Other subject', ph: 'Type a subject', go: 'Go', load: 'One moment, checking the latest jobs...', err: 'Could not load jobs right now.', all: 'See all %n jobs', res: 'Found %n jobs for you:', res1: 'Found 1 job for you:', none: 'No jobs match that right now. Try another subject or country.', again: 'Start over', back: 'Back', subj: [['Math', 'math'], ['Science', 'sci'], ['English', 'eng'], ['Arabic', 'ara'], ['Primary / KG', 'pri'], ['Computer', 'cs']], cn: { 'الإمارات': 'UAE', 'قطر': 'Qatar', 'السعودية': 'Saudi Arabia', 'عمان': 'Oman', 'البحرين': 'Bahrain', 'الكويت': 'Kuwait', 'مصر': 'Egypt', 'الأردن': 'Jordan' } },
     scrollTip: 'See the latest jobs below!', search: 'Searching...',
@@ -18,7 +18,7 @@
     hello: 'مرحبًا! أنا تيجي، بومة TeachGrant. هل تبحث عن وظيفة تدريس أو منحة دراسية؟',
     back: 'عدتُ! إلى أين تريد أن نذهب؟',
     jobs: 'ابحث عن وظيفة', sch: 'ابحث عن منحة', wa: 'تواصل معنا عبر واتساب',
-    close: 'إخفاء البومة', aria: 'تيجي، بومة TeachGrant المرشدة. اضغط عليها لتطير.',
+    close: 'إخفاء البومة', dlg: 'تيجي، مساعد TeachGrant', aria: 'تيجي، بومة TeachGrant المرشدة. اضغط عليها لتطير.',
     jobsUrl: '/jobs/', schUrl: '/scholarships/',
     g: { start: 'ساعدني في العثور على وظيفة', q1: 'ما المادة التي تدرّسها؟', q2: 'في أي دولة تريد العمل؟', any: 'أي مادة', anyC: 'أي دولة', other: 'مادة أخرى', ph: 'اكتب اسم المادة', go: 'متابعة', load: 'لحظة من فضلك، أراجع أحدث الوظائف...', err: 'تعذّر تحميل الوظائف حاليًا.', all: 'عرض جميع الوظائف (%n)', res: 'وجدتُ وظائف مناسبة لك (%n):', res1: 'وجدتُ وظيفة مناسبة لك:', none: 'لا توجد وظائف مطابقة حاليًا. جرّب مادة أو دولة أخرى.', again: 'ابدأ من جديد', back: 'رجوع', subj: [['رياضيات', 'math'], ['علوم', 'sci'], ['اللغة الإنجليزية', 'eng'], ['اللغة العربية', 'ara'], ['المرحلة الابتدائية / رياض الأطفال', 'pri'], ['الحاسوب', 'cs']], cn: {} },
     scrollTip: 'اطّلع على أحدث الوظائف في الأسفل!', search: 'جارٍ البحث...',
@@ -62,7 +62,7 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var root = document.createElement('div'); root.id = 'tg-owl'; root.className = 'idle';
-  root.innerHTML = '<div class="o-bubble" role="dialog" aria-live="polite"><button type="button" class="o-x" aria-label="' + T.close + '">×</button><p class="o-msg"></p><div class="o-act"></div></div>' +
+  root.innerHTML = '<div class="o-bubble" role="dialog" aria-label="' + T.dlg + '" aria-live="polite"><button type="button" class="o-x" aria-label="' + T.close + '">×</button><p class="o-msg"></p><div class="o-act"></div></div>' +
     '<button type="button" class="o-btn" aria-label="' + T.aria + '"><div class="o-rig"><div class="o-br"><img class="o-img" alt="" width="200" height="246" decoding="async"><img class="o-img o-img2" alt="" aria-hidden="true" decoding="async"><div class="o-head" aria-hidden="true"><img class="h1" alt="" decoding="async"><img class="h2" alt="" decoding="async"><i class="o-lid l"></i><i class="o-lid r"></i></div></div></div><span class="o-shadow"></span></button>';
   document.body.appendChild(root);
   var img = root.querySelector('.o-img'), img2 = root.querySelector('.o-img2'), btn = root.querySelector('.o-btn'), bub = root.querySelector('.o-bubble'),
