@@ -42,6 +42,7 @@
     '#tg-owl .o-act a.gold{background:#ffcd3c;color:#0a2864}' +
     '#tg-owl .o-x{position:absolute;top:4px;' + (en ? 'right' : 'left') + ':6px;width:24px;height:24px;border:0;border-radius:50%;background:#eef4fc;color:#0a2864;cursor:pointer;font-size:14px;line-height:24px;padding:0}' +
     '#tg-owl .o-feather{position:absolute;left:50%;top:40%;width:9px;height:16px;border-radius:60% 60% 60% 60%/80% 80% 40% 40%;background:#6aa8e8;opacity:0;pointer-events:none}' +
+    '#tg-owl.flapping .o-img{width:210%;max-width:none;margin:-34% 0 0 -55%;height:auto}#tg-owl.flapping .o-btn{overflow:visible}' +
     '#tg-owl.gone .o-btn{pointer-events:none}' +
     '@keyframes tgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}' +
     '@keyframes tgPop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}' +
@@ -65,9 +66,9 @@
   function startFlap() {
     if (reduce || !flyOk || flapT) return;
     flapT = setInterval(function () { flapI = (flapI + 1) % FLY.length; img.src = base + FLY[flapI] + '.webp'; }, 110);
-    img.src = base + FLY[0] + '.webp';
+    img.src = base + FLY[0] + '.webp'; root.classList.add('flapping');
   }
-  function stopFlap() { if (flapT) { clearInterval(flapT); flapT = null; } pose(root.classList.contains('open') ? 't4' : 't1'); }
+  function stopFlap() { root.classList.remove('flapping'); if (flapT) { clearInterval(flapT); flapT = null; } pose(root.classList.contains('open') ? 't4' : 't1'); }
   // 3D helper: perspective + tilt toward travel direction + scale for depth
   function tf(x, y, rot, sc, ry) { return 'perspective(520px) translate3d(' + x + 'px,' + y + 'px,0) rotateZ(' + rot + 'deg) rotateY(' + (ry || 0) + 'deg) scale(' + sc + ')'; }
   pose('t1');
