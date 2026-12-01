@@ -15,14 +15,14 @@
     scrollTip: 'See the latest jobs below!', search: 'Searching...',
     tipJobs: 'Tip: filter by country, then tap Show more.', tipSch: 'Tip: check the deadline and eligibility before applying.', none: 'Nothing found. Try another word or country.', found: 'Found %n for you!', leave: 'Before you go: see the latest jobs?', idle: 'Need a hand?'
   } : {
-    hello: 'أهلاً! أنا تيجي، بومة TeachGrant. بتدور على وظيفة تدريس أو منحة؟',
-    back: 'رجعت! تحب نروح فين؟',
-    jobs: 'دوّر على وظيفة', sch: 'دوّر على منحة', wa: 'كلمنا واتساب',
+    hello: 'مرحبًا! أنا تيجي، بومة TeachGrant. هل تبحث عن وظيفة تدريس أو منحة دراسية؟',
+    back: 'عدتُ! إلى أين تريد أن نذهب؟',
+    jobs: 'ابحث عن وظيفة', sch: 'ابحث عن منحة', wa: 'تواصل معنا عبر واتساب',
     close: 'إخفاء البومة', aria: 'تيجي، بومة TeachGrant المرشدة. اضغط عليها لتطير.',
     jobsUrl: '/jobs/', schUrl: '/scholarships/',
-    g: { start: 'ساعدني ألاقي وظيفة', q1: 'بتدرّس إيه؟', q2: 'عايز أي دولة؟', any: 'أي مادة', anyC: 'أي دولة', other: 'مادة تانية', ph: 'اكتب المادة', go: 'تمام', load: 'ثانية، براجع أحدث الوظائف...', err: 'مش قادر أحمّل الوظائف دلوقتي.', all: 'شوف كل الـ %n وظيفة', res: 'لقيت لك %n وظيفة مناسبة:', res1: 'لقيت لك وظيفة مناسبة:', none: 'مفيش وظائف مطابقة دلوقتي. جرّب مادة أو دولة تانية.', again: 'ابدأ من جديد', back: 'رجوع', subj: [['رياضيات', 'math'], ['علوم', 'sci'], ['إنجليزي', 'eng'], ['عربي', 'ara'], ['ابتدائي / رياض', 'pri'], ['حاسب', 'cs']], cn: {} },
-    scrollTip: 'شوف أحدث الوظائف تحت!', search: 'بدوّر...',
-    tipJobs: 'نصيحة: فلتر بالدولة وبعدها اضغط عرض المزيد.', tipSch: 'نصيحة: راجع الموعد النهائي وشروط الأهلية قبل ما تقدّم.', none: 'مفيش نتائج. جرّب كلمة أو دولة تانية.', found: 'لقيت %n نتيجة ليك!', leave: 'قبل ما تمشي، تحب تشوف أحدث الوظائف؟', idle: 'محتاج مساعدة؟'
+    g: { start: 'ساعدني في العثور على وظيفة', q1: 'ما المادة التي تدرّسها؟', q2: 'في أي دولة تريد العمل؟', any: 'أي مادة', anyC: 'أي دولة', other: 'مادة أخرى', ph: 'اكتب اسم المادة', go: 'متابعة', load: 'لحظة من فضلك، أراجع أحدث الوظائف...', err: 'تعذّر تحميل الوظائف حاليًا.', all: 'عرض جميع الوظائف (%n)', res: 'وجدتُ وظائف مناسبة لك (%n):', res1: 'وجدتُ وظيفة مناسبة لك:', none: 'لا توجد وظائف مطابقة حاليًا. جرّب مادة أو دولة أخرى.', again: 'ابدأ من جديد', back: 'رجوع', subj: [['رياضيات', 'math'], ['علوم', 'sci'], ['اللغة الإنجليزية', 'eng'], ['اللغة العربية', 'ara'], ['المرحلة الابتدائية / رياض الأطفال', 'pri'], ['الحاسوب', 'cs']], cn: {} },
+    scrollTip: 'اطّلع على أحدث الوظائف في الأسفل!', search: 'جارٍ البحث...',
+    tipJobs: 'نصيحة: صفِّ النتائج حسب الدولة ثم اضغط «عرض المزيد».', tipSch: 'نصيحة: راجع الموعد النهائي وشروط الأهلية قبل التقديم.', none: 'لا توجد نتائج. جرّب كلمة أو دولة أخرى.', found: 'وجدتُ نتائج لك (%n)!', leave: 'قبل أن تغادر، هل تودّ الاطلاع على أحدث الوظائف؟', idle: 'هل تحتاج إلى مساعدة؟'
   };
   try {
     var off = parseInt(localStorage.getItem('tg_owl_off') || '0', 10);
@@ -382,7 +382,7 @@
     }).join('');
     var qs = [];
     if (gSubj) { qs.push('t=' + encodeURIComponent(gSubj.join(','))); qs.push('tl=' + encodeURIComponent(gSubjLabel)); }
-    if (c) qs.push('loc=' + encodeURIComponent(c[0]));
+    if (c) qs.push('loc=' + encodeURIComponent(c[1].join(',')));
     h += '<a class="gold" href="/jobs/' + (qs.length ? '?' + qs.join('&') : '') + '" style="display:block;text-align:center;padding:8px 10px;border-radius:10px;background:#ffcd3c;color:#0a2864;font-weight:800;text-decoration:none;margin-top:4px">' + T.g.all.replace('%n', n) + '</a><button type="button" class="o-lnk" data-g="again">' + T.g.again + '</button>';
     gset(n === 1 ? T.g.res1 : T.g.res.replace('%n', n), h);
     if (!reduce) { root.classList.add('hop'); later(function () { root.classList.remove('hop'); }, 600); spin(); }
@@ -397,7 +397,7 @@
     var b = e.target.closest && e.target.closest('[data-g]'); if (!b) return;
     var d = b.getAttribute('data-g');
     if (d === 'start') gStart();
-    else if (d.indexOf('s:') === 0) { var p = d.split(':'); gSubj = p[1] === 'any' ? null : SYN[p[1]]; gSubjLabel = gSubj ? SYN[p[1]][0] : ''; gStep2(); }
+    else if (d.indexOf('s:') === 0) { var p = d.split(':'); gSubj = p[1] === 'any' ? null : SYN[p[1]]; gSubjLabel = gSubj ? p.slice(2).join(':') : ''; gStep2(); }
     else if (d === 'other') { var box = act.querySelector('.o-gin'); box.hidden = false; box.querySelector('input').focus(); }
     else if (d === 'otherGo') { var inp = act.querySelector('.o-gin input'), v = gn(inp.value).trim(); if (v.length < 2) return; gSubj = [v]; gSubjLabel = inp.value.trim(); gStep2(); }
     else if (d.indexOf('c:') === 0) gResult(parseInt(d.slice(2), 10));
