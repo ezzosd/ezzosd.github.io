@@ -29,7 +29,7 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var base = '/owl/';
   var css = '' +
-    '#tg-owl{position:fixed;left:10px;bottom:70px;z-index:9990;width:50px;direction:ltr;-webkit-tap-highlight-color:transparent}' +
+    '#tg-owl{position:fixed;left:10px;bottom:70px;z-index:9990;width:62px;direction:ltr;-webkit-tap-highlight-color:transparent}' +
     '#tg-owl .o-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;position:relative;outline-offset:4px}' +
     '#tg-owl .o-img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(10,40,100,.28)) drop-shadow(0 0 1px rgba(255,255,255,.6));transform-origin:50% 90%;will-change:transform;transition:transform .25s}' +
     '#tg-owl.idle .o-img{animation:tgBob 3.2s ease-in-out infinite}' +
@@ -44,14 +44,14 @@
     '#tg-owl .o-act a.gold{background:#ffcd3c;color:#0a2864}' +
     '#tg-owl .o-x{position:absolute;top:4px;' + (en ? 'right' : 'left') + ':6px;width:24px;height:24px;border:0;border-radius:50%;background:#eef4fc;color:#0a2864;cursor:pointer;font-size:14px;line-height:24px;padding:0}' +
     '#tg-owl .o-feather{position:absolute;left:50%;top:40%;width:9px;height:16px;border-radius:60% 60% 60% 60%/80% 80% 40% 40%;background:#6aa8e8;opacity:0;pointer-events:none}' +
-    '#tg-owl.flapping .o-img{width:210%;max-width:none;margin:-34% 0 0 -55%;height:auto}#tg-owl.flapping .o-btn{overflow:visible}' +
-    '#tg-owl .o-img2{position:absolute;left:0;top:0;opacity:0;display:none;pointer-events:none;animation:none!important;transition:opacity .09s linear}#tg-owl.flapping .o-img2{display:block;width:210%;max-width:none;margin:-34% 0 0 -55%;height:auto}' +
+    '#tg-owl.flapping .o-img{animation:tgBob .34s ease-in-out infinite}' +
+    '#tg-owl .o-img2{position:absolute;left:0;top:0;opacity:0;pointer-events:none;animation:none!important}#tg-owl .o-btn{touch-action:pan-y;-webkit-user-select:none;user-select:none}#tg-owl .o-img{-webkit-user-drag:none}' +
     '#tg-owl .o-btn{transition:transform .2s}#tg-owl.hop .o-btn{animation:tgHop .5s ease-out}#tg-owl.wave .o-btn{animation:tgWave 1.2s ease-in-out 2}' +
     '@keyframes tgHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}70%{transform:translateY(0)}85%{transform:translateY(-4px)}}@keyframes tgWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}' +
     '#tg-owl.gone .o-btn{pointer-events:none}' +
     '@keyframes tgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}' +
     '@keyframes tgPop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}' +
-    '@media(min-width:769px){#tg-owl{width:66px;left:18px;bottom:78px}#tg-owl .o-bubble{width:260px}}' +
+    '@media(min-width:769px){#tg-owl{width:82px;left:18px;bottom:78px}#tg-owl .o-bubble{width:260px}}' +
     '@media print{#tg-owl{display:none}}' +
     '@media(prefers-reduced-motion:reduce){#tg-owl.idle .o-img{animation:none}#tg-owl .o-btn:hover .o-img{transform:none}}' +
     '.tg-owl-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#64748b;padding:18px 8px;width:100%;grid-column:1/-1}.tg-owl-empty img{width:110px;height:auto}';
@@ -59,29 +59,58 @@
 
   var root = document.createElement('div'); root.id = 'tg-owl'; root.className = 'idle';
   root.innerHTML = '<div class="o-bubble" role="dialog" aria-live="polite"><button type="button" class="o-x" aria-label="' + T.close + '">×</button><p class="o-msg"></p><div class="o-act"></div></div>' +
-    '<button type="button" class="o-btn" aria-label="' + T.aria + '"><img class="o-img" alt="" width="271" height="420" decoding="async"><img class="o-img o-img2" alt="" aria-hidden="true" decoding="async"><span class="o-shadow"></span></button>';
+    '<button type="button" class="o-btn" aria-label="' + T.aria + '"><img class="o-img" alt="" width="200" height="246" decoding="async"><img class="o-img o-img2" alt="" aria-hidden="true" decoding="async"><span class="o-shadow"></span></button>';
   document.body.appendChild(root);
   var img = root.querySelector('.o-img'), img2 = root.querySelector('.o-img2'), btn = root.querySelector('.o-btn'), bub = root.querySelector('.o-bubble'),
       msg = root.querySelector('.o-msg'), act = root.querySelector('.o-act');
-  var poses = { t1: base + 't1.webp', t2: base + 't2.webp', t3: base + 't3.webp', t4: base + 't4.webp' };
-  Object.keys(poses).forEach(function (k) { var i = new Image(); i.src = poses[k]; });
-  var FLY = ['f1', 'f2', 'f3', 'f4', 'f3', 'f2'], flyOk = true, flapT = null, flapI = 0;
-  FLY.forEach(function (k) { var i = new Image(); i.onerror = function () { flyOk = false; }; i.src = base + k + '.webp'; });
-  function pose(k) { img.src = poses[k]; }
-  function startFlap() {
-    if (reduce || !flyOk || flapT) return;
-    root.classList.add('flapping'); img.src = base + FLY[0] + '.webp';
-    flapT = setInterval(function () {
-      flapI = (flapI + 1) % FLY.length;
-      img2.src = base + FLY[flapI] + '.webp'; img2.style.opacity = '1';
-      setTimeout(function () { if (flapT) { img.src = img2.src; img2.style.opacity = '0'; } }, 95);
-    }, 100);
+  // ---- v4: real 3D turn. 8 pre-rendered views around the owl, blended by yaw angle ----
+  var VIEWS = [[0, 'y000'], [20, 'y020'], [40, 'y040'], [90, 'y090'], [180, 'y180'], [270, 'y270'], [320, 'y320'], [340, 'y340']];
+  var vOk = true, loaded = {};
+  function loadView(k, cb) { if (loaded[k]) return cb && cb(); var i = new Image(); i.onload = function () { loaded[k] = 1; cb && cb(); }; i.onerror = function () { vOk = false; }; i.src = base + k + '.webp'; }
+  var yaw = 0, yawT = 0, yawRaf = 0, shown1 = '', shown2 = '', dragging = false;
+  function norm(a) { a = a % 360; return a < 0 ? a + 360 : a; }
+  function render() {
+    var a = norm(yaw), i = VIEWS.length - 1;
+    for (var n = 0; n < VIEWS.length; n++) if (VIEWS[n][0] > a) { i = n - 1; break; }
+    var v1 = VIEWS[i], v2 = VIEWS[(i + 1) % VIEWS.length], span = norm(v2[0] - v1[0]) || 360, w = (a - v1[0]) / span;
+    if (w < 0) w += 1;
+    w = Math.max(0, Math.min(1, (w - 0.25) / 0.5)); w = w * w * (3 - 2 * w);
+    if (!loaded[v1[1]] || !loaded[v2[1]]) { loadView(v1[1]); loadView(v2[1]); }
+    if (!loaded[v1[1]]) return;
+    if (shown1 !== v1[1]) { img.src = base + v1[1] + '.webp'; shown1 = v1[1]; }
+    if (loaded[v2[1]]) { if (shown2 !== v2[1]) { img2.src = base + v2[1] + '.webp'; shown2 = v2[1]; } img2.style.opacity = w < 0.02 ? '0' : String(w.toFixed(2)); }
   }
-  function stopFlap() { img2.style.opacity = '0'; root.classList.remove('flapping'); if (flapT) { clearInterval(flapT); flapT = null; } pose(root.classList.contains('open') ? 't4' : 't1'); }
+  function step() {
+    yawRaf = 0;
+    var d = yawT - yaw;
+    if (Math.abs(d) < 0.4) { yaw = yawT; render(); return; }
+    yaw += d * 0.16; render(); yawRaf = requestAnimationFrame(step);
+  }
+  function setYaw(a, instant) {
+    yawT = a; if (reduce && !dragging) { yaw = a; render(); return; }
+    if (instant) yaw = a;
+    if (!yawRaf) yawRaf = requestAnimationFrame(step);
+  }
+  function snapHome() { var k = Math.round(yaw / 360); yaw = yaw - k * 360; yawT = 0; setYaw(0); }
+  loadView('y000', function () { render(); setTimeout(function () { VIEWS.forEach(function (v) { loadView(v[1]); }); }, 600); });
+  // mood poses map to turn angles
+  function pose(k) {
+    if (dragging) return;
+    if (k === 't4') setYaw(norm(yawT) > 180 ? yawT - norm(yawT) + 345 : yawT - norm(yawT) + 15);
+    else if (k === 't2') setYaw(-28);
+    else if (k === 't3') shake();
+    else setYaw(0);
+  }
+  function shake() {
+    if (reduce) return;
+    var seq = [-30, 30, -20, 20, 0], i = 0;
+    (function nx() { if (i >= seq.length) return; setYaw(seq[i++]); later(nx, 200); })();
+  }
+  function spin() { if (reduce || dragging) return; yaw = norm(yaw); if (yaw > 180) yaw -= 360; yawT = yaw + 360; setYaw(yawT); later(function () { snapHome(); }, 1300); }
+  function startFlap() { if (reduce) return; root.classList.add('flapping'); }
+  function stopFlap() { root.classList.remove('flapping'); snapHome(); }
   // 3D helper: perspective + tilt toward travel direction + scale for depth
-  function tf(x, y, rot, sc, ry) { return 'perspective(520px) translate3d(' + x + 'px,' + y + 'px,0) rotateZ(' + rot + 'deg) rotateY(' + (ry || 0) + 'deg) scale(' + sc + ')'; }
-  pose('t1');
-
+  function tf(x, y, rot, sc, ry) { return 'perspective(520px) translate3d(' + x + 'px,' + y + 'px,0) rotateZ(' + rot + 'deg) rotateY(' + ((ry || 0) * 0.25) + 'deg) scale(' + sc + ')'; }
   function waHref() {
     var a = document.getElementById('tg-whatsapp-float');
     var h = a && a.getAttribute('href');
@@ -98,6 +127,7 @@
   function openBubble(text, p) { if (hidden) return; msg.textContent = text; buildActions(); root.classList.add('open'); pose(p || 't4'); }
   function closeBubble() { root.classList.remove('open'); pose('t1'); }
 
+  if (!reduce) later(function () { if (!flying && !seenOnce('intro')) spin(); }, 900);
   // first greeting
   later(function () { if (!flying) openBubble(T.hello, 't4'); }, 2500);
   later(function () { if (!flying && root.classList.contains('open') && !root.matches(':hover')) closeBubble(); }, 14000);
@@ -123,6 +153,8 @@
       prev = p[0];
     });
     kf[kf.length - 1].transform = tf(0, 0, 0, 1, 0);
+    var seg = 7000 / n, pv = 0;
+    pts.forEach(function (p, i) { var d = p[0] >= pv ? 90 : 270; pv = p[0]; later(function () { if (flying) setYaw(d); }, i * seg * 0.9); });
     var a = root.animate(kf, { duration: 7000, easing: 'ease-in-out' });
     var sh = root.querySelector('.o-shadow');
     if (sh) sh.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: .25, transform: 'translateY(14px) scale(.55)', offset: .3 }, { opacity: .25, transform: 'translateY(14px) scale(.55)', offset: .8 }, { opacity: 1, transform: 'scale(1)' }], { duration: 7000 });
@@ -145,7 +177,7 @@
     root.classList.remove('open', 'idle'); flying = true; root.classList.add('gone');
     pose('t4');
     if (reduce) { root.style.opacity = '0'; later(comeBack, 1500); return; }
-    startFlap(); feathers();
+    startFlap(); feathers(); setYaw(180);
     var up = -(root.getBoundingClientRect().bottom + 140), dir = Math.random() < 0.5 ? -1 : 1, side = dir * 170;
     var a = root.animate([
       { transform: tf(0, 0, 0, 1, 0), opacity: 1, offset: 0 },
@@ -158,7 +190,7 @@
     root.style.visibility = 'visible'; root.style.opacity = '1';
     root.getAnimations().forEach(function (x) { x.cancel(); });
     if (!reduce) {
-      startFlap();
+      startFlap(); setYaw(norm(yaw) > 180 ? 270 : 90);
       var from = (Math.random() < 0.5 ? -1 : 1) * (innerWidth * 0.5), d = from > 0 ? 1 : -1;
       root.animate([
         { transform: tf(from, -(innerHeight * 0.5), d * 25, 0.4, d * 55), opacity: 0, offset: 0 },
@@ -210,21 +242,47 @@
     return true;
   }
   // head/body follows the pointer or touch with a small 3D turn
-  var btnEl = btn, lookRaf = 0, lx = 0, ly = 0;
+  var btnEl = btn, lookRaf = 0, lx = 0, ly = 0, lastLook = 0;
   function look(x, y) {
-    if (reduce || flying || root.classList.contains('open')) return;
+    if (reduce || flying || dragging || root.classList.contains('open')) return;
     lx = x; ly = y;
     if (lookRaf) return;
     lookRaf = requestAnimationFrame(function () {
       lookRaf = 0;
       var r = root.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * 0.3;
-      var dx = Math.max(-1, Math.min(1, (lx - cx) / 300)), dy = Math.max(-1, Math.min(1, (ly - cy) / 300));
-      btnEl.style.transform = 'perspective(400px) rotateY(' + (dx * 22).toFixed(1) + 'deg) rotateX(' + (-dy * 10).toFixed(1) + 'deg)';
+      var dx = Math.max(-1, Math.min(1, (lx - cx) / 320)), dy = Math.max(-1, Math.min(1, (ly - cy) / 320));
+      lastLook = Date.now(); setYaw(dx * 48);
+      btnEl.style.transform = 'perspective(400px) rotateX(' + (-dy * 8).toFixed(1) + 'deg)';
     });
   }
-  addEventListener('pointermove', function (e) { look(e.clientX, e.clientY); touch(); }, { passive: true });
-  addEventListener('pointerdown', function (e) { look(e.clientX, e.clientY); touch(); }, { passive: true });
+  addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') look(e.clientX, e.clientY); touch(); }, { passive: true });
+  addEventListener('pointerdown', function (e) { if (!btn.contains(e.target)) look(e.clientX, e.clientY); touch(); }, { passive: true });
   addEventListener('pointerleave', function () { btnEl.style.transform = ''; });
+  // drag (mouse or finger) on the owl turns it all the way round
+  var dX = 0, dStart = 0, moved = false, suppress = false, retT = 0;
+  btn.addEventListener('pointerdown', function (e) {
+    if (flying) return;
+    dragging = true; moved = false; dX = e.clientX; dStart = e.clientX; clearTimeout(retT);
+    yaw = norm(yaw); if (yaw > 180) yaw -= 360; yawT = yaw;
+    try { btn.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  btn.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    if (Math.abs(e.clientX - dStart) > 6) moved = true;
+    if (!moved) return;
+    yawT += (e.clientX - dX) * 1.1; yaw = yawT; dX = e.clientX; render();
+  });
+  function endDrag() {
+    if (!dragging) return; dragging = false;
+    if (moved) { suppress = true; setTimeout(function () { suppress = false; }, 80); retT = setTimeout(function () { if (!flying) snapHome(); }, 2200); }
+  }
+  btn.addEventListener('pointerup', endDrag); btn.addEventListener('pointercancel', endDrag);
+  btn.addEventListener('click', function (e) { if (suppress) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  // gentle idle sway, only when nobody is steering it
+  if (!reduce) setInterval(function () {
+    if (flying || dragging || document.hidden || root.classList.contains('open') || Date.now() - lastLook < 3000) return;
+    setYaw(Math.sin(Date.now() / 2600) * 14);
+  }, 400);
   // idle wave after 30s of no activity (once per page)
   var lastAct = Date.now(), waved = false;
   function touch() { lastAct = Date.now(); }
@@ -232,14 +290,14 @@
   if (!reduce) setInterval(function () {
     if (waved || document.hidden || flying || root.classList.contains('open')) return;
     if (Date.now() - lastAct > 30000 && say(T.idle, 't4', 5000, true)) {
-      waved = true; root.classList.add('wave'); later(function () { root.classList.remove('wave'); }, 2600);
+      waved = true; spin();
     }
   }, 3000);
   // exit intent (desktop only, once per session)
   if (matchMedia('(hover:hover)').matches) document.addEventListener('mouseout', function (e) {
     if (e.relatedTarget || e.clientY > 0 || seenOnce('leave')) return;
     if (!say(T.leave, 't4', 7000, true)) { try { sessionStorage.removeItem('tg_owl_leave'); } catch (er) {} }
-    else if (!reduce) { root.classList.add('wave'); later(function () { root.classList.remove('wave'); }, 2600); }
+    else if (!reduce) { spin(); }
   });
   // short tips on the hub pages
   if (/^\/jobs\/?$/.test(path) || /^\/scholarships\/?$/.test(path)) {
