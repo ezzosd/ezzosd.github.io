@@ -9,10 +9,10 @@
   var API_URL = "https://tegy-chat.ezzoabdo17.workers.dev/api/chat";
 
   var css = `
-  .tg-chat-fab{position:fixed;bottom:22px;inset-inline-start:22px;z-index:9998;width:64px;height:64px;border:0;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgba(15,23,42,.25);cursor:pointer;padding:6px;transition:transform .2s}
+  .tg-chat-fab{position:fixed;bottom:22px;left:22px;z-index:9998;width:64px;height:64px;border:0;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgba(15,23,42,.25);cursor:pointer;padding:6px;transition:transform .2s}
   .tg-chat-fab:hover{transform:scale(1.08)}
   .tg-chat-fab img{width:100%;height:100%;object-fit:contain}
-  .tg-chat-panel{position:fixed;bottom:96px;inset-inline-start:22px;z-index:9999;width:min(380px,calc(100vw - 32px));height:min(520px,calc(100vh - 130px));background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 12px 40px rgba(15,23,42,.22);display:none;flex-direction:column;overflow:hidden;font-family:inherit}
+  .tg-chat-panel{position:fixed;bottom:96px;left:22px;z-index:9999;width:min(380px,calc(100vw - 32px));height:min(520px,calc(100vh - 130px));background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 12px 40px rgba(15,23,42,.22);display:none;flex-direction:column;overflow:hidden;font-family:inherit}
   .tg-chat-panel.open{display:flex}
   .tg-chat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0f766e;color:#fff}
   .tg-chat-head img{width:38px;height:38px;border-radius:50%;background:#ecfeff}
