@@ -1,6 +1,6 @@
 /* Tegy chat — مساعد تيجي (teachgrant.tech)
-   Floating chat widget backed by the tegy-chat Cloudflare Worker.
-   Self-contained: injects its own styles and markup. */
+   Chat panel opened by clicking the animated Tegy owl (#tg-owl .o-btn in owl.js).
+   No separate button: exposes window.tegyChat {open, close, toggle, isOpen}. */
 (function () {
   "use strict";
   if (window.__tegyChatLoaded) return;
@@ -9,10 +9,8 @@
   var API_URL = "https://tegy-chat.ezzoabdo17.workers.dev/api/chat";
 
   var css = `
-  .tg-chat-fab{position:fixed;bottom:22px;left:22px;z-index:9998;width:64px;height:64px;border:0;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgba(15,23,42,.25);cursor:pointer;padding:6px;transition:transform .2s}
-  .tg-chat-fab:hover{transform:scale(1.08)}
-  .tg-chat-fab img{width:100%;height:100%;object-fit:contain}
-  .tg-chat-panel{position:fixed;bottom:96px;left:22px;z-index:9999;width:min(380px,calc(100vw - 32px));height:min(520px,calc(100vh - 130px));background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 12px 40px rgba(15,23,42,.22);display:none;flex-direction:column;overflow:hidden;font-family:inherit}
+  .tg-chat-panel{position:fixed;left:10px;bottom:150px;z-index:9999;width:min(380px,calc(100vw - 24px));height:min(520px,calc(100vh - 170px));background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 12px 40px rgba(15,23,42,.22);display:none;flex-direction:column;overflow:hidden;font-family:inherit}
+  @media(min-width:769px){.tg-chat-panel{left:18px}}
   .tg-chat-panel.open{display:flex}
   .tg-chat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0f766e;color:#fff}
   .tg-chat-head img{width:38px;height:38px;border-radius:50%;background:#ecfeff}
@@ -38,7 +36,6 @@
 
   var wrap = document.createElement("div");
   wrap.innerHTML =
-    '<button class="tg-chat-fab" aria-label="تحدث مع تيجي"><img src="/owl/t4.webp" alt=""></button>' +
     '<div class="tg-chat-panel" role="dialog" aria-label="محادثة تيجي">' +
       '<div class="tg-chat-head">' +
         '<img src="/owl/t4.webp" alt="">' +
@@ -54,7 +51,6 @@
     '</div>';
   document.body.appendChild(wrap);
 
-  var fab = wrap.querySelector(".tg-chat-fab");
   var panel = wrap.querySelector(".tg-chat-panel");
   var closeBtn = wrap.querySelector(".tg-chat-close");
   var msgs = wrap.querySelector(".tg-chat-msgs");
@@ -67,6 +63,7 @@
     return t
       .replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/\*\*|__|##?/g, "")
+      .replace(/https:\s*\/+\s*/g, "https://")
       .replace(/https:\/\/[^\s<]+/g, function (u) {
         return '<a href="' + u + '" target="_blank" rel="noopener">' + u + "</a>";
       });
@@ -79,12 +76,17 @@
     msgs.scrollTop = msgs.scrollHeight;
   }
   function open() {
+    if (window.tgOwlPark) window.tgOwlPark();
     panel.classList.add("open");
     if (!greeted) {
       greeted = true;
       add("tegy", "أهلًا! أنا تيجي. أخبرني عمّا تبحث: تخصص، دولة، أو مرحلة دراسية، وسأرشّح لك من الوظائف والمنح المتاحة على الموقع.");
     }
     input.focus();
+  }
+  function close() {
+    panel.classList.remove("open");
+    if (window.tgOwlUnpark) window.tgOwlUnpark();
   }
   function ask(q) {
     add("user", q);
@@ -106,10 +108,14 @@
       });
   }
 
-  fab.addEventListener("click", function () {
-    panel.classList.contains("open") ? panel.classList.remove("open") : open();
-  });
-  closeBtn.addEventListener("click", function () { panel.classList.remove("open"); });
+  window.tegyChat = {
+    open: open,
+    close: close,
+    toggle: function () { panel.classList.contains("open") ? close() : open(); },
+    isOpen: function () { return panel.classList.contains("open"); },
+  };
+
+  closeBtn.addEventListener("click", close);
   sendBtn.addEventListener("click", function () {
     if (input.value.trim()) ask(input.value.trim());
   });
