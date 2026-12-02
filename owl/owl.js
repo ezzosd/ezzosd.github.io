@@ -158,7 +158,8 @@
 
   if (!reduce) later(function () { if (!flying && !seenOnce('intro')) spin(); }, 900);
   // first greeting
-  later(function () { if (!flying) openBubble(T.hello, 't4'); }, 2500);
+  var homeSmall = innerWidth <= 768 && (location.pathname === "/" || location.pathname === "/index.html");
+  if (!homeSmall) later(function () { if (!flying) openBubble(T.hello, 't4'); }, 2500);
   later(function () { if (!flying && root.classList.contains('open') && !root.matches(':hover')) closeBubble(); }, 14000);
 
   function rand(a, b) { return a + Math.random() * (b - a); }

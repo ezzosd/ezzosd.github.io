@@ -51,6 +51,22 @@ var PRESETS = {
     chips: { ar: ['التواصل', 'العمل الجماعي', 'حل المشكلات', 'إدارة الوقت', 'Microsoft Office'], en: ['Communication', 'Teamwork', 'Problem solving', 'Time management', 'Microsoft Office'] }
   }
 };
+
+/* ====================================================== AI WRITER (Tegy worker) */
+var AI_URL = 'https://tegy-chat.ezzoabdo17.workers.dev/api/ai';
+var AI_TXT = {
+  ar: { btn: '✨ اكتب بالذكاء الاصطناعي', busy: 'جارٍ الكتابة…', note: 'عند الضغط يُرسل ما كتبته في هذا النموذج فقط إلى خدمة الذكاء الاصطناعي لتوليد النص، ولا نحفظه على خوادمنا. راجع النص وعدّله قبل استخدامه.', fail: 'تعذّر توليد النص الآن.', need: 'اكتب بعض البيانات أولًا.' },
+  en: { btn: '✨ Write with AI', busy: 'Writing…', note: 'Pressing the button sends only what you typed in this form to an AI service to generate the text. We do not store it on our servers. Review and edit the text before using it.', fail: 'Could not generate text right now.', need: 'Enter some details first.' }
+};
+function aiCall(payload, btn, onText, onErr) {
+  var U = AI_TXT[LANG], old = btn.textContent; btn.disabled = true; btn.textContent = U.busy;
+  var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 30000);
+  fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctl.signal })
+    .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+    .then(function (x) { if (x.ok && x.j.text) onText(x.j.text); else onErr(x.j && x.j.error ? x.j.error : U.fail); })
+    .catch(function () { onErr(U.fail); })
+    .then(function () { clearTimeout(to); btn.disabled = false; btn.textContent = old; });
+}
 function initCV() {
   var U = CV_UI[LANG];
   var state = store('cv') || { preset: 'teacher', tpl: 'classic', lang: LANG, f: {}, edu: [{}], exp: [{}] };
@@ -63,7 +79,7 @@ function initCV() {
     '<div class="field full"><label>' + U.tpl + '</label><div class="seg" id="cvTpl"><button type="button" data-v="classic">' + U.tClassic + '</button><button type="button" data-v="modern">' + U.tModern + '</button><button type="button" data-v="compact">' + U.tCompact + '</button></div></div>' +
     field('cvName', U.name, { auto: 'name' }) + field('cvRole', U.role) + field('cvEmail', U.email, { type: 'email', auto: 'email' }) + field('cvPhone', U.phone, { type: 'tel', auto: 'tel' }) +
     field('cvLoc', U.loc) + field('cvLink', U.link) +
-    field('cvSummary', U.sum, { type: 'textarea', full: true }) + '</div>' +
+    field('cvSummary', U.sum, { type: 'textarea', full: true }) + '<div class="field full"><button type="button" class="btn secondary" id="cvAi">' + AI_TXT[LANG].btn + '</button><span class="hint" id="cvAiMsg" role="status">' + AI_TXT[LANG].note + '</span></div></div>' +
     '<h3 class="h3s">' + U.edu + '</h3><div id="eduList"></div><button type="button" class="btn secondary" id="addEdu">' + U.addEdu + '</button>' +
     '<h3 class="h3s">' + U.exp + '</h3><div id="expList"></div><button type="button" class="btn secondary" id="addExp">' + U.addExp + '</button>' +
     '<div class="form-grid" style="margin-top:16px">' + field('cvSkills', U.skills, { type: 'textarea', full: true, hint: U.skillsHint }) +
@@ -142,6 +158,14 @@ function initCV() {
     else if (el.classList.contains('rm')) { var c = el.closest('.card-in'), k = c.getAttribute('data-k'); state[k].splice(+c.getAttribute('data-i'), 1); if (!state[k].length) state[k] = [{}]; renderRows(); update(); }
     else if (el.id === 'addEdu') { state.edu.push({}); renderRows(); update(); }
     else if (el.id === 'addExp') { state.exp.push({}); renderRows(); update(); }
+    else if (el.id === 'cvAi') {
+      var f = state.f, AT = AI_TXT[LANG];
+      var pay = { task: 'cv_summary', lang: state.lang, preset: state.preset, role: f.role, skills: f.skills, langs: f.langs, sum: f.sum,
+        edu: state.edu.filter(function (e) { return e.a || e.b; }).map(function (e) { return [e.a, e.b, e.c].filter(Boolean).join(' - '); }),
+        exp: state.exp.filter(function (e) { return e.a || e.b; }).map(function (e) { return [e.a, e.b, e.c, e.d].filter(Boolean).join(' | '); }) };
+      if (!(f.role || f.skills || pay.exp.length || pay.edu.length)) { $('cvAiMsg').textContent = AT.need; return; }
+      aiCall(pay, el, function (txt) { f.sum = txt; $('cvSummary').value = txt; $('cvAiMsg').textContent = AI_TXT[LANG].note; update(); }, function (m) { $('cvAiMsg').textContent = m; });
+    }
     else if (el.id === 'cvPrint') { window.print(); }
     else if (el.id === 'cvWord') { var d = build(true); downloadDoc((state.f.name || 'CV').replace(/[^\w\u0600-\u06FF ]+/g, '').trim().replace(/\s+/g, '_') + '_CV.doc', d.html, d.dir); }
     else if (el.id === 'cvClear') { if (confirm(LANG === 'ar' ? 'مسح كل البيانات المحفوظة؟' : 'Clear all saved data?')) { state = { preset: state.preset, tpl: state.tpl, lang: state.lang, f: {}, edu: [{}], exp: [{}] }; setValues(); renderRows(); update(); } }
@@ -226,7 +250,7 @@ function initLetter() {
     field('lName', U.name, { auto: 'name' }) + field('lRec', U.rec) + field('lPos', U.pos) + field('lOrg', U.org) +
     field('lBg', U.bg, { full: true }) + '<div id="lRefRow" class="field full hidden">' + '<label for="lRel">' + U.refRel + '</label><input id="lRel"></div>' + field('lYrs', U.yrs, { type: 'number' }) + field('lGoal', U.goal) +
     field('lStr', U.str, { type: 'textarea', full: true }) + field('lMot', U.mot, { type: 'textarea', full: true }) + '</div>' +
-    '<div class="actions"><button class="btn" id="lGen" type="button">' + U.gen + '</button></div><div class="notice">' + U.note + '</div><div class="seo" style="margin:12px 0 0;padding:14px"><strong>' + U.tips + '</strong><ul id="lTips"></ul></div></div>' +
+    '<div class="actions"><button class="btn" id="lGen" type="button">' + U.gen + '</button><button class="btn secondary" id="lAi" type="button">' + AI_TXT[LANG].btn + '</button></div><p class="hint" id="lAiMsg" role="status">' + AI_TXT[LANG].note + '</p><div class="notice">' + U.note + '</div><div class="seo" style="margin:12px 0 0;padding:14px"><strong>' + U.tips + '</strong><ul id="lTips"></ul></div></div>' +
     '<div><label for="lOut" class="noprint" style="font-weight:800">' + U.out + '</label><textarea id="lOut" class="letter-out" style="width:100%;min-height:440px;margin-top:6px;border:1px solid #d6e0ec;border-radius:10px;padding:14px;line-height:1.9;font:inherit" placeholder="' + esc(U.ph) + '"></textarea><div class="wc noprint" id="lWc"></div>' +
     '<div class="actions noprint"><button class="btn green" id="lPrint" type="button">' + U.print + '</button><button class="btn" id="lWord" type="button">' + U.word + '</button><button class="btn secondary" id="lCopy" type="button">' + U.copy + '</button></div></div></div></div>';
   var saved = store('letter') || {}; var ids = ['lSit', 'lLang', 'lTone', 'lName', 'lRec', 'lPos', 'lOrg', 'lBg', 'lRel', 'lYrs', 'lGoal', 'lStr', 'lMot'];
@@ -244,6 +268,13 @@ function initLetter() {
   root.addEventListener('click', function (e) {
     var id = e.target.id;
     if (id === 'lGen') { gen(); }
+    else if (id === 'lAi') {
+      var v = vals(), AT = AI_TXT[LANG];
+      if (!(v.pos || v.org || v.str || v.mot || v.goal)) { $('lAiMsg').textContent = AT.need; return; }
+      aiCall({ task: 'cover_letter', lang: v.lang, tone: v.tone, sitLabel: t(SITS[v.sit].l), rec: v.rec, pos: v.pos, org: v.org, bg: v.bg, refRel: v.refRel, yrs: v.yrs, goal: v.goal, str: v.str, mot: v.mot }, e.target,
+        function (txt) { var nm = v.name || (v.lang === 'en' ? '[Your name]' : '[اسمك]'); $('lOut').value = txt.replace(/\[\[NAME\]\]/g, nm); wc(); $('lAiMsg').textContent = AI_TXT[LANG].note; },
+        function (m) { $('lAiMsg').textContent = m; });
+    }
     else if (id === 'lCopy') { var o = $('lOut'); o.select(); try { navigator.clipboard.writeText(o.value); } catch (x) { document.execCommand('copy'); } e.target.textContent = U.copied; setTimeout(function () { e.target.textContent = U.copy; }, 1500); }
     else if (id === 'lPrint') { if (!$('lOut').value.trim()) gen(); window.print(); }
     else if (id === 'lWord') { if (!$('lOut').value.trim()) gen(); var l = $('lLang').value; downloadDoc('Cover_Letter.doc', '<div>' + esc($('lOut').value).replace(/\n/g, '<br>') + '</div>', l === 'en' ? 'ltr' : 'rtl'); }
