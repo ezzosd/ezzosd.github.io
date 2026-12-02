@@ -132,11 +132,39 @@ function schemaScript(schema) {
     '</script>';
 }
 
-const CSS = '.overview{margin:18px 0;padding:14px 18px;background:#eef5fd;border-radius:14px}.overview p{margin:0}.howto{margin:22px 0;padding:16px 18px;background:#fff;border:1px solid #dde6f0;border-radius:14px}.howto ol{margin:0;padding-inline-start:22px}.howto a{color:#0b6bcb;font-weight:700}*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172b43;font-family:Cairo,Arial,sans-serif;line-height:1.9}a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:20;background:#102b46;color:#fff;padding:14px max(4%,calc((100% - 1180px)/2));min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 5px 22px rgba(16,43,70,.12)}.brand{font-size:1.25rem;font-weight:900;color:#f0c36b}.top nav{display:flex;align-items:center;gap:12px}.top nav a{font-weight:800}.top nav a:last-child{border:1px solid #64748b;border-radius:9px;padding:5px 10px}main{width:min(960px,92%);margin:30px auto 52px}.crumb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;color:#64748b;font-weight:600}.crumb a{color:#2563eb}article{position:relative;background:#fff;border:1px solid #e2eaf3;border-radius:22px;padding:clamp(22px,4.5vw,48px);box-shadow:0 16px 45px rgba(16,43,70,.075);overflow:hidden}article:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#d9a441,#2563eb)}.tag{display:inline-block;padding:5px 14px;border-radius:30px;background:#eaf2ff;color:#1d5cc2;font-size:.85rem;font-weight:800}h1{font-size:clamp(1.55rem,3.7vw,2.35rem);line-height:1.55;margin:12px 0 8px;color:#102b46;overflow-wrap:anywhere}.org{color:#52657b;font-weight:700;margin-bottom:20px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:22px 0 28px}.fact{border:1px solid #e3eaf3;border-radius:14px;padding:14px 16px;background:#f5f8fc;min-height:78px}.fact b{display:block;color:#64748b;font-size:.8rem}.fact span{display:block;font-weight:800;overflow-wrap:anywhere}.copy{color:#354a61;font-size:.98rem;line-height:2;overflow-wrap:anywhere}.copy p{margin:0 0 13px}.copy ul,.copy ol{padding-inline-start:24px}.copy li{margin:5px 0}.copy a{color:#2563eb;text-decoration:underline}.copy h2,.copy h3,.copy h4{color:#102b46}h2{font-size:1.18rem;color:#102b46;margin:28px 0 10px;padding-bottom:8px;border-bottom:1px solid #e8edf4}.apply{display:flex;justify-content:center;align-items:center;min-height:54px;margin-top:24px;padding:12px 18px;border-radius:13px;background:#0f9f75;color:#fff;font-weight:900}.source{display:inline-block;margin-top:16px;padding:8px 12px;border:1px solid #d9e5f5;border-radius:10px;background:#f6f9ff;color:#2563eb;font-weight:700}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}.actions button{border:1px solid #dce6f1;background:#fff;color:#29445f;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer}.tg-page-ad{direction:rtl;text-align:center;margin:28px auto 20px;padding:12px 10px;border:1px solid #e7edf3;border-radius:14px;background:#f8fafc;max-width:100%;overflow:hidden}.tg-page-ad-label{display:block;color:#8492a1;font-size:11px;margin-bottom:8px}.tg-page-ad-slot{width:300px;max-width:100%;min-height:250px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden}.related{margin-top:30px;padding-top:22px;border-top:1px solid #e5ebf3}.related-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.related-item{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.related-item strong{display:block;color:#102b46;line-height:1.6}.related-item span{display:block;color:#64748b;font-size:.85rem;margin-top:4px}.related-item:hover{border-color:#b8ccec;background:#fff}footer{text-align:center;color:#64748b;padding:20px;font-size:.9rem}@media(max-width:650px){.top{padding:12px 4%}.top nav{gap:8px}.top nav a{font-size:.86rem}main{margin:20px auto 36px}article{border-radius:17px;padding:22px 18px}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fact{padding:12px}.fact span{font-size:.9rem}}@media print{.top,.crumb,.actions,.tg-page-ad,.apply,.source,footer{display:none!important}body{background:#fff}main{width:100%;margin:0}article{box-shadow:none;border:0;padding:0}}';
+const CSS = '.overview{margin:18px 0;padding:14px 18px;background:#eef5fd;border-radius:14px}.overview p{margin:0}.howto{margin:22px 0;padding:16px 18px;background:#fff;border:1px solid #dde6f0;border-radius:14px}.howto ol{margin:0;padding-inline-start:22px}.howto a{color:#0b6bcb;font-weight:700}*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172b43;font-family:Cairo,Arial,sans-serif;line-height:1.9}a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:20;background:#102b46;color:#fff;padding:14px max(4%,calc((100% - 1180px)/2));min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 5px 22px rgba(16,43,70,.12)}.brand{font-size:1.25rem;font-weight:900;color:#f0c36b}.top nav{display:flex;align-items:center;gap:12px}.top nav a{font-weight:800}.top nav a:last-child{border:1px solid #64748b;border-radius:9px;padding:5px 10px}main{width:min(960px,92%);margin:30px auto 52px}.crumb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;color:#64748b;font-weight:600}.crumb a{color:#2563eb}article{position:relative;background:#fff;border:1px solid #e2eaf3;border-radius:22px;padding:clamp(22px,4.5vw,48px);box-shadow:0 16px 45px rgba(16,43,70,.075);overflow:hidden}article:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#d9a441,#2563eb)}.tag{display:inline-block;padding:5px 14px;border-radius:30px;background:#eaf2ff;color:#1d5cc2;font-size:.85rem;font-weight:800}h1{font-size:clamp(1.55rem,3.7vw,2.35rem);line-height:1.55;margin:12px 0 8px;color:#102b46;overflow-wrap:anywhere}.org{color:#52657b;font-weight:700;margin-bottom:20px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:22px 0 28px}.fact{border:1px solid #e3eaf3;border-radius:14px;padding:14px 16px;background:#f5f8fc;min-height:78px}.fact b{display:block;color:#64748b;font-size:.8rem}.fact span{display:block;font-weight:800;overflow-wrap:anywhere}.copy{color:#354a61;font-size:.98rem;line-height:2;overflow-wrap:anywhere}.copy p{margin:0 0 13px}.copy ul,.copy ol{padding-inline-start:24px}.copy li{margin:5px 0}.copy a{color:#2563eb;text-decoration:underline}.copy h2,.copy h3,.copy h4{color:#102b46}h2{font-size:1.18rem;color:#102b46;margin:28px 0 10px;padding-bottom:8px;border-bottom:1px solid #e8edf4}.apply{display:flex;justify-content:center;align-items:center;min-height:54px;margin-top:24px;padding:12px 18px;border-radius:13px;background:#0f9f75;color:#fff;font-weight:900}.source{display:inline-block;margin-top:16px;padding:8px 12px;border:1px solid #d9e5f5;border-radius:10px;background:#f6f9ff;color:#2563eb;font-weight:700}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}.actions button{border:1px solid #dce6f1;background:#fff;color:#29445f;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer}.tg-page-ad{direction:rtl;text-align:center;margin:28px auto 20px;padding:12px 10px;border:1px solid #e7edf3;border-radius:14px;background:#f8fafc;max-width:100%;overflow:hidden}.tg-page-ad-label{display:block;color:#8492a1;font-size:11px;margin-bottom:8px}.tg-page-ad-slot{width:300px;max-width:100%;min-height:250px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden}.related{margin-top:30px;padding-top:22px;border-top:1px solid #e5ebf3}.related-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.related-item{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.related-item strong{display:block;color:#102b46;line-height:1.6}.related-item span{display:block;color:#64748b;font-size:.85rem;margin-top:4px}.related-item:hover{border-color:#b8ccec;background:#fff}footer{text-align:center;color:#64748b;padding:20px;font-size:.9rem}@media(max-width:650px){.top{padding:12px 4%}.top nav{gap:8px}.top nav a{font-size:.86rem}main{margin:20px auto 36px}article{border-radius:17px;padding:22px 18px}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fact{padding:12px}.fact span{font-size:.9rem}}.actions a.act{border:1px solid #dce6f1;background:#fff;color:#29445f;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer;display:inline-block}.actions a.act:hover,.actions button:hover{background:#f2f7fd}.tgjoin{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:24px 0 6px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#e8f4fd,#eef6ff);border:1px solid #cfe3f7}.tgjoin strong{display:block;color:#102b46}.tgjoin span{color:#52657b;font-size:.92rem}.tgjoin a{display:inline-flex;align-items:center;gap:8px;background:#229ed9;color:#fff;font-weight:900;border-radius:12px;padding:10px 18px}@media print{.tgjoin,.top,.crumb,.actions,.tg-page-ad,.apply,.source,footer{display:none!important}body{background:#fff}main{width:100%;margin:0}article{box-shadow:none;border:0;padding:0}}';
 
 function adMarkup() {
   return '<div class="tg-page-ad" aria-label="مساحة إعلانية"><span class="tg-page-ad-label">إعلان</span><div class="tg-page-ad-slot" id="tg-page-ad-slot"></div></div>' +
     '<script>(function(){try{if(sessionStorage.getItem("tb_admin_mode")==="1")return;}catch(e){}var slot=document.getElementById("tg-page-ad-slot");if(!slot)return;window.atOptions={key:"78266c4832fe41249a5bd02e3f9ee8cd",format:"iframe",height:250,width:300,params:{}};var s=document.createElement("script");s.setAttribute("data-cfasync","false");s.src="https://bauval.org/22/78266c4832fe41249a5bd02e3f9ee8cd";slot.appendChild(s);})();</script>';
+}
+
+
+const COUNTRY_ISO = [['الإمارات','AE'],['قطر','QA'],['السعودية','SA'],['المملكة العربية السعودية','SA'],['عمان','OM'],['سلطنة عمان','OM'],['البحرين','BH'],['الكويت','KW'],['مصر','EG'],['الأردن','JO'],['العراق','IQ'],['لبنان','LB'],['المغرب','MA'],['تونس','TN'],['الجزائر','DZ'],['ليبيا','LY'],['السودان','SD'],['اليمن','YE'],['تركيا','TR'],['بريطانيا','GB'],['المملكة المتحدة','GB'],['الولايات المتحدة','US'],['أمريكا','US'],['كندا','CA'],['أستراليا','AU'],['ألمانيا','DE'],['فرنسا','FR'],['ماليزيا','MY'],['سنغافورة','SG'],['الصين','CN'],['اليابان','JP'],['كوريا','KR'],['الهند','IN'],['باكستان','PK'],['نيجيريا','NG'],['كينيا','KE'],['UAE','AE'],['Qatar','QA'],['Saudi','SA'],['Oman','OM'],['Bahrain','BH'],['Kuwait','KW'],['Egypt','EG'],['Jordan','JO'],['UK','GB'],['United Kingdom','GB'],['China','CN'],['Malaysia','MY']];
+function isoCountry(text) {
+  const t = String(text || '');
+  for (const [name, code] of COUNTRY_ISO) if (t.includes(name)) return code;
+  return '';
+}
+function employmentType(type) {
+  const t = String(type || '');
+  if (/جزئي|part/i.test(t)) return 'PART_TIME';
+  if (/عقد|contract/i.test(t)) return 'CONTRACTOR';
+  if (/مؤقت|temporary/i.test(t)) return 'TEMPORARY';
+  if (/كامل|full/i.test(t)) return 'FULL_TIME';
+  return '';
+}
+function reminderLink(title, deadline, url) {
+  const d = String(deadline || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return '';
+  const end = new Date(d + 'T00:00:00Z');
+  const now = new Date(todayCairo() + 'T00:00:00Z');
+  if (end < now) return '';
+  let start = new Date(end.getTime() - 3 * 86400000);
+  if (start < now) start = end;
+  const fmt = (x) => x.toISOString().slice(0, 10).replace(/-/g, '');
+  const stop = new Date(start.getTime() + 86400000);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('تذكير: آخر موعد للتقديم، ' + title) + '&dates=' + fmt(start) + '/' + fmt(stop) + '&details=' + encodeURIComponent('الموعد النهائي: ' + d + '\n' + url);
 }
 
 function renderPage(kind, item, allRows = []) {
@@ -230,7 +258,13 @@ function renderPage(kind, item, allRows = []) {
     if (item.created_at) schema.datePosted = String(item.created_at).slice(0, 10);
     if (apply) schema.directApply = true;
     if (meta.remote === true) schema.jobLocationType = 'TELECOMMUTE';
-    else if (location || meta.city) schema.jobLocation = {'@type':'Place','address':{'@type':'PostalAddress','addressCountry':location,'addressLocality':meta.city || undefined}};
+    else if (location || meta.city) {
+      const iso = isoCountry(location);
+      if (iso) schema.jobLocation = {'@type':'Place','address':{'@type':'PostalAddress','addressCountry':iso,'addressLocality':meta.city || undefined}};
+    }
+    const et = employmentType(item.type);
+    if (et) schema.employmentType = et;
+    schema.industry = 'Education';
   }
   const relatedRows = allRows
     .filter((candidate) => String(candidate.id) !== String(item.id))
@@ -254,7 +288,8 @@ function renderPage(kind, item, allRows = []) {
   const relatedMarkup = relatedRows.length
     ? '<section class="related"><h2>' + (isJob ? 'وظائف مشابهة قد تهمك' : 'منح مشابهة قد تهمك') + '</h2><div class="related-list">' + relatedRows.join('') + '</div></section>'
     : '';
-  const jsonLd = schemaScript(schema);
+  const crumbs = {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'TeachGrant','item':SITE + '/'},{'@type':'ListItem','position':2,'name':isJob ? 'الوظائف' : 'المنح الدراسية','item':SITE + (isJob ? '/jobs/' : '/scholarships/')},{'@type':'ListItem','position':3,'name':title,'item':canonical}]};
+  const jsonLd = schemaScript(schema) + schemaScript(crumbs);
   const enPath = isJob ? '/en/job.html?id=' + id : '/en/scholarship.html?id=' + id;
   const backPath = isJob ? '/#jobs' : '/#scholarships';
   return [
@@ -276,13 +311,21 @@ function renderPage(kind, item, allRows = []) {
     '<main><div class="crumb"><a href="/">الرئيسية</a><span>‹</span><a href="' + backPath + '">' + (isJob ? 'الوظائف' : 'المنح') + '</a><span>‹</span><span>التفاصيل</span></div>',
     '<article id="content"><span class="tag">' + (isJob ? 'وظيفة تعليمية' : 'منحة دراسية') + '</span>',
     '<h1>' + escapeHtml(title) + '</h1><div class="org">' + escapeHtml(company) + '</div>',
-    '<div class="actions"><button type="button" onclick="sharePage()">مشاركة</button><button type="button" onclick="window.print()">طباعة</button></div>',
+    '<div class="actions"><button type="button" onclick="sharePage()">مشاركة</button>' +
+      '<a class="act" href="https://wa.me/?text=' + encodeURIComponent(title + ' ' + canonical) + '" target="_blank" rel="noopener noreferrer">واتساب</a>' +
+      '<a class="act" href="https://t.me/share/url?url=' + encodeURIComponent(canonical) + '&text=' + encodeURIComponent(title) + '" target="_blank" rel="noopener noreferrer">تيليجرام</a>' +
+      '<a class="act" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(canonical) + '" target="_blank" rel="noopener noreferrer">فيسبوك</a>' +
+      '<button type="button" onclick="copyLink(this)">نسخ الرابط</button>' +
+      (reminderLink(title, item.deadline, canonical) ? '<a class="act" href="' + escapeHtml(reminderLink(title, item.deadline, canonical)) + '" target="_blank" rel="noopener noreferrer">أضف تذكيرًا بالموعد</a>' : '') +
+      '<button type="button" onclick="window.print()">طباعة</button></div>',
     '<div class="facts">' + factsHtml + '</div>' + overviewHtml + content + extra,
     (source ? '<a class="source" href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">' + (isJob ? 'عرض المصدر الأصلي للإعلان' : 'عرض المصدر الرسمي للتحقق') + ' ↗</a>' : ''),
     adMarkup(),
     (apply ? '<a class="apply" href="' + escapeHtml(apply) + '" target="_blank" rel="noopener noreferrer">' + (W ? W.applyLabel : 'التقديم عبر الموقع الرسمي ↗') + '</a>' : '<p>لم يتم إضافة رابط التقديم بعد.</p>'),
+    '<div class="tgjoin"><div><strong>' + (isJob ? 'وظائف جديدة كل يوم على تيليجرام' : 'منح جديدة كل يوم على تيليجرام') + '</strong><span>انضم إلى قناة TeachGrant لتصلك الفرص الجديدة فور نشرها.</span></div><a href="https://t.me/TeachGrant" target="_blank" rel="noopener noreferrer">انضم إلى القناة</a></div>',
     relatedMarkup,
     '</article></main><footer>TeachGrant — فرص تعليمية ومنح دراسية حول العالم<p class="tg-tm" style="margin:10px 0 0;font-size:12px;line-height:1.7;opacity:.72;text-align:center">© TeachGrant. تيجي™ علامة خاصة بـ TeachGrant، وجميع حقوقها محفوظة.</p></footer>',
+    '<script>function copyLink(b){var u=location.href;function ok(){var t=b.textContent;b.textContent="تم النسخ ✓";setTimeout(function(){b.textContent=t},1800)}if(navigator.clipboard){navigator.clipboard.writeText(u).then(ok,function(){window.prompt("انسخ الرابط:",u)})}else{window.prompt("انسخ الرابط:",u)}}</script>',
     '<script>function sharePage(){var u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).catch(function(){window.prompt("انسخ الرابط:",u);});}else{window.prompt("انسخ الرابط:",u);}}</script>',
     '</body></html>',
   ].join('\n');
