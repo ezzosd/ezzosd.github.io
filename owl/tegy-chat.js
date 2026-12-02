@@ -13,7 +13,7 @@
   @media(min-width:769px){.tg-chat-panel{left:18px}}
   .tg-chat-panel.open{display:flex}
   .tg-chat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0f766e;color:#fff}
-  .tg-chat-head img{width:38px;height:38px;border-radius:50%;background:#ecfeff}
+  .tg-chat-head img{width:44px;height:44px;border-radius:50%;background:#ecfeff;object-fit:cover;border:2px solid #fff}
   .tg-chat-head .n{font-weight:700;font-size:15px}
   .tg-chat-head .s{font-size:12px;opacity:.9}
   .tg-chat-close{margin-inline-start:auto;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:2px 6px}
@@ -38,7 +38,7 @@
   wrap.innerHTML =
     '<div class="tg-chat-panel" role="dialog" aria-label="محادثة تيجي">' +
       '<div class="tg-chat-head">' +
-        '<img src="/owl/t4.webp" alt="">' +
+        '<img src="/owl/tegy-face.webp" alt="">' +
         '<div><div class="n">تيجي</div><div class="s">اسألني عن الوظائف والمنح على الموقع</div></div>' +
         '<button class="tg-chat-close" aria-label="إغلاق">×</button>' +
       '</div>' +
