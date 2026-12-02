@@ -55,8 +55,8 @@ var PRESETS = {
 /* ====================================================== AI WRITER (Tegy worker) */
 var AI_URL = 'https://tegy-chat.ezzoabdo17.workers.dev/api/ai';
 var AI_TXT = {
-  ar: { btn: '✨ اكتب بالذكاء الاصطناعي', busy: 'جارٍ الكتابة…', note: 'عند الضغط يُرسل ما كتبته في هذا النموذج فقط إلى خدمة الذكاء الاصطناعي لتوليد النص، ولا نحفظه على خوادمنا. راجع النص وعدّله قبل استخدامه.', fail: 'تعذّر توليد النص الآن.', need: 'اكتب بعض البيانات أولًا.' },
-  en: { btn: '✨ Write with AI', busy: 'Writing…', note: 'Pressing the button sends only what you typed in this form to an AI service to generate the text. We do not store it on our servers. Review and edit the text before using it.', fail: 'Could not generate text right now.', need: 'Enter some details first.' }
+  ar: { btn: 'اكتب بالذكاء الاصطناعي', busy: 'جارٍ الكتابة…', note: 'عند الضغط يُرسل ما كتبته في هذا النموذج فقط إلى خدمة الذكاء الاصطناعي لتوليد النص، ولا نحفظه على خوادمنا. راجع النص وعدّله قبل استخدامه.', fail: 'تعذّر توليد النص الآن.', need: 'اكتب بعض البيانات أولًا.' },
+  en: { btn: 'Write with AI', busy: 'Writing…', note: 'Pressing the button sends only what you typed in this form to an AI service to generate the text. We do not store it on our servers. Review and edit the text before using it.', fail: 'Could not generate text right now.', need: 'Enter some details first.' }
 };
 function aiCall(payload, btn, onText, onErr) {
   var U = AI_TXT[LANG], old = btn.textContent; btn.disabled = true; btn.textContent = U.busy;
