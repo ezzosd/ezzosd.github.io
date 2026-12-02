@@ -66,6 +66,7 @@
   function linkify(t) {
     return t
       .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/\*\*|__|##?/g, "")
       .replace(/https:\/\/[^\s<]+/g, function (u) {
         return '<a href="' + u + '" target="_blank" rel="noopener">' + u + "</a>";
       });
