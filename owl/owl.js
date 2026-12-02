@@ -162,32 +162,43 @@
   later(function () { if (!flying && root.classList.contains('open') && !root.matches(':hover')) closeBubble(); }, 14000);
 
   function rand(a, b) { return a + Math.random() * (b - a); }
+  var parked = false; // true while the chat panel is open: Tegy settles at his corner
+  window.tgOwlPark = function () {
+    parked = true;
+    root.getAnimations().forEach(function (x) { x.cancel(); });
+    root.style.visibility = 'visible'; root.style.opacity = '1';
+    root.classList.remove('open'); bub.classList.remove('guide');
+    flying = false; root.classList.remove('gone'); root.classList.add('idle'); stopFlap();
+  };
+  window.tgOwlUnpark = function () { parked = false; };
   function pathPoints() {
-    // offsets relative to home, kept inside the viewport and away from the bottom-right WhatsApp button
+    // cruise low along the bottom of the page, away from content and the bottom-right WhatsApp button
     var r = root.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, pts = [];
-    for (var i = 0; i < 3; i++) {
-      var tx = rand(10, vw * 0.55 - r.width), ty = rand(70, vh * 0.55);
+    var minY = Math.round(vh * 0.62), maxY = Math.max(minY + 10, vh - 150);
+    for (var i = 0; i < 4; i++) {
+      var tx = rand(10, Math.max(60, vw * 0.55 - r.width)), ty = rand(minY, maxY);
       pts.push([tx - r.left, ty - r.top]);
     }
     pts.push([0, 0]);
     return pts;
   }
   function flyAround() {
-    if (reduce || flying || root.classList.contains('open') || document.hidden) return;
+    if (reduce || parked || flying || root.classList.contains('open') || document.hidden) return;
     flying = true; root.classList.remove('idle'); startFlap();
     var pts = pathPoints(), kf = [{ transform: tf(0, 0, 0, 1, 0), offset: 0 }], prev = 0, n = pts.length;
     pts.forEach(function (p, i) {
-      var dir = p[0] > prev ? 1 : -1, depth = i % 2 === 0 ? 1.25 : 0.85;
-      kf.push({ transform: tf(p[0], p[1] + Math.sin(i) * 14, dir * 9, depth, dir * 28), offset: (i + 1) / n });
+      var dir = p[0] > prev ? 1 : -1, depth = 1 + Math.sin(i * 1.7) * 0.12;
+      var wobble = Math.sin(i * 2.3) * 16 + rand(-8, 8);
+      kf.push({ transform: tf(p[0], p[1] + wobble, dir * 7, depth, dir * 22), offset: (i + 1) / n });
       prev = p[0];
     });
     kf[kf.length - 1].transform = tf(0, 0, 0, 1, 0);
-    var a = root.animate(kf, { duration: 7000, easing: 'ease-in-out' });
+    var a = root.animate(kf, { duration: 9000, easing: 'ease-in-out' });
     var sh = root.querySelector('.o-shadow');
-    if (sh) sh.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: .25, transform: 'translateY(14px) scale(.55)', offset: .3 }, { opacity: .25, transform: 'translateY(14px) scale(.55)', offset: .8 }, { opacity: 1, transform: 'scale(1)' }], { duration: 7000 });
+    if (sh) sh.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: .25, transform: 'translateY(14px) scale(.55)', offset: .3 }, { opacity: .25, transform: 'translateY(14px) scale(.55)', offset: .8 }, { opacity: 1, transform: 'scale(1)' }], { duration: 9000 });
     a.onfinish = a.oncancel = function () { flying = false; root.classList.add('idle'); stopFlap(); };
   }
-  if (!reduce) setInterval(function () { if (Math.random() < 0.7) flyAround(); }, 16000);
+  if (!reduce) setInterval(function () { if (Math.random() < 0.45) flyAround(); }, 20000);
 
   // feathers + flutter away on tap, then come back
   function feathers() {
@@ -230,7 +241,18 @@
       openBubble(T.back, 't4');
     }, reduce ? 0 : 1600);
   }
-  btn.addEventListener('click', function () { if (guideOn) return; if (!root.classList.contains('open')) { muted = false; openBubble(T.hello, 't4', true); return; } flutterAway(); });
+  btn.addEventListener('click', function () {
+    if (guideOn) return;
+    if (window.tegyChat) {
+      muted = false;
+      if (window.tegyChat.isOpen()) { window.tegyChat.close(); return; }
+      root.classList.remove('open'); bub.classList.remove('guide');
+      window.tegyChat.open();
+      return;
+    }
+    if (!root.classList.contains('open')) { muted = false; openBubble(T.hello, 't4', true); return; }
+    flutterAway();
+  });
 
   root.querySelector('.o-x').addEventListener('click', function (e) {
     e.stopPropagation(); guideOn = false; closeBubble();
