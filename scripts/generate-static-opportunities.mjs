@@ -167,6 +167,17 @@ function reminderLink(title, deadline, url) {
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('تذكير: آخر موعد للتقديم، ' + title) + '&dates=' + fmt(start) + '/' + fmt(stop) + '&details=' + encodeURIComponent('الموعد النهائي: ' + d + '\n' + url);
 }
 
+function remindersHtml(W, title, deadline, canonical) {
+  const AR_N = ['الأولى', 'الثانية', 'الثالثة'];
+  const link = (href, label) => '<a class="act" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+  if (!W) { const l = reminderLink(title, deadline, canonical); return l ? link(l, 'أضف تذكيرًا بالموعد') : ''; }
+  // Several application windows: one reminder per window that has not closed yet, each tied to that window's own closing date.
+  return W.windows.map((w, k) => {
+    const l = reminderLink(title + ' (النافذة ' + AR_N[k] + ')', w[1], canonical);
+    return l ? link(l, 'تذكير بإغلاق النافذة ' + AR_N[k]) : '';
+  }).join('');
+}
+
 function renderPage(kind, item, allRows = []) {
   const isJob = kind === 'job';
   const id = encodeURIComponent(String(item.id));
@@ -316,7 +327,7 @@ function renderPage(kind, item, allRows = []) {
       '<a class="act" href="https://t.me/share/url?url=' + encodeURIComponent(canonical) + '&text=' + encodeURIComponent(title) + '" target="_blank" rel="noopener noreferrer">تيليجرام</a>' +
       '<a class="act" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(canonical) + '" target="_blank" rel="noopener noreferrer">فيسبوك</a>' +
       '<button type="button" onclick="copyLink(this)">نسخ الرابط</button>' +
-      (reminderLink(title, item.deadline, canonical) ? '<a class="act" href="' + escapeHtml(reminderLink(title, item.deadline, canonical)) + '" target="_blank" rel="noopener noreferrer">أضف تذكيرًا بالموعد</a>' : '') +
+      remindersHtml(W, title, item.deadline, canonical) +
       '<button type="button" onclick="window.print()">طباعة</button></div>',
     '<div class="facts">' + factsHtml + '</div>' + overviewHtml + content + extra,
     (source ? '<a class="source" href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">' + (isJob ? 'عرض المصدر الأصلي للإعلان' : 'عرض المصدر الرسمي للتحقق') + ' ↗</a>' : ''),
