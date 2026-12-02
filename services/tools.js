@@ -53,10 +53,11 @@ var PRESETS = {
 };
 
 /* ====================================================== AI WRITER (Tegy worker) */
+var AI_ENABLED = true; /* set to false to hide both AI buttons */
 var AI_URL = 'https://tegy-chat.ezzoabdo17.workers.dev/api/ai';
 var AI_TXT = {
-  ar: { btn: 'اكتب بالذكاء الاصطناعي', busy: 'جارٍ الكتابة…', note: 'عند الضغط يُرسل ما كتبته في هذا النموذج فقط إلى خدمة الذكاء الاصطناعي لتوليد النص، ولا نحفظه على خوادمنا. راجع النص وعدّله قبل استخدامه.', fail: 'تعذّر توليد النص الآن.', need: 'اكتب بعض البيانات أولًا.' },
-  en: { btn: 'Write with AI', busy: 'Writing…', note: 'Pressing the button sends only what you typed in this form to an AI service to generate the text. We do not store it on our servers. Review and edit the text before using it.', fail: 'Could not generate text right now.', need: 'Enter some details first.' }
+  ar: { btn: 'اكتب بالذكاء الاصطناعي', busy: 'جارٍ الكتابة…', note: 'عند الضغط يُرسل ما كتبته في حقول المهنة والخبرات والمهارات والخلفية فقط إلى خدمة Google Gemini للذكاء الاصطناعي لتوليد النص. هذه الخدمة مجانية وقد تُراجَع بياناتها لتحسين منتجات Google، لذلك لا تكتب رقم هاتف أو بريدًا إلكترونيًا أو رقم هوية أو أي معلومات حساسة في هذه الحقول. لا نحفظ ما تكتبه على خوادمنا. راجع النص وعدّله قبل استخدامه.', fail: 'تعذّر توليد النص الآن.', need: 'اكتب بعض البيانات أولًا.' },
+  en: { btn: 'Write with AI', busy: 'Writing…', note: 'Pressing the button sends only what you typed in the profession, experience, skills and background fields to Google Gemini, an AI service, to generate the text. This is a free service and Google may review submitted data to improve its products, so do not enter a phone number, email, ID number or any sensitive details in these fields. We do not store what you type on our servers. Review and edit the text before using it.', fail: 'Could not generate text right now.', need: 'Enter some details first.' }
 };
 function aiCall(payload, btn, onText, onErr) {
   var U = AI_TXT[LANG], old = btn.textContent; btn.disabled = true; btn.textContent = U.busy;
@@ -79,7 +80,7 @@ function initCV() {
     '<div class="field full"><label>' + U.tpl + '</label><div class="seg" id="cvTpl"><button type="button" data-v="classic">' + U.tClassic + '</button><button type="button" data-v="modern">' + U.tModern + '</button><button type="button" data-v="compact">' + U.tCompact + '</button></div></div>' +
     field('cvName', U.name, { auto: 'name' }) + field('cvRole', U.role) + field('cvEmail', U.email, { type: 'email', auto: 'email' }) + field('cvPhone', U.phone, { type: 'tel', auto: 'tel' }) +
     field('cvLoc', U.loc) + field('cvLink', U.link) +
-    field('cvSummary', U.sum, { type: 'textarea', full: true }) + '<div class="field full"><button type="button" class="btn secondary" id="cvAi">' + AI_TXT[LANG].btn + '</button><span class="hint" id="cvAiMsg" role="status">' + AI_TXT[LANG].note + '</span></div></div>' +
+    field('cvSummary', U.sum, { type: 'textarea', full: true }) + (AI_ENABLED ? '<div class="field full"><button type="button" class="btn secondary" id="cvAi">' + AI_TXT[LANG].btn + '</button><span class="hint" id="cvAiMsg" role="status">' + AI_TXT[LANG].note + '</span></div>' : '') + '</div>' +
     '<h3 class="h3s">' + U.edu + '</h3><div id="eduList"></div><button type="button" class="btn secondary" id="addEdu">' + U.addEdu + '</button>' +
     '<h3 class="h3s">' + U.exp + '</h3><div id="expList"></div><button type="button" class="btn secondary" id="addExp">' + U.addExp + '</button>' +
     '<div class="form-grid" style="margin-top:16px">' + field('cvSkills', U.skills, { type: 'textarea', full: true, hint: U.skillsHint }) +
@@ -250,7 +251,7 @@ function initLetter() {
     field('lName', U.name, { auto: 'name' }) + field('lRec', U.rec) + field('lPos', U.pos) + field('lOrg', U.org) +
     field('lBg', U.bg, { full: true }) + '<div id="lRefRow" class="field full hidden">' + '<label for="lRel">' + U.refRel + '</label><input id="lRel"></div>' + field('lYrs', U.yrs, { type: 'number' }) + field('lGoal', U.goal) +
     field('lStr', U.str, { type: 'textarea', full: true }) + field('lMot', U.mot, { type: 'textarea', full: true }) + '</div>' +
-    '<div class="actions"><button class="btn" id="lGen" type="button">' + U.gen + '</button><button class="btn secondary" id="lAi" type="button">' + AI_TXT[LANG].btn + '</button></div><p class="hint" id="lAiMsg" role="status">' + AI_TXT[LANG].note + '</p><div class="notice">' + U.note + '</div><div class="seo" style="margin:12px 0 0;padding:14px"><strong>' + U.tips + '</strong><ul id="lTips"></ul></div></div>' +
+    '<div class="actions"><button class="btn" id="lGen" type="button">' + U.gen + '</button>' + (AI_ENABLED ? '<button class="btn secondary" id="lAi" type="button">' + AI_TXT[LANG].btn + '</button>' : '') + '</div>' + (AI_ENABLED ? '<p class="hint" id="lAiMsg" role="status">' + AI_TXT[LANG].note + '</p>' : '') + '<div class="notice">' + U.note + '</div><div class="seo" style="margin:12px 0 0;padding:14px"><strong>' + U.tips + '</strong><ul id="lTips"></ul></div></div>' +
     '<div><label for="lOut" class="noprint" style="font-weight:800">' + U.out + '</label><textarea id="lOut" class="letter-out" style="width:100%;min-height:440px;margin-top:6px;border:1px solid #d6e0ec;border-radius:10px;padding:14px;line-height:1.9;font:inherit" placeholder="' + esc(U.ph) + '"></textarea><div class="wc noprint" id="lWc"></div>' +
     '<div class="actions noprint"><button class="btn green" id="lPrint" type="button">' + U.print + '</button><button class="btn" id="lWord" type="button">' + U.word + '</button><button class="btn secondary" id="lCopy" type="button">' + U.copy + '</button></div></div></div></div>';
   var saved = store('letter') || {}; var ids = ['lSit', 'lLang', 'lTone', 'lName', 'lRec', 'lPos', 'lOrg', 'lBg', 'lRel', 'lYrs', 'lGoal', 'lStr', 'lMot'];
