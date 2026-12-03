@@ -963,7 +963,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
         let scholarshipsData = [];
         let socialsData = { fb: "#", li: "#", wa: "#", tg: "#", bot: "#", ig: "#" };
 async function loadJobs() {
-            const { data, error } = await supabaseClient.from('jobs').select('*').order('created_at', { ascending: false });
+            const { data, error } = await supabaseClient.from('jobs').select('*').or('deadline.is.null,deadline.gte.'+new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})).order('created_at', { ascending: false });
             if (error) {
                 console.error('خطأ في تحميل الوظائف:', error);
                 throw new Error('تعذر تحميل الوظائف. تحقق من الاتصال وحاول مرة أخرى.');

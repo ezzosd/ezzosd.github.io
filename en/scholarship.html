@@ -79,7 +79,7 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
   {'@type':'ListItem','position':3,'name':title,'item':url}
  ]})}
  function loadRelatedScholarships(currentId){
-  client.from('scholarships').select('*').neq('id',currentId).order('created_at',{ascending:false}).limit(3).then(({data,error})=>{
+  client.from('scholarships').select('*').or('deadline.is.null,deadline.gte.'+new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})).neq('id',currentId).order('created_at',{ascending:false}).limit(3).then(({data,error})=>{
    if(error||!data?.length)return;
    const html=data.map(item=>'<a class="related-item" href="/en/scholarship.html?id='+encodeURIComponent(item.id)+'"><strong>'+esc(item.title||'Scholarship')+'</strong><span>'+esc(item.company||'Scholarship provider')+' · '+esc(item.country||item.location||'')+'</span></a>').join('');
    root.insertAdjacentHTML('beforeend','<section class="related" aria-label="Related scholarships"><h2>Other scholarships you may like</h2><div class="related-list">'+html+'</div></section>');

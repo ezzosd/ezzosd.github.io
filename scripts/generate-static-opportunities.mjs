@@ -49,11 +49,16 @@ function todayCairo() {
   return values.year + '-' + values.month + '-' + values.day;
 }
 
+// A listing is closed once its deadline is before today (Cairo). No deadline means it stays open.
+function isExpired(item) {
+  const d = String(item.deadline || '').slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(d) && d < todayCairo();
+}
+
 function isPublicScholarship(item) {
   return item.is_verified === true &&
     item.eligibility_confirmed === true &&
-    item.status === 'open' &&
-    (!item.deadline || String(item.deadline).slice(0, 10) >= todayCairo());
+    item.status === 'open';
 }
 
 function short(v, n) { const t = plainText(v); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t.replace(/[.،。]+$/, ''); }
@@ -132,6 +137,8 @@ function schemaScript(schema) {
     '</script>';
 }
 
+const GUARD_JS = '(function(){try{var a=document.getElementById("content"),d=a&&a.getAttribute("data-deadline");if(!d||d>=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"}))return;var x=document.createElement("div");x.innerHTML=__NOTICE__;var n=x.firstChild,b=a.querySelector(".actions");b?b.parentNode.insertBefore(n,b):a.appendChild(n);var q=function(e){e&&e.parentNode&&e.parentNode.removeChild(e)};q(a.querySelector("a.apply"));[].slice.call(a.querySelectorAll("a.act")).forEach(function(e){if(/calendar\\.google\\.com/.test(e.href))q(e)});[].slice.call(a.querySelectorAll(".fact")).forEach(function(f){var k=f.querySelector("b");if(k&&k.textContent==="حالة التقديم")f.querySelector("span").textContent="انتهى التقديم"});[].slice.call(document.querySelectorAll(\'script[type="application/ld+json"]\')).forEach(function(e){if(/JobPosting/.test(e.textContent))q(e)});var m=document.querySelector(\'meta[name="robots"]\');if(m)m.setAttribute("content","noindex,follow");var s=document.createElement("style");s.textContent=CLOSED_CSS_PLACE;document.head.appendChild(s)}catch(e){}})();';
+const CLOSED_CSS = '.closed{margin:16px 0;padding:14px 18px;background:#fdecec;border:1px solid #f0b4b4;border-radius:14px;color:#8a1f1f}.closed strong{display:block;font-size:18px;margin-bottom:4px}.closed a{color:#8a1f1f;font-weight:700}';
 const CSS = '.overview{margin:18px 0;padding:14px 18px;background:#eef5fd;border-radius:14px}.overview p{margin:0}.howto{margin:22px 0;padding:16px 18px;background:#fff;border:1px solid #dde6f0;border-radius:14px}.howto ol{margin:0;padding-inline-start:22px}.howto a{color:#0b6bcb;font-weight:700}*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172b43;font-family:Cairo,Arial,sans-serif;line-height:1.9}a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:20;background:#102b46;color:#fff;padding:14px max(4%,calc((100% - 1180px)/2));min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 5px 22px rgba(16,43,70,.12)}.brand{font-size:1.25rem;font-weight:900;color:#f0c36b}.top nav{display:flex;align-items:center;gap:12px}.top nav a{font-weight:800}.top nav a:last-child{border:1px solid #64748b;border-radius:9px;padding:5px 10px}main{width:min(960px,92%);margin:30px auto 52px}.crumb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;color:#64748b;font-weight:600}.crumb a{color:#2563eb}article{position:relative;background:#fff;border:1px solid #e2eaf3;border-radius:22px;padding:clamp(22px,4.5vw,48px);box-shadow:0 16px 45px rgba(16,43,70,.075);overflow:hidden}article:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#d9a441,#2563eb)}.tag{display:inline-block;padding:5px 14px;border-radius:30px;background:#eaf2ff;color:#1d5cc2;font-size:.85rem;font-weight:800}h1{font-size:clamp(1.55rem,3.7vw,2.35rem);line-height:1.55;margin:12px 0 8px;color:#102b46;overflow-wrap:anywhere}.org{color:#52657b;font-weight:700;margin-bottom:20px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:22px 0 28px}.fact{border:1px solid #e3eaf3;border-radius:14px;padding:14px 16px;background:#f5f8fc;min-height:78px}.fact b{display:block;color:#64748b;font-size:.8rem}.fact span{display:block;font-weight:800;overflow-wrap:anywhere}.copy{color:#354a61;font-size:.98rem;line-height:2;overflow-wrap:anywhere}.copy p{margin:0 0 13px}.copy ul,.copy ol{padding-inline-start:24px}.copy li{margin:5px 0}.copy a{color:#2563eb;text-decoration:underline}.copy h2,.copy h3,.copy h4{color:#102b46}h2{font-size:1.18rem;color:#102b46;margin:28px 0 10px;padding-bottom:8px;border-bottom:1px solid #e8edf4}.apply{display:flex;justify-content:center;align-items:center;min-height:54px;margin-top:24px;padding:12px 18px;border-radius:13px;background:#0f9f75;color:#fff;font-weight:900}.source{display:inline-block;margin-top:16px;padding:8px 12px;border:1px solid #d9e5f5;border-radius:10px;background:#f6f9ff;color:#2563eb;font-weight:700}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}.actions button{border:1px solid #dce6f1;background:#fff;color:#29445f;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer}.tg-page-ad{direction:rtl;text-align:center;margin:28px auto 20px;padding:12px 10px;border:1px solid #e7edf3;border-radius:14px;background:#f8fafc;max-width:100%;overflow:hidden}.tg-page-ad-label{display:block;color:#8492a1;font-size:11px;margin-bottom:8px}.tg-page-ad-slot{width:300px;max-width:100%;min-height:250px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden}.related{margin-top:30px;padding-top:22px;border-top:1px solid #e5ebf3}.related-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.related-item{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.related-item strong{display:block;color:#102b46;line-height:1.6}.related-item span{display:block;color:#64748b;font-size:.85rem;margin-top:4px}.related-item:hover{border-color:#b8ccec;background:#fff}footer{text-align:center;color:#64748b;padding:20px;font-size:.9rem}@media(max-width:650px){.top{padding:12px 4%}.top nav{gap:8px}.top nav a{font-size:.86rem}main{margin:20px auto 36px}article{border-radius:17px;padding:22px 18px}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fact{padding:12px}.fact span{font-size:.9rem}}.actions a.act{border:1px solid #dce6f1;background:#fff;color:#29445f;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer;display:inline-block}.actions a.act:hover,.actions button:hover{background:#f2f7fd}.tgjoin{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:24px 0 6px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#e8f4fd,#eef6ff);border:1px solid #cfe3f7}.tgjoin strong{display:block;color:#102b46}.tgjoin span{color:#52657b;font-size:.92rem}.tgjoin a{display:inline-flex;align-items:center;gap:8px;background:#229ed9;color:#fff;font-weight:900;border-radius:12px;padding:10px 18px}@media print{.tgjoin,.top,.crumb,.actions,.tg-page-ad,.apply,.source,footer{display:none!important}body{background:#fff}main{width:100%;margin:0}article{box-shadow:none;border:0;padding:0}}';
 
 function adMarkup() {
@@ -217,6 +224,7 @@ function renderPage(kind, item, allRows = []) {
   const apply = safeUrl(item.apply_link || item.link);
   const source = isJob ? safeUrl(meta.source) : safeUrl(item.verification_url);
   const W = isJob ? null : tgWin(item.id, 'ar', todayCairo());
+  const expired = isExpired(item);
   const facts = isJob
     ? [
         ['الدولة', location], ['المدينة', meta.city || 'غير محددة'], ['التخصص', meta.specialty || 'غير محدد'],
@@ -226,7 +234,7 @@ function renderPage(kind, item, allRows = []) {
         ['الدولة', location],
         ['المرحلة الدراسية', ({high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'بكالوريوس',masters:'ماجستير',phd:'دكتوراه',other:'زمالة / أخرى'})[item.study_level] || item.type || 'غير محددة'],
         ['نوع التمويل', ({fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'تفاصيل التمويل وفق الإعلان'})[item.funding_type] || item.funding || 'راجع التفاصيل'],
-        ['حالة التقديم', W ? W.status : 'مفتوحة الآن'], [W ? 'نوافذ التقديم' : 'آخر موعد للتقديم', W ? W.windowsText : deadlineLabel(item.deadline, 'راجع الموقع الرسمي')],
+        ['حالة التقديم', expired ? 'انتهى التقديم' : (W ? W.status : 'مفتوحة الآن')], [W ? 'نوافذ التقديم' : 'آخر موعد للتقديم', W ? W.windowsText : deadlineLabel(item.deadline, 'راجع الموقع الرسمي')],
       ];
   const factsHtml = facts.map((fact) => '<div class="fact"><b>' + escapeHtml(fact[0]) + '</b><span>' + escapeHtml(fact[1]) + '</span></div>').join('');
   const eligible = !isJob && Array.isArray(item.eligible_countries) && item.eligible_countries.length
@@ -237,7 +245,7 @@ function renderPage(kind, item, allRows = []) {
   const steps = isJob
     ? ['جهّز سيرة ذاتية محدثة بالإنجليزية (وبالعربية إن طلبت الجهة ذلك) وصورة من شهاداتك وخبراتك.', 'اقرأ المؤهلات المذكورة أعلاه وتأكد أنك تستوفيها قبل التقديم، وراجع موعد الإغلاق.', 'قدّم من الرابط الرسمي للجهة فقط، ولا تدفع أي مبلغ مقابل التقديم أو الاستلام.', 'احتفظ بنسخة من طلبك ورسائل المتابعة، وتابع بريدك الإلكتروني بعد التقديم.']
     : ['اقرأ شروط الجنسية والمرحلة الدراسية في الموقع الرسمي للمنحة وتأكد أنك مؤهل.', 'جهّز المستندات المعتادة: كشف الدرجات، الشهادة، جواز السفر، شهادة اللغة، وخطابات التوصية إن طُلبت.', 'قدّم من الرابط الرسمي قبل الموعد بأيام، لأن الأعطال تحدث غالبًا في اليوم الأخير.', 'لا تدفع لأي وسيط مقابل منحة؛ التقديم الرسمي مجاني في الغالب.'];
-  const extra = '<section class="howto"><h2>كيف تقدّم</h2>' + (W ? '<p>' + escapeHtml(W.note) + '</p>' : '') + '<ol>' + steps.map((step) => '<li>' + step + '</li>').join('') + '</ol>' +
+  const extra = expired ? '' : '<section class="howto"><h2>كيف تقدّم</h2>' + (W ? '<p>' + escapeHtml(W.note) + '</p>' : '') + '<ol>' + steps.map((step) => '<li>' + step + '</li>').join('') + '</ol>' +
     '<p>' + (isJob ? 'تبحث عن المزيد؟ <a href="/#jobs">تصفح جميع الوظائف</a>' : 'تبحث عن المزيد؟ <a href="/#scholarships">تصفح جميع المنح</a>') + '</p></section>';
   // Overview paragraph built only from fields present in the record; thin records get hedged wording.
   const ov = [];
@@ -247,7 +255,8 @@ function renderPage(kind, item, allRows = []) {
   if (isJob) {
     ov.push('تعلن ' + company + ' عن وظيفة «' + title + '»' + (location !== 'غير محددة' ? ' في ' + location : '') + (item.type ? ' بنظام ' + item.type : '') + '.');
     if (meta.specialty) ov.push('التخصص المطلوب حسب الإعلان: ' + meta.specialty + '.');
-    if (left) ov.push('آخر موعد للتقديم هو ' + left + '، ويُفضل التقديم مبكرًا لأن بعض الجهات تغلق باب التقديم عند اكتمال العدد.');
+    if (expired) ov.push('انتهى موعد التقديم لهذه الوظيفة في ' + String(item.deadline).slice(0, 10) + '.');
+    else if (left) ov.push('آخر موعد للتقديم هو ' + left + '، ويُفضل التقديم مبكرًا لأن بعض الجهات تغلق باب التقديم عند اكتمال العدد.');
     if (plainText(requirements)) ov.push('أبرز ما ورد في المتطلبات: ' + short(requirements, 140) + '.');
     else ov.push('لم يذكر الإعلان المتطلبات تفصيلًا، فراجع الصفحة الرسمية للجهة قبل التقديم.');
     ov.push('الراتب والمزايا والجنسيات المقبولة تختلف بين الجهات، ولم يُدرج هنا إلا ما ورد في الإعلان الأصلي، فتأكد منها من الرابط الرسمي.');
@@ -256,15 +265,16 @@ function renderPage(kind, item, allRows = []) {
     if (item.study_level && levelNames[item.study_level]) ov.push('المرحلة الدراسية المستهدفة: ' + levelNames[item.study_level] + '.');
     if (item.funding_type && fundNames[item.funding_type]) ov.push('نوع التمويل: ' + fundNames[item.funding_type] + (fundingText ? ' (' + short(fundingText, 130) + ')' : '') + '.');
     else if (fundingText) ov.push('التمويل: ' + short(fundingText, 150) + '.');
-    if (W) ov.push(W.windowsText + '.'); else if (left) ov.push('آخر موعد للتقديم هو ' + left + '.');
+    if (expired) ov.push('انتهى موعد التقديم لهذه المنحة في ' + String(item.deadline).slice(0, 10) + '.');
+    else if (W) ov.push(W.windowsText + '.'); else if (left) ov.push('آخر موعد للتقديم هو ' + left + '.');
     ov.push(Array.isArray(item.eligible_countries) && item.eligible_countries.length ? 'الدول المؤهلة مذكورة أدناه.' : 'لم تُحدَّد الدول المؤهلة هنا، فتحقق من شرط الجنسية في الموقع الرسمي قبل التقديم.');
     ov.push('تتغير مواعيد المنح وشروطها بين دورة وأخرى، فاعتمد دائمًا على الموقع الرسمي للتأكد.');
   }
   const overviewHtml = '<section class="overview"><h2>نظرة عامة</h2><p>' + ov.map(escapeHtml).join(' ') + '</p></section>';
-  const schema = isJob
+  const schema = (isJob && !expired)
     ? {'@context':'https://schema.org','@type':'JobPosting','title':title,'description':plainText(descriptionRaw) || summary,'hiringOrganization':{'@type':'Organization','name':company},'url':canonical}
     : {'@context':'https://schema.org','@type':'WebPage','name':title,'description':summary,'url':canonical,'inLanguage':'ar','isPartOf':{'@type':'WebSite','name':'TeachGrant','url':SITE + '/'}};
-  if (isJob) {
+  if (isJob && !expired) {
     if (item.deadline) schema.validThrough = String(item.deadline).slice(0, 10);
     if (item.created_at) schema.datePosted = String(item.created_at).slice(0, 10);
     if (apply) schema.directApply = true;
@@ -303,11 +313,15 @@ function renderPage(kind, item, allRows = []) {
   const jsonLd = schemaScript(schema) + schemaScript(crumbs);
   const enPath = isJob ? '/en/job.html?id=' + id : '/en/scholarship.html?id=' + id;
   const backPath = isJob ? '/#jobs' : '/#scholarships';
+  const dl = String(item.deadline || '').slice(0, 10);
+  // Date guard: if the page is opened after its deadline (before the next daily rebuild), close it in the browser.
+  const guard = !expired && /^\d{4}-\d{2}-\d{2}$/.test(dl);
+  const closedNotice = '<div class="closed" role="status"><strong>انتهى التقديم</strong><span>انتهى الموعد النهائي لهذا الإعلان في <bdi dir="ltr" style="white-space:nowrap">' + escapeHtml(String(item.deadline).slice(0, 10)) + '</bdi>، ولم يعد التقديم متاحًا. <a href="' + backPath + '">تصفح الفرص المتاحة</a></span></div>';
   return [
     GENERATED_MARKER,
     '<!doctype html><html lang="ar" dir="rtl"><head>',
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<meta name="robots" content="index,follow,max-image-preview:large">',
+    expired ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">',
     '<meta name="description" content="' + escapeHtml(summary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<meta property="og:type" content="article"><meta property="og:site_name" content="TeachGrant">',
@@ -317,27 +331,29 @@ function renderPage(kind, item, allRows = []) {
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
     '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
     '<title>' + escapeHtml(seoTitle + ' | TeachGrant') + '</title>',
-    '<style>' + CSS + '</style>' + jsonLd + '</head><body>',
+    '<style>' + CSS + (expired ? CLOSED_CSS : '') + '</style>' + jsonLd + '</head><body>',
     '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + backPath + '">' + (isJob ? 'جميع الوظائف' : 'جميع المنح') + '</a><a href="' + enPath + '" lang="en" hreflang="en">English</a></nav></header>',
     '<main><div class="crumb"><a href="/">الرئيسية</a><span>‹</span><a href="' + backPath + '">' + (isJob ? 'الوظائف' : 'المنح') + '</a><span>‹</span><span>التفاصيل</span></div>',
-    '<article id="content"><span class="tag">' + (isJob ? 'وظيفة تعليمية' : 'منحة دراسية') + '</span>',
+    '<article id="content"' + (guard ? ' data-deadline="' + dl + '"' : '') + '><span class="tag">' + (isJob ? 'وظيفة تعليمية' : 'منحة دراسية') + '</span>',
     '<h1>' + escapeHtml(title) + '</h1><div class="org">' + escapeHtml(company) + '</div>',
+    ...(expired ? [closedNotice] : []),
     '<div class="actions"><button type="button" onclick="sharePage()">مشاركة</button>' +
       '<a class="act" href="https://wa.me/?text=' + encodeURIComponent(title + ' ' + canonical) + '" target="_blank" rel="noopener noreferrer">واتساب</a>' +
       '<a class="act" href="https://t.me/share/url?url=' + encodeURIComponent(canonical) + '&text=' + encodeURIComponent(title) + '" target="_blank" rel="noopener noreferrer">تيليجرام</a>' +
       '<a class="act" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(canonical) + '" target="_blank" rel="noopener noreferrer">فيسبوك</a>' +
       '<button type="button" onclick="copyLink(this)">نسخ الرابط</button>' +
-      remindersHtml(W, title, item.deadline, canonical) +
+      (expired ? '' : remindersHtml(W, title, item.deadline, canonical)) +
       '<button type="button" onclick="window.print()">طباعة</button></div>',
     '<div class="facts">' + factsHtml + '</div>' + overviewHtml + content + extra,
     (source ? '<a class="source" href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">' + (isJob ? 'عرض المصدر الأصلي للإعلان' : 'عرض المصدر الرسمي للتحقق') + ' ↗</a>' : ''),
     adMarkup(),
-    (apply ? '<a class="apply" href="' + escapeHtml(apply) + '" target="_blank" rel="noopener noreferrer">' + (W ? W.applyLabel : 'التقديم عبر الموقع الرسمي ↗') + '</a>' : '<p>لم يتم إضافة رابط التقديم بعد.</p>'),
+    (expired ? '' : apply ? '<a class="apply" href="' + escapeHtml(apply) + '" target="_blank" rel="noopener noreferrer">' + (W ? W.applyLabel : 'التقديم عبر الموقع الرسمي ↗') + '</a>' : '<p>لم يتم إضافة رابط التقديم بعد.</p>'),
     '<div class="tgjoin"><div><strong>' + (isJob ? 'وظائف جديدة كل يوم على تيليجرام' : 'منح جديدة كل يوم على تيليجرام') + '</strong><span>انضم إلى قناة TeachGrant لتصلك الفرص الجديدة فور نشرها.</span></div><a href="https://t.me/TeachGrant" target="_blank" rel="noopener noreferrer">انضم إلى القناة</a></div>',
     relatedMarkup,
     '</article></main><footer>TeachGrant — فرص تعليمية ومنح دراسية حول العالم<p class="tg-tm" style="margin:10px 0 0;font-size:12px;line-height:1.7;opacity:.72;text-align:center">© TeachGrant. تيجي™ علامة خاصة بـ TeachGrant، وجميع حقوقها محفوظة.</p></footer>',
     '<script>function copyLink(b){var u=location.href;function ok(){var t=b.textContent;b.textContent="تم النسخ ✓";setTimeout(function(){b.textContent=t},1800)}if(navigator.clipboard){navigator.clipboard.writeText(u).then(ok,function(){window.prompt("انسخ الرابط:",u)})}else{window.prompt("انسخ الرابط:",u)}}</script>',
     '<script>function sharePage(){var u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).catch(function(){window.prompt("انسخ الرابط:",u);});}else{window.prompt("انسخ الرابط:",u);}}</script>',
+    ...(guard ? ['<script>' + GUARD_JS.replace('__NOTICE__', () => JSON.stringify(closedNotice).replace(/</g, '\\u003c')).replace('CLOSED_CSS_PLACE', () => JSON.stringify(CLOSED_CSS)) + '</script>'] : []),
     '</body></html>',
   ].join('\n');
 }
@@ -360,7 +376,7 @@ async function writeGenerated(kind, rows) {
     if (!/^\d+$/.test(id)) fail('Invalid ' + kind + ' id encountered; refusing to generate a path.');
     const dir = path.join(base, id);
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, 'index.html'), renderPage(kind, row, rows), 'utf8');
+    await writeFile(path.join(dir, 'index.html'), renderPage(kind, row, rows.filter((r) => !isExpired(r))), 'utf8');
   }
 }
 
