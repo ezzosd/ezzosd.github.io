@@ -58,7 +58,7 @@ async function loadData() {
     return { jobs: fixture.jobs || [], scholarships: fixture.scholarships || [] };
   }
   const [jobs, scholarships] = await Promise.all([
-    fetchAll('jobs', 'id,created_at'),
+    fetchAll('jobs', 'id,created_at,deadline'),
     fetchAll('scholarships', 'id,created_at,is_verified,eligibility_confirmed,status,deadline'),
   ]);
   return { jobs, scholarships };
@@ -100,8 +100,10 @@ const oldIdCount = urlBlocks.length - staticBlocks.length;
 
 const { jobs, scholarships } = await loadData();
 const publicScholarships = scholarships.filter(isPublicScholarship);
+// Closed jobs (deadline before today) keep their page but leave the sitemap. No deadline means open.
+const openJobs = jobs.filter((j) => !j.deadline || String(j.deadline).slice(0, 10) >= todayLocal());
 
-const newIdCount = jobs.length + publicScholarships.length;
+const newIdCount = openJobs.length + publicScholarships.length;
 if (newIdCount === 0) fail('Supabase returned no jobs and no scholarships; leaving sitemap.xml untouched.');
 if (oldIdCount >= 20 && newIdCount < oldIdCount * 0.5) {
   fail(`Only ${newIdCount} detail URLs came back (sitemap had ${oldIdCount}); refusing to shrink by more than half.`);
@@ -113,7 +115,7 @@ const output =
   '\n' +
   [
     ...staticBlocks.map((b) => b.replace(/\s+$/, '')),
-    ...jobs.map((j) => entry('job', j, '0.8')),
+    ...openJobs.map((j) => entry('job', j, '0.8')),
     ...publicScholarships.map((s) => entry('scholarship', s, '0.8')),
   ].join('\n') +
   '\n</urlset>\n';
@@ -123,6 +125,6 @@ if (output === xml) {
 } else {
   await writeFile(SITEMAP, output, 'utf8');
   console.log(
-    `sitemap.xml updated: ${staticBlocks.length} static, ${jobs.length} jobs, ${publicScholarships.length} scholarships (was ${oldIdCount} detail URLs).`,
+    `sitemap.xml updated: ${staticBlocks.length} static, ${openJobs.length} jobs, ${publicScholarships.length} scholarships (was ${oldIdCount} detail URLs).`,
   );
 }
