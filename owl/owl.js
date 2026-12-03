@@ -158,7 +158,7 @@
 
   if (!reduce) later(function () { if (!flying && !seenOnce('intro')) spin(); }, 900);
   // first greeting
-  var homeSmall = innerWidth <= 768 && (location.pathname === "/" || location.pathname === "/index.html");
+  var homeSmall = /^\/(en\/)?(index\.html)?$/.test(location.pathname); // homepage: no auto popup over the hero, the scroll tip opens it
   if (!homeSmall) later(function () { if (!flying) openBubble(T.hello, 't4'); }, 2500);
   later(function () { if (!flying && root.classList.contains('open') && !root.matches(':hover')) closeBubble(); }, 14000);
 
