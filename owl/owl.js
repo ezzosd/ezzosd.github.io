@@ -80,14 +80,14 @@
     for (var n = 0; n < VIEWS.length; n++) if (VIEWS[n][0] > a) { i = n - 1; break; }
     var v1 = VIEWS[i], v2 = VIEWS[(i + 1) % VIEWS.length], span = norm(v2[0] - v1[0]) || 360, w = (a - v1[0]) / span;
     if (w < 0) w += 1;
-    w = Math.max(0, Math.min(1, (w - 0.25) / 0.5)); w = w * w * (3 - 2 * w);
-    if (!loaded[v1[1]] || !loaded[v2[1]]) { loadView(v1[1]); loadView(v2[1]); }
-    if (!loaded[v1[1]]) return;
-    if (shown1 !== v1[1]) { img.src = base + v1[1] + '.webp'; shown1 = v1[1]; }
-    if (loaded[v2[1]]) { if (shown2 !== v2[1]) { img2.src = base + v2[1] + '.webp'; shown2 = v2[1]; } img2.style.opacity = w < 0.02 ? '0' : String(w.toFixed(2)); }
+    // One view at a time: cross-fading two different angles showed two owls at once (front + back).
+    var near = w < 0.5 ? v1 : v2;
+    if (!loaded[near[1]]) { loadView(near[1]); near = loaded[v1[1]] ? v1 : (loaded[v2[1]] ? v2 : null); }
+    if (!near) return;
+    if (shown1 !== near[1]) { img.src = base + near[1] + '.webp'; shown1 = near[1]; }
+    img2.style.opacity = '0';
     if (h1.getAttribute('src') !== img.getAttribute('src')) h1.src = img.getAttribute('src');
-    if (img2.getAttribute('src') && h2.getAttribute('src') !== img2.getAttribute('src')) h2.src = img2.getAttribute('src');
-    h2.style.opacity = img2.style.opacity || '0';
+    h2.style.opacity = '0';
   }
   function step() {
     yawRaf = 0;
