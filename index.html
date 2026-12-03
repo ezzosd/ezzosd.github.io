@@ -943,12 +943,13 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
         const SUPABASE_ANON_KEY = "sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk";
         const supabaseClient = {
             from: function (table) {
-                const q = { cols: '*', ord: '' };
+                const q = { cols: '*', ord: '', or: '' };
                 const api = {
                     select: function (c) { q.cols = c.replace(/\s+/g, ''); return api; },
+                    or: function (expr) { q.or = '&or=' + encodeURIComponent('(' + expr + ')'); return api; },
                     order: function (col, o) { q.ord = '&order=' + encodeURIComponent(col) + '.' + ((o && o.ascending === false) ? 'desc' : 'asc'); return api; },
                     then: function (ok, bad) {
-                        return fetch(SUPABASE_URL + '/rest/v1/' + table + '?select=' + encodeURIComponent(q.cols) + q.ord, {
+                        return fetch(SUPABASE_URL + '/rest/v1/' + table + '?select=' + encodeURIComponent(q.cols) + q.or + q.ord, {
                             headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY }
                         }).then(function (r) {
                             return r.json().then(function (j) { return r.ok ? { data: j, error: null } : { data: null, error: j }; });
