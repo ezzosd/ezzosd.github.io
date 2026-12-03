@@ -68,19 +68,62 @@ function aiCall(payload, btn, onText, onErr) {
     .catch(function () { onErr(U.fail); })
     .then(function () { clearTimeout(to); btn.disabled = false; btn.textContent = old; });
 }
+/* ---- CV builder v2: 8 templates, colours, section order, numbered achievements, ATS/design export ---- */
+CV.ar.h.ach = 'الإنجازات الرئيسية'; CV.en.h.ach = 'Key Achievements';
+var CV_SECS = ['summary', 'ach', 'exp', 'edu', 'skills', 'langs', 'extra'];
+var CV_TPLS = ['classic', 'modern', 'compact', 'sidebar', 'elegant', 'timeline', 'bold', 'minimal'];
+var CV_COLORS = ['#1c4a75', '#0f766e', '#6d28d9', '#b91c1c', '#b45309', '#15803d', '#be185d', '#1f2937'];
+var CV_UI2 = {
+  ar: { pAdmin: 'إداري / مشرف', t: { classic: 'كلاسيكي', modern: 'عصري', compact: 'مختصر (صفحة واحدة)', sidebar: 'عمودان', elegant: 'أنيق', timeline: 'خط زمني', bold: 'جريء', minimal: 'بسيط' },
+    ach: 'الإنجازات الرئيسية (مرقمة)', achHint: 'اكتب كل إنجاز في سطر. الأفضل أن يبدأ بفعل وينتهي بأثر بالأرقام. تظهر مرقمة في السيرة.', color: 'لون السيرة', order: 'ترتيب الأقسام وإظهارها', up: 'تحريك للأعلى', down: 'تحريك للأسفل', show: 'إظهار',
+    mode: 'شكل التصدير', mDesign: 'نسخة جميلة للطباعة', mAts: 'نسخة ATS (للتقديم الإلكتروني)',
+    atsNote: 'نسخة ATS: عمود واحد وخط بسيط وبلا ألوان أو صور، وبعناوين قياسية تقرؤها أنظمة الفرز الآلي للمتقدمين. استخدمها عند التقديم عبر مواقع الشركات والمدارس.',
+    designNote: 'النسخة الجميلة مناسبة للطباعة وللتسليم باليد أو بالبريد، وقد لا تقرؤها أنظمة الفرز الآلي بدقة.',
+    secNames: { summary: 'النبذة المهنية', ach: 'الإنجازات الرئيسية', exp: 'الخبرات', edu: 'التعليم والمؤهلات', skills: 'المهارات', langs: 'اللغات', extra: 'دورات وشهادات' },
+    clAch: 'ثلاثة إنجازات مرقمة على الأقل', ph: 'اللون' },
+  en: { pAdmin: 'Administrator / Coordinator', t: { classic: 'Classic', modern: 'Modern', compact: 'Compact (one page)', sidebar: 'Two column', elegant: 'Elegant', timeline: 'Timeline', bold: 'Bold', minimal: 'Minimal' },
+    ach: 'Key achievements (numbered)', achHint: 'One achievement per line. Start with an action verb and end with a measurable result. They appear numbered on the CV.', color: 'CV colour', order: 'Section order and visibility', up: 'Move up', down: 'Move down', show: 'Show',
+    mode: 'Export style', mDesign: 'Designed for print', mAts: 'ATS-friendly (online applications)',
+    atsNote: 'ATS version: single column, plain font, no colours or images, and standard headings that automated applicant-tracking systems can read. Use it for online applications.',
+    designNote: 'The designed version is best for print and handing over in person. Automated screening systems may not read it accurately.',
+    secNames: { summary: 'Professional Summary', ach: 'Key Achievements', exp: 'Experience', edu: 'Education', skills: 'Skills', langs: 'Languages', extra: 'Courses & Certificates' },
+    clAch: 'At least three numbered achievements', ph: 'Colour' }
+};
+PRESETS.admin = {
+  role: { ar: 'مثال: منسق أكاديمي / مشرف إداري مدرسي', en: 'e.g. Academic coordinator / School administrator' },
+  sum: { ar: 'إداري/ة بخبرة ... سنوات في ... أتولى ... وأحرص على ...', en: 'Administrator with ... years of experience in ... responsible for ... with a focus on ...' },
+  bullets: { ar: 'إعداد الجداول والتقارير الدورية\nمتابعة سجلات الطلاب والحضور\nالتنسيق بين الإدارة والمعلمين وأولياء الأمور', en: 'Prepared timetables and periodic reports\nMaintained student and attendance records\nCoordinated between management, teachers and parents' },
+  ach: { ar: 'تقليص زمن إنجاز ... من ... إلى ...\nتنظيم ... فعالية بحضور ... مشاركًا\nإدارة ميزانية قدرها ...', en: 'Reduced ... turnaround from ... to ...\nOrganised ... events for ... attendees\nManaged a budget of ...' },
+  chips: { ar: ['إدارة السجلات', 'التقارير', 'التنسيق', 'تنظيم الفعاليات', 'خدمة أولياء الأمور', 'Microsoft Office', 'Excel', 'إدارة الوقت'], en: ['Records management', 'Reporting', 'Coordination', 'Event organisation', 'Parent services', 'Microsoft Office', 'Excel', 'Time management'] }
+};
+PRESETS.teacher.ach = { ar: 'رفع نسبة النجاح في مادتي من ... إلى ...\nتصميم برنامج علاجي استفاد منه ... طالبًا\nقيادة ... مبادرة أو مسابقة على مستوى المدرسة', en: 'Raised my subject pass rate from ... to ...\nDesigned a support programme that helped ... students\nLed ... school-wide initiatives or competitions' };
+PRESETS.student.ach = { ar: 'حصلت على المرتبة ... من ... طالبًا\nنشرت أو قدّمت ... بحثًا\nقدت فريقًا من ... أعضاء في ...', en: 'Ranked ... out of ... students\nPublished or presented ... research papers\nLed a team of ... members in ...' };
+PRESETS.general.ach = { ar: 'حققت ... بنسبة ...\nأنجزت ... مشروعًا\nدرّبت ... شخصًا', en: 'Achieved ... by ...%\nDelivered ... projects\nTrained ... people' };
+
 function initCV() {
-  var U = CV_UI[LANG];
+  var U = CV_UI[LANG], U2 = CV_UI2[LANG];
   var state = store('cv') || { preset: 'teacher', tpl: 'classic', lang: LANG, f: {}, edu: [{}], exp: [{}] };
   if (!state.edu || !state.edu.length) state.edu = [{}];
   if (!state.exp || !state.exp.length) state.exp = [{}];
+  if (CV_TPLS.indexOf(state.tpl) < 0) state.tpl = 'classic';
+  if (!state.color) state.color = CV_COLORS[0];
+  if (!state.order || state.order.length !== CV_SECS.length || CV_SECS.some(function (s) { return state.order.indexOf(s) < 0; })) state.order = CV_SECS.slice();
+  if (!state.hide) state.hide = {};
+  if (!state.mode) state.mode = 'design';
+  if (state.f.ach == null) state.f.ach = '';
+  var tplBtns = CV_TPLS.map(function (k) { return '<button type="button" data-v="' + k + '">' + U2.t[k] + '</button>'; }).join('');
+  var swatches = CV_COLORS.map(function (c) { return '<button type="button" class="sw" data-c="' + c + '" style="background:' + c + '" aria-label="' + U2.color + ' ' + c + '"></button>'; }).join('');
   root.innerHTML = '<div class="panel active"><div class="cols"><div class="noprint">' +
     '<div class="form-grid">' +
-    field('cvPreset', U.preset, { type: 'select', options: [['teacher', U.pTeacher], ['student', U.pStudent], ['general', U.pGeneral]] }) +
+    field('cvPreset', U.preset, { type: 'select', options: [['teacher', U.pTeacher], ['admin', U2.pAdmin], ['student', U.pStudent], ['general', U.pGeneral]] }) +
     field('cvLang', U.lang, { type: 'select', options: [['ar', 'العربية'], ['en', 'English']] }) +
-    '<div class="field full"><label>' + U.tpl + '</label><div class="seg" id="cvTpl"><button type="button" data-v="classic">' + U.tClassic + '</button><button type="button" data-v="modern">' + U.tModern + '</button><button type="button" data-v="compact">' + U.tCompact + '</button></div></div>' +
+    '<div class="field full"><label>' + U.tpl + '</label><div class="seg" id="cvTpl">' + tplBtns + '</div></div>' +
+    '<div class="field full"><label>' + U2.color + '</label><div class="swatches" id="cvColors">' + swatches + '<input type="color" id="cvColorPick" aria-label="' + U2.color + '"></div></div>' +
+    '<div class="field full"><label>' + U2.order + '</label><div class="ord" id="cvOrder"></div></div>' +
     field('cvName', U.name, { auto: 'name' }) + field('cvRole', U.role) + field('cvEmail', U.email, { type: 'email', auto: 'email' }) + field('cvPhone', U.phone, { type: 'tel', auto: 'tel' }) +
     field('cvLoc', U.loc) + field('cvLink', U.link) +
-    field('cvSummary', U.sum, { type: 'textarea', full: true }) + (AI_ENABLED ? '<div class="field full"><button type="button" class="btn secondary" id="cvAi">' + AI_TXT[LANG].btn + '</button><span class="hint" id="cvAiMsg" role="status">' + AI_TXT[LANG].note + '</span></div>' : '') + '</div>' +
+    field('cvSummary', U.sum, { type: 'textarea', full: true }) + (AI_ENABLED ? '<div class="field full"><button type="button" class="btn secondary" id="cvAi">' + AI_TXT[LANG].btn + '</button><span class="hint" id="cvAiMsg" role="status">' + AI_TXT[LANG].note + '</span></div>' : '') +
+    field('cvAch', U2.ach, { type: 'textarea', full: true, hint: U2.achHint }) + '</div>' +
     '<h3 class="h3s">' + U.edu + '</h3><div id="eduList"></div><button type="button" class="btn secondary" id="addEdu">' + U.addEdu + '</button>' +
     '<h3 class="h3s">' + U.exp + '</h3><div id="expList"></div><button type="button" class="btn secondary" id="addExp">' + U.addExp + '</button>' +
     '<div class="form-grid" style="margin-top:16px">' + field('cvSkills', U.skills, { type: 'textarea', full: true, hint: U.skillsHint }) +
@@ -88,9 +131,10 @@ function initCV() {
     field('cvLangs', U.langs, { full: true }) + field('cvExtra', U.extra, { type: 'textarea', full: true }) + '</div>' +
     '<div class="notice">' + U.saved + '</div></div>' +
     '<div><div class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 class="h3s" style="margin:0">' + U.previewT + '</h3><div class="actions" style="margin:0"><button class="btn green" type="button" id="cvPrint">' + U.print + '</button><button class="btn" type="button" id="cvWord">' + U.word + '</button></div></div>' +
+    '<div class="field noprint" style="margin-top:12px"><label>' + U2.mode + '</label><div class="seg" id="cvMode"><button type="button" data-v="design">' + U2.mDesign + '</button><button type="button" data-v="ats">' + U2.mAts + '</button></div><span class="hint" id="cvModeNote"></span></div>' +
     '<div class="notice noprint" id="cvCheck" style="margin-top:12px"></div><div id="cvPrev" style="margin-top:12px"></div>' +
     '<div class="actions noprint"><button class="btn secondary" type="button" id="cvSample">' + U.sample + '</button><button class="btn secondary" type="button" id="cvClear">' + U.clear + '</button></div></div></div></div>';
-  var ids = { cvName: 'name', cvRole: 'role', cvEmail: 'email', cvPhone: 'phone', cvLoc: 'loc', cvLink: 'link', cvSummary: 'sum', cvSkills: 'skills', cvLangs: 'langs', cvExtra: 'extra' };
+  var ids = { cvName: 'name', cvRole: 'role', cvEmail: 'email', cvPhone: 'phone', cvLoc: 'loc', cvLink: 'link', cvSummary: 'sum', cvAch: 'ach', cvSkills: 'skills', cvLangs: 'langs', cvExtra: 'extra' };
   function rowHtml(kind, i) {
     if (kind === 'edu') return '<div class="card-in" data-k="edu" data-i="' + i + '"><button type="button" class="rm">' + U.remove + '</button><div class="form-grid">' +
       '<div class="field"><label>' + U.degree + '</label><input data-f="a"></div><div class="field"><label>' + U.inst + '</label><input data-f="b"></div><div class="field full"><label>' + U.year + '</label><input data-f="c"></div></div></div>';
@@ -105,9 +149,14 @@ function initCV() {
     });
     applyPlaceholders();
   }
+  function renderOrder() {
+    $('cvOrder').innerHTML = state.order.map(function (s, i) {
+      return '<div class="ordr" data-s="' + s + '"><label><input type="checkbox" data-vis' + (state.hide[s] ? '' : ' checked') + '> ' + U2.secNames[s] + '</label><span><button type="button" data-mv="-1" aria-label="' + U2.up + '"' + (i === 0 ? ' disabled' : '') + '>&#9650;</button><button type="button" data-mv="1" aria-label="' + U2.down + '"' + (i === state.order.length - 1 ? ' disabled' : '') + '>&#9660;</button></span></div>';
+    }).join('');
+  }
   function applyPlaceholders() {
     var p = PRESETS[state.preset];
-    $('cvRole').placeholder = t(p.role); $('cvSummary').placeholder = t(p.sum);
+    $('cvRole').placeholder = t(p.role); $('cvSummary').placeholder = t(p.sum); $('cvAch').placeholder = t(p.ach);
     document.querySelectorAll('#expList textarea').forEach(function (el) { el.placeholder = t(p.bullets); });
     $('chips').innerHTML = t(p.chips).map(function (c) { return '<button type="button" class="chip">' + esc(c) + '</button>'; }).join('');
   }
@@ -115,25 +164,65 @@ function initCV() {
     Object.keys(ids).forEach(function (id) { $(id).value = state.f[ids[id]] || ''; });
     $('cvPreset').value = state.preset; $('cvLang').value = state.lang;
     document.querySelectorAll('#cvTpl button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === state.tpl); });
+    document.querySelectorAll('#cvMode button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === state.mode); });
+    document.querySelectorAll('#cvColors .sw').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-c') === state.color); });
+    $('cvColorPick').value = state.color;
+    $('cvTpl').classList.toggle('dim', state.mode === 'ats');
+    $('cvModeNote').textContent = state.mode === 'ats' ? U2.atsNote : U2.designNote;
+    renderOrder();
   }
-  function lines(s) { return String(s || '').split(/\n/).map(function (x) { return x.replace(/^[\-•\u2022*\s]+/, '').trim(); }).filter(Boolean); }
-  function build(forDoc) {
-    var f = state.f, H = CV[state.lang].h, dir = CV[state.lang].dir;
-    var ct = [f.email, f.phone, f.loc, f.link].filter(Boolean).map(esc).join(' · ');
+  function lines(s) { return String(s || '').split(/\n/).map(function (x) { return x.replace(/^[\-•\u2022*\s]+/, '').replace(/^[\d\u0660-\u0669]+\s*[.)\-\u2013]\s*/, '').trim(); }).filter(Boolean); }
+  function parts() {
+    var f = state.f, H = CV[state.lang].h;
+    var contacts = [f.email, f.phone, f.loc, f.link].filter(Boolean);
     var eduH = state.edu.filter(function (e) { return e.a || e.b || e.c; }).map(function (e) { return '<div class="it"><b>' + esc(e.a) + '</b>' + (e.b || e.c ? '<i>' + [e.b, e.c].filter(Boolean).map(esc).join(' · ') + '</i>' : '') + '</div>'; }).join('');
     var expH = state.exp.filter(function (e) { return e.a || e.b || e.c || e.d; }).map(function (e) { var b = lines(e.d); return '<div class="it"><b>' + esc(e.a) + (e.a && e.b ? ' - ' : '') + esc(e.b) + '</b>' + (e.c ? '<i>' + esc(e.c) + '</i>' : '') + (b.length ? '<ul>' + b.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>'; }).join('');
     var sk = String(f.skills || '').split(/[\n,،;]/).map(function (x) { return x.trim(); }).filter(Boolean);
-    function sec(title, body) { return body ? '<h2>' + title + '</h2>' + body : ''; }
-    var body = sec(H.summary, f.sum ? '<p>' + esc(f.sum) + '</p>' : '') + sec(H.exp, expH) + sec(H.edu, eduH) + sec(H.skills, sk.length ? '<p>' + sk.map(esc).join(' · ') + '</p>' : '') + sec(H.langs, f.langs ? '<p>' + esc(f.langs) + '</p>' : '') + sec(H.extra, f.extra ? '<ul>' + lines(f.extra).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '');
-    var head = '<h1>' + esc(f.name || (state.lang === 'en' ? 'Your Name' : 'الاسم الكامل')) + '</h1>' + (f.role ? '<div class="role">' + esc(f.role) + '</div>' : '') + '<div class="ct">' + ct + '</div>';
-    if (forDoc) return { dir: dir, html: head + body };
-    return '<div class="cvp ' + state.tpl + ' ' + (dir === 'rtl' ? 'rtl' : 'ltr') + '" dir="' + dir + '">' + (state.tpl === 'modern' ? '<div class="hd">' + head + '</div><div class="bd">' + body + '</div>' : '<div class="hd">' + head + '</div>' + body) + '</div>';
+    var ach = lines(f.ach);
+    return {
+      contacts: contacts, title: H,
+      body: {
+        summary: f.sum ? '<p>' + esc(f.sum) + '</p>' : '',
+        ach: ach.length ? '<ol class="ach">' + ach.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '',
+        exp: expH, edu: eduH,
+        skills: sk.length ? { list: sk } : '',
+        langs: f.langs ? '<p>' + esc(f.langs) + '</p>' : '',
+        extra: f.extra ? '<ul>' + lines(f.extra).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : ''
+      }
+    };
+  }
+  function secHtml(P, s, ats) {
+    var b = P.body[s]; if (!b || state.hide[s]) return '';
+    var inner = typeof b === 'object' ? (ats ? '<p>' + b.list.map(esc).join(', ') + '</p>' : '<div class="skl">' + b.list.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>') : b;
+    return '<section class="sc sc-' + s + '"><h2>' + P.title[s] + '</h2>' + inner + '</section>';
+  }
+  function headBits() {
+    var f = state.f;
+    return { name: esc(f.name || (state.lang === 'en' ? 'Your Name' : 'الاسم الكامل')), role: f.role ? '<div class="role">' + esc(f.role) + '</div>' : '' };
+  }
+  function build(forDoc) {
+    var P = parts(), hb = headBits(), dir = CV[state.lang].dir, cls = (dir === 'rtl' ? 'rtl' : 'ltr');
+    var ct = P.contacts.map(function (c) { return '<bdi dir="ltr">' + esc(c) + '</bdi>'; }).join(' · ');
+    var ats = state.mode === 'ats' || forDoc;
+    var allSecs = state.order.map(function (s) { return secHtml(P, s, ats); }).join('');
+    if (forDoc) return { dir: dir, html: '<h1>' + hb.name + '</h1>' + (state.f.role ? '<div>' + esc(state.f.role) + '</div>' : '') + '<div>' + ct + '</div>' + state.order.map(function (s) { return state.hide[s] ? '' : secHtml(P, s, true); }).join('').replace(/<section class="[^"]*">/g, '').replace(/<\/section>/g, '') };
+    if (ats) return '<div class="cvp ats ' + cls + '" dir="' + dir + '"><div class="hd"><h1>' + hb.name + '</h1>' + hb.role + '<div class="ct">' + ct + '</div></div>' + allSecs + '</div>';
+    var head = '<div class="tx"><h1>' + hb.name + '</h1>' + hb.role + '<div class="ct">' + ct + '</div></div>';
+    var wrapOpen = '<div class="cvp ' + state.tpl + ' ' + cls + '" dir="' + dir + '" style="--cv:' + esc(state.color) + '">';
+    if (state.tpl === 'modern') return wrapOpen + '<div class="hd">' + head + '</div><div class="bd">' + allSecs + '</div></div>';
+    if (state.tpl === 'sidebar') {
+      var side = ['skills', 'langs', 'extra'], main = state.order.filter(function (s) { return side.indexOf(s) < 0; });
+      var sideHtml = '<div class="sbc">' + P.contacts.map(function (c) { return '<div><bdi dir="ltr">' + esc(c) + '</bdi></div>'; }).join('') + '</div>' + state.order.filter(function (s) { return side.indexOf(s) >= 0; }).map(function (s) { return secHtml(P, s, false); }).join('');
+      return wrapOpen + '<div class="sb"><aside class="sbi">' + sideHtml + '</aside><div class="mn"><div class="hd"><h1>' + hb.name + '</h1>' + hb.role + '</div>' + main.map(function (s) { return secHtml(P, s, false); }).join('') + '</div></div></div>';
+    }
+    return wrapOpen + '<div class="hd">' + head + '</div>' + allSecs + '</div>';
   }
   function checklist() {
     var f = state.f, sk = String(f.skills || '').split(/[\n,،;]/).filter(function (x) { return x.trim(); }).length;
     var items = [
       [!!f.name, LANG === 'ar' ? 'الاسم' : 'Name'], [!!(f.email && /@/.test(f.email)), LANG === 'ar' ? 'بريد إلكتروني صحيح' : 'Valid email'], [!!f.phone, LANG === 'ar' ? 'رقم الهاتف' : 'Phone'],
       [(f.sum || '').length >= 60, LANG === 'ar' ? 'نبذة من 60 حرفًا على الأقل' : 'Summary of at least 60 characters'],
+      [lines(f.ach).length >= 3, U2.clAch],
       [state.edu.some(function (e) { return e.a; }), LANG === 'ar' ? 'مؤهل واحد على الأقل' : 'At least one education entry'],
       [state.exp.some(function (e) { return e.a && lines(e.d).length >= 2; }), LANG === 'ar' ? 'خبرة واحدة بنقطتين على الأقل' : 'One experience with at least 2 bullets'],
       [sk >= 5, LANG === 'ar' ? '5 مهارات على الأقل' : 'At least 5 skills'], [!!f.langs, LANG === 'ar' ? 'اللغات' : 'Languages']
@@ -146,15 +235,22 @@ function initCV() {
     var el = e.target;
     if (ids[el.id]) { state.f[ids[el.id]] = el.value; }
     else if (el.hasAttribute('data-f')) { var c = el.closest('.card-in'); state[c.getAttribute('data-k')][+c.getAttribute('data-i')][el.getAttribute('data-f')] = el.value; }
+    else if (el.id === 'cvColorPick') { state.color = el.value; document.querySelectorAll('#cvColors .sw').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-c') === state.color); }); }
+    else return;
     update();
   });
   root.addEventListener('change', function (e) {
     if (e.target.id === 'cvPreset') { state.preset = e.target.value; applyPlaceholders(); update(); }
     if (e.target.id === 'cvLang') { state.lang = e.target.value; update(); }
+    if (e.target.hasAttribute('data-vis')) { var s = e.target.closest('.ordr').getAttribute('data-s'); if (e.target.checked) delete state.hide[s]; else state.hide[s] = true; update(); }
   });
   root.addEventListener('click', function (e) {
     var el = e.target;
-    if (el.closest('#cvTpl button')) { state.tpl = el.closest('button').getAttribute('data-v'); document.querySelectorAll('#cvTpl button').forEach(function (b) { b.classList.toggle('on', b === el.closest('button')); }); update(); }
+    var tb = el.closest('#cvTpl button'), mb = el.closest('#cvMode button'), sw = el.closest('#cvColors .sw'), mv = el.closest('[data-mv]');
+    if (tb) { state.tpl = tb.getAttribute('data-v'); if (state.mode === 'ats') state.mode = 'design'; setValues(); update(); }
+    else if (mb) { state.mode = mb.getAttribute('data-v'); setValues(); update(); }
+    else if (sw) { state.color = sw.getAttribute('data-c'); setValues(); update(); }
+    else if (mv) { var s = mv.closest('.ordr').getAttribute('data-s'), i = state.order.indexOf(s), j = i + (+mv.getAttribute('data-mv')); if (j >= 0 && j < state.order.length) { state.order.splice(i, 1); state.order.splice(j, 0, s); renderOrder(); update(); } }
     else if (el.classList.contains('chip')) { var cur = $('cvSkills').value.trim(); $('cvSkills').value = cur ? cur.replace(/[,،]\s*$/, '') + ', ' + el.textContent : el.textContent; state.f.skills = $('cvSkills').value; update(); }
     else if (el.classList.contains('rm')) { var c = el.closest('.card-in'), k = c.getAttribute('data-k'); state[k].splice(+c.getAttribute('data-i'), 1); if (!state[k].length) state[k] = [{}]; renderRows(); update(); }
     else if (el.id === 'addEdu') { state.edu.push({}); renderRows(); update(); }
@@ -169,15 +265,17 @@ function initCV() {
     }
     else if (el.id === 'cvPrint') { window.print(); }
     else if (el.id === 'cvWord') { var d = build(true); downloadDoc((state.f.name || 'CV').replace(/[^\w\u0600-\u06FF ]+/g, '').trim().replace(/\s+/g, '_') + '_CV.doc', d.html, d.dir); }
-    else if (el.id === 'cvClear') { if (confirm(LANG === 'ar' ? 'مسح كل البيانات المحفوظة؟' : 'Clear all saved data?')) { state = { preset: state.preset, tpl: state.tpl, lang: state.lang, f: {}, edu: [{}], exp: [{}] }; setValues(); renderRows(); update(); } }
+    else if (el.id === 'cvClear') { if (confirm(LANG === 'ar' ? 'مسح كل البيانات المحفوظة؟' : 'Clear all saved data?')) { state = { preset: state.preset, tpl: state.tpl, lang: state.lang, color: state.color, order: state.order, hide: state.hide, mode: state.mode, f: {}, edu: [{}], exp: [{}] }; setValues(); renderRows(); update(); } }
     else if (el.id === 'cvSample') {
       var en = state.lang === 'en';
-      state.f = en ? { name: 'Sara Ahmed', role: 'English Teacher', email: 'sara@example.com', phone: '+20 100 000 0000', loc: 'Cairo, Egypt', sum: 'English teacher with 5 years of experience teaching secondary students. Focused on active learning and clear, measurable progress.', skills: 'Classroom management, Lesson planning, Formative assessment, Google Classroom, Parent communication', langs: 'Arabic: native, English: advanced' } : { name: 'سارة أحمد', role: 'معلمة لغة إنجليزية', email: 'sara@example.com', phone: '+20 100 000 0000', loc: 'القاهرة، مصر', sum: 'معلمة لغة إنجليزية بخبرة 5 سنوات في تدريس طلاب المرحلة الثانوية، أركّز على التعلم النشط وقياس تقدم الطلاب بوضوح.', skills: 'إدارة الصف، تخطيط الدروس، التقييم التكويني، Google Classroom، التواصل مع أولياء الأمور', langs: 'العربية: اللغة الأم، الإنجليزية: متقدم' };
+      state.f = en ? { name: 'Sara Ahmed', role: 'English Teacher', email: 'sara@example.com', phone: '+20 100 000 0000', loc: 'Cairo, Egypt', sum: 'English teacher with 5 years of experience teaching secondary students. Focused on active learning and clear, measurable progress.', ach: 'Raised class pass rate from 78% to 91% in two years\nLaunched a reading club with 45 student members\nTrained 6 new teachers on formative assessment', skills: 'Classroom management, Lesson planning, Formative assessment, Google Classroom, Parent communication', langs: 'Arabic: native, English: advanced', extra: 'CELTA, 2022\nGoogle Certified Educator Level 1, 2023' } : { name: 'سارة أحمد', role: 'معلمة لغة إنجليزية', email: 'sara@example.com', phone: '+20 100 000 0000', loc: 'القاهرة، مصر', sum: 'معلمة لغة إنجليزية بخبرة 5 سنوات في تدريس طلاب المرحلة الثانوية، أركّز على التعلم النشط وقياس تقدم الطلاب بوضوح.', ach: 'رفعت نسبة النجاح في الفصل من 78% إلى 91% خلال عامين\nأطلقت نادي قراءة ضمّ 45 طالبًا\nدرّبت 6 معلمين جدد على التقييم التكويني', skills: 'إدارة الصف، تخطيط الدروس، التقييم التكويني، Google Classroom، التواصل مع أولياء الأمور', langs: 'العربية: اللغة الأم، الإنجليزية: متقدم', extra: 'CELTA، 2022\nمعلم معتمد من Google المستوى الأول، 2023' };
       state.edu = [en ? { a: 'BA in English Language Teaching', b: 'Cairo University', c: '2018' } : { a: 'بكالوريوس تربية - لغة إنجليزية', b: 'جامعة القاهرة', c: '2018' }];
-      state.exp = [en ? { a: 'English Teacher', b: 'Nile International School', c: '2021 - 2026', d: 'Taught 120 students across 4 classes\nRaised class pass rate from 78% to 91%' } : { a: 'معلمة لغة إنجليزية', b: 'مدرسة النيل الدولية', c: '2021 - 2026', d: 'تدريس 120 طالبًا في 4 فصول\nرفع نسبة النجاح من 78% إلى 91%' }];
+      state.exp = [en ? { a: 'English Teacher', b: 'Nile International School', c: '2021 - 2026', d: 'Taught 120 students across 4 classes\nRaised class pass rate from 78% to 91%' } : { a: 'معلمة لغة إنجليزية', b: 'مدرسة النيل الدولية', c: '2021 - 2026', d: 'تدريس 120 طالبًا في 4 فصول\nرفع نسبة النجاح من 78% إلى 91%' }, en ? { a: 'Assistant Teacher', b: 'Al Amal Language School', c: '2018 - 2021', d: 'Supported lesson delivery for 3 classes\nPrepared weekly worksheets and quizzes' } : { a: 'مساعدة معلم', b: 'مدرسة الأمل للغات', c: '2018 - 2021', d: 'دعم تنفيذ الدروس في 3 فصول\nإعداد أوراق عمل واختبارات قصيرة أسبوعية' }];
       setValues(); renderRows(); update();
     }
   });
+  var prevMode = null;
+  window.addEventListener('beforeprint', function () { prevMode = null; });
   setValues(); renderRows(); update();
 }
 
