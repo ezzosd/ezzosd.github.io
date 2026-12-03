@@ -153,13 +153,21 @@ function isoCountry(text) {
   for (const [name, code] of COUNTRY_ISO) if (t.includes(name)) return code;
   return '';
 }
-function employmentType(type) {
-  const t = String(type || '');
-  if (/جزئي|part/i.test(t)) return 'PART_TIME';
-  if (/عقد|contract/i.test(t)) return 'CONTRACTOR';
+// Employment type only when the listing's own text says it (type field, title, description, requirements).
+function employmentType(text) {
+  const t = String(text || '');
+  if (/جزئي|part[\s-]?time/i.test(t)) return 'PART_TIME';
+  if (/دوام\s*كامل|full[\s-]?time/i.test(t)) return 'FULL_TIME';
   if (/مؤقت|temporary/i.test(t)) return 'TEMPORARY';
-  if (/كامل|full/i.test(t)) return 'FULL_TIME';
+  if (/عقد|contract/i.test(t)) return 'CONTRACTOR';
   return '';
+}
+// City from the listing's own data: the record's city, else the part of "city، country" before the comma.
+const EMIRATE_CITIES = ['دبي', 'الشارقة', 'أبوظبي', 'ابوظبي', 'عجمان'];
+function jobCity(meta, location) {
+  if (meta.city) return String(meta.city).trim();
+  const parts = String(location || '').split(/[،,]/).map((x) => x.trim()).filter(Boolean);
+  return parts.length > 1 ? parts[0] : '';
 }
 function reminderLink(title, deadline, url) {
   const d = String(deadline || '').slice(0, 10);
@@ -272,7 +280,7 @@ function renderPage(kind, item, allRows = []) {
   }
   const overviewHtml = '<section class="overview"><h2>نظرة عامة</h2><p>' + ov.map(escapeHtml).join(' ') + '</p></section>';
   const schema = (isJob && !expired)
-    ? {'@context':'https://schema.org','@type':'JobPosting','title':title,'description':plainText(descriptionRaw) || summary,'hiringOrganization':{'@type':'Organization','name':company},'url':canonical}
+    ? {'@context':'https://schema.org','@type':'JobPosting','title':title,'description':[plainText(descriptionRaw), plainText(requirements)].filter(Boolean).join(' ') || summary,'hiringOrganization':{'@type':'Organization','name':company},'url':canonical}
     : {'@context':'https://schema.org','@type':'WebPage','name':title,'description':summary,'url':canonical,'inLanguage':'ar','isPartOf':{'@type':'WebSite','name':'TeachGrant','url':SITE + '/'}};
   if (isJob && !expired) {
     if (item.deadline) schema.validThrough = String(item.deadline).slice(0, 10);
@@ -281,10 +289,27 @@ function renderPage(kind, item, allRows = []) {
     if (meta.remote === true) schema.jobLocationType = 'TELECOMMUTE';
     else if (location || meta.city) {
       const iso = isoCountry(location);
-      if (iso) schema.jobLocation = {'@type':'Place','address':{'@type':'PostalAddress','addressCountry':iso,'addressLocality':meta.city || undefined}};
+      if (iso) {
+        const city = jobCity(meta, location);
+        const address = {'@type':'PostalAddress','addressCountry':iso};
+        if (city) address.addressLocality = city;
+        const region = meta.addressRegion || (iso === 'AE' && EMIRATE_CITIES.includes(city) ? city : '');
+        if (region) address.addressRegion = region;
+        schema.jobLocation = {'@type':'Place','address':address};
+      }
     }
-    const et = employmentType(item.type);
+    const et = employmentType([item.type, title, plainText(descriptionRaw), plainText(requirements)].join(' '));
     if (et) schema.employmentType = et;
+    const sMin = meta.salaryMin === null || meta.salaryMin === undefined || meta.salaryMin === '' ? null : Number(meta.salaryMin);
+    const sMax = meta.salaryMax === null || meta.salaryMax === undefined || meta.salaryMax === '' ? null : Number(meta.salaryMax);
+    const sCur = String(meta.salaryCurrency || '').toUpperCase();
+    const sUnit = String(meta.salaryUnit || '').toUpperCase();
+    if (sCur && ['HOUR','DAY','WEEK','MONTH','YEAR'].includes(sUnit) && ((sMin !== null && sMin >= 0) || (sMax !== null && sMax >= 0))) {
+      const value = {'@type':'QuantitativeValue','unitText':sUnit};
+      if (sMin !== null && sMin >= 0) value.minValue = sMin;
+      if (sMax !== null && sMax >= 0) value.maxValue = sMax;
+      schema.baseSalary = {'@type':'MonetaryAmount','currency':sCur,'value':value};
+    }
     schema.industry = 'Education';
   }
   const relatedRows = allRows
