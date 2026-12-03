@@ -638,6 +638,28 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
 <style>.tg-more{text-decoration:none;text-align:center;width:max-content;max-width:100%;box-sizing:border-box;display:block;margin:20px auto 0;padding:12px 32px;border:0;border-radius:12px;background:var(--tg-gold,#d9a441);color:#172b43;font:inherit;font-weight:800;cursor:pointer}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://teachgrant.tech/#org","name":"TeachGrant","url":"https://teachgrant.tech/","logo":"https://teachgrant.tech/teachgrant-banner.png","sameAs":["https://t.me/TeachGrant"]},{"@type":"WebSite","name":"TeachGrant","url":"https://teachgrant.tech/","publisher":{"@id":"https://teachgrant.tech/#org"},"inLanguage":["ar","en"]}]}</script>
 <style id="tg-owl-css">.tg-hero-owl{position:absolute;left:-26px;bottom:-14px;width:150px;height:auto;z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28));pointer-events:none}@media(prefers-reduced-motion:no-preference){.tg-hero-owl{animation:tgHeroOwl 4s ease-in-out infinite}}@keyframes tgHeroOwl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.tg-owl-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#64748b;padding:18px 8px;width:100%;grid-column:1/-1}.tg-owl-empty img{width:110px;height:auto}</style>
+<style id="tg-home-v3">
+#tg-visitor-ad,#tg-whatsapp-float{opacity:0;pointer-events:none;transition:opacity .25s}
+body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;pointer-events:auto}
+.tg-burger{display:none;width:44px;height:44px;border:1px solid #dbe4ee;border-radius:12px;background:#fff;cursor:pointer;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.tg-burger span{display:block;width:20px;height:2px;background:#102b46;border-radius:2px}
+@media(max-width:768px){
+.tg-header .header-content{display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;min-height:68px!important;padding:6px 0!important;gap:10px}
+.tg-header .logo img{height:66px!important;max-width:62vw}
+.tg-header .header-actions{display:flex;gap:8px;align-items:center}
+.tg-burger{display:flex}
+.tg-header nav{display:none!important;position:absolute;top:100%;inset-inline:0;background:#fff;border-bottom:1px solid #e5ebf3;box-shadow:0 14px 24px rgba(16,43,70,.12);padding:10px 14px 14px;z-index:130}
+.tg-header.nav-open nav{display:block!important}
+.tg-header nav ul{flex-direction:column!important;overflow:visible!important;gap:6px!important}
+.tg-header nav a{padding:12px 14px!important;font-size:.95rem!important}
+.tg-hero{padding:22px 0 30px!important}
+.tg-hero .tg-eyebrow,.tg-hero-copy>p,.tg-hero-filter{display:none!important}
+.tg-hero h1{font-size:1.55rem!important;margin:0 0 14px!important}
+.tg-stats{display:none!important}
+#tg-whatsapp-float{right:12px;bottom:12px;min-height:52px;width:52px;padding:0;border-radius:50%}
+#tg-whatsapp-float span{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -652,7 +674,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
         <header class="tg-header"><div class="container header-content">
 <a href="/" class="logo" id="siteLogo" aria-label="TeachGrant home"><img src="/teachgrant-banner.png?v=2" alt="TeachGrant" width="240" height="60" fetchpriority="high" decoding="async" style="height:60px;width:auto;object-fit:contain;"></a>
 <nav aria-label="Main navigation"><ul><li><a href="/" class="active" data-i18n="navHome">الرئيسية</a></li><li><a href="#jobs" data-i18n="navJobs">الوظائف التعليمية</a></li><li><a href="#scholarships" data-i18n="navScholarships">المنح الدراسية</a></li><li><a href="#platform-services" data-i18n="navServices">مركز الخدمات</a></li><li><a href="#professional-development" data-i18n="navDevelopment">التطوير المهني</a></li><li><a href="/en/about/" data-i18n="navAbout">عن المنصة</a></li></ul></nav>
-<div class="header-actions"><button type="button" id="languageToggle" class="tg-language-toggle" onclick="toggleLanguage()" aria-label="Switch language">English</button></div>
+<div class="header-actions"><button type="button" id="tgBurger" class="tg-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><button type="button" id="languageToggle" class="tg-language-toggle" onclick="toggleLanguage()" aria-label="Switch language">English</button></div>
 </div></header>
 
         <main id="main-content">
@@ -1583,5 +1605,7 @@ var w=document.getElementById('tg-visitor-ad'),t=document.getElementById('tg-vis
 
 
 <script src="/owl/owl.js" defer></script>
+<script>(function(){var h=document.querySelector('.tg-header'),b=document.getElementById('tgBurger');if(b&&h){b.addEventListener('click',function(){var o=h.classList.toggle('nav-open');b.setAttribute('aria-expanded',o?'true':'false')});h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('nav-open');b.setAttribute('aria-expanded','false')})})}
+function s(){document.body.classList.toggle('tg-scrolled',window.scrollY>Math.max(500,window.innerHeight*.8))}addEventListener('scroll',s,{passive:true});s()})();</script>
 </body>
 </html>
