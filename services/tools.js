@@ -100,7 +100,7 @@ var CV_UI3 = {
     sg: 'Improve a sentence', sgP: 'Type a simple sentence, e.g. I taught maths', sgGo: 'Suggest stronger wording', sgAi: 'Improve with AI', sgHint: 'These are ready templates with [ ] brackets. Replace every bracket with your real number before exporting, and never write a number you cannot prove.', sgAdd: 'Add to achievements', sgExp: 'Add to latest job', sgNeed: 'Type a sentence first.', sgDone: 'Added. Remember to replace the [ ] brackets with your numbers.',
     clBr: 'No [ ] placeholders left in the text', warnBr: 'Your CV still has [ ] placeholders that are not replaced with your numbers. Continue anyway?' }
 };
-var AI_BULLET = false; /* set to true after the Worker task cv_bullet is deployed */
+var AI_BULLET = true; /* Worker task cv_bullet is deployed on tegy-chat (Dec 4, 2026) */
 var SG = {
   ar: [
     { re: /درّ?ست|أدرّ?س|تدريس|شرحت|علّ?مت/, o: ['درّستُ [المادة] لـ [عدد] طالبًا في [المرحلة]، ورفعتُ نسبة النجاح من [س%] إلى [ص%].', 'صمّمتُ دروس [المادة] باستراتيجيات تعلّم نشط، فارتفع متوسط درجات الصف بنسبة [X%].', 'قدتُ تدريس [المادة] لـ [عدد] صفوف بإجمالي [عدد] طالبًا، مع نسبة حضور [X%].'] },
@@ -401,13 +401,13 @@ var SITS = {
 
 var LET_UI2 = {
   ar: { toneAch: 'تركّز على الإنجازات', vars: 'اعرض 3 نسخ لأختار', varT: 'اختر النسخة الأنسب', use: 'استخدم هذه النسخة', vFormal: 'رسمية', vWarm: 'ودّية', vAch: 'تركّز على الإنجازات', vNote: 'نسخة الإنجازات تحتاج إنجازات مكتوبة في الخانة المخصصة. النسخ الثلاث مبنية من بياناتك فقط.', vNeed: 'اكتب بياناتك أولًا (الوظيفة والجهة وبعض الإنجازات) ثم اعرض النسخ.',
-    fromCv: 'املأ من سيرتي الذاتية', cvNone: 'لم نجد سيرة محفوظة على هذا الجهاز. ابنِ سيرتك أولًا من أداة السيرة الذاتية.', cvDone: 'تم الملء من سيرتك المحفوظة على جهازك: ', cvNothing: 'خاناتك ممتلئة بالفعل، لم نغيّر شيئًا.', fName: 'الاسم', fBg: 'المؤهل', fStr: 'الإنجازات',
+    fromCv: 'املأ من سيرتي الذاتية', aiLine: 'حسّن السطر المحدد', aiPick: 'حدّد سطرًا في الخطاب أولًا، ثم اضغط الزر.', cvNone: 'لم نجد سيرة محفوظة على هذا الجهاز. ابنِ سيرتك أولًا من أداة السيرة الذاتية.', cvDone: 'تم الملء من سيرتك المحفوظة على جهازك: ', cvNothing: 'خاناتك ممتلئة بالفعل، لم نغيّر شيئًا.', fName: 'الاسم', fBg: 'المؤهل', fStr: 'الإنجازات',
     ex: 'أمثلة خطابات جيدة', exHide: 'إخفاء الأمثلة', exShow: 'إظهار الأمثلة', exNote: 'أمثلة توضيحية بأسماء وأرقام افتراضية. لا تنسخها كما هي: استبدل الأرقام والأسماء ببياناتك الحقيقية.', exUse: 'استخدمه كقالب', exRep: 'سيُستبدل نص الخطاب الحالي. هل تريد المتابعة؟',
     sc: 'قوة الخطاب', scNote: 'تقدير مبسط لقواعد عامة، وليس حكمًا نهائيًا. المهم أن يكون الخطاب صادقًا ومناسبًا للجهة.', weak: 'يحتاج تحسينًا', good: 'جيد', strong: 'قوي',
     c: ['يحتوي على أرقام أو نتائج', 'يذكر اسم الجهة أو الوظيفة', 'الطول مناسب (90 إلى 400 كلمة)', 'موجّه لاسم أو جهة محددة', 'بلا أقواس [ ] أو نقاط ... متروكة', 'يختم بشكر أو طلب مقابلة', 'يوضح سبب اختيار هذه الفرصة'],
     t: ['أضف رقمًا حقيقيًا واحدًا على الأقل (عدد الطلاب، نسبة تحسن).', 'اكتب اسم الجهة واسم الوظيفة في الخانتين وتأكد أنهما في نص الخطاب.', 'اجعل الخطاب بين 90 و400 كلمة (أقل من صفحة).', 'اكتب اسم الشخص أو اللجنة في خانة المخاطَب.', 'استبدل كل [ ] أو ... بمعلومة حقيقية.', 'اختم بجملة شكر وبعرض لإجراء مقابلة.', 'اكتب سطرين عن سبب اختيارك لهذه الجهة تحديدًا.'] },
   en: { toneAch: 'Achievement-focused', vars: 'Show 3 versions to choose', varT: 'Pick the version you like', use: 'Use this version', vFormal: 'Formal', vWarm: 'Friendly', vAch: 'Achievement-focused', vNote: 'The achievement version needs achievements typed in their field. All three are built only from your data.', vNeed: 'Fill in your details first (role, organisation, some achievements), then show the versions.',
-    fromCv: 'Fill from my CV', cvNone: 'No saved CV found on this device. Build your CV first with the CV builder.', cvDone: 'Filled from the CV saved on your device: ', cvNothing: 'Your fields are already filled, nothing changed.', fName: 'name', fBg: 'qualification', fStr: 'achievements',
+    fromCv: 'Fill from my CV', aiLine: 'Improve the selected line', aiPick: 'Select a line in the letter first, then press the button.', cvNone: 'No saved CV found on this device. Build your CV first with the CV builder.', cvDone: 'Filled from the CV saved on your device: ', cvNothing: 'Your fields are already filled, nothing changed.', fName: 'name', fBg: 'qualification', fStr: 'achievements',
     ex: 'Good example letters', exHide: 'Hide examples', exShow: 'Show examples', exNote: 'Illustrative examples with made-up names and numbers. Do not copy them as they are: replace names and numbers with your real details.', exUse: 'Use as template', exRep: 'This will replace the current letter text. Continue?',
     sc: 'Letter strength', scNote: 'A simple estimate from general rules, not a final verdict. What matters is that the letter is honest and fits the organisation.', weak: 'Needs work', good: 'Good', strong: 'Strong',
     c: ['Contains numbers or results', 'Names the organisation or the role', 'Good length (90 to 400 words)', 'Addressed to a specific person or committee', 'No leftover [ ] or ... placeholders', 'Ends with thanks or an interview request', 'Explains why this opportunity'],
@@ -519,7 +519,7 @@ function initLetter() {
     field('lName', U.name, { auto: 'name' }) + field('lRec', U.rec) + field('lPos', U.pos) + field('lOrg', U.org) +
     field('lBg', U.bg, { full: true }) + '<div id="lRefRow" class="field full hidden">' + '<label for="lRel">' + U.refRel + '</label><input id="lRel"></div>' + field('lYrs', U.yrs, { type: 'number' }) + field('lGoal', U.goal) +
     field('lStr', U.str, { type: 'textarea', full: true }) + field('lMot', U.mot, { type: 'textarea', full: true }) + '</div>' +
-    '<div class="actions"><button class="btn" id="lGen" type="button">' + U.gen + '</button><button class="btn secondary" id="lVar" type="button">' + L2.vars + '</button><button class="btn secondary" id="lFromCv" type="button">' + L2.fromCv + '</button>' + (AI_ENABLED ? '<button class="btn secondary" id="lAi" type="button">' + AI_TXT[LANG].btn + '</button>' : '') + '</div>' + (AI_ENABLED ? '<p class="hint" id="lAiMsg" role="status">' + AI_TXT[LANG].note + '</p>' : '') + '<div class="notice">' + U.note + '</div><div class="seo" style="margin:12px 0 0;padding:14px"><strong>' + U.tips + '</strong><ul id="lTips"></ul></div></div>' +
+    '<div class="actions"><button class="btn" id="lGen" type="button">' + U.gen + '</button><button class="btn secondary" id="lVar" type="button">' + L2.vars + '</button><button class="btn secondary" id="lFromCv" type="button">' + L2.fromCv + '</button>' + (AI_ENABLED && AI_BULLET ? '<button class="btn secondary" id="lAiLine" type="button">' + L2.aiLine + '</button>' : '') + (AI_ENABLED ? '<button class="btn secondary" id="lAi" type="button">' + AI_TXT[LANG].btn + '</button>' : '') + '</div>' + (AI_ENABLED ? '<p class="hint" id="lAiMsg" role="status">' + AI_TXT[LANG].note + '</p>' : '') + '<div class="notice">' + U.note + '</div><div class="seo" style="margin:12px 0 0;padding:14px"><strong>' + U.tips + '</strong><ul id="lTips"></ul></div></div>' +
     '<div class="noprint" id="lVars"></div>' +
     '<div><label for="lOut" class="noprint" style="font-weight:800">' + U.out + '</label><textarea id="lOut" class="letter-out" style="width:100%;min-height:440px;margin-top:6px;border:1px solid #d6e0ec;border-radius:10px;padding:14px;line-height:1.9;font:inherit" placeholder="' + esc(U.ph) + '"></textarea><div class="wc noprint" id="lWc"></div><div class="lscore noprint" id="lScore"></div>' +
     '<div class="actions noprint"><button class="btn green" id="lPrint" type="button">' + U.print + '</button><button class="btn" id="lWord" type="button">' + U.word + '</button><button class="btn secondary" id="lCopy" type="button">' + U.copy + '</button></div><div class="noprint lex" id="lEx"></div></div></div></div>';
@@ -580,6 +580,18 @@ function initLetter() {
       if (!(v.pos || v.org || v.str || v.mot || v.goal)) { $('lAiMsg').textContent = AT.need; return; }
       aiCall({ task: 'cover_letter', lang: v.lang, tone: v.tone, sitLabel: t(SITS[v.sit].l), rec: v.rec, pos: v.pos, org: v.org, bg: v.bg, refRel: v.refRel, yrs: v.yrs, goal: v.goal, str: v.str, mot: v.mot }, e.target,
         function (txt) { var nm = v.name || (v.lang === 'en' ? '[Your name]' : '[اسمك]'); $('lOut').value = txt.replace(/\[\[NAME\]\]/g, nm); wc(); $('lAiMsg').textContent = AI_TXT[LANG].note; },
+        function (m) { $('lAiMsg').textContent = m; });
+    }
+    else if (id === 'lAiLine') {
+      var ta = $('lOut'), st = ta.selectionStart || 0, en2 = ta.selectionEnd || 0, raw = ta.value.slice(st, en2);
+      if (!raw.trim()) {
+        var val = ta.value, a = val.lastIndexOf('\n', Math.max(0, st - 1)) + 1, b2 = val.indexOf('\n', st); if (b2 < 0) b2 = val.length;
+        st = a; en2 = b2; raw = val.slice(a, b2);
+      }
+      if (!raw.trim()) { $('lAiMsg').textContent = L2.aiPick; return; }
+      var lead = (raw.match(/^\s*/) || [''])[0], tail = (raw.match(/\s*$/) || [''])[0];
+      aiCall({ task: 'cv_bullet', lang: vals().lang, line: raw.trim(), kind: 'letter' }, e.target,
+        function (out) { var v2 = ta.value; ta.value = v2.slice(0, st) + lead + out + tail + v2.slice(en2); wc(); $('lAiMsg').textContent = AI_TXT[LANG].note; },
         function (m) { $('lAiMsg').textContent = m; });
     }
     else if (id === 'lVar') { renderVars(); }
