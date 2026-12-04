@@ -56,3 +56,12 @@
 .lvar-t{font-weight:800;margin:14px 0 8px;color:var(--navy)}.lvar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lvc{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfdff;display:flex;flex-direction:column}.lvch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.lvch .hint{white-space:nowrap}.lvc p{flex:1}.lvc p{font-size:.8rem;color:#475569;margin:6px 0;line-height:1.7}.lvc .btn{padding:6px 10px;font-size:.8rem}
 .lex{margin:14px 0}.lexw{margin-top:8px}.lexi{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fbfdff}.lexi pre{white-space:pre-wrap;font:inherit;font-size:.85rem;background:#fff;border-radius:8px;padding:10px;margin:8px 0;border:1px solid #eef2f7}
 @media(max-width:760px){.lvar{grid-template-columns:1fr}}
+/* Interview prep v2: answer box, AI feedback, recording, role chips */
+.ivfb{margin-top:12px}
+.ivf{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdff}
+.ivf strong{display:block;margin:6px 0 4px;color:var(--navy)}
+.ivf p{margin:0 0 6px;line-height:1.9}
+.ivf ul{margin:0 0 6px;padding-inline-start:20px}
+.ivf li{margin:3px 0;font-size:.9rem}
+#iMyAns{width:100%;box-sizing:border-box;min-height:110px;font-family:inherit;line-height:1.8;padding:10px 12px;border:1px solid #d6e0ec;border-radius:10px}
+.question-card .actions{flex-wrap:wrap}
