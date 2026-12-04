@@ -62,6 +62,45 @@
     { re: /رياض\s*أطفال|kindergarten|kg\b/i, label: 'رياض الأطفال' },
     { re: /طفولة\s*مبكرة|early\s*years|pyp|ابتدائي|primary|homeroom/i, label: 'الطفولة المبكرة والمرحلة الابتدائية' }
   ];
+
+  // English labels for the canonical Arabic values above.
+  var EN = {
+    'الإمارات': 'UAE', 'البحرين': 'Bahrain', 'السعودية': 'Saudi Arabia', 'الكويت': 'Kuwait',
+    'سلطنة عمان': 'Oman', 'قطر': 'Qatar', 'مصر': 'Egypt', 'الأردن': 'Jordan', 'المغرب': 'Morocco',
+    'تونس': 'Tunisia', 'الجزائر': 'Algeria', 'العراق': 'Iraq', 'لبنان': 'Lebanon', 'سوريا': 'Syria',
+    'فلسطين': 'Palestine', 'السودان': 'Sudan', 'ليبيا': 'Libya', 'تركيا': 'Turkey', 'ماليزيا': 'Malaysia',
+    'الصين': 'China', 'المملكة المتحدة': 'United Kingdom', 'الولايات المتحدة': 'United States',
+    'كندا': 'Canada', 'أستراليا': 'Australia', 'أيرلندا': 'Ireland', 'نيوزيلندا': 'New Zealand',
+    'سنغافورة': 'Singapore', 'هونغ كونغ': 'Hong Kong', 'اليابان': 'Japan', 'كوريا الجنوبية': 'South Korea',
+    'الهند': 'India', 'جنوب أفريقيا': 'South Africa', 'ألمانيا': 'Germany', 'هولندا': 'Netherlands',
+    'فرنسا': 'France', 'إسبانيا': 'Spain', 'إيطاليا': 'Italy', 'السويد': 'Sweden', 'النرويج': 'Norway',
+    'الدنمارك': 'Denmark', 'فنلندا': 'Finland', 'بلجيكا': 'Belgium', 'سويسرا': 'Switzerland',
+    'النمسا': 'Austria', 'بولندا': 'Poland', 'التشيك': 'Czechia', 'المجر': 'Hungary', 'رومانيا': 'Romania',
+    'روسيا': 'Russia', 'أوكرانيا': 'Ukraine', 'اليونان': 'Greece', 'البرتغال': 'Portugal', 'قبرص': 'Cyprus',
+    'مالطا': 'Malta', 'تايلاند': 'Thailand', 'فيتنام': 'Vietnam', 'إندونيسيا': 'Indonesia',
+    'الفلبين': 'Philippines', 'الإكوادور': 'Ecuador', 'البرازيل': 'Brazil', 'المكسيك': 'Mexico',
+    'الأرجنتين': 'Argentina', 'تشيلي': 'Chile', 'كوستاريكا': 'Costa Rica',
+    'دبي': 'Dubai', 'أبوظبي': 'Abu Dhabi', 'الشارقة': 'Sharjah', 'عجمان': 'Ajman', 'العين': 'Al Ain',
+    'رأس الخيمة': 'Ras Al Khaimah', 'الفجيرة': 'Fujairah', 'أم القيوين': 'Umm Al Quwain', 'الدوحة': 'Doha',
+    'الوكرة': 'Al Wakrah', 'مسيعيد': 'Mesaieed', 'دخان': 'Dukhan', 'الريان': 'Al Rayyan', 'الخور': 'Al Khor',
+    'مسقط': 'Muscat', 'صلالة': 'Salalah', 'بركاء': 'Barka', 'صحار': 'Sohar', 'نزوى': 'Nizwa',
+    'المنامة': 'Manama', 'المحرق': 'Muharraq', 'الرفاع': 'Riffa', 'حمالة': 'Hamala', 'دلمونيا': 'Dilmunia',
+    'السلماباد': 'Salmabad', 'مدينة حمد': 'Hamad Town', 'سترة': 'Sitra', 'الرياض': 'Riyadh', 'جدة': 'Jeddah',
+    'الخبر': 'Khobar', 'الظهران': 'Dhahran', 'الدمام': 'Dammam', 'مكة المكرمة': 'Makkah',
+    'المدينة المنورة': 'Madinah', 'الجبيل': 'Jubail', 'مدينة الكويت': 'Kuwait City', 'حولي': 'Hawalli',
+    'الفروانية': 'Farwaniya', 'الأحمدي': 'Ahmadi', 'الجهراء': 'Jahra', 'القاهرة': 'Cairo', 'الجيزة': 'Giza',
+    'الإسكندرية': 'Alexandria', 'طنطا': 'Tanta', 'المنصورة': 'Mansoura', 'أسيوط': 'Asyut',
+    'دوام كامل': 'Full time', 'دوام جزئي': 'Part time', 'تدريس': 'Teaching',
+    'إداري': 'Administrative', 'عقد محدد المدة': 'Fixed-term contract',
+    'الحاسب الآلي': 'Computer science', 'الدراسات الاجتماعية': 'Social studies', 'الرياضيات': 'Mathematics',
+    'الطفولة المبكرة والمرحلة الابتدائية': 'Early years and primary', 'العلوم': 'Science',
+    'الفيزياء': 'Physics', 'الكيمياء': 'Chemistry', 'الأحياء': 'Biology',
+    'القيادة والإدارة المدرسية': 'Leadership and school management', 'اللغة الإنجليزية': 'English',
+    'اللغة العربية': 'Arabic', 'الموسيقى': 'Music', 'الفنون': 'Art',
+    'التربية البدنية': 'Physical education', 'دعم التعلم والاحتياجات الخاصة': 'Learning support and SEN',
+    'علم النفس والإرشاد': 'Psychology and counselling', 'رياض الأطفال': 'Kindergarten'
+  };
+
   function clean(v) {
     return String(v == null ? '' : v)
       .replace(/[\u2013\u2014]/g, '-')
@@ -97,7 +136,8 @@
   function jobTypeOf(type) { return matchList(JOB_TYPES, type); }
   function subjectOf(specialty) { return matchList(SUBJECTS, specialty); }
 
-  var api = { clean: clean, countryOf: countryOf, cityOf: cityOf, jobTypeOf: jobTypeOf, subjectOf: subjectOf };
+  function en(value) { return EN[clean(value)] || ''; }
+  var api = { clean: clean, countryOf: countryOf, cityOf: cityOf, jobTypeOf: jobTypeOf, subjectOf: subjectOf, en: en };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.TGFilters = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

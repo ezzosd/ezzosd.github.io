@@ -73,9 +73,9 @@
     if (admin || noAds || d.getElementById('tg-page-ad-slot')) return;
     var box = d.createElement('div');
     box.className = 'tg-page-ad';
-    box.setAttribute('aria-label', 'مساحة إعلانية');
+    box.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Ad space' : 'مساحة إعلانية');
     var label = d.createElement('span'); label.className = 'tg-page-ad-label';
-    label.textContent = (d.documentElement.lang || '').indexOf('en') === 0 ? 'Advertisement' : 'إعلان';
+    label.textContent = (d.documentElement.lang || '').indexOf('en') === 0 ? 'Advertisement' : (document.documentElement.lang === 'en' ? 'Ad' : 'إعلان');
     var slot = d.createElement('div'); slot.className = 'tg-page-ad-slot'; slot.id = 'tg-page-ad-slot';
     box.appendChild(label); box.appendChild(slot);
     var foot = d.querySelector('body > footer') || d.querySelector('footer');
@@ -98,7 +98,7 @@
       var cards = g.querySelectorAll(':scope > article'); if (cards.length <= AFTER) { if (mid && mid.parentNode) mid.parentNode.removeChild(mid); return; }
       if (!mid) {
         mid = d.createElement('div'); mid.className = 'tg-mid-ad';
-        var l = d.createElement('span'); l.className = 'tg-page-ad-label'; l.textContent = (d.documentElement.lang || '').indexOf('en') === 0 ? 'Advertisement' : 'إعلان';
+        var l = d.createElement('span'); l.className = 'tg-page-ad-label'; l.textContent = (d.documentElement.lang || '').indexOf('en') === 0 ? 'Advertisement' : (document.documentElement.lang === 'en' ? 'Ad' : 'إعلان');
         var sl = d.createElement('div'); sl.className = 'tg-mid-ad-slot'; sl.id = 'tg-mid-ad-slot';
         mid.appendChild(l); mid.appendChild(sl);
         queue.push({ parent: sl, node: bannerScript(), opts: bannerOpts() });
