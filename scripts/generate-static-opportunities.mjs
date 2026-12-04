@@ -148,9 +148,11 @@ function adMarkup() {
 
 
 const COUNTRY_ISO = [['الإمارات','AE'],['قطر','QA'],['السعودية','SA'],['المملكة العربية السعودية','SA'],['عمان','OM'],['سلطنة عمان','OM'],['البحرين','BH'],['الكويت','KW'],['مصر','EG'],['الأردن','JO'],['العراق','IQ'],['لبنان','LB'],['المغرب','MA'],['تونس','TN'],['الجزائر','DZ'],['ليبيا','LY'],['السودان','SD'],['اليمن','YE'],['تركيا','TR'],['بريطانيا','GB'],['المملكة المتحدة','GB'],['الولايات المتحدة','US'],['أمريكا','US'],['كندا','CA'],['أستراليا','AU'],['ألمانيا','DE'],['فرنسا','FR'],['ماليزيا','MY'],['سنغافورة','SG'],['الصين','CN'],['اليابان','JP'],['كوريا','KR'],['الهند','IN'],['باكستان','PK'],['نيجيريا','NG'],['كينيا','KE'],['UAE','AE'],['Qatar','QA'],['Saudi','SA'],['Oman','OM'],['Bahrain','BH'],['Kuwait','KW'],['Egypt','EG'],['Jordan','JO'],['UK','GB'],['United Kingdom','GB'],['China','CN'],['Malaysia','MY']];
+const AR_MARKS = /[\u064B-\u0652\u0670\u0640]/g;
+function plainArabic(v) { return String(v || '').replace(AR_MARKS, ''); }
 function isoCountry(text) {
-  const t = String(text || '');
-  for (const [name, code] of COUNTRY_ISO) if (t.includes(name)) return code;
+  const t = plainArabic(text);
+  for (const [name, code] of COUNTRY_ISO) if (t.includes(plainArabic(name))) return code;
   return '';
 }
 // Employment type only when the listing's own text says it (type field, title, description, requirements).
@@ -314,7 +316,7 @@ function renderPage(kind, item, allRows = []) {
         const city = jobCity(meta, location);
         const address = {'@type':'PostalAddress','addressCountry':iso};
         if (city) address.addressLocality = city;
-        const region = meta.addressRegion || REGION_BY_CITY[city] || (iso === 'AE' && EMIRATE_CITIES.includes(city) ? city : '');
+        const region = meta.addressRegion || REGION_BY_CITY[plainArabic(city)] || (iso === 'AE' && EMIRATE_CITIES.includes(plainArabic(city)) ? city : '');
         if (region) address.addressRegion = region;
         const postal = meta.postalCode || postalCodeFrom([item.location, descriptionRaw, requirements].join(' '));
         if (postal) address.postalCode = String(postal).trim();
