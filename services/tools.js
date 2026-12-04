@@ -291,13 +291,76 @@ var SITS = {
   grad: { l: { ar: 'خطاب دراسات عليا (ماجستير / دكتوراه)', en: 'Graduate statement (Master\'s / PhD)' }, tips: { ar: ['حدّد اهتمامك البحثي وسؤالًا بحثيًا أوليًا.', 'اذكر أستاذًا أو مجموعة بحثية في الجامعة إن أمكن.', 'اربط خلفيتك بالبرنامج بدقة.'], en: ['State your research interest and a first research question.', 'Name a professor or research group at the university if you can.', 'Connect your background to the programme precisely.'] } },
   rec: { l: { ar: 'طلب خطاب توصية', en: 'Request a recommendation letter' }, tips: { ar: ['اطلب قبل الموعد بثلاثة أسابيع على الأقل.', 'أرفق سيرتك الذاتية ووصف الفرصة وآخر موعد.', 'ذكّره بمشروع أو مادة نجحتَ فيها معه.'], en: ['Ask at least three weeks before the deadline.', 'Attach your CV, the opportunity description and the deadline.', 'Remind them of a project or course you did well in with them.'] } }
 };
+
+var LET_UI2 = {
+  ar: { toneAch: 'تركّز على الإنجازات', vars: 'اعرض 3 نسخ لأختار', varT: 'اختر النسخة الأنسب', use: 'استخدم هذه النسخة', vFormal: 'رسمية', vWarm: 'ودّية', vAch: 'تركّز على الإنجازات', vNote: 'نسخة الإنجازات تحتاج إنجازات مكتوبة في الخانة المخصصة. النسخ الثلاث مبنية من بياناتك فقط.', vNeed: 'اكتب بياناتك أولًا (الوظيفة والجهة وبعض الإنجازات) ثم اعرض النسخ.',
+    fromCv: 'املأ من سيرتي الذاتية', cvNone: 'لم نجد سيرة محفوظة على هذا الجهاز. ابنِ سيرتك أولًا من أداة السيرة الذاتية.', cvDone: 'تم الملء من سيرتك المحفوظة على جهازك: ', cvNothing: 'خاناتك ممتلئة بالفعل، لم نغيّر شيئًا.', fName: 'الاسم', fBg: 'المؤهل', fStr: 'الإنجازات',
+    ex: 'أمثلة خطابات جيدة', exHide: 'إخفاء الأمثلة', exShow: 'إظهار الأمثلة', exNote: 'أمثلة توضيحية بأسماء وأرقام افتراضية. لا تنسخها كما هي: استبدل الأرقام والأسماء ببياناتك الحقيقية.', exUse: 'استخدمه كقالب', exRep: 'سيُستبدل نص الخطاب الحالي. هل تريد المتابعة؟',
+    sc: 'قوة الخطاب', scNote: 'تقدير مبسط لقواعد عامة، وليس حكمًا نهائيًا. المهم أن يكون الخطاب صادقًا ومناسبًا للجهة.', weak: 'يحتاج تحسينًا', good: 'جيد', strong: 'قوي',
+    c: ['يحتوي على أرقام أو نتائج', 'يذكر اسم الجهة أو الوظيفة', 'الطول مناسب (90 إلى 400 كلمة)', 'موجّه لاسم أو جهة محددة', 'بلا أقواس [ ] أو نقاط ... متروكة', 'يختم بشكر أو طلب مقابلة', 'يوضح سبب اختيار هذه الفرصة'],
+    t: ['أضف رقمًا حقيقيًا واحدًا على الأقل (عدد الطلاب، نسبة تحسن).', 'اكتب اسم الجهة واسم الوظيفة في الخانتين وتأكد أنهما في نص الخطاب.', 'اجعل الخطاب بين 90 و400 كلمة (أقل من صفحة).', 'اكتب اسم الشخص أو اللجنة في خانة المخاطَب.', 'استبدل كل [ ] أو ... بمعلومة حقيقية.', 'اختم بجملة شكر وبعرض لإجراء مقابلة.', 'اكتب سطرين عن سبب اختيارك لهذه الجهة تحديدًا.'] },
+  en: { toneAch: 'Achievement-focused', vars: 'Show 3 versions to choose', varT: 'Pick the version you like', use: 'Use this version', vFormal: 'Formal', vWarm: 'Friendly', vAch: 'Achievement-focused', vNote: 'The achievement version needs achievements typed in their field. All three are built only from your data.', vNeed: 'Fill in your details first (role, organisation, some achievements), then show the versions.',
+    fromCv: 'Fill from my CV', cvNone: 'No saved CV found on this device. Build your CV first with the CV builder.', cvDone: 'Filled from the CV saved on your device: ', cvNothing: 'Your fields are already filled, nothing changed.', fName: 'name', fBg: 'qualification', fStr: 'achievements',
+    ex: 'Good example letters', exHide: 'Hide examples', exShow: 'Show examples', exNote: 'Illustrative examples with made-up names and numbers. Do not copy them as they are: replace names and numbers with your real details.', exUse: 'Use as template', exRep: 'This will replace the current letter text. Continue?',
+    sc: 'Letter strength', scNote: 'A simple estimate from general rules, not a final verdict. What matters is that the letter is honest and fits the organisation.', weak: 'Needs work', good: 'Good', strong: 'Strong',
+    c: ['Contains numbers or results', 'Names the organisation or the role', 'Good length (90 to 400 words)', 'Addressed to a specific person or committee', 'No leftover [ ] or ... placeholders', 'Ends with thanks or an interview request', 'Explains why this opportunity'],
+    t: ['Add at least one real number (students, % improvement).', 'Type the organisation and role in their fields and make sure they appear in the letter.', 'Aim for 90 to 400 words (under one page).', 'Type the person or committee in the recipient field.', 'Replace every [ ] or ... with real information.', 'Close with thanks and an offer to interview.', 'Add two lines on why you chose this organisation specifically.'] }
+};
+var LET_EX = [
+  { l: { ar: 'مثال: معلمة لغة إنجليزية', en: 'Example: English teacher (Arabic letter)' }, lang: 'ar', t: 'السادة/ لجنة التوظيف في [اسم المدرسة] المحترمين،\n\nأتقدم إليكم بطلبي لوظيفة معلمة لغة إنجليزية للمرحلة الثانوية. أحمل بكالوريوس تربية (لغة إنجليزية)، ولدي خمس سنوات من الخبرة في تدريس الصفوف من العاشر إلى الثاني عشر.\n\nفي عملي الحالي درّستُ 120 طالبًا في 4 فصول، ورفعتُ نسبة النجاح في الاختبار النهائي من 78% إلى 91% خلال عامين، وأطلقتُ نادي قراءة شارك فيه 45 طالبًا. أعتمد على التعلّم النشط وعلى تقييم تكويني قصير في كل حصة لأعرف من يحتاج دعمًا.\n\nيجذبني إلى مدرستكم [سبب محدد: منهجها أو برنامج معين فيها]، وأتطلع للمساهمة في [هدف محدد].\n\nأشكركم على وقتكم، ويسعدني إجراء مقابلة في الموعد المناسب لكم.\n\nوتفضلوا بقبول فائق الاحترام،\nسارة أحمد' },
+  { l: { ar: 'مثال: معلم رياضيات (خطاب بالإنجليزية)', en: 'Example: Maths teacher (English letter)' }, lang: 'en', t: 'Dear Hiring Committee at [School name],\n\nI am writing to apply for the Mathematics Teacher position for Grades 7 to 9. I hold a BSc in Mathematics and a teaching diploma, with four years of classroom experience.\n\nIn my current school I teach 150 students across 5 classes. I raised the average end-of-term score from 62% to 74% by adding weekly low-stakes quizzes and small-group support, and I coach a maths club of 30 students that placed second in a regional contest.\n\nI am drawn to [School name] because [specific reason: its curriculum, its approach to student support]. I would welcome the chance to bring the same structure and care to your students.\n\nThank you for your time. I would be glad to discuss my application in an interview.\n\nSincerely,\nAhmed Hassan' },
+  { l: { ar: 'مثال: رسالة دافع لمنحة بكالوريوس', en: 'Example: Bachelor scholarship letter (Arabic)' }, lang: 'ar', t: 'السادة/ لجنة اختيار منحة [اسم المنحة] المحترمين،\n\nأتقدم بطلبي للحصول على منحة [اسم المنحة] لدراسة الهندسة المدنية في [اسم الجامعة]. تخرجتُ من الثانوية العامة بمعدل 96%، وكنتُ الأول على مدرستي في الرياضيات والفيزياء.\n\nشاركتُ في مشروع تطوعي لإصلاح شبكة مياه في قريتي استفادت منه 60 أسرة، فتعلّمتُ أن الهندسة تخدم الناس مباشرة. أريد أن أتعلّم تصميم البنية التحتية بطريقة حديثة وأن أعود لخدمة مجتمعي.\n\nستتيح لي هذه المنحة إكمال دراستي التي لا تسمح بها ظروف أسرتي الآن. أعدكم بالاجتهاد والالتزام، وبأن أنقل ما أتعلمه لغيري.\n\nأشكركم على وقتكم واهتمامكم.\n\nوتفضلوا بقبول فائق الاحترام،\nمحمد علي' }
+];
+function letterAch(v) {
+  var en = v.lang === 'en', P = [], pos = v.pos || (en ? 'this opportunity' : 'هذه الفرصة'), org = v.org, name = v.name || (en ? '[Your name]' : '[اسمك]');
+  var ach = String(v.str || '').split(/\n/).map(function (x) { return x.replace(/^[\-•*\s]+/, '').replace(/^[\d\u0660-\u0669]+\s*[.)\-\u2013]\s*/, '').trim(); }).filter(Boolean);
+  if (!ach.length) return null;
+  var rec = v.rec || (en ? 'Hiring Committee' : 'لجنة الاختيار');
+  var yrs = v.yrs && !/[0-9\u0660-\u0669]/.test(v.bg || '') ? (en ? ' with ' + v.yrs + ' years of experience' : ' بخبرة ' + v.yrs + ' سنوات') : '';
+  var list = ach.map(function (a, i) { return (i + 1) + '. ' + a.replace(/[.،]+$/, '') + (en ? '.' : '.'); }).join('\n');
+  if (en) {
+    P.push('Dear ' + rec + ',');
+    P.push('I am applying for ' + pos + (org ? ' at ' + org : '') + '. Here is what I bring, in results:');
+    P.push(list);
+    if (v.bg) P.push('My background: ' + v.bg + yrs + '.');
+    if (v.mot) P.push('I chose this opportunity for one reason: ' + v.mot + '.');
+    if (v.goal) P.push('Next, my goal is ' + v.goal + '.');
+    P.push('Thank you for your time. I would be glad to discuss how I can contribute in an interview.');
+    P.push('Sincerely,\n' + name);
+  } else {
+    P.push('السادة/ ' + rec + ' المحترمين،');
+    P.push('أتقدم إليكم بطلبٍ لوظيفة ' + pos + (org ? ' في ' + org : '') + '، وهذه أبرز ما أقدّمه بالنتائج:');
+    P.push(list);
+    if (v.bg) P.push('خلفيتي: ' + v.bg + yrs + '.');
+    if (v.mot) P.push('أما عن سبب اختياري لهذه الفرصة: ' + v.mot + '.');
+    if (v.goal) P.push('وهدفي بعد ذلك ' + v.goal + '.');
+    P.push('أشكركم على وقتكم، ويسعدني إجراء مقابلة لشرح كيف أستطيع الإسهام.');
+    P.push('وتفضلوا بقبول فائق الاحترام،\n' + name);
+  }
+  return P.join('\n\n');
+}
+function letterScore(text, v, L) {
+  var words = text.trim() ? text.trim().split(/\s+/).length : 0, n = norm(text);
+  var org = norm(v.org), pos = norm(v.pos), rec = norm(v.rec);
+  var ok = [
+    /[0-9\u0660-\u0669]/.test(text),
+    (org && n.indexOf(org) > -1) || (pos && n.indexOf(pos) > -1),
+    words >= 90 && words <= 400,
+    !!rec && n.indexOf(rec) > -1,
+    !/\[[^\]]+\]/.test(text) && text.indexOf('...') < 0 && text.indexOf('\u2026') < 0,
+    /(شكر|thank|مقابل|interview)/i.test(text),
+    String(v.mot || '').trim().length >= 20
+  ];
+  return { ok: ok, pct: Math.round(ok.filter(Boolean).length / ok.length * 100) };
+}
 function buildLetter(v) {
+  if (v.tone === 'ach' && v.sit !== 'rec') { var ra = letterAch(v); if (ra) return ra; }
   var en = v.lang === 'en', warm = v.tone === 'warm', P = [], s = v.sit;
   var name = v.name || (en ? '[Your name]' : '[اسمك]'), pos = v.pos || (en ? 'this opportunity' : 'هذه الفرصة'), org = v.org;
   var ach = String(v.str || '').split(/\n/).map(function (x) { return x.replace(/^[\-•*\s]+/, '').trim(); }).filter(Boolean);
   var rec = v.rec || (s === 'rec' ? '' : (en ? 'Hiring Committee' : 'لجنة الاختيار'));
   function achText() { if (!ach.length) return ''; return en ? (ach.length === 1 ? 'One achievement I am proud of: ' + ach[0] + '.' : 'Among my achievements: ' + ach.join('; ') + '.') : (ach.length === 1 ? 'ومن إنجازاتي التي أعتز بها: ' + ach[0] + '.' : 'ومن أبرز إنجازاتي: ' + ach.join('، ') + '.'); }
-  var yrs = v.yrs ? (en ? ' with ' + v.yrs + ' years of experience' : ' بخبرة ' + v.yrs + ' سنوات') : '';
+  var yrs = v.yrs && !/[0-9\u0660-\u0669]/.test(v.bg || '') ? (en ? ' with ' + v.yrs + ' years of experience' : ' بخبرة ' + v.yrs + ' سنوات') : '';
   if (en) {
     P.push((warm ? 'Hello ' : 'Dear ') + (rec || 'Professor') + ',');
     if (s === 'rec') {
@@ -342,16 +405,17 @@ function buildLetter(v) {
   return P.join('\n\n');
 }
 function initLetter() {
-  var U = LET_UI[LANG];
+  var U = LET_UI[LANG], L2 = LET_UI2[LANG];
   root.innerHTML = '<div class="panel active"><div class="cols"><div class="noprint"><div class="form-grid">' +
     field('lSit', U.sit, { type: 'select', full: true, options: Object.keys(SITS).map(function (k) { return [k, t(SITS[k].l)]; }) }) +
-    field('lLang', U.lang, { type: 'select', options: [['ar', 'العربية'], ['en', 'English']] }) + field('lTone', U.tone, { type: 'select', options: [['formal', U.formal], ['warm', U.warm]] }) +
+    field('lLang', U.lang, { type: 'select', options: [['ar', 'العربية'], ['en', 'English']] }) + field('lTone', U.tone, { type: 'select', options: [['formal', U.formal], ['warm', U.warm], ['ach', LET_UI2[LANG].toneAch]] }) +
     field('lName', U.name, { auto: 'name' }) + field('lRec', U.rec) + field('lPos', U.pos) + field('lOrg', U.org) +
     field('lBg', U.bg, { full: true }) + '<div id="lRefRow" class="field full hidden">' + '<label for="lRel">' + U.refRel + '</label><input id="lRel"></div>' + field('lYrs', U.yrs, { type: 'number' }) + field('lGoal', U.goal) +
     field('lStr', U.str, { type: 'textarea', full: true }) + field('lMot', U.mot, { type: 'textarea', full: true }) + '</div>' +
-    '<div class="actions"><button class="btn" id="lGen" type="button">' + U.gen + '</button>' + (AI_ENABLED ? '<button class="btn secondary" id="lAi" type="button">' + AI_TXT[LANG].btn + '</button>' : '') + '</div>' + (AI_ENABLED ? '<p class="hint" id="lAiMsg" role="status">' + AI_TXT[LANG].note + '</p>' : '') + '<div class="notice">' + U.note + '</div><div class="seo" style="margin:12px 0 0;padding:14px"><strong>' + U.tips + '</strong><ul id="lTips"></ul></div></div>' +
-    '<div><label for="lOut" class="noprint" style="font-weight:800">' + U.out + '</label><textarea id="lOut" class="letter-out" style="width:100%;min-height:440px;margin-top:6px;border:1px solid #d6e0ec;border-radius:10px;padding:14px;line-height:1.9;font:inherit" placeholder="' + esc(U.ph) + '"></textarea><div class="wc noprint" id="lWc"></div>' +
-    '<div class="actions noprint"><button class="btn green" id="lPrint" type="button">' + U.print + '</button><button class="btn" id="lWord" type="button">' + U.word + '</button><button class="btn secondary" id="lCopy" type="button">' + U.copy + '</button></div></div></div></div>';
+    '<div class="actions"><button class="btn" id="lGen" type="button">' + U.gen + '</button><button class="btn secondary" id="lVar" type="button">' + L2.vars + '</button><button class="btn secondary" id="lFromCv" type="button">' + L2.fromCv + '</button>' + (AI_ENABLED ? '<button class="btn secondary" id="lAi" type="button">' + AI_TXT[LANG].btn + '</button>' : '') + '</div>' + (AI_ENABLED ? '<p class="hint" id="lAiMsg" role="status">' + AI_TXT[LANG].note + '</p>' : '') + '<div class="notice">' + U.note + '</div><div class="seo" style="margin:12px 0 0;padding:14px"><strong>' + U.tips + '</strong><ul id="lTips"></ul></div></div>' +
+    '<div class="noprint" id="lVars"></div>' +
+    '<div><label for="lOut" class="noprint" style="font-weight:800">' + U.out + '</label><textarea id="lOut" class="letter-out" style="width:100%;min-height:440px;margin-top:6px;border:1px solid #d6e0ec;border-radius:10px;padding:14px;line-height:1.9;font:inherit" placeholder="' + esc(U.ph) + '"></textarea><div class="wc noprint" id="lWc"></div><div class="lscore noprint" id="lScore"></div>' +
+    '<div class="actions noprint"><button class="btn green" id="lPrint" type="button">' + U.print + '</button><button class="btn" id="lWord" type="button">' + U.word + '</button><button class="btn secondary" id="lCopy" type="button">' + U.copy + '</button></div><div class="noprint lex" id="lEx"></div></div></div></div>';
   var saved = store('letter') || {}; var ids = ['lSit', 'lLang', 'lTone', 'lName', 'lRec', 'lPos', 'lOrg', 'lBg', 'lRel', 'lYrs', 'lGoal', 'lStr', 'lMot'];
   ids.forEach(function (i) { if (saved[i] != null) $(i).value = saved[i]; else if (i === 'lLang') $(i).value = LANG; });
   function vals() { return { sit: $('lSit').value, lang: $('lLang').value, tone: $('lTone').value, name: $('lName').value.trim(), rec: $('lRec').value.trim(), pos: $('lPos').value.trim(), org: $('lOrg').value.trim(), bg: $('lBg').value.trim(), refRel: $('lRel').value.trim(), yrs: $('lYrs').value.trim(), goal: $('lGoal').value.trim(), str: $('lStr').value, mot: $('lMot').value.trim() }; }
@@ -360,7 +424,44 @@ function initLetter() {
     $('lTips').innerHTML = t(SITS[s].tips).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var o = {}; ids.forEach(function (i) { o[i] = $(i).value; }); store('letter', o);
   }
-  function wc() { var x = $('lOut').value.trim(); var n = x ? x.split(/\s+/).length : 0; $('lWc').textContent = n + ' ' + U.words; var l = $('lLang').value; $('lOut').style.direction = l === 'en' ? 'ltr' : 'rtl'; }
+  function wc() { var x = $('lOut').value.trim(); var n = x ? x.split(/\s+/).length : 0; $('lWc').textContent = n + ' ' + U.words; var l = $('lLang').value; $('lOut').style.direction = l === 'en' ? 'ltr' : 'rtl'; score(); }
+  function score() {
+    var t = $('lOut').value, v = vals(), r = letterScore(t, v, L2), box = $('lScore');
+    if (!t.trim()) { box.innerHTML = ''; return; }
+    var lvl = r.pct >= 85 ? L2.strong : r.pct >= 55 ? L2.good : L2.weak;
+    box.innerHTML = '<div class="lsc-h"><strong>' + L2.sc + ': ' + r.pct + '% · ' + lvl + '</strong><span class="lsc-bar"><i style="width:' + r.pct + '%"></i></span></div>' +
+      '<ul>' + r.ok.map(function (o, i) { return '<li class="' + (o ? 'ok' : 'no') + '">' + (o ? '\u2713' : '\u2717') + ' ' + L2.c[i] + (o ? '' : '<em>' + L2.t[i] + '</em>') + '</li>'; }).join('') + '</ul>' +
+      '<p class="hint">' + L2.scNote + '</p>';
+  }
+  function renderVars() {
+    var v = vals(), box = $('lVars');
+    if (!(v.pos || v.org || v.str || v.mot || v.goal || v.bg)) { box.innerHTML = '<div class="notice">' + L2.vNeed + '</div>'; return; }
+    var tones = [['formal', L2.vFormal], ['warm', L2.vWarm], ['ach', L2.vAch]];
+    box.innerHTML = '<div class="lvar-t">' + L2.varT + '</div><div class="lvar">' + tones.map(function (x) {
+      var vv = Object.assign({}, v, { tone: x[0] }), txt = buildLetter(vv), n = txt.trim().split(/\s+/).length;
+      var pv = txt.slice(0, 180); pv = pv.slice(0, pv.lastIndexOf(' ') > 60 ? pv.lastIndexOf(' ') : pv.length);
+      return '<div class="lvc"><div class="lvch"><strong>' + x[1] + '</strong><span class="hint">' + n + ' ' + U.words + '</span></div><p>' + esc(pv) + '\u2026</p><button type="button" class="btn secondary" data-lt="' + x[0] + '">' + L2.use + '</button></div>';
+    }).join('') + '</div><p class="hint">' + L2.vNote + '</p>';
+  }
+  function renderEx() {
+    var hid = store('lexHide') !== false, box = $('lEx'), v = vals();
+    box.innerHTML = '<button type="button" class="btn secondary" id="lExT">' + (hid ? L2.exShow : L2.exHide) + '</button>' +
+      (hid ? '' : '<div class="lexw"><p class="hint">' + L2.exNote + '</p>' + LET_EX.map(function (x, i) { return [i, x]; }).sort(function (a, b) { return (b[1].lang === v.lang ? 1 : 0) - (a[1].lang === v.lang ? 1 : 0); }).map(function (p) {
+        return '<details class="lexi"><summary>' + t(p[1].l) + '</summary><pre>' + esc(p[1].t) + '</pre><button type="button" class="btn secondary" data-ex="' + p[0] + '">' + L2.exUse + '</button></details>';
+      }).join('') + '</div>');
+  }
+  function fromCv() {
+    var cv = store('cv') || {}, f = cv.f || {}, edu = (cv.edu || []).filter(function (e) { return e.a; })[0];
+    var name = f.name || '', bg = edu ? [edu.a, edu.b, edu.c].filter(Boolean).join(' - ') : '', str = f.ach || '';
+    if (!name && !bg && !str) { alert(L2.cvNone); return; }
+    var did = [];
+    if (name && !$('lName').value.trim()) { $('lName').value = name; did.push(L2.fName); }
+    if (bg && !$('lBg').value.trim()) { $('lBg').value = bg; did.push(L2.fBg); }
+    if (str && !$('lStr').value.trim()) { $('lStr').value = str; did.push(L2.fStr); }
+    if (f.role && $('lPos') && !$('lPos').value.trim()) { $('lPos').value = f.role; did.push(U.pos); }
+    sync();
+    alert(did.length ? L2.cvDone + did.join(vals().lang === 'en' ? ', ' : '\u060c ') : L2.cvNothing);
+  }
   function gen() { $('lOut').value = buildLetter(vals()); wc(); }
   root.addEventListener('input', function (e) { if (e.target.id === 'lOut') wc(); else sync(); });
   root.addEventListener('change', function () { sync(); });
@@ -374,11 +475,16 @@ function initLetter() {
         function (txt) { var nm = v.name || (v.lang === 'en' ? '[Your name]' : '[اسمك]'); $('lOut').value = txt.replace(/\[\[NAME\]\]/g, nm); wc(); $('lAiMsg').textContent = AI_TXT[LANG].note; },
         function (m) { $('lAiMsg').textContent = m; });
     }
+    else if (id === 'lVar') { renderVars(); }
+    else if (id === 'lFromCv') { fromCv(); }
+    else if (id === 'lExT') { store('lexHide', !(store('lexHide') !== false)); renderEx(); }
+    else if (e.target.hasAttribute('data-lt')) { $('lTone').value = e.target.getAttribute('data-lt'); gen(); $('lVars').innerHTML = ''; }
+    else if (e.target.hasAttribute('data-ex')) { if (!$('lOut').value.trim() || confirm(L2.exRep)) { $('lOut').value = LET_EX[+e.target.getAttribute('data-ex')].t; wc(); } }
     else if (id === 'lCopy') { var o = $('lOut'); o.select(); try { navigator.clipboard.writeText(o.value); } catch (x) { document.execCommand('copy'); } e.target.textContent = U.copied; setTimeout(function () { e.target.textContent = U.copy; }, 1500); }
     else if (id === 'lPrint') { if (!$('lOut').value.trim()) gen(); window.print(); }
     else if (id === 'lWord') { if (!$('lOut').value.trim()) gen(); var l = $('lLang').value; downloadDoc('Cover_Letter.doc', '<div>' + esc($('lOut').value).replace(/\n/g, '<br>') + '</div>', l === 'en' ? 'ltr' : 'rtl'); }
   });
-  sync(); wc();
+  renderEx(); sync(); wc();
 }
 
 /* ====================================================== SCHOLARSHIP FINDER */
