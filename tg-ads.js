@@ -83,6 +83,36 @@
     queue.push({ parent: slot, node: bannerScript(), opts: bannerOpts() });
     if (started) start();
   }
+
+  /* One extra banner inside the listing grid of /jobs/ and /scholarships/, after the 3rd card. The page re-renders
+     the grid with innerHTML, so the same slot node is put back after every render (before paint). Height reserved. */
+  if (/^\/(jobs|scholarships)\/?$/.test(path) && !admin) {
+    var AFTER = 3, mid = null;
+    var st2 = d.createElement('style');
+    st2.textContent = '.tg-mid-ad{grid-column:1/-1;text-align:center;direction:rtl;padding:6px 0;min-height:' + (unit.h + 28) + 'px}' +
+      '.tg-mid-ad .tg-page-ad-label{margin-bottom:4px}' +
+      '.tg-mid-ad-slot{width:' + unit.w + 'px;height:' + unit.h + 'px;max-width:100%;margin:0 auto;overflow:hidden}';
+    (d.head || d.documentElement).appendChild(st2);
+    var place = function () {
+      var g = d.getElementById('grid'); if (!g) return;
+      var cards = g.querySelectorAll(':scope > article'); if (cards.length <= AFTER) { if (mid && mid.parentNode) mid.parentNode.removeChild(mid); return; }
+      if (!mid) {
+        mid = d.createElement('div'); mid.className = 'tg-mid-ad';
+        var l = d.createElement('span'); l.className = 'tg-page-ad-label'; l.textContent = (d.documentElement.lang || '').indexOf('en') === 0 ? 'Advertisement' : 'إعلان';
+        var sl = d.createElement('div'); sl.className = 'tg-mid-ad-slot'; sl.id = 'tg-mid-ad-slot';
+        mid.appendChild(l); mid.appendChild(sl);
+        queue.push({ parent: sl, node: bannerScript(), opts: bannerOpts() });
+        if (started) start();
+      }
+      var ref = cards[AFTER - 1];
+      if (mid.previousElementSibling !== ref) g.insertBefore(mid, ref.nextSibling);
+    };
+    var wire = function () {
+      var g = d.getElementById('grid'); if (!g) return;
+      place(); new MutationObserver(place).observe(g, { childList: true });
+    };
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', wire); else wire();
+  }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', inject); else inject();
 
   if (d.readyState === 'complete') setTimeout(start, 300);
