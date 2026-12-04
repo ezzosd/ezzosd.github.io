@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://teachgrant.tech';
-const V = '6';
+const V = '7';
 
 const TOOLS = {
   cv: {
