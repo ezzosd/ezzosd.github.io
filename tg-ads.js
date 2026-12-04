@@ -4,6 +4,9 @@
      when it runs (the network reads that global at execution time).
    - Set window.TG_BLOCK_SOCIAL_BAR = true before this file to drop the social bar (abscloud.org) only. */
 (function (w) {
+  // Social bar (abscloud.org) disabled Dec 4 2026: on the owner's phone any tap on the live site opened an ad page.
+  w.TG_BLOCK_SOCIAL_BAR = true;
+  try { var st = document.createElement('style'); st.textContent = '#tg-visitor-ad{display:none!important}'; document.head.appendChild(st); } catch (e) {}
   var orig = Node.prototype.appendChild, queue = [], running = false, started = false;
   function adHost(n) { return n && n.tagName === 'SCRIPT' && /^https?:\/\/(bauval|abscloud)\.org\//.test(n.src || ''); }
   function next() {
