@@ -1,5 +1,503 @@
 {
+ "generated": "2026-12-04",
+ "note": "English titles and one-line summaries for listings. Arabic fields are the source and are never changed.",
  "jobs": {
+  "2": {
+   "title_en": "Middle School Mathematics Teacher",
+   "summary_en": "Teaching the middle school mathematics curriculum to international standards."
+  },
+  "5": {
+   "title_en": "English Teacher (Secondary)",
+   "summary_en": "Teaching English under the British curriculum in a values-based learning environment."
+  },
+  "11": {
+   "title_en": "Female Early Years PE Teacher",
+   "summary_en": "GEMS American Academy Qatar is looking for a female early years PE teacher to start in November 2026. The role covers planning PE lessons, following children's progress and taking part in school activities."
+  },
+  "17": {
+   "title_en": "Teaching and Administrative Roles - Al Tarbiya Al Islamiya Schools",
+   "summary_en": "Applications are open for teaching and administrative vacancies for national and international staff, male and female, for the 2026-2027 academic year."
+  },
+  "25": {
+   "title_en": "Primary Teacher - Key Stage 2",
+   "summary_en": "Oryx International School announces a Key Stage 2 teacher vacancy starting August 2027. Applications are made through the Tes system."
+  },
+  "29": {
+   "title_en": "Arabic Teacher",
+   "summary_en": "Arabic language teacher to teach Arabic A and Arabic B for native and non-native speakers."
+  },
+  "31": {
+   "title_en": "Inclusion Teacher",
+   "summary_en": "Inclusion teacher to support students with a range of learning needs and improve their learning experience."
+  },
+  "32": {
+   "title_en": "ICT Teacher",
+   "summary_en": "ICT teacher to teach students at Doha Academy. Listed benefits include a tax-free salary, shared accommodation, transport, medical cover and an annual flight ticket."
+  },
+  "33": {
+   "title_en": "Librarian",
+   "summary_en": "School librarian responsible for managing book collections, cataloguing and organising library services."
+  },
+  "34": {
+   "title_en": "Middle School English Teacher",
+   "summary_en": "English teacher for the middle school, responsible for teaching and developing students' language skills."
+  },
+  "35": {
+   "title_en": "School Facilities Supervisor",
+   "summary_en": "School facilities supervisor to oversee maintenance, operations, suppliers, safety procedures and the management of school facilities. Two vacancies are advertised."
+  },
+  "37": {
+   "title_en": "Primary Teacher - January 2027",
+   "summary_en": "A primary teaching role at a GEMS school in Dubai. Benefits include a tax-free salary, accommodation, medical insurance, flight tickets and visa support."
+  },
+  "38": {
+   "title_en": "School Counsellor - Senior School",
+   "summary_en": "School counsellor for the senior school, providing individual and group counselling, supporting students and parents, and running mental health and wellbeing programmes."
+  },
+  "39": {
+   "title_en": "English Teacher - Immediate Start",
+   "summary_en": "An English teacher is sought to join a GEMS school in Dubai, with a start either immediately or in January 2027."
+  },
+  "41": {
+   "title_en": "Social Studies Teacher - UAE",
+   "summary_en": ""
+  },
+  "43": {
+   "title_en": "Business Teacher - January 2027",
+   "summary_en": "GEMS Founders School announces a business teacher vacancy to join its teaching team in January 2027."
+  },
+  "44": {
+   "title_en": "Primary French Teacher - January 2027",
+   "summary_en": "A teaching opportunity for a primary French teacher at GEMS International School Dubai Hills, starting January 2027."
+  },
+  "45": {
+   "title_en": "Arabic Teacher - Immediate Start",
+   "summary_en": "Dubai American Academy is looking for an Arabic teacher to join its teaching team in Dubai."
+  },
+  "47": {
+   "title_en": "Primary and Secondary Teachers - January 2027",
+   "summary_en": "GEMS Education announces several teaching opportunities across the primary and secondary stages, for candidates already residing in the UAE."
+  },
+  "48": {
+   "title_en": "Secondary English Teacher",
+   "summary_en": "A secondary English teaching role starting August 2027. Requirements and how to apply are on the listing page."
+  },
+  "49": {
+   "title_en": "Homeroom Teacher",
+   "summary_en": "A homeroom teacher role at PACE Creative British School. Role details and how to apply are on the listing page."
+  },
+  "50": {
+   "title_en": "EYFS or KS1 Class Teacher with Reading Lead Responsibility",
+   "summary_en": "An EYFS or KS1 class teacher role with responsibility for leading reading. Role details and how to apply are on the listing page."
+  },
+  "51": {
+   "title_en": "English Language Arts Teacher",
+   "summary_en": "An English language arts teaching role at ISG schools. The application deadline is 5 December 2026."
+  },
+  "54": {
+   "title_en": "Upper Elementary Teacher",
+   "summary_en": "An upper elementary class teacher role. The application deadline is 5 December 2026."
+  },
+  "55": {
+   "title_en": "Primary Class Teacher",
+   "summary_en": "A primary class teacher role starting August 2027. Requirements and how to apply are on the listing page."
+  },
+  "57": {
+   "title_en": "Elementary ESL Teacher",
+   "summary_en": "An elementary English language teaching role. Requirements and how to apply are on the listing page."
+  },
+  "58": {
+   "title_en": "Middle School English Teacher",
+   "summary_en": "A middle school English teaching role for the 2027-2028 academic year. Application details are on the listing page."
+  },
+  "59": {
+   "title_en": "Teacher of Chemistry",
+   "summary_en": "A full-time chemistry teaching role at British School of Bahrain. Requirements and how to apply are on the listing page."
+  },
+  "60": {
+   "title_en": "Middle School Art Teacher",
+   "summary_en": "A middle school art teaching role. Requirements and how to apply are on the listing page."
+  },
+  "61": {
+   "title_en": "ICT / Computer Science Teacher",
+   "summary_en": "An ICT and computer science teaching role. Open the listing for the school name and full details before applying."
+  },
+  "62": {
+   "title_en": "High School Biology Teacher",
+   "summary_en": "A full-time high school biology teaching role. Requirements and how to apply are on the listing page."
+  },
+  "63": {
+   "title_en": "Computer Science Teacher",
+   "summary_en": "A computer science teaching role. The listing appeared on 13 November 2026. Application details are on the listing page."
+  },
+  "64": {
+   "title_en": "Chemistry Teacher",
+   "summary_en": "A chemistry teaching role. The listing appeared on 12 November 2026. Application details are on the listing page."
+  },
+  "65": {
+   "title_en": "ICT Teacher",
+   "summary_en": "An ICT teaching role. The recorded listing date is 26 October 2026; check that applications are still open before applying."
+  },
+  "66": {
+   "title_en": "Teaching Jobs at GEMS Schools",
+   "summary_en": "Teaching, leadership and learning support opportunities at GEMS schools."
+  },
+  "67": {
+   "title_en": "Teacher Jobs in Saudi Arabia",
+   "summary_en": "Opportunities for teachers in a range of subjects inside the Kingdom."
+  },
+  "68": {
+   "title_en": "Teaching Jobs in Qatar",
+   "summary_en": "Opportunities for teachers, early years teachers and learning support staff."
+  },
+  "70": {
+   "title_en": "EYFS Teacher - August 2027",
+   "summary_en": "Teaching the early years foundation stage at GEMS Wellington Academy - Silicon Oasis, supporting children's development and providing age-appropriate learning within the primary curriculum."
+  },
+  "71": {
+   "title_en": "Head of English - January 2027",
+   "summary_en": "A chance to lead the English department at GEMS Founders School in Masdar City. Responsibilities include developing teaching and classroom practice and contributing to the school community. Applications are made through the recruitment portal."
+  },
+  "72": {
+   "title_en": "Middle School Science Teacher",
+   "summary_en": "Teaching middle school science and delivering interactive learning, working with the school team and supporting student progress. Ability to start at short notice is preferred."
+  },
+  "73": {
+   "title_en": "Middle School English Teacher",
+   "summary_en": "Teaching middle school English, providing an encouraging learning environment, and working with students, parents and the school team."
+  },
+  "74": {
+   "title_en": "Artificial Intelligence and Robotics Teacher",
+   "summary_en": "Teaching AI and robotics at GEMS Founders School - Al Mizhar, taking part in educational and community activities and developing students' technical skills."
+  },
+  "75": {
+   "title_en": "Primary English Teacher",
+   "summary_en": "Teaching primary English within the CBSE curriculum, with responsibility for lesson planning and students' progress."
+  },
+  "76": {
+   "title_en": "KG Teacher",
+   "summary_en": "Planning and delivering kindergarten lessons, allowing for individual differences, providing a safe and stimulating learning environment, following children's progress and communicating with parents."
+  },
+  "77": {
+   "title_en": "Secondary Secretary",
+   "summary_en": "Coordinating administrative and secretarial work for the secondary section, managing appointments, calendars and correspondence, and supporting attendance follow-up and communication with staff and parents."
+  },
+  "78": {
+   "title_en": "Psychology Teacher - August 2027",
+   "summary_en": "Teaching psychology at KS4 and KS5 within the British curriculum at GEMS Wellington Academy - Silicon Oasis."
+  },
+  "79": {
+   "title_en": "Secondary English Teacher - Immediate Start",
+   "summary_en": "Teaching secondary English at a school offering the American curriculum and IB programmes, with lesson planning and assessment of student progress."
+  },
+  "80": {
+   "title_en": "Science Teachers - August 2027",
+   "summary_en": "Opportunities for general science teachers at KS3 and for specialists in biology, chemistry and physics, with the option of teaching from KS3 through to KS5."
+  },
+  "81": {
+   "title_en": "School Receptionist",
+   "summary_en": "Welcoming parents, students and visitors, handling enquiries and calls, managing visitor entry, and providing administrative support to the school office."
+  },
+  "83": {
+   "title_en": "Mathematics Teacher - August 2027",
+   "summary_en": "A British curriculum mathematics teaching opportunity starting August 2027, developing students' learning and working within an academic team."
+  },
+  "84": {
+   "title_en": "History Teacher - August 2027",
+   "summary_en": "Teaching secondary history from August 2027 within the British curriculum, supporting analytical thinking, curriculum development and collaborative work."
+  },
+  "85": {
+   "title_en": "Primary STEM Teacher - January 2027",
+   "summary_en": "Teaching STEM through an inquiry-based approach at an IB school from January 2027, designing learning experiences, building critical thinking and following student progress."
+  },
+  "86": {
+   "title_en": "FS2 / Pre-Kindergarten Teacher - January 2027",
+   "summary_en": "An FS2 teaching opportunity starting January 2027: preparing and delivering lessons to the curriculum, differentiated teaching, classroom management and supporting children's growth in a safe, inclusive environment."
+  },
+  "88": {
+   "title_en": "Secondary Maths Teacher",
+   "summary_en": "Teaching secondary mathematics, with a preference for candidates able to join soon."
+  },
+  "89": {
+   "title_en": "Middle School Mathematics Teacher",
+   "summary_en": "Teaching middle school mathematics while creating an encouraging learning environment, with the option to join soon."
+  },
+  "90": {
+   "title_en": "Talent Acquisition Executive",
+   "summary_en": "Managing recruitment for teachers, school leaders and non-teaching roles, building candidate lists and coordinating with school leadership."
+  },
+  "91": {
+   "title_en": "Secondary Mathematics Teacher",
+   "summary_en": "Teaching secondary mathematics to the IGCSE curriculum, with a start soon."
+  },
+  "92": {
+   "title_en": "Social Studies Teacher - Arabic Speaker",
+   "summary_en": "Teaching social studies at primary and secondary level, focusing on the history, geography, culture and citizenship of the UAE."
+  },
+  "93": {
+   "title_en": "Primary English Teacher",
+   "summary_en": "Teaching primary English in an international learning environment."
+  },
+  "94": {
+   "title_en": "Examinations Officer",
+   "summary_en": "Coordinating exams, timetables and entries and managing exam papers and invigilators; starts January 2027."
+  },
+  "95": {
+   "title_en": "Principal/CEO",
+   "summary_en": "Leading a British school and developing its academic and administrative performance; starts August 2027."
+  },
+  "96": {
+   "title_en": "High School Science Teacher",
+   "summary_en": "Teaching science to the IGCSE/IB curriculum, with the option to join soon."
+  },
+  "97": {
+   "title_en": "Middle School Science Teacher",
+   "summary_en": "Teaching middle school science."
+  },
+  "98": {
+   "title_en": "High School Mathematics Teacher",
+   "summary_en": "Teaching high school mathematics to the IGCSE/IB curriculum."
+  },
+  "99": {
+   "title_en": "SEN / Learning Support Teacher - Temporary Contract",
+   "summary_en": "Supporting students with learning needs through individual plans and adapted teaching; starts January 2027."
+  },
+  "101": {
+   "title_en": "Music Teacher - August 2027",
+   "summary_en": "Teaching secondary music; starts August 2027."
+  },
+  "102": {
+   "title_en": "Teaching Assistant - UAE Nationals Only",
+   "summary_en": "Assisting the teacher with reading activities and class groups; starts January 2027."
+  },
+  "104": {
+   "title_en": "Computer Science Teacher - August 2027",
+   "summary_en": "Teaching computer science to the English national curriculum for the 2027 academic year."
+  },
+  "105": {
+   "title_en": "Head of English - Primary",
+   "summary_en": "Leading the primary English department, developing teaching and following the performance of students and teachers."
+  },
+  "106": {
+   "title_en": "IT Engineer Assistant - December 2026",
+   "summary_en": "Supporting ICT, AV, network and school device systems, and assisting teachers and the technical team."
+  },
+  "107": {
+   "title_en": "Special Education Teacher - January 2027",
+   "summary_en": "Supporting students with learning needs and adapting their learning."
+  },
+  "108": {
+   "title_en": "Primary Teacher - January 2027",
+   "summary_en": "Teaching the primary stage to the British curriculum."
+  },
+  "109": {
+   "title_en": "Secondary Mathematics Teacher - January 2027",
+   "summary_en": "Teaching secondary mathematics within the British curriculum."
+  },
+  "110": {
+   "title_en": "Secondary English Teacher - January 2027",
+   "summary_en": "Teaching secondary English and delivering interactive lessons."
+  },
+  "111": {
+   "title_en": "Business Studies Teacher - January 2027",
+   "summary_en": "Teaching Business Studies at secondary level."
+  },
+  "112": {
+   "title_en": "Science Teacher - Chemistry or Biology - August 2027",
+   "summary_en": "Teaching science at KS3 and KS4 with a focus on chemistry or biology."
+  },
+  "113": {
+   "title_en": "PE Teacher - August 2027",
+   "summary_en": "Teaching physical education for the 2027 academic year at a British international school."
+  },
+  "114": {
+   "title_en": "Business Teacher - Immediate Start",
+   "summary_en": "Teaching business at a school following the British curriculum, with an immediate start."
+  },
+  "115": {
+   "title_en": "Head of Mathematics - Primary",
+   "summary_en": "Leading the primary mathematics department and developing the curriculum and teaching."
+  },
+  "116": {
+   "title_en": "Music Teacher",
+   "summary_en": "A music teaching role. See the listing to confirm the requirements and the start date."
+  },
+  "117": {
+   "title_en": "Teacher of Science",
+   "summary_en": "A science teaching role with a stated start of August 2027. Listed benefits include accommodation, medical insurance, flight tickets and school places for children."
+  },
+  "118": {
+   "title_en": "Secondary Art Teacher",
+   "summary_en": "A secondary art teaching role. See the listing to confirm the requirements and the start date."
+  },
+  "119": {
+   "title_en": "Class Teacher - EYFS to Year 6",
+   "summary_en": "A class teacher role covering EYFS through Year 6. See the listing to confirm the requirements and the start date."
+  },
+  "120": {
+   "title_en": "English Teacher",
+   "summary_en": "An English teaching role. See the listing to confirm the stage, the requirements and the start date."
+  },
+  "121": {
+   "title_en": "Humanities Teacher - Maternity Cover",
+   "summary_en": "A humanities teaching role on a maternity cover contract. See the listing for the contract length and requirements."
+  },
+  "122": {
+   "title_en": "Secondary Computer Science Teacher",
+   "summary_en": "A secondary computer science teaching role. The stated start is September 2027."
+  },
+  "123": {
+   "title_en": "EYFS Teacher",
+   "summary_en": "An early years (EYFS) teaching role. See the listing to confirm the requirements and the start date."
+  },
+  "124": {
+   "title_en": "Secondary Mathematics Teacher",
+   "summary_en": "A secondary mathematics teaching role. See the listing to confirm the requirements and the start date."
+  },
+  "125": {
+   "title_en": "Secondary Science Teacher",
+   "summary_en": "A secondary science teaching role. See the listing to confirm the requirements and the start date."
+  },
+  "126": {
+   "title_en": "Secondary Business Studies Teacher",
+   "summary_en": "A secondary teaching role in business studies. The stated start is September 2027."
+  },
+  "127": {
+   "title_en": "KS3 Science Teacher",
+   "summary_en": "A KS3 science teaching role. See the listing to confirm the requirements and the start date."
+  },
+  "128": {
+   "title_en": "Primary Arabic A Teacher",
+   "summary_en": "A primary Arabic teaching role. See the listing to confirm the requirements and the start date."
+  },
+  "132": {
+   "title_en": "Teacher of Science (Female)",
+   "summary_en": "Teaching secondary science, covering biology, chemistry or physics depending on the vacancy."
+  },
+  "133": {
+   "title_en": "Primary Homeroom Teacher (Female)",
+   "summary_en": "Teaching and running a primary class at an international school in Doha. The listing mentions a benefits package including a housing allowance, medical insurance and annual tickets."
+  },
+  "134": {
+   "title_en": "English Teacher (Secondary)",
+   "summary_en": "A secondary English teaching role at a British international school on Al Reem Island in Abu Dhabi, starting August 2027. The application date and salary are not stated in the listing."
+  },
+  "135": {
+   "title_en": "English Language Teacher (January 2027)",
+   "summary_en": "An English teaching role in Dubai on a fixed-term contract, starting 1 January 2027. The salary is described as competitive without a stated figure. Applications are made through the XPTeach platform."
+  },
+  "136": {
+   "title_en": "English Teacher (Qatar, January 2027)",
+   "summary_en": "An English teaching role at schools in Qatar through the recruiter ASQ International, on a two-year contract starting January 2027. According to the listing: visa, flight tickets, furnished accommodation, medical insurance and a tax-free salary."
+  },
+  "137": {
+   "title_en": "Head of Secondary",
+   "summary_en": "Leading the secondary stage at Doha British School (Rawdat Al Hamama campus), one of the British group schools accredited in Qatar (CIS, BSO and QNSA). Responsibilities include leading teaching and learning in the secondary stage."
+  },
+  "138": {
+   "title_en": "Head of Primary",
+   "summary_en": "Leading the primary stage at Doha British School (Rawdat Al Hamama campus) in Qatar, part of an accredited British school group (CIS, BSO and QNSA) serving more than 2,800 students across three campuses. The role starts in August 2027."
+  },
+  "139": {
+   "title_en": "Head of Performing Arts",
+   "summary_en": "Leading and developing the performing arts faculty at GEMS Wellington School - Qatar, a British school in Doha teaching the English national curriculum and following the High Performance Learning approach. The role starts on 23 August."
+  },
+  "140": {
+   "title_en": "Head of English - Secondary",
+   "summary_en": "Leading the English department at the secondary campus of Mesaieed International School, a non-profit community school run by QatarEnergy teaching the English national curriculum, IGCSE and A Levels to more than 1,200 students. A leadership post."
+  },
+  "141": {
+   "title_en": "Head of Physical Education - Secondary",
+   "summary_en": "Leading the PE department at the secondary campus of Mesaieed International School (run by QatarEnergy), developing the curriculum and sports activities under the English national curriculum. A middle leadership post starting in August 2027, with benefits."
+  },
+  "142": {
+   "title_en": "Head of Faculty (Science)",
+   "summary_en": "Leading the science faculty at Dukhan English School, a non-profit school run by QatarEnergy serving about 1,100 students from more than 40 nationalities. The role starts in August 2027. Benefits include tax-free salaries."
+  },
+  "143": {
+   "title_en": "Head of Faculty (Expressive Arts)",
+   "summary_en": "Leading the expressive arts faculty at Dukhan English School (run by QatarEnergy). The role starts on 21 August 2027, with benefits including tax-free salaries and medical cover according to the listing."
+  },
+  "144": {
+   "title_en": "Head Librarian",
+   "summary_en": "Managing and organising the school libraries at the Al Waha campus of British International School Riyadh, developing learning resources and supporting the needs of students aged 3 to 18 under the English national curriculum."
+  },
+  "145": {
+   "title_en": "Music Teacher (Senior School)",
+   "summary_en": "Teaching music at KS3 and KS4 under the English national curriculum at British International School Khobar, a non-profit British school in the Eastern Province. The role starts on 1 September 2027. Benefits are mentioned in the listing."
+  },
+  "146": {
+   "title_en": "Design and Technology Teacher (Resistant Materials)",
+   "summary_en": "Teaching design and technology (resistant materials specialism) at secondary level at Capital School Bahrain, preparing a scheme of work and teaching it under the English national curriculum, and supporting co-curricular activities in the specialism."
+  },
+  "147": {
+   "title_en": "Primary Supervisor (Grades 1-3)",
+   "summary_en": "Leading and managing the primary section at Our Own High School in Al Warqa, Dubai, a GEMS school following the CBSE curriculum from kindergarten to Grade 12. Duties include ensuring the quality of teaching and learning and managing the team."
+  },
+  "148": {
+   "title_en": "Art Teacher (Middle School)",
+   "summary_en": "Teaching art at middle school level at Our Own High School in Al Warqa, Dubai, a GEMS school following the CBSE curriculum from kindergarten to Grade 12. Duties include planning and delivering lessons suited to the students."
+  },
+  "149": {
+   "title_en": "Primary Science Teacher",
+   "summary_en": "A primary science teaching role at Our Own English High School, part of the GEMS group in Dubai. The listing asks for a fully qualified teacher with excellent subject knowledge and experience of teaching it."
+  },
+  "150": {
+   "title_en": "Teacher of KS1 & KS2 (Primary)",
+   "summary_en": "A teaching role across the KS1 and KS2 primary stages at British School Muscat in Muscat, starting August 2027. The school is looking for a qualified and innovative teacher to work with engaged students and parents in an international school setting."
+  },
+  "151": {
+   "title_en": "Specialist Music Teacher (Whole School)",
+   "summary_en": "A specialist music teaching role covering music across the whole school, starting August 2027. The school says experience of teaching all stages is desirable but not essential."
+  },
+  "152": {
+   "title_en": "Head of Drama and Theatre Studies (Secondary)",
+   "summary_en": "A leadership post as head of drama and theatre studies at secondary level, starting August 2027, developing and teaching the drama curriculum at KS3, GCSE and A Level, teaching students aged 11 to 18."
+  },
+  "153": {
+   "title_en": "Deputy Head of Primary School",
+   "summary_en": "A senior leadership post assisting the head of primary, starting August 2027, covering educational leadership, pastoral care, student wellbeing and safeguarding from EYFS to Year 6, working within the primary leadership team."
+  },
+  "154": {
+   "title_en": "Teaching Opportunities at a New British School - GEMS Adrak Global School (Expression of Interest)",
+   "summary_en": "An invitation to express interest from teachers wishing to join a new British school opening in Barka, Oman in September 2027, serving students from FS1 to Year 13 and reaching a final capacity of about 1,690 students."
+  },
+  "155": {
+   "title_en": "EYFS Teacher",
+   "summary_en": "An early years (EYFS) teaching role at the preparatory school at BISAK, starting 1 September 2027. The school is looking for an outstanding EYFS practitioner who delivers high-quality lessons and raises student attainment and progress."
+  },
+  "156": {
+   "title_en": "Preparatory Teacher",
+   "summary_en": "A preparatory stage teaching role at BISAK starting 1 September 2027, teaching the English curriculum in a diverse international school. The school is looking for a qualified and ambitious class teacher who delivers high-quality lessons."
+  },
+  "157": {
+   "title_en": "Arabic Teacher (January 2027)",
+   "summary_en": "An Arabic (A/B) teaching role joining GEMS Al Barsha National School in Dubai from January 2027, teaching the primary and secondary stages."
+  },
+  "158": {
+   "title_en": "Primary Teacher (January 2027)",
+   "summary_en": "A primary teaching role at a British school in Dubai with about 2,000 students from nursery to Year 13, starting January 2027. The school says suitable candidates may be offered middle leadership responsibilities."
+  },
+  "159": {
+   "title_en": "Science Teacher (January 2027)",
+   "summary_en": "A science teaching role at a British school in Sharjah with about 4,000 students, starting January 2027, teaching science under the English curriculum. The school says it encourages early career teachers (ECTs)."
+  },
+  "160": {
+   "title_en": "Year 1 Class Teacher (Maternity Cover, January 2027)",
+   "summary_en": "A Year 1 primary teaching role covering maternity leave from January to July 2027, full time. The role is for local recruitment only, and applicants must be resident in Qatar with the right to work."
+  },
+  "161": {
+   "title_en": "Special Educator (Preparing and Delivering IEPs)",
+   "summary_en": "A special education teaching role at the Step By Step centre in Doha, responsible for overseeing the preparation and delivery of individual education plans (IEPs) for students with special educational needs, in a teaching role within the classroom."
+  },
+  "162": {
+   "title_en": "SEN Teacher (Three Years' Experience)",
+   "summary_en": "A special educational needs (SEN) teaching role at Oxford English School in Al Gharrafa, Doha, for the 2026-2027 academic year. The school announces expansion and is looking for qualified teachers interested in joining its team."
+  },
+  "163": {
+   "title_en": "School Social Worker (2026-2027 Academic Year)",
+   "summary_en": "A social worker role at Oxford English School in Al Gharrafa, Doha, within the school team for the 2026-2027 academic year, at a school announcing expansion and welcoming new teachers and specialists."
+  },
   "182": {
    "summary_en": "British School Muscat is hiring a Senior Deputy Head of Primary School to join its leadership team, starting August 2027; applications close 21 December 2026.",
    "title_en": "Senior Deputy Head of Primary School"
@@ -59,7 +557,228 @@
   "196": {
    "summary_en": "Hayah International Academy in Cairo lists a PYP elementary music teaching position for the 2027/2028 school year; apply by email to hr@hayahacademy.com.",
    "title_en": "PYP/Elementary Music Teacher"
+  },
+  "164": {
+   "title_en": "Special Needs Teacher",
+   "summary_en": "A teaching role in the special education department at Hope School for Special Needs in the Sharq area of Kuwait City, a private bilingual school serving children with intellectual disabilities from age three to eighteen."
+  },
+  "165": {
+   "title_en": "Special Needs Teaching Assistants",
+   "summary_en": "A teaching assistant role in the special education department at Hope School for Special Needs in the Sharq area of Kuwait City, supporting teachers in the classroom with children with intellectual disabilities."
+  },
+  "166": {
+   "title_en": "Registered Behavior Technician (RBT / IBT / ABAT)",
+   "summary_en": "A behaviour technician role at Autism Intervention Specialists in Jumeirah Lakes Towers, Dubai, delivering applied behaviour analysis (ABA) programmes under the supervision of a certified behaviour analyst (BCBA), collecting data and working with children."
+  },
+  "167": {
+   "title_en": "Special Education/SEN Teacher",
+   "summary_en": "A special education (SEN) teaching role at Vision International School in Al Wakrah, south of Doha, an international school following the American curriculum aligned with Common Core."
+  },
+  "168": {
+   "title_en": "Elementary Teachers (Pre-KG to Grade 5)",
+   "summary_en": "GEMS American Academy Qatar is looking for outstanding elementary teachers from pre-kindergarten to Grade 5, starting August 2027. The school follows the American curriculum (Common Core)."
+  },
+  "169": {
+   "title_en": "Arabic A Teacher (starting April 2027)",
+   "summary_en": "GEMS Metropole School in Motor City, Dubai is looking for an outstanding Arabic A teacher to join its team in April 2027. The school offers the English national curriculum from FS1 to Year 13."
+  },
+  "170": {
+   "title_en": "Arabic B Teacher (January 2027)",
+   "summary_en": "GEMS Metropole School in Motor City, Dubai is looking for an outstanding Arabic B teacher to join its team in January 2027, at a school offering the English national curriculum."
+  },
+  "171": {
+   "title_en": "Prep School Teacher (January 2027)",
+   "summary_en": "GEMS Wellington School in Dubai Hills is looking for exceptional prep school teachers to join its team from January 2027. The package stated in the listing: tax-free salary, furnished accommodation, private medical insurance and tickets."
+  },
+  "172": {
+   "title_en": "Performing Arts Teacher (January 2027)",
+   "summary_en": "A GEMS international school in Abu Dhabi is looking for a secondary performing arts teacher from January 2027. The role includes planning high-quality lessons, differentiated teaching and using assessment to follow student progress."
+  },
+  "173": {
+   "title_en": "Design Technology Teacher (August 2027)",
+   "summary_en": "GEMS Founders School in Dubai is looking for a design technology teacher to join its team in August 2027. The package stated in the listing: tax-free salary, furnished accommodation, private medical insurance, annual tickets to the country of residence and a bonus."
+  },
+  "174": {
+   "title_en": "Teacher of English (August 2027)",
+   "summary_en": "Jumeirah College in Dubai is looking for an experienced English teacher to join in August 2027. The college is an outstanding secondary school delivering the English national curriculum at GCSE and A Level and has more than 1,600 students."
+  },
+  "175": {
+   "title_en": "Physics Teacher (August 2027)",
+   "summary_en": "GEMS Metropole School in Motor City, Dubai is looking for an outstanding physics teacher from August 2027. The school is one of Dubai's leading British schools with more than 4,000 students from FS1 to Year 13. The package is stated in the listing."
+  },
+  "176": {
+   "title_en": "Drama Teacher (August 2027)",
+   "summary_en": "GEMS School of Research and Innovation in Dubai is looking for a drama teacher to lead a programme connecting students to the profession: performance, storytelling, stagecraft, classical and contemporary theatre, improvisation, script writing and technical production."
+  },
+  "177": {
+   "title_en": "Geography Teacher (August 2027)",
+   "summary_en": "GEMS Wellington Academy in Silicon Oasis, Dubai is looking for an outstanding geography teacher to join from August 2027 at secondary level. The package stated in the listing: tax-free salary, furnished accommodation, private medical insurance and tickets."
+  },
+  "178": {
+   "title_en": "Art & Design Teacher (August 2027)",
+   "summary_en": "GEMS Founders School in Al Mizhar, Dubai is looking for an art and design teacher for the 2027/2028 academic year. The listing says the school offers the English national curriculum from the foundation stage to Year 13."
+  },
+  "179": {
+   "title_en": "MYP Humanities Teacher (August 2027)",
+   "summary_en": "GEMS World Academy in Dubai, an IB-authorised school from pre-kindergarten to Grade 12, is looking for humanities teachers for the Middle Years Programme (MYP) from August 2027."
   }
  },
- "scholarships": {}
+ "scholarships": {
+  "57": {
+   "title_en": "Japan/World Bank Graduate Scholarship Program JJ/WBGSP 2027 - Master's in Development Topics",
+   "summary_en": "A scholarship programme funded by Japan and run by the World Bank, supporting study on participating master's programmes in core development fields, including economic policy management, tax policy and infrastructure management. According to the official site, the programme covers 44 programmes."
+  },
+  "6": {
+   "title_en": "Erasmus Mundus Joint Masters 2027 Programme Guide and European Scholarships",
+   "summary_en": "The European Commission's official guide to Erasmus Mundus Joint Masters programmes for the 2027 academic year. It lists joint master's programmes delivered by consortia of universities in several countries. Some programmes offer competitive scholarships that may cover participation costs."
+  },
+  "7": {
+   "title_en": "DAAD Scholarship Guide for Study and Research in Germany 2027",
+   "summary_en": "An official guide for finding DAAD scholarships and funding opportunities open to international students, graduates and researchers for study or research in Germany. Programmes differ in degree, subject, funding, nationality requirements and deadlines, so there is no single deadline or funding amount."
+  },
+  "58": {
+   "title_en": "KTH Royal Institute of Technology Scholarship 2027 - Master's in Sweden",
+   "summary_en": "A scholarship from KTH Royal Institute of Technology in Stockholm for international students enrolled on master's programmes. It covers full tuition for the first year and is renewed for the second year subject to satisfactory academic results in the first year. The scholarship does not cover living costs."
+  },
+  "31": {
+   "title_en": "University of Global Health Equity (UGHE) Scholarship for MBBS-MGHD Medicine in Rwanda 2027",
+   "summary_en": "A Bachelor of Medicine and Surgery with a Master of Science in Global Health Delivery (MBBS-MGHD) at UGHE in Rwanda, lasting about 6.8 years. Admitted eligible students study without application or tuition fees, with on-campus housing covered."
+  },
+  "59": {
+   "title_en": "Tuition Waiver for the European Joint Master's in Artificial Intelligence (EMAI) 2027",
+   "summary_en": "A two-year European joint master's in artificial intelligence delivered by four universities: Pompeu Fabra University in Barcelona, Sapienza University in Rome, Radboud University in Nijmegen and the University of Ljubljana. Applications for the fifth cohort (2027-2029) opened on 25 November."
+  },
+  "60": {
+   "title_en": "University of Twente Scholarship (UTS) 2027 - Master's in the Netherlands",
+   "summary_en": "A scholarship from the University of Twente for outstanding students from outside the EU and EEA enrolled on the university's master's programmes for 2027/2028 (starting September 2027). Egypt is on the official list of eligible countries."
+  },
+  "61": {
+   "title_en": "Western Australian Premier's University Scholarship - Semester 1 2027",
+   "summary_en": "A scholarship from the Government of Western Australia for new international students coming from abroad to study at one of the five participating universities: Curtin, Edith Cowan, Murdoch, Notre Dame Fremantle and the University of Western Australia, for the first semester of 2027."
+  },
+  "34": {
+   "title_en": "MOPGA 2027 Research Fellowship in France - for Young International Researchers",
+   "summary_en": "The MOPGA 2027 programme hosts young international researchers in France to carry out research in earth system sciences, climate and sustainability, the energy transition, environmental societal challenges, and human, animal and ecosystem health under a One Health approach. The deadline is 15 December."
+  },
+  "33": {
+   "title_en": "Mastercard Foundation - Sciences Po Scholarship for Master's 2027 | for African Students",
+   "summary_en": "A scholarship for students from the African continent wishing to study a two-year master's programme at Sciences Po. It covers the full financial need of selected students and provides support throughout the period of study."
+  },
+  "49": {
+   "title_en": "Queen Elizabeth Commonwealth Scholarships 2027/2028 - Fully Funded Master's",
+   "summary_en": "A fully funded scholarship for a two-year master's degree. Applications are open from 26 November 2026 until 13 January 2027 at 15:00 UTC."
+  },
+  "62": {
+   "title_en": "Future Scientists Missions - Fifth Year 2026/2027 (Cultural Affairs and Missions Sector)",
+   "summary_en": "The Ministry of Higher Education and Scientific Research - Cultural Affairs and Missions Sector (Central Administration for Missions) announced the opening of applications for the Egyptian missions 'Future Scientists programme' for the fifth year 2026/2027 under the ninth five-year plan for missions 2022-2027."
+  },
+  "25": {
+   "title_en": "KAUST Fellowship for Graduate Studies 2027 - Saudi Arabia",
+   "summary_en": "Graduate admission at King Abdullah University of Science and Technology for the autumn 2027 semester, with the KAUST Fellowship for admitted eligible students. The second round is open for master's, master's/PhD and PhD programmes, and the semester begins on 29 August 2027."
+  },
+  "19": {
+   "title_en": "MBZUAI Funding for Master's and PhD 2027",
+   "summary_en": "Mohamed bin Zayed University of Artificial Intelligence funding for students admitted to eligible master's and PhD programmes for autumn 2027. There is no separate scholarship form; every completed admission application is considered for funding as part of the admission review."
+  },
+  "63": {
+   "title_en": "Egyptian-French PhD Scholarships (FEDS) 2027",
+   "summary_en": "The Ministry of Higher Education and Scientific Research and the French Embassy in Egypt announced the opening of applications for the Egyptian-French PhD scholarship programme (FEDS), which aims to enable Egyptian doctoral students to carry out research at universities and institutions."
+  },
+  "38": {
+   "title_en": "Commonwealth Shared Scholarships 2027/2028",
+   "summary_en": "Scholarships for study in the United Kingdom for the 2027/2028 academic year, through approved university programmes within the Commonwealth Shared Scholarships."
+  },
+  "39": {
+   "title_en": "Geneva Academy LLM-MAS Programmes 2027 - Switzerland",
+   "summary_en": "The Academy has opened applications for its September 2027 programmes in international humanitarian law, human rights, international crimes and justice. The scholarship application deadline comes before the general deadline."
+  },
+  "55": {
+   "title_en": "Maastricht University NL-High Potential Scholarship 2027-2028",
+   "summary_en": "18 full scholarships are available each year, covering a tuition waiver and a living allowance (EUR 20,150 for 13 months or EUR 38,750 for 25 months) plus insurance."
+  },
+  "64": {
+   "title_en": "University of Warwick PhD Scholarships 2027 - Warwick PGR Scholarships",
+   "summary_en": "The University of Warwick offers up to 80 PhD scholarships for entry in autumn 2027, across six routes including Faculty Chancellors, Interdisciplinary Chancellors and the China Scholarship Council; some routes accept all nationalities and others have specific restrictions."
+  },
+  "40": {
+   "title_en": "Global Scholarship Challenge 2027 - Plekhanov University in Dubai",
+   "summary_en": "Plekhanov University in Dubai announced that registration for the Global Scholarship Challenge opened on 23 November 2026. The competition is for 2026 and 2027 secondary and bachelor's graduates and awards 20 prizes covering 30% to 100% of tuition depending on the result."
+  },
+  "65": {
+   "title_en": "University of Reading Undergraduate Excellence Scholarship 2027",
+   "summary_en": "A scholarship supporting outstanding international students enrolling on an eligible undergraduate degree at the University of Reading for the 2027/2028 academic year, giving a GBP 5,000 discount on tuition fees for each year of study. Selection is based mainly on academic merit."
+  },
+  "14": {
+   "title_en": "Marine Scholarship of China 2027",
+   "summary_en": "A funded scholarship for students from developing African countries and eligible coastal and island states to study marine sciences and related specialisms. It covers tuition, accommodation or a housing allowance, a monthly stipend of CNY 3,000 for master's and CNY 3,500 for PhD, and insurance."
+  },
+  "15": {
+   "title_en": "Commonwealth Shared Scholarships 2027-2028 for Study in the United Kingdom",
+   "summary_en": "The Commonwealth Shared Scholarships for the 2027/2028 academic year, for study on approved full-time master's programmes at participating UK universities, with study starting in September/October 2027. Applications are open through the CSC Central system until 8 December 2026."
+  },
+  "47": {
+   "title_en": "International Graduate Programmes 2027 - Shanghai Jiao Tong University",
+   "summary_en": "International applications for autumn 2027 have opened; the first deadline for CSC applications through the university is 15 December 2026, and some scholarship routes continue until February or March 2027."
+  },
+  "54": {
+   "title_en": "KU Leuven Inspiring the Outstanding Scholarship 2027-2028",
+   "summary_en": "A master's scholarship for 2027-2028 covering a full tuition waiver (with an administrative fee of about EUR 140) and EUR 13,200 per year for up to two years. Only one scholarship is available. The deadline is 15 January 2027 at 23:59 Central European Time."
+  },
+  "48": {
+   "title_en": "University of Reading Master's Excellence Scholarships",
+   "summary_en": "A tuition fee discount for international students enrolling on master's programmes at the University of Reading, worth between GBP 4,000 and GBP 10,000 depending on the strength of the academic record: 10,000 for a First, 9,000 for an Upper Second (2:1) and 4,000 for a Lower Second."
+  },
+  "9": {
+   "title_en": "France Excellence Eiffel 2027 Scholarship for Master's and PhD in France",
+   "summary_en": "The French government's France Excellence Eiffel scholarship for 2027, for outstanding international students wishing to study a master's or PhD in France in seven priority fields. A monthly stipend of EUR 1,200 for the master's stage and EUR 2,000 for the PhD."
+  },
+  "66": {
+   "title_en": "EPFL Master Excellence Fellowship 2027",
+   "summary_en": "Excellence fellowships offered by EPFL to a limited number of outstanding students beginning a master's degree, with guaranteed accommodation, to enable them to focus on their studies. The university says the fellowship is applied for by ticking the dedicated box in the master's programme application form."
+  },
+  "67": {
+   "title_en": "Chinese Government Scholarship CSC 2027/2028 - Bachelor's, Master's and PhD",
+   "summary_en": "The Chinese Government Scholarship for the 2027/2028 academic year is open now through the direct application route to Chinese universities (Type B). One documented example: Chang'an University announced two rounds, the first from 9 November 2026 to 28 February 2027 and the second from 1 to 31 March 2027."
+  },
+  "68": {
+   "title_en": "AUC Graduate Fellowships 2027",
+   "summary_en": "University and external fellowships for new and continuing students on graduate programmes at AUC. The first application round for autumn 2027 opens on 22 December 2026 and closes on 17 January 2027, and the second runs from 6 April to 6 May 2027. The fellowship application is separate from the programme application."
+  },
+  "69": {
+   "title_en": "KFUPM Graduate Scholarship - Full Research Master's and PhD Scholarship",
+   "summary_en": "King Fahd University of Petroleum and Minerals accepts outstanding applicants with high grades as full-time students on a research master's or PhD with a full scholarship. The university offers scholarships for all PhD programmes and direct-entry PhD programmes, lasting five years."
+  },
+  "70": {
+   "title_en": "Danish Government Scholarship at the University of Copenhagen for Master's 2027",
+   "summary_en": "The University of Copenhagen awards a limited number of Danish Government Scholarships to outstanding master's students from outside the EU, EEA and Switzerland. There is no separate scholarship application: all eligible applicants from outside the EU are considered automatically."
+  },
+  "71": {
+   "title_en": "VLIR-UOS ICP Connect Scholarship for Study in Belgium 2027-2028 (Morocco and Palestine Among the Arab Countries)",
+   "summary_en": "VLIR-UOS has opened applications for ICP Connect scholarships for students starting study in September 2027, offering full scholarships for 12 English-taught programmes at Flemish universities. The call deadline is 28 February 2027, and application dates may differ for each programme."
+  },
+  "72": {
+   "title_en": "Monash International Tuition Scholarship (MITS) for Research Degrees in Australia",
+   "summary_en": "Monash University offers the MITS scholarship to support international students on a research PhD or research master's at one of its Australian campuses. Scholarships are awarded competitively on academic excellence, research outputs and previous research experience, and the scholarship request is submitted with the admission application."
+  },
+  "44": {
+   "title_en": "Southern Federal University Master's Olympiad 2027",
+   "summary_en": "A competition for international applicants to master's programmes at Southern Federal University. Registration and the qualifying stage run from 13 November 2026 to 26 January 2027, the final stage from 3 to 10 February 2027, and final results are announced on 15 March 2027."
+  },
+  "51": {
+   "title_en": "Durham Inspiring Excellence 2027 - Undergraduate",
+   "summary_en": "A partial excellence scholarship for international students enrolling on eligible bachelor's programmes in September 2027. The first round closes on 7 December 2026, with later rounds in March and May 2027."
+  },
+  "52": {
+   "title_en": "Durham Inspiring Excellence 2027 - Postgraduate",
+   "summary_en": "A partial excellence scholarship for international students on eligible taught master's programmes in September 2027. The first round closes on 7 December 2026, with later rounds in March and May 2027."
+  },
+  "50": {
+   "title_en": "Weidenfeld-Hoffmann 2027/2028 - University of Oxford",
+   "summary_en": "A fully funded scholarship for specific master's programmes at the University of Oxford for 2027/2028. The deadline differs by subject; check the date shown on the programme page before applying."
+  },
+  "56": {
+   "title_en": "Aalto University Excellence Scholarship (Master's - Autumn 2027)",
+   "summary_en": "The number of scholarships is very limited. The master's programme application period runs from 7 December 2026 to 5 January 2027. No official published amount was found, so no amount is stated. Check the university page to confirm."
+  }
+ }
 }

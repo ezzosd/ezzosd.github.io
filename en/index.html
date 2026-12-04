@@ -877,7 +877,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
 
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="/tg-filters.js"></script><script src="/tg-stories.js"></script><script src="/tg-windows.js"></script>
+    <script>window.TGX={jobs:{},scholarships:{},get:function(k,id){var m=this[k]||{};return m[String(id)]||null;}};(function(){fetch('/data/translations.json').then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;window.TGX.jobs=d.jobs||{};window.TGX.scholarships=d.scholarships||{};try{if(typeof renderPublicData==='function')renderPublicData();}catch(e){}try{if(typeof renderLatestRails==='function')renderLatestRails();}catch(e){}}).catch(function(){});})();</script><script src="/tg-filters.js"></script><script src="/tg-stories.js"></script><script src="/tg-windows.js"></script>
     <script>
 
         const TG_TEXT = {
@@ -1137,7 +1137,8 @@ async function loadJobsLive() {
         function createCard(item, isJob) {
   const typeClass = isJob ? 'type-job' : 'type-scholarship';
   const badge = isJob ? (tgLanguage === 'en' ? 'Teaching job' : 'وظيفة تعليمية') : (tgLanguage === 'en' ? 'Scholarship' : 'منحة دراسية');
-  const title = tgLanguage === 'en' && item.title_en ? item.title_en : item.title;
+  const tgTr = (typeof TGX !== 'undefined' && TGX.get) ? (TGX.get(isJob ? 'jobs' : 'scholarships', item.id) || {}) : {};
+  const title = tgLanguage === 'en' && (item.title_en || tgTr.title_en) ? (item.title_en || tgTr.title_en) : item.title;
   const company = tgLanguage === 'en' && item.company_en ? item.company_en : item.company;
   const location = tgLanguage === 'en' && item.location_en ? item.location_en : item.location;
   const meta = isJob ? getJobMeta(item.description) : {};
@@ -1151,7 +1152,7 @@ async function loadJobsLive() {
   const tgW = !isJob && window.tgWin ? tgWin(item.id, tgLanguage) : null;
   const effectiveStatus = !isJob ? (tgW ? tgW.state : (item.status === 'closed' || (deadlineDate && deadlineDate < today) ? 'closed' : (item.status || 'open'))) : '';
   const eligibleCountries = !isJob && Array.isArray(item.eligible_countries) ? item.eligible_countries : [];
-  const summarySource = tgLanguage === 'en' ? (isJob ? (item.description_en || item.description) : (item.description_en || item.description || item.requirements_en || item.requirements)) : (isJob ? item.description : (item.description || item.requirements));
+  const summarySource = tgLanguage === 'en' ? (isJob ? (item.description_en || tgTr.summary_en || item.description) : (item.description_en || tgTr.summary_en || item.description || item.requirements_en || item.requirements)) : (isJob ? item.description : (item.description || item.requirements));
   const summary = String(isJob ? stripJobMeta(summarySource) : (summarySource || '')).replace(/<!--TG_JOB_META:[\s\S]*?-->/g,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim().slice(0,165);
   const deadlineDateText = item.deadline ? (()=>{const parts=String(item.deadline).slice(0,10).split('-').map(Number);const date=parts.length===3&&parts.every(Number.isFinite)?new Date(parts[0],parts[1]-1,parts[2]):new Date(item.deadline);return Number.isNaN(date.getTime())?String(item.deadline):new Intl.DateTimeFormat(tgLanguage==='en'?'en-US':'ar-EG',{year:'numeric',month:'short',day:'numeric'}).format(date);})() : '';
   const deadlineText = tgW && tgW.cardDeadline ? tgW.cardDeadline : (item.deadline ? (tgLanguage === 'en' ? 'Deadline: ' : 'آخر موعد: ') + deadlineDateText : '');

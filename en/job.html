@@ -52,6 +52,7 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
     <article id="content"><div class="muted">Loading job details...</div></article>
   </main>
   <footer>TeachGrant — Education and career opportunities worldwide<p class="tg-tm" style="margin:10px 0 0;font-size:12px;line-height:1.7;opacity:.72;text-align:center">© TeachGrant. Tegy™ is a trademark of TeachGrant. All rights reserved.</p></footer>
+<script>window.TGX={jobs:{},scholarships:{},get:function(k,id){var m=this[k]||{};return m[String(id)]||null;}};window.TGXReady=fetch('/data/translations.json').then(function(r){return r.ok?r.json():null}).then(function(d){if(d){window.TGX.jobs=d.jobs||{};window.TGX.scholarships=d.scholarships||{};}return window.TGX;}).catch(function(){return window.TGX;});</script>
 <script>
 (function(){
  function switchOpportunityLanguage(target){const id=new URLSearchParams(location.search).get('id');location.href=target+(id?'?id='+encodeURIComponent(id):'');return false;}
@@ -100,10 +101,10 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
  if(!rawId||!Number.isFinite(id)||id<=0){
    root.innerHTML='<div class="muted"><strong>The job ID could not be read from the link.</strong><br>URL: <code>'+esc(window.location.href)+'</code><br><a href="/en/#jobs">Back to jobs</a></div>';return;
  }
- Promise.race([client.from('jobs').select('*').eq('id',id).maybeSingle(),new Promise(resolve=>setTimeout(()=>resolve({data:null,error:{code:'TIMEOUT',message:'Database request timed out. Please try again.'}}),15000))]).then(({data,error})=>{
+ window.TGXReady.then(function(){return Promise.race([client.from('jobs').select('*').eq('id',id).maybeSingle(),new Promise(resolve=>setTimeout(()=>resolve({data:null,error:{code:'TIMEOUT',message:'Database request timed out. Please try again.'}}),15000))])}).then(({data,error})=>{
    if(error){console.error('TeachGrant job query failed:',error);root.innerHTML='<div class="muted"><strong>Unable to load job data.</strong><br>Error code: '+esc(error.code||'Unknown')+'<br>Details: '+esc(error.message||'No error details were returned')+'<br><a href="/en/#jobs">Back to jobs</a></div>';return}
    if(!data){root.innerHTML='<div class="muted">No job was found with this ID ('+esc(id)+'). <a href="/en/#jobs">Back to jobs</a></div>';return}
-   const j=data,title=j.title_en||j.title||'Teaching job';
+   const j=data;const _tgx=(window.TGX&&window.TGX.get('jobs',j.id))||{};const title=j.title_en||_tgx.title_en||j.title||'Teaching job';
    const marker=String(j.description||'').match(/<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/);
    let meta={};if(marker){try{meta=JSON.parse(decodeURIComponent(escape(atob(marker[1]))))}catch(e){}}
    const description=String(j.description_en||j.description||'').replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g,'').trim();
@@ -145,7 +146,7 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
    root.innerHTML='<span class="tag">Teaching job</span><h1>'+esc(title)+'</h1><div class="org">'+esc(j.company_en||j.company||'Employer not specified')+'</div>'+
     '<div class="tg-detail-actions"><button type="button" class="tg-share" onclick="shareOpportunity()">Share this job</button><button type="button" onclick="window.print()">Print</button><span id="tgShareStatus" role="status" aria-live="polite"></span></div>'+
     '<div class="facts">'+factsHtml+'</div>'+
-    '<h2>Job description</h2><div class="copy">'+(cleanRichText(description)||'No detailed job description has been added yet.')+'</div>'+
+    '<h2>Job description</h2>'+(/[\u0600-\u06FF]/.test(description)?'<p style="color:#5a6b85;font-size:.92rem;margin:0 0 .6rem">The description below is the original wording from the employer, in Arabic.</p>':'')+'<div class="copy">'+(cleanRichText(description)||'No detailed job description has been added yet.')+'</div>'+
     '<h2>Qualifications and requirements</h2><div class="copy">'+(cleanRichText(j.requirements_en||j.requirements)||'Please review the employer requirements through the official application link.')+'</div>'+
     (source?'<a class="source" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">View original job posting ↗</a>':'')+
     '<div class="tg-page-ad" aria-label="Advertisement area"><span class="tg-page-ad-label">Advertisement</span><div class="tg-page-ad-slot" id="tg-page-ad-slot"></div></div>'+
