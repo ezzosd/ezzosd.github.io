@@ -165,9 +165,30 @@ function employmentType(text) {
 // City from the listing's own data: the record's city, else the part of "city، country" before the comma.
 const EMIRATE_CITIES = ['دبي', 'الشارقة', 'أبوظبي', 'ابوظبي', 'عجمان'];
 function jobCity(meta, location) {
-  if (meta.city) return String(meta.city).trim();
-  const parts = String(location || '').split(/[،,]/).map((x) => x.trim()).filter(Boolean);
-  return parts.length > 1 ? parts[0] : '';
+  const raw = meta.city ? String(meta.city).trim() : (() => {
+    const parts = String(location || '').split(/[،,]/).map((x) => x.trim()).filter(Boolean);
+    return parts.length > 1 ? parts[0] : '';
+  })();
+  return raw.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+}
+// First-level region for the cities our listings actually use. Only well-established pairs; anything
+// else stays unset rather than guessed.
+const REGION_BY_CITY = {
+  'دبي': 'دبي', 'أبوظبي': 'أبوظبي', 'الشارقة': 'الشارقة', 'عجمان': 'عجمان', 'العين': 'أبوظبي',
+  'رأس الخيمة': 'رأس الخيمة', 'الفجيرة': 'الفجيرة', 'أم القيوين': 'أم القيوين',
+  'الدوحة': 'الدوحة', 'الوكرة': 'الوكرة', 'مسيعيد': 'الوكرة', 'دخان': 'الشحانية', 'الريان': 'الريان',
+  'الخور': 'الخور والذخيرة', 'لوسيل': 'الظعاين',
+  'الرياض': 'منطقة الرياض', 'الخبر': 'المنطقة الشرقية', 'الظهران': 'المنطقة الشرقية', 'الدمام': 'المنطقة الشرقية',
+  'جدة': 'منطقة مكة المكرمة', 'مكة المكرمة': 'منطقة مكة المكرمة', 'المدينة المنورة': 'منطقة المدينة المنورة',
+  'مدينة الكويت': 'العاصمة', 'حولي': 'حولي', 'السالمية': 'حولي', 'الفروانية': 'الفروانية', 'الجهراء': 'الجهراء', 'الأحمدي': 'الأحمدي',
+  'المنامة': 'العاصمة', 'المحرق': 'المحرق', 'الرفاع': 'الجنوبية', 'مدينة عيسى': 'الجنوبية',
+  'مسقط': 'مسقط', 'صلالة': 'ظفار', 'بركاء': 'جنوب الباطنة', 'صحار': 'شمال الباطنة', 'نزوى': 'الداخلية',
+  'القاهرة': 'القاهرة', 'الجيزة': 'الجيزة', 'الإسكندرية': 'الإسكندرية'
+};
+// A postal code is used only when the listing itself writes one; a PO box is not a postal code.
+function postalCodeFrom(text) {
+  const m = String(text || '').match(/(?:الرمز\s*البريدي|postal\s*code|zip\s*code|zip)\s*[:\-]?\s*([0-9]{4,6})/i);
+  return m ? m[1] : '';
 }
 function reminderLink(title, deadline, url) {
   const d = String(deadline || '').slice(0, 10);
@@ -293,8 +314,11 @@ function renderPage(kind, item, allRows = []) {
         const city = jobCity(meta, location);
         const address = {'@type':'PostalAddress','addressCountry':iso};
         if (city) address.addressLocality = city;
-        const region = meta.addressRegion || (iso === 'AE' && EMIRATE_CITIES.includes(city) ? city : '');
+        const region = meta.addressRegion || REGION_BY_CITY[city] || (iso === 'AE' && EMIRATE_CITIES.includes(city) ? city : '');
         if (region) address.addressRegion = region;
+        const postal = meta.postalCode || postalCodeFrom([item.location, descriptionRaw, requirements].join(' '));
+        if (postal) address.postalCode = String(postal).trim();
+        if (meta.streetAddress) address.streetAddress = String(meta.streetAddress).trim();
         schema.jobLocation = {'@type':'Place','address':address};
       }
     }
@@ -310,6 +334,7 @@ function renderPage(kind, item, allRows = []) {
       if (sMax !== null && sMax >= 0) value.maxValue = sMax;
       schema.baseSalary = {'@type':'MonetaryAmount','currency':sCur,'value':value};
     }
+    schema.identifier = {'@type':'PropertyValue','name':'TeachGrant','value':String(item.id)};
     schema.industry = 'Education';
   }
   const relatedRows = allRows
