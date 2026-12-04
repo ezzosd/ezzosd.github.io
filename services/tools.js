@@ -609,8 +609,8 @@ function initLetter() {
 /* ====================================================== SCHOLARSHIP FINDER */
 var SB = 'https://dutpuwqybdzhjbiwrvcc.supabase.co', SBK = 'sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk';
 var FIND_UI = {
-  ar: { q: 'كلمات مفتاحية أو تخصص', qph: 'مثال: هندسة، طب، تعليم، AI', level: 'المرحلة', allLevels: 'كل المراحل', country: 'بلد الدراسة أو جنسيتك', cph: 'مثال: مصر، تركيا، Germany', fund: 'التمويل', allFund: 'كل أنواع التمويل', sort: 'الترتيب', sDead: 'الأقرب موعدًا', sNew: 'الأحدث', unk: 'أظهر المنح التي لم تحدد الدول أو المرحلة', reset: 'إعادة ضبط', load: 'جارٍ تحميل المنح...', err: 'تعذر تحميل المنح حاليًا. جرّب لاحقًا أو تصفح قائمة المنح من الصفحة الرئيسية.', count: 'منحة مطابقة من أصل', none: 'لا توجد نتائج. جرّب حذف فلتر أو تفعيل خيار إظهار المنح غير المحددة.', open: 'عرض التفاصيل ←', dl: 'آخر موعد', days: 'يوم متبقٍ', today: 'ينتهي اليوم', noDl: 'الموعد غير محدد، راجع الإعلان الرسمي', any: 'لم تُذكر دول محددة، راجع الشروط', share: 'نسخ رابط البحث', shared: 'تم نسخ الرابط', soon: 'قريبًا' },
-  en: { q: 'Keywords or field of study', qph: 'e.g. engineering, medicine, education, AI', level: 'Level', allLevels: 'All levels', country: 'Study country or your nationality', cph: 'e.g. Egypt, Turkey, Germany', fund: 'Funding', allFund: 'All funding types', sort: 'Sort', sDead: 'Nearest deadline', sNew: 'Newest', unk: 'Include listings that do not state countries or level', reset: 'Reset', load: 'Loading scholarships...', err: 'Could not load scholarships right now. Try again later or browse the list on the home page.', count: 'matching out of', none: 'No results. Try removing a filter or turning on the unstated-listings option.', open: 'View details →', dl: 'Deadline', days: 'days left', today: 'Ends today', noDl: 'No deadline given, check the official notice', any: 'No countries listed, check the criteria', share: 'Copy search link', shared: 'Link copied', soon: 'Soon' }
+  ar: { q: 'كلمات مفتاحية أو تخصص', qph: 'مثال: هندسة، طب، تعليم، AI', level: 'المرحلة', allLevels: 'كل المراحل', country: 'بلد الدراسة أو جنسيتك', cph: 'مثال: مصر، تركيا، Germany', fund: 'التمويل', allFund: 'كل أنواع التمويل', sort: 'الترتيب', sDead: 'الأقرب موعدًا', sNew: 'الأحدث', sMatch: 'الأقرب لملفي', unk: 'أظهر المنح التي لم تحدد الدول أو المرحلة', reset: 'إعادة ضبط', load: 'جارٍ تحميل المنح...', err: 'تعذر تحميل المنح حاليًا. جرّب لاحقًا أو تصفح قائمة المنح من الصفحة الرئيسية.', count: 'منحة مطابقة من أصل', none: 'لا توجد نتائج. جرّب حذف فلتر أو تفعيل خيار إظهار المنح غير المحددة.', open: 'عرض التفاصيل ←', dl: 'آخر موعد', days: 'يوم متبقٍ', today: 'ينتهي اليوم', noDl: 'الموعد غير محدد، راجع الإعلان الرسمي', any: 'لم تُذكر دول محددة، راجع الشروط', share: 'نسخ رابط البحث', shared: 'تم نسخ الرابط', soon: 'قريبًا', more: 'خيارات أكثر', less: 'خيارات أقل', suit: 'مناسب لـ', suitAll: 'الكل', suitGrad: 'خريجي الثانوية', suitTeach: 'المعلمين', langF: 'لغة الدراسة', langAny: 'أي لغة', langAr: 'العربية', langEn: 'الإنجليزية', dlF: 'آخر موعد', dlAny: 'أي موعد', dl30: 'خلال 30 يومًا', dl60: 'خلال 60 يومًا', dl90: 'خلال 90 يومًا', gpaF: 'معدل مذكور (اختياري)', gpaPh: 'مثال: 3.0', saveS: 'احفظ هذا البحث', saveAsk: 'اسم البحث المحفوظ:', savedT: 'أبحاثي المحفوظة', savedNew: 'جديد', savedDel: 'حذف', seenNote: 'العداد يظهر على جهازك فقط، ولا يُرسل لأي جهة.', profT: 'ملفي للمطابقة', profNat: 'جنسيتك', profLvl: 'المرحلة التي تريدها', profField: 'مجالك أو تخصصك', profFund: 'التمويل المفضل', matchNote: 'املأ ما تريد فقط. كل حقل تملأه يدخل في حساب نسبة التوافق، والحقول الفارغة لا تُحسب.', match: 'توافق', why: 'لماذا' },
+  en: { q: 'Keywords or field of study', qph: 'e.g. engineering, medicine, education, AI', level: 'Level', allLevels: 'All levels', country: 'Study country or your nationality', cph: 'e.g. Egypt, Turkey, Germany', fund: 'Funding', allFund: 'All funding types', sort: 'Sort', sDead: 'Nearest deadline', sNew: 'Newest', sMatch: 'Closest to my profile', unk: 'Include listings that do not state countries or level', reset: 'Reset', load: 'Loading scholarships...', err: 'Could not load scholarships right now. Try again later or browse the list on the home page.', count: 'matching out of', none: 'No results. Try removing a filter or turning on the unstated-listings option.', open: 'View details →', dl: 'Deadline', days: 'days left', today: 'Ends today', noDl: 'No deadline given, check the official notice', any: 'No countries listed, check the criteria', share: 'Copy search link', shared: 'Link copied', soon: 'Soon', more: 'More filters', less: 'Fewer filters', suit: 'Best suited for', suitAll: 'Anyone', suitGrad: 'High-school graduates', suitTeach: 'Teachers', langF: 'Language of instruction', langAny: 'Any language', langAr: 'Arabic', langEn: 'English', dlF: 'Deadline', dlAny: 'Any deadline', dl30: 'Within 30 days', dl60: 'Within 60 days', dl90: 'Within 90 days', gpaF: 'Mentions a grade (optional)', gpaPh: 'e.g. 3.0', saveS: 'Save this search', saveAsk: 'Name for this saved search:', savedT: 'My saved searches', savedNew: 'new', savedDel: 'Delete', seenNote: 'The counter stays on your device and is never sent anywhere.', profT: 'My profile for matching', profNat: 'Your nationality', profLvl: 'Level you want', profField: 'Your field of study', profFund: 'Preferred funding', matchNote: 'Fill in only what you want. Every field you fill counts toward the match percentage; empty fields are ignored.', match: 'match', why: 'Why' }
 };
 var LV = { high_school: { ar: 'الثانوية العامة', en: 'High school' }, vocational: { ar: 'التعليم المهني', en: 'Vocational' }, bachelor: { ar: 'بكالوريوس', en: 'Bachelor' }, masters: { ar: 'ماجستير', en: 'Master\'s' }, phd: { ar: 'دكتوراه', en: 'PhD' }, other: { ar: 'زمالة / أخرى', en: 'Fellowship / other' } };
 var FD = { fully_funded: { ar: 'ممولة بالكامل', en: 'Fully funded' }, partially_funded: { ar: 'ممولة جزئيًا', en: 'Partially funded' }, tuition_only: { ar: 'تغطية الرسوم', en: 'Tuition only' }, unfunded: { ar: 'بدون تمويل', en: 'Unfunded' } };
@@ -627,56 +627,185 @@ function variants(word) {
 function hay(x) { return norm([x.title, x.title_en, x.description, x.description_en, x.requirements, x.requirements_en, x.location, x.location_en, x.field_of_study, x.subject, x.university, x.provider, x.organization].join(' ')); }
 function daysLeft(d) { if (!d) return null; var a = new Date(String(d).slice(0, 10) + 'T00:00:00'); var n = new Date(); n.setHours(0, 0, 0, 0); return Math.round((a - n) / 86400000); }
 function initFinder() {
-  var U = FIND_UI[LANG], rows = [];
-  root.innerHTML = '<div class="panel active"><div class="form-grid">' +
-    field('fQ', U.q, { ph: U.qph }) + field('fCountry', U.country, { ph: U.cph }) +
-    field('fLevel', U.level, { type: 'select', options: [['', U.allLevels]].concat(Object.keys(LV).map(function (k) { return [k, t(LV[k])]; })) }) +
-    field('fFund', U.fund, { type: 'select', options: [['', U.allFund]].concat(Object.keys(FD).map(function (k) { return [k, t(FD[k])]; })) }) +
-    field('fSort', U.sort, { type: 'select', options: [['deadline', U.sDead], ['new', U.sNew]] }) +
-    '<div class="field" style="justify-content:flex-end"><label style="font-weight:600"><input type="checkbox" id="fUnk" checked style="width:auto"> ' + U.unk + '</label></div></div>' +
-    '<div class="actions"><button class="btn secondary" id="fReset" type="button">' + U.reset + '</button><button class="btn secondary" id="fShare" type="button">' + U.share + '</button></div>' +
+  var U = FIND_UI[LANG], rows = [], saved = store('fSaved') || [], prof = store('fProf') || {};
+  var adv = store('fAdv') === true;
+  function sel(k) { return [['', U.allLevels]].concat(Object.keys(LV).map(function (x) { return [x, t(LV[x])]; })); }
+  function fsel() { return [['', U.allFund]].concat(Object.keys(FD).map(function (x) { return [x, t(FD[x])]; })); }
+  root.innerHTML = '<div class="panel active">' +
+    '<div class="form-grid">' + field('fQ', U.q, { ph: U.qph }) +
+      field('fLevel', U.level, { type: 'select', options: sel() }) + '</div>' +
+    '<div class="actions" style="margin-top:2px"><button class="btn secondary" id="fMore" type="button">' + (adv ? U.less : U.more) + '</button></div>' +
+    '<div id="fAdvBox" class="form-grid"' + (adv ? '' : ' hidden') + '>' +
+      field('fCountry', U.country, { ph: U.cph }) +
+      field('fFund', U.fund, { type: 'select', options: fsel() }) +
+      field('fDl', U.dlF, { type: 'select', options: [['', U.dlAny], ['30', U.dl30], ['60', U.dl60], ['90', U.dl90]] }) +
+      field('fSuit', U.suit, { type: 'select', options: [['', U.suitAll], ['grad', U.suitGrad], ['teach', U.suitTeach]] }) +
+      field('fLang', U.langF, { type: 'select', options: [['', U.langAny], ['ar', U.langAr], ['en', U.langEn]] }) +
+      field('fGpa', U.gpaF, { ph: U.gpaPh }) +
+      field('fSort', U.sort, { type: 'select', options: [['deadline', U.sDead], ['new', U.sNew], ['match', U.sMatch]] }) +
+      '<div class="field" style="justify-content:flex-end"><label style="font-weight:600"><input type="checkbox" id="fUnk" checked style="width:auto"> ' + U.unk + '</label></div>' +
+    '</div>' +
+    '<div class="actions"><button class="btn secondary" id="fReset" type="button">' + U.reset + '</button><button class="btn secondary" id="fSave" type="button">' + U.saveS + '</button><button class="btn secondary" id="fShare" type="button">' + U.share + '</button></div>' +
+    '<div id="fSavedBox"></div>' +
+    '<div class="seo fprof" style="margin:12px 0 0;padding:14px"><strong>' + U.profT + '</strong><div class="form-grid" style="margin-top:8px">' +
+      field('pNat', U.profNat, { ph: U.cph }) + field('pLvl', U.profLvl, { type: 'select', options: sel() }) +
+      field('pField', U.profField, { ph: U.qph }) + field('pFund', U.profFund, { type: 'select', options: fsel() }) +
+    '</div><p class="hint">' + U.matchNote + '</p></div>' +
     '<p id="fStatus" role="status" aria-live="polite" style="font-weight:700;color:var(--navy)">' + U.load + '</p><div class="results" id="fRes"></div></div>';
-  var P = ['q', 'country', 'level', 'fund', 'sort']; var map = { q: 'fQ', country: 'fCountry', level: 'fLevel', fund: 'fFund', sort: 'fSort' };
-  var sp = new URLSearchParams(location.search);
-  P.forEach(function (k) { if (sp.get(k)) $(map[k]).value = sp.get(k); });
-  if (sp.get('unk') === '0') $('fUnk').checked = false;
-  function match(x) {
-    var q = $('fQ').value.trim(), c = $('fCountry').value.trim(), lv = $('fLevel').value, fd = $('fFund').value, unk = $('fUnk').checked;
-    var H = hay(x), HC = H;
-    if (q) { var words = q.split(/[\s,،]+/).filter(Boolean); var ok = words.every(function (w) { return variants(w).some(function (v) { return H.indexOf(v) > -1; }); }); if (!ok) return false; }
-    if (fd && x.funding_type !== fd) return false;
-    if (lv) { if (x.study_level) { if (x.study_level !== lv) return false; } else if (!unk) return false; }
-    if (c) {
+
+  var KEYS = ['q', 'level', 'country', 'fund', 'dl', 'suit', 'lang', 'gpa', 'sort'];
+  var IDS = { q: 'fQ', level: 'fLevel', country: 'fCountry', fund: 'fFund', dl: 'fDl', suit: 'fSuit', lang: 'fLang', gpa: 'fGpa', sort: 'fSort' };
+  function filt() {
+    var o = {};
+    KEYS.forEach(function (k) { o[k] = ($(IDS[k]).value || '').trim(); });
+    o.unk = $('fUnk').checked;
+    return o;
+  }
+  function setFilt(o) {
+    KEYS.forEach(function (k) { $(IDS[k]).value = o[k] || ''; });
+    $('fUnk').checked = o.unk !== false;
+  }
+  function hasText(x, re) { return re.test(hay(x)); }
+  function match(x, f) {
+    if (f.q) {
+      var words = f.q.split(/[\s,،]+/).filter(Boolean);
+      var H0 = hay(x);
+      var ok = words.every(function (w) { return variants(w).some(function (v) { return H0.indexOf(v) > -1; }); });
+      if (!ok) return false;
+    }
+    if (f.fund && x.funding_type !== f.fund) return false;
+    if (f.level) { if (x.study_level) { if (x.study_level !== f.level) return false; } else if (f.unk === false) return false; }
+    if (f.country) {
       var el = Array.isArray(x.eligible_countries) ? x.eligible_countries.join(' ') : String(x.eligible_countries || '');
       var E = norm(el), L = norm([x.location, x.location_en].join(' '));
-      var vs = variants(c);
-      var hit = vs.some(function (v) { return (E && E.indexOf(v) > -1) || L.indexOf(v) > -1; });
-      if (!hit) { if (!(E === '' && unk)) return false; }
+      var hit = variants(f.country).some(function (v) { return (E && E.indexOf(v) > -1) || L.indexOf(v) > -1; });
+      if (!hit && !(E === '' && f.unk !== false)) return false;
+    }
+    if (f.dl) { var d = daysLeft(x.deadline); if (d == null || d < 0 || d > +f.dl) return false; }
+    if (f.suit === 'grad') {
+      if (!(x.study_level === 'bachelor' || hasText(x, /ثانوي|بكالوريوس|high school|undergrad|secondary school/))) return false;
+    } else if (f.suit === 'teach') {
+      if (!hasText(x, /معلم|تدريس|مدرس|teacher|educat|تعليم|تربيه/)) return false;
+    }
+    if (f.lang === 'ar') { if (!hasText(x, /العربيه|بالعربيه|arabic|لغه الدراسه العربيه/)) return false; }
+    else if (f.lang === 'en') { if (!hasText(x, /الانجليزيه|بالانجليزيه|english|ielts|toefl/)) return false; }
+    if (f.gpa) {
+      var g = norm(f.gpa);
+      if (!(hay(x).indexOf(g) > -1 || hasText(x, /معدل|gpa|grade point/))) return false;
     }
     return true;
   }
+  function score(x) {
+    var p = store('fProf') || {}, pts = 0, tot = 0, why = [];
+    if (!(p.nat || p.lvl || p.field || p.fund)) return null;
+    if (p.lvl) {
+      tot += 35;
+      if (x.study_level === p.lvl) { pts += 35; why.push(t(LV[p.lvl])); }
+    }
+    if (p.nat) {
+      tot += 30;
+      var el = Array.isArray(x.eligible_countries) ? x.eligible_countries.join(' ') : String(x.eligible_countries || '');
+      var E = norm(el);
+      var hit = variants(p.nat).some(function (v) { return E.indexOf(v) > -1; }) || /جميع دول العالم|all countries|worldwide|developing/.test(E);
+      if (hit) { pts += 30; why.push(p.nat); }
+    }
+    if (p.field) {
+      tot += 20;
+      var H = hay(x);
+      var ok = p.field.split(/[\s,،]+/).filter(Boolean).some(function (w) { return variants(w).some(function (v) { return H.indexOf(v) > -1; }); });
+      if (ok) { pts += 20; why.push(p.field); }
+    }
+    if (p.fund) {
+      tot += 15;
+      if (x.funding_type === p.fund) { pts += 15; why.push(t(FD[p.fund])); }
+    }
+    if (!tot) return null;
+    return { pct: Math.round(pts / tot * 100), why: why };
+  }
   function card(x) {
-    var d = daysLeft(x.deadline), badges = '';
-    if (x.funding_type) badges += '<span class="badge">' + esc(t(FD[x.funding_type]) || '') + '</span>';
+    var d = daysLeft(x.deadline), badges = '', sc = score(x);
+    if (sc && sc.pct >= 40) badges += '<span class="badge ' + (sc.pct >= 80 ? '' : 'warn') + '">' + U.match + ' ' + sc.pct + '%</span>';
+    if (x.funding_type && FD[x.funding_type]) badges += '<span class="badge">' + esc(t(FD[x.funding_type])) + '</span>';
     if (x.study_level && LV[x.study_level]) badges += '<span class="badge gray">' + esc(t(LV[x.study_level])) + '</span>';
     if (d != null) badges += '<span class="badge ' + (d <= 14 ? 'red' : d <= 45 ? 'warn' : 'gray') + '">' + (d === 0 ? U.today : d + ' ' + U.days) + '</span>';
     var el = Array.isArray(x.eligible_countries) ? x.eligible_countries : (x.eligible_countries ? [x.eligible_countries] : []);
     var title = LANG === 'en' ? (x.title_en || x.title) : (x.title || x.title_en);
     var loc = LANG === 'en' ? (x.location_en || x.location) : (x.location || x.location_en);
-    return '<article class="result-card"><h3>' + esc(title || '') + '</h3><div class="meta">' + badges + '</div><p>' + esc(loc || '') + '</p><p>' + (x.deadline ? U.dl + ': ' + esc(String(x.deadline).slice(0, 10)) : U.noDl) + '</p>' + (el.length ? '' : '<p class="hint">' + U.any + '</p>') + '<a href="' + (LANG === 'en' ? '/scholarship/' : '/scholarship/') + encodeURIComponent(x.id) + '/">' + U.open + '</a></article>';
+    return '<article class="result-card"><h3>' + esc(title || '') + '</h3><div class="meta">' + badges + '</div><p>' + esc(loc || '') + '</p>' + (sc && sc.why.length ? '<p class="hint">' + U.why + ': ' + esc(sc.why.join(' · ')) + '</p>' : '') + '<p>' + (x.deadline ? U.dl + ': ' + esc(String(x.deadline).slice(0, 10)) : U.noDl) + '</p>' + (el.length ? '' : '<p class="hint">' + U.any + '</p>') + '<a href="/scholarship/' + encodeURIComponent(x.id) + '/">' + U.open + '</a></article>';
   }
   function run() {
-    var res = rows.filter(match);
-    if ($('fSort').value === 'deadline') res.sort(function (a, b) { var A = a.deadline ? String(a.deadline).slice(0, 10) : '9999', B = b.deadline ? String(b.deadline).slice(0, 10) : '9999'; return A < B ? -1 : A > B ? 1 : 0; });
+    var f = filt(), res = rows.filter(function (x) { return match(x, f); });
+    if (f.sort === 'deadline') res.sort(function (a, b) { var A = a.deadline ? String(a.deadline).slice(0, 10) : '9999', B = b.deadline ? String(b.deadline).slice(0, 10) : '9999'; return A < B ? -1 : A > B ? 1 : 0; });
+    else if (f.sort === 'match') res.sort(function (a, b) { var A = score(a), B = score(b); return (B ? B.pct : -1) - (A ? A.pct : -1); });
     $('fRes').innerHTML = res.length ? res.map(card).join('') : '<div class="notice" style="grid-column:1/-1">' + U.none + '</div>';
     $('fStatus').textContent = res.length + ' ' + U.count + ' ' + rows.length;
-    var u = new URLSearchParams(); P.forEach(function (k) { var v = $(map[k]).value.trim(); if (v && !(k === 'sort' && v === 'deadline')) u.set(k, v); }); if (!$('fUnk').checked) u.set('unk', '0');
+    var u = new URLSearchParams();
+    KEYS.forEach(function (k) { var v = (f[k] || '').trim(); if (v && !(k === 'sort' && v === 'deadline')) u.set(k, v); });
+    if (f.unk === false) u.set('unk', '0');
     try { history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : '')); } catch (e) { }
+    renderSaved();
   }
-  root.addEventListener('input', function () { if (rows.length) run(); }); root.addEventListener('change', function () { if (rows.length) run(); });
+  function newCount(s) {
+    if (!rows.length) return 0;
+    var seen = s.seen || [];
+    return rows.filter(function (x) { return match(x, s.p || {}); }).filter(function (x) { return seen.indexOf(String(x.id)) < 0; }).length;
+  }
+  function markSeen(s) {
+    s.seen = rows.filter(function (x) { return match(x, s.p || {}); }).map(function (x) { return String(x.id); });
+    store('fSaved', saved);
+    renderSaved();
+  }
+  function renderSaved() {
+    var box = $('fSavedBox');
+    if (!saved.length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="seo fsaved" style="padding:12px 14px;margin:12px 0 0"><strong>' + U.savedT + '</strong><ul>' + saved.map(function (s, i) {
+      var n = newCount(s);
+      return '<li><button type="button" class="chip" data-sap="' + i + '">' + esc(s.name) + '</button>' + (n ? '<span class="badge">' + n + ' ' + U.savedNew + '</span>' : '') + '<button type="button" class="chip" data-sdel="' + i + '">' + U.savedDel + '</button></li>';
+    }).join('') + '</ul><p class="hint">' + U.seenNote + '</p></div>';
+  }
+  function fillProf() {
+    var p = store('fProf') || {};
+    $('pNat').value = p.nat || ''; $('pLvl').value = p.lvl || ''; $('pField').value = p.field || ''; $('pFund').value = p.fund || '';
+  }
+  var sp = new URLSearchParams(location.search);
+  KEYS.forEach(function (k) { if (sp.get(k)) $(IDS[k]).value = sp.get(k); });
+  if (sp.get('unk') === '0') $('fUnk').checked = false;
+  fillProf();
+  root.addEventListener('input', function (e) {
+    var id = e.target.id;
+    if (id === 'pNat' || id === 'pLvl' || id === 'pField' || id === 'pFund') {
+      store('fProf', { nat: $('pNat').value.trim(), lvl: $('pLvl').value, field: $('pField').value.trim(), fund: $('pFund').value });
+      if (rows.length) run();
+      return;
+    }
+    if (rows.length) run();
+  });
+  root.addEventListener('change', function (e) {
+    var id = e.target.id;
+    if (id === 'pLvl' || id === 'pFund') {
+      store('fProf', { nat: $('pNat').value.trim(), lvl: $('pLvl').value, field: $('pField').value.trim(), fund: $('pFund').value });
+    }
+    if (rows.length) run();
+  });
   root.addEventListener('click', function (e) {
-    if (e.target.id === 'fReset') { ['fQ', 'fCountry', 'fLevel', 'fFund'].forEach(function (i) { $(i).value = ''; }); $('fSort').value = 'deadline'; $('fUnk').checked = true; run(); }
-    if (e.target.id === 'fShare') { try { navigator.clipboard.writeText(location.href); e.target.textContent = U.shared; setTimeout(function () { e.target.textContent = U.share; }, 1500); } catch (x) { } }
+    var id = e.target.id;
+    if (id === 'fMore') { adv = !adv; store('fAdv', adv); $('fAdvBox').hidden = !adv; e.target.textContent = adv ? U.less : U.more; }
+    else if (id === 'fReset') {
+      KEYS.forEach(function (k) { $(IDS[k]).value = ''; });
+      $('fSort').value = 'deadline'; $('fUnk').checked = true;
+      if (rows.length) run();
+    }
+    else if (id === 'fSave') {
+      var f = filt(), nm = prompt(U.saveAsk, [f.q, f.level && t(LV[f.level]), f.country, f.fund && t(FD[f.fund])].filter(Boolean).join(' · ') || U.saveS);
+      if (nm) { saved.push({ name: String(nm).slice(0, 60), p: f, seen: [] }); store('fSaved', saved); renderSaved(); }
+    }
+    else if (id === 'fShare') { try { navigator.clipboard.writeText(location.href); e.target.textContent = U.shared; setTimeout(function () { e.target.textContent = U.share; }, 1500); } catch (x) { } }
+    else if (e.target.hasAttribute('data-sap')) {
+      var i = +e.target.getAttribute('data-sap'); setFilt(saved[i].p || {}); if (rows.length) run(); markSeen(saved[i]);
+    }
+    else if (e.target.hasAttribute('data-sdel')) {
+      var j = +e.target.getAttribute('data-sdel'); saved.splice(j, 1); store('fSaved', saved); renderSaved();
+    }
   });
   var today = new Date(); today = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
   fetch(SB + '/rest/v1/scholarships?select=*&order=created_at.desc&limit=500', { headers: { apikey: SBK, Authorization: 'Bearer ' + SBK } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {

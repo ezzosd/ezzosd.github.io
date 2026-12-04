@@ -56,3 +56,8 @@
 .lvar-t{font-weight:800;margin:14px 0 8px;color:var(--navy)}.lvar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lvc{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfdff;display:flex;flex-direction:column}.lvch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.lvch .hint{white-space:nowrap}.lvc p{flex:1}.lvc p{font-size:.8rem;color:#475569;margin:6px 0;line-height:1.7}.lvc .btn{padding:6px 10px;font-size:.8rem}
 .lex{margin:14px 0}.lexw{margin-top:8px}.lexi{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fbfdff}.lexi pre{white-space:pre-wrap;font:inherit;font-size:.85rem;background:#fff;border-radius:8px;padding:10px;margin:8px 0;border:1px solid #eef2f7}
 @media(max-width:760px){.lvar{grid-template-columns:1fr}}
+/* Scholarship finder v2: advanced filters, saved searches, profile match */
+.form-grid[hidden]{display:none !important}
+.fsaved ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+.fsaved li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fprof .form-grid{gap:10px}
