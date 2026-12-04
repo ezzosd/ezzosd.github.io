@@ -50,3 +50,9 @@
 .cvp .hd .ph{margin:0}.cvp.elegant .hd .ph{display:block;margin:0 auto 8px}.cvp.minimal .hd .ph{width:70px;height:70px}.cvp.compact .hd .ph{width:64px;height:64px}
 .cvp .sbi .ph{display:block;width:104px;height:104px;margin:0 auto 12px;border:3px solid rgba(255,255,255,.7)}
 @media print{.cvp .ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Cover letter v2: variants, examples, strength score */
+.lscore{margin-top:8px}.lsc-h{display:flex;align-items:center;gap:10px;font-size:.9rem}.lsc-bar{flex:1;height:8px;background:#e6eef7;border-radius:6px;overflow:hidden}.lsc-bar i{display:block;height:100%;background:linear-gradient(90deg,#d9a441,#20bd5a)}
+.lscore ul{list-style:none;margin:8px 0;padding:0;font-size:.85rem}.lscore li{margin:3px 0}.lscore li.ok{color:#0f7a3d}.lscore li.no{color:#a1531a}.lscore li em{display:block;font-style:normal;color:#64748b;font-size:.8rem;margin-inline-start:16px}
+.lvar-t{font-weight:800;margin:14px 0 8px;color:var(--navy)}.lvar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lvc{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfdff;display:flex;flex-direction:column}.lvch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.lvch .hint{white-space:nowrap}.lvc p{flex:1}.lvc p{font-size:.8rem;color:#475569;margin:6px 0;line-height:1.7}.lvc .btn{padding:6px 10px;font-size:.8rem}
+.lex{margin:14px 0}.lexw{margin-top:8px}.lexi{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fbfdff}.lexi pre{white-space:pre-wrap;font:inherit;font-size:.85rem;background:#fff;border-radius:8px;padding:10px;margin:8px 0;border:1px solid #eef2f7}
+@media(max-width:760px){.lvar{grid-template-columns:1fr}}
