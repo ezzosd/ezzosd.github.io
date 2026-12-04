@@ -43,7 +43,7 @@ body{background:#f3f6fb;color:#172b43}.top{position:sticky;top:0;z-index:20;box-
 
 <style>
 .tg-page-ad{direction:rtl;text-align:center;margin:24px auto;padding:12px 10px;border:1px solid #e7edf3;border-radius:14px;background:#f8fafc;max-width:100%;overflow:hidden}.tg-page-ad-label{display:block;color:#8492a1;font-size:11px;margin-bottom:8px}.tg-page-ad-slot{width:300px;max-width:100%;min-height:250px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden}.tg-page-ad-slot iframe{max-width:100%}
-</style>
+.tg-alert-line{margin:12px 0 0;font-size:.92rem}.tg-alert-line a{display:inline-block;padding:9px 14px;border:1px solid #9cc4ee;border-radius:10px;background:#f2f8ff;color:#0b6bcb;font-weight:800}</style>
 </head>
 <body>
   <header class="top"><a class="brand" href="/">TeachGrant</a><nav style="display:flex;align-items:center;gap:10px"><a href="/#jobs">جميع الوظائف</a><a href="/en/job.html" onclick="return switchOpportunityLanguage('/en/job.html')" lang="en" hreflang="en" style="background:transparent;border:1px solid rgba(255,255,255,.32);color:#fff;padding:7px 12px;border-radius:10px;font-weight:800">English</a></nav></header>
@@ -126,7 +126,8 @@ body{background:#f3f6fb;color:#172b43}.top{position:sticky;top:0;z-index:20;box-
     '<h2>المؤهلات والمتطلبات</h2><div class="copy">'+(cleanRichText(j.requirements)||'يرجى مراجعة شروط جهة العمل عبر رابط التقديم الرسمي.')+'</div>'+
     (source?'<a class="source" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">عرض المصدر الأصلي للإعلان ↗</a>':'')+
     '<div class="tg-page-ad" aria-label="مساحة إعلانية"><span class="tg-page-ad-label">إعلان</span><div class="tg-page-ad-slot" id="tg-page-ad-slot"></div></div>'+
-    (apply?'<a class="apply" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">التقديم عبر الموقع الرسمي ↗</a>':'<p class="muted">لم يتم إضافة رابط التقديم بعد.</p>');
+    (apply?'<a class="apply" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">التقديم عبر الموقع الرسمي ↗</a>':'<p class="muted">لم يتم إضافة رابط التقديم بعد.</p>')+
+    '<p class="tg-alert-line"><a href="https://t.me/TeachBridgebot?start=j-'+encodeURIComponent(String(j.id))+'" target="_blank" rel="noopener noreferrer">نبّهني بوظائف مشابهة على تيليجرام</a></p>';
    loadRelatedJobs(j.id);
    (function(){
      if(sessionStorage.getItem('tb_admin_mode')==='1')return;
