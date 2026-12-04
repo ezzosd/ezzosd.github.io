@@ -15,7 +15,7 @@
     m: { key: '76d1317c7ba136f5c70dd4fa335e2beb', w: 468, h: 60 },
     l: { key: '84072b8f7fcb8babdc4eafc32d11ee83', w: 728, h: 90 }
   };
-  var vw = w.innerWidth || 390, unit = vw < 768 ? UNITS.s : (vw < 900 ? UNITS.m : UNITS.l);
+  var vw = Math.min(w.screen && w.screen.width || 9999, w.innerWidth || 9999), unit = vw < 768 ? UNITS.s : (vw < 900 ? UNITS.m : UNITS.l);
   var path = location.pathname.replace(/^\/en(?=\/)/, '') || '/';
   var noAds = /^\/(admin|privacy-policy|terms|contact|about|404\.html|job\.html|scholarship\.html)(\/|$)/.test(path) || path === '/';
   var admin = false; try { admin = sessionStorage.getItem('tb_admin_mode') === '1'; } catch (e) {}
