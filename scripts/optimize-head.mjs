@@ -50,8 +50,8 @@ function transform(html) {
     if (/from\((["'])scholarships\1\)/.test(s)) pre.push('<link rel="preload" href="/data/scholarships.json" as="fetch" crossorigin data-tg-preload>');
     if (pre.length) s = s.replace('</head>', pre.join('') + '</head>');
   }
-  // 4. ad loading policy (defer ad units until after load; social bar blocked)
-  if (/(bauval|abscloud)\.org/.test(s) && !s.includes('/tg-ads.js')) {
+  // 4. ad loading policy + banner slots (see /tg-ads.js); legal, contact, about and admin pages carry no ads
+  if (!s.includes('/tg-ads.js') && !/<meta http-equiv="refresh"/i.test(s)) {
     const m = /<meta charset[^>]*>/i.exec(s) || /<head[^>]*>/i.exec(s);
     if (m) s = s.slice(0, m.index + m[0].length) + '<script src="/tg-ads.js"></script>' + s.slice(m.index + m[0].length);
   }
