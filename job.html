@@ -119,9 +119,9 @@ body{background:#f3f6fb;color:#172b43}.top{position:sticky;top:0;z-index:20;box-
    document.querySelector('meta[property="og:url"]').content=canonical;
    addBreadcrumbs(title,canonical);
    const apply=safeUrl(j.apply_link),source=safeUrl(meta.source);
-   root.innerHTML='<span class="tag">وظيفة تعليمية</span><h1>'+esc(title)+'</h1><div class="org">'+esc(j.company||'جهة العمل غير محددة')+'</div>'+
+   root.innerHTML='<span class="tag">وظيفة تعليمية</span><h1>'+esc(title)+'</h1>'+(j.company?'<div class="org">'+esc(j.company)+'</div>':'')+
     '<div class="tg-detail-actions"><button type="button" class="tg-share" onclick="shareOpportunity()">مشاركة الإعلان</button><button type="button" onclick="window.print()">طباعة</button><span id="tgShareStatus" role="status" aria-live="polite"></span></div>'+
-    '<div class="facts"><div class="fact"><b>الدولة</b><span>'+esc(j.location||'غير محددة')+'</span></div><div class="fact"><b>المدينة</b><span>'+esc(meta.city||'غير محددة')+'</span></div><div class="fact"><b>التخصص</b><span>'+esc(meta.specialty||'غير محدد')+'</span></div><div class="fact"><b>نوع الوظيفة</b><span>'+esc(j.type||'غير محدد')+'</span></div><div class="fact"><b>آخر موعد للتقديم</b><span>'+esc(j.deadline||'راجع جهة العمل')+'</span></div>'+(salaryLabel?'<div class="fact"><b>الراتب المعلن</b><span>'+esc(salaryLabel)+'</span></div>':'')+'</div>'+
+    (function(){var rows=[['الدولة',j.location],['المدينة',meta.city],['التخصص',meta.specialty],['نوع الوظيفة',j.type],['آخر موعد للتقديم',j.deadline],['الراتب المعلن',salaryLabel]];var html='';for(var i=0;i<rows.length;i++){var v=rows[i][1];if(v===null||v===undefined||!String(v).trim())continue;html+='<div class="fact"><b>'+rows[i][0]+'</b><span>'+esc(v)+'</span></div>';}return '<div class="facts">'+html+'</div>';})()+
     '<h2>وصف الوظيفة</h2><div class="copy">'+(cleanRichText(description)||'لم تتم إضافة وصف تفصيلي لهذه الوظيفة بعد.')+'</div>'+
     '<h2>المؤهلات والمتطلبات</h2><div class="copy">'+(cleanRichText(j.requirements)||'يرجى مراجعة شروط جهة العمل عبر رابط التقديم الرسمي.')+'</div>'+
     (source?'<a class="source" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">عرض المصدر الأصلي للإعلان ↗</a>':'')+

@@ -281,7 +281,10 @@ function renderPage(kind, item, allRows = []) {
         ['نوع التمويل', ({fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'تفاصيل التمويل وفق الإعلان'})[item.funding_type] || item.funding || 'راجع التفاصيل'],
         ['حالة التقديم', expired ? 'انتهى التقديم' : (W ? W.status : 'مفتوحة الآن')], [W ? 'نوافذ التقديم' : 'آخر موعد للتقديم', W ? W.windowsText : deadlineLabel(item.deadline, 'راجع الموقع الرسمي')],
       ];
-  const factsHtml = facts.map((fact) => '<div class="fact"><b>' + escapeHtml(fact[0]) + '</b><span>' + escapeHtml(fact[1]) + '</span></div>').join('');
+  const TG_PLACEHOLDERS = new Set(['غير محددة', 'غير محدد', 'راجع جهة العمل', 'راجع التفاصيل', 'راجع الموقع الرسمي', '']);
+  const factsHtml = facts
+    .filter((fact) => !TG_PLACEHOLDERS.has(String(fact[1] == null ? '' : fact[1]).trim()))
+    .map((fact) => '<div class="fact"><b>' + escapeHtml(fact[0]) + '</b><span>' + escapeHtml(fact[1]) + '</span></div>').join('');
   const eligible = !isJob && Array.isArray(item.eligible_countries) && item.eligible_countries.length
     ? '<h2>الدول والجنسيات المؤهلة</h2><div class="copy">' + escapeHtml(item.eligible_countries.join('، ')) + '</div>' : '';
   const content = isJob
