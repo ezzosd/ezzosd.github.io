@@ -43,3 +43,10 @@
 .ord{display:grid;gap:6px}.ordr{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 12px;gap:8px}.ordr label{display:flex;gap:8px;align-items:center;font-weight:700;margin:0}.ordr span{display:flex;gap:4px}.ordr button{border:1px solid var(--line);background:#f4f7fb;border-radius:8px;width:34px;height:30px;cursor:pointer}.ordr button:disabled{opacity:.35;cursor:default}
 .seg.dim button[data-v]:not(.on){opacity:.55}
 @media print{.cvp.sidebar .sbi,.cvp.bold .hd,.cvp.modern .hd{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* CV v3: saved CVs, photo, suggestions */
+.cvbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.cvbar select{flex:1;min-width:150px}.cvbar .btn{padding:7px 12px;font-size:.85rem}
+.phrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.phprev{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
+.sgrow{display:flex;gap:8px;flex-wrap:wrap}.sgrow input{flex:1;min-width:200px}.sg .sgi{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fbfdff}.sg .sgi p{margin:0 0 8px;font-weight:600}.sg .sgi .btn{padding:6px 12px;font-size:.82rem;margin-inline-end:6px}
+.cvp .hd .ph{margin:0}.cvp.elegant .hd .ph{display:block;margin:0 auto 8px}.cvp.minimal .hd .ph{width:70px;height:70px}.cvp.compact .hd .ph{width:64px;height:64px}
+.cvp .sbi .ph{display:block;width:104px;height:104px;margin:0 auto 12px;border:3px solid rgba(255,255,255,.7)}
+@media print{.cvp .ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

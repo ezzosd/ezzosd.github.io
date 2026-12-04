@@ -89,6 +89,50 @@ var CV_UI2 = {
     secNames: { summary: 'Professional Summary', ach: 'Key Achievements', exp: 'Experience', edu: 'Education', skills: 'Skills', langs: 'Languages', extra: 'Courses & Certificates' },
     clAch: 'At least three numbered achievements', ph: 'Colour' }
 };
+
+var CV_UI3 = {
+  ar: { set: 'سيرك المحفوظة', nw: 'جديدة', dup: 'نسخ', ren: 'إعادة تسمية', del: 'حذف', defName: 'السيرة', nameP: 'اسم هذه السيرة (مثلًا: معلم، إداري، طالب)', delQ: 'حذف هذه السيرة نهائيًا من جهازك؟', max: 'وصلت إلى الحد الأقصى: 10 سير.', lastDel: 'هذه آخر سيرة، لا يمكن حذفها. يمكنك مسحها بزر «مسح البيانات».',
+    photo: 'الصورة الشخصية (اختيارية)', pick: 'اختر صورة', rm: 'إزالة الصورة', phHint: 'تُصغَّر الصورة وتبقى على جهازك فقط. تظهر في النسخة الجميلة، ولا تظهر في نسخة ATS ولا ملف Word.', phErr: 'تعذر قراءة الصورة. جرّب صورة JPG أو PNG.',
+    sg: 'حسّن جملة', sgP: 'اكتب جملة بسيطة، مثلًا: درست مادة الرياضيات', sgGo: 'اقترح صياغات أقوى', sgAi: 'حسّنها بالذكاء الاصطناعي', sgHint: 'هذه قوالب جاهزة فيها أقواس [ ]. استبدل كل قوس برقمك الحقيقي قبل التصدير، ولا تكتب رقمًا لا تستطيع إثباته.', sgAdd: 'أضف للإنجازات', sgExp: 'أضف لأحدث خبرة', sgNeed: 'اكتب جملة أولًا.', sgDone: 'تمت الإضافة. لا تنسَ استبدال الأقواس [ ] بأرقامك.',
+    clBr: 'لا توجد أقواس [ ] متروكة في النص', warnBr: 'ما زالت في سيرتك أقواس [ ] لم تُستبدل بأرقامك. هل تريد المتابعة؟' },
+  en: { set: 'Your saved CVs', nw: 'New', dup: 'Duplicate', ren: 'Rename', del: 'Delete', defName: 'CV', nameP: 'Name for this CV (e.g. Teacher, Admin, Student)', delQ: 'Delete this CV permanently from this device?', max: 'Limit reached: 10 CVs.', lastDel: 'This is your last CV and cannot be deleted. Use "Clear data" to empty it.',
+    photo: 'Profile photo (optional)', pick: 'Choose photo', rm: 'Remove photo', phHint: 'The photo is resized and stays on your device only. It shows in the designed version, not in the ATS version or the Word file.', phErr: 'Could not read the image. Try a JPG or PNG.',
+    sg: 'Improve a sentence', sgP: 'Type a simple sentence, e.g. I taught maths', sgGo: 'Suggest stronger wording', sgAi: 'Improve with AI', sgHint: 'These are ready templates with [ ] brackets. Replace every bracket with your real number before exporting, and never write a number you cannot prove.', sgAdd: 'Add to achievements', sgExp: 'Add to latest job', sgNeed: 'Type a sentence first.', sgDone: 'Added. Remember to replace the [ ] brackets with your numbers.',
+    clBr: 'No [ ] placeholders left in the text', warnBr: 'Your CV still has [ ] placeholders that are not replaced with your numbers. Continue anyway?' }
+};
+var AI_BULLET = false; /* set to true after the Worker task cv_bullet is deployed */
+var SG = {
+  ar: [
+    { re: /درّ?ست|أدرّ?س|تدريس|شرحت|علّ?مت/, o: ['درّستُ [المادة] لـ [عدد] طالبًا في [المرحلة]، ورفعتُ نسبة النجاح من [س%] إلى [ص%].', 'صمّمتُ دروس [المادة] باستراتيجيات تعلّم نشط، فارتفع متوسط درجات الصف بنسبة [X%].', 'قدتُ تدريس [المادة] لـ [عدد] صفوف بإجمالي [عدد] طالبًا، مع نسبة حضور [X%].'] },
+    { re: /إدارة الصف|ضبط الصف|انضباط|سلوك/, o: ['طبّقتُ نظامًا لإدارة الصف خفّض حالات المخالفات السلوكية بنسبة [X%] خلال [المدة].', 'وضعتُ قواعد صف واضحة مع الطلاب، فارتفع الالتزام بالواجبات إلى [X%].'] },
+    { re: /اختبار|تقييم|امتحان|تصحيح/, o: ['أعددتُ [عدد] اختبارًا وتقييمًا، واستخدمتُ نتائجها في خطة علاجية رفعت أداء [عدد] طالبًا بنسبة [X%].', 'حلّلتُ نتائج التقييمات وعدّلتُ خطتي الدراسية، فتحسّن متوسط الدرجات من [س] إلى [ص].'] },
+    { re: /أولياء|والدين|تواصل/, o: ['نسّقتُ مع [عدد] من أولياء الأمور عبر [الوسيلة]، فارتفعت نسبة حضور اجتماعات الأولياء إلى [X%].', 'أرسلتُ تقارير دورية لأولياء الأمور كل [المدة]، وانخفضت شكاوى التأخر في الواجبات بنسبة [X%].'] },
+    { re: /نشاط|مبادرة|مسابقة|فعالية|حفل|رحلة/, o: ['نظّمتُ [اسم الفعالية] بمشاركة [عدد] طالبًا، وحقّقت [النتيجة].', 'قدتُ مبادرة [اسم المبادرة] في المدرسة وشارك فيها [عدد] طالبًا ومعلمًا.'] },
+    { re: /تقنية|تكنولوجيا|حاسب|تطبيق|رقمي|منصة|بوربوينت/, o: ['وظّفتُ [الأداة] في [عدد] دروس، فارتفع تفاعل الطلاب بنسبة [X%].', 'أنشأتُ [عدد] مواد رقمية على [المنصة] استفاد منها [عدد] طالبًا.'] },
+    { re: /تدريب|دورة|ورشة|زملاء|معلمين/, o: ['قدّمتُ [عدد] ورش تدريبية في [الموضوع] لـ [عدد] معلمًا.', 'درّبتُ [عدد] من الزملاء على [المهارة]، وطبّقها [X%] منهم في صفوفهم.'] },
+    { re: /تقارير|سجلات|جداول|ميزانية|متابعة|تنسيق/, o: ['أعددتُ [عدد] تقريرًا دوريًا وسلّمته قبل الموعد بنسبة [X%].', 'نظّمتُ سجلات [عدد] طالبًا وقلّصتُ زمن الاستخراج من [س] إلى [ص].'] }
+  ],
+  en: [
+    { re: /\b(taught|teach|teaching|lesson|lessons|tutor)/i, o: ['Taught [subject] to [number] students in [grade], raising the pass rate from [X%] to [Y%].', 'Designed [subject] lessons with active-learning strategies, lifting the class average by [X%].', 'Led [subject] teaching across [number] classes ([number] students) with [X%] attendance.'] },
+    { re: /\b(classroom management|behaviou?r|discipline)/i, o: ['Introduced a classroom-management routine that cut behaviour incidents by [X%] over [period].', 'Set clear class rules with students, raising homework completion to [X%].'] },
+    { re: /\b(test|tests|exam|exams|assess|assessment|grading|marking)/i, o: ['Prepared [number] tests and assessments and used the results to run a support plan that raised [number] students by [X%].', 'Analysed assessment results and adjusted my plan, improving the average score from [A] to [B].'] },
+    { re: /\b(parent|parents|communicat)/i, o: ['Coordinated with [number] parents through [channel], raising parent-meeting attendance to [X%].', 'Sent regular progress reports to parents every [period], cutting late-homework complaints by [X%].'] },
+    { re: /\b(activity|activities|event|events|initiative|competition|trip)/i, o: ['Organised [event] with [number] student participants and achieved [result].', 'Led the [initiative] school initiative with [number] students and teachers taking part.'] },
+    { re: /\b(technology|digital|app|tool|platform|software|online)/i, o: ['Used [tool] in [number] lessons, raising student engagement by [X%].', 'Built [number] digital resources on [platform] used by [number] students.'] },
+    { re: /\b(train|trained|training|workshop|colleague|colleagues|mentor)/i, o: ['Delivered [number] training workshops on [topic] to [number] teachers.', 'Trained [number] colleagues in [skill]; [X%] of them now use it in class.'] },
+    { re: /\b(report|reports|records|timetable|schedule|budget|coordinat)/i, o: ['Prepared [number] periodic reports and delivered [X%] of them before the deadline.', 'Organised records for [number] students and cut retrieval time from [A] to [B].'] }
+  ]
+};
+function sgSuggest(txt, lang) {
+  var rules = SG[lang], out = null, subj = '';
+  for (var i = 0; i < rules.length; i++) { if (rules[i].re.test(txt)) { out = rules[i].o.slice(); break; } }
+  var m = lang === 'ar' ? txt.match(/(?:مادة|لغة|علوم|رياضيات)\s*([^\s،.]*)/) : txt.match(/(?:taught|teach|teaching)\s+(?:the\s+)?([a-z ]{3,24}?)(?:\s+(?:to|for|in|at)\b|[,.]|$)/i);
+  if (lang === 'ar') { var m2 = txt.match(/مادة\s+([^\s،.]+(?:\s+[^\s،.]+)?)/); if (m2) subj = m2[1]; else { var m3 = txt.match(/(الرياضيات|العلوم|الفيزياء|الكيمياء|الأحياء|اللغة العربية|اللغة الإنجليزية|التاريخ|الجغرافيا|الحاسب)/); if (m3) subj = m3[1]; } }
+  else if (m && m[1]) subj = m[1].trim();
+  if (!out) out = lang === 'ar' ? ['نفّذتُ: «' + txt + '» وحقّقتُ [النتيجة] بنسبة [X%].', 'أنجزتُ [عدد] [مهمة أو مشروع] ضمن [المدة]، مما أدى إلى [الأثر] بنسبة [X%].', 'بادرتُ إلى ' + txt + '، ونتج عن ذلك [الأثر] لـ [عدد] مستفيدًا.'] : ['Delivered: "' + txt + '", achieving [result] by [X%].', 'Completed [number] [tasks or projects] within [period], leading to [impact] of [X%].', 'Took the initiative to ' + txt.toLowerCase() + ', benefiting [number] people.'];
+  if (subj) out = out.map(function (x) { return x.replace(lang === 'ar' ? '[المادة]' : '[subject]', subj); });
+  return out;
+}
 PRESETS.admin = {
   role: { ar: 'مثال: منسق أكاديمي / مشرف إداري مدرسي', en: 'e.g. Academic coordinator / School administrator' },
   sum: { ar: 'إداري/ة بخبرة ... سنوات في ... أتولى ... وأحرص على ...', en: 'Administrator with ... years of experience in ... responsible for ... with a focus on ...' },
@@ -102,19 +146,30 @@ PRESETS.general.ach = { ar: 'حققت ... بنسبة ...\nأنجزت ... مشر�
 
 function initCV() {
   var U = CV_UI[LANG], U2 = CV_UI2[LANG];
-  var state = store('cv') || { preset: 'teacher', tpl: 'classic', lang: LANG, f: {}, edu: [{}], exp: [{}] };
-  if (!state.edu || !state.edu.length) state.edu = [{}];
-  if (!state.exp || !state.exp.length) state.exp = [{}];
-  if (CV_TPLS.indexOf(state.tpl) < 0) state.tpl = 'classic';
-  if (!state.color) state.color = CV_COLORS[0];
-  if (!state.order || state.order.length !== CV_SECS.length || CV_SECS.some(function (s) { return state.order.indexOf(s) < 0; })) state.order = CV_SECS.slice();
-  if (!state.hide) state.hide = {};
-  if (!state.mode) state.mode = 'design';
-  if (state.f.ach == null) state.f.ach = '';
+  var U3 = CV_UI3[LANG];
+  function norm(s) {
+    if (!s.f) s.f = {};
+    if (!s.edu || !s.edu.length) s.edu = [{}];
+    if (!s.exp || !s.exp.length) s.exp = [{}];
+    if (!s.preset) s.preset = 'teacher';
+    if (!s.lang) s.lang = LANG;
+    if (CV_TPLS.indexOf(s.tpl) < 0) s.tpl = 'classic';
+    if (!s.color) s.color = CV_COLORS[0];
+    if (!s.order || s.order.length !== CV_SECS.length || CV_SECS.some(function (x) { return s.order.indexOf(x) < 0; })) s.order = CV_SECS.slice();
+    if (!s.hide) s.hide = {};
+    if (!s.mode) s.mode = 'design';
+    if (s.f.ach == null) s.f.ach = '';
+    return s;
+  }
+  var cvs = store('cvs');
+  if (!cvs || !cvs.list || !cvs.list.length) cvs = { active: 'c1', n: 1, list: [{ id: 'c1', name: U3.defName + ' 1', s: store('cv') || { preset: 'teacher', tpl: 'classic', lang: LANG, f: {}, edu: [{}], exp: [{}] } }] };
+  var cur = cvs.list.filter(function (c) { return c.id === cvs.active; })[0] || cvs.list[0]; cvs.active = cur.id;
+  var state = norm(cur.s);
   var tplBtns = CV_TPLS.map(function (k) { return '<button type="button" data-v="' + k + '">' + U2.t[k] + '</button>'; }).join('');
   var swatches = CV_COLORS.map(function (c) { return '<button type="button" class="sw" data-c="' + c + '" style="background:' + c + '" aria-label="' + U2.color + ' ' + c + '"></button>'; }).join('');
   root.innerHTML = '<div class="panel active"><div class="cols"><div class="noprint">' +
     '<div class="form-grid">' +
+    '<div class="field full"><label>' + U3.set + '</label><div class="cvbar"><select id="cvSel" aria-label="' + U3.set + '"></select><button type="button" class="btn secondary" id="cvNew">' + U3.nw + '</button><button type="button" class="btn secondary" id="cvDup">' + U3.dup + '</button><button type="button" class="btn secondary" id="cvRen">' + U3.ren + '</button><button type="button" class="btn secondary" id="cvDel">' + U3.del + '</button></div></div>' +
     field('cvPreset', U.preset, { type: 'select', options: [['teacher', U.pTeacher], ['admin', U2.pAdmin], ['student', U.pStudent], ['general', U.pGeneral]] }) +
     field('cvLang', U.lang, { type: 'select', options: [['ar', 'العربية'], ['en', 'English']] }) +
     '<div class="field full"><label>' + U.tpl + '</label><div class="seg" id="cvTpl">' + tplBtns + '</div></div>' +
@@ -122,8 +177,10 @@ function initCV() {
     '<div class="field full"><label>' + U2.order + '</label><div class="ord" id="cvOrder"></div></div>' +
     field('cvName', U.name, { auto: 'name' }) + field('cvRole', U.role) + field('cvEmail', U.email, { type: 'email', auto: 'email' }) + field('cvPhone', U.phone, { type: 'tel', auto: 'tel' }) +
     field('cvLoc', U.loc) + field('cvLink', U.link) +
+    '<div class="field full"><label>' + U3.photo + '</label><div class="phrow"><img id="cvPhPrev" class="phprev" alt="" hidden><input type="file" id="cvPhFile" accept="image/*" hidden><button type="button" class="btn secondary" id="cvPhBtn">' + U3.pick + '</button><button type="button" class="btn secondary" id="cvPhRm" hidden>' + U3.rm + '</button></div><span class="hint">' + U3.phHint + '</span></div>' +
     field('cvSummary', U.sum, { type: 'textarea', full: true }) + (AI_ENABLED ? '<div class="field full"><button type="button" class="btn secondary" id="cvAi">' + AI_TXT[LANG].btn + '</button><span class="hint" id="cvAiMsg" role="status">' + AI_TXT[LANG].note + '</span></div>' : '') +
-    field('cvAch', U2.ach, { type: 'textarea', full: true, hint: U2.achHint }) + '</div>' +
+    field('cvAch', U2.ach, { type: 'textarea', full: true, hint: U2.achHint }) +
+    '<div class="field full sg"><label>' + U3.sg + '</label><div class="sgrow"><input id="sgIn" placeholder="' + U3.sgP + '"><button type="button" class="btn secondary" id="sgGo">' + U3.sgGo + '</button>' + (AI_ENABLED && AI_BULLET ? '<button type="button" class="btn secondary" id="sgAi">' + U3.sgAi + '</button>' : '') + '</div><div id="sgOut"></div><span class="hint" id="sgMsg">' + U3.sgHint + '</span></div></div>' +
     '<h3 class="h3s">' + U.edu + '</h3><div id="eduList"></div><button type="button" class="btn secondary" id="addEdu">' + U.addEdu + '</button>' +
     '<h3 class="h3s">' + U.exp + '</h3><div id="expList"></div><button type="button" class="btn secondary" id="addExp">' + U.addExp + '</button>' +
     '<div class="form-grid" style="margin-top:16px">' + field('cvSkills', U.skills, { type: 'textarea', full: true, hint: U.skillsHint }) +
@@ -169,7 +226,22 @@ function initCV() {
     $('cvColorPick').value = state.color;
     $('cvTpl').classList.toggle('dim', state.mode === 'ats');
     $('cvModeNote').textContent = state.mode === 'ats' ? U2.atsNote : U2.designNote;
-    renderOrder();
+    renderOrder(); renderSel(); renderPhoto();
+  }
+  function renderSel() {
+    $('cvSel').innerHTML = cvs.list.map(function (c) { return '<option value="' + c.id + '"' + (c.id === cvs.active ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('');
+  }
+  function renderPhoto() {
+    var p = $('cvPhPrev'); if (state.photo) { p.src = state.photo; p.hidden = false; } else { p.hidden = true; p.removeAttribute('src'); }
+    $('cvPhRm').hidden = !state.photo;
+  }
+  function switchTo(id) {
+    var c = cvs.list.filter(function (x) { return x.id === id; })[0]; if (!c) return;
+    cur = c; cvs.active = id; state = norm(cur.s); setValues(); renderRows(); applyPlaceholders(); update();
+  }
+  function leftover() {
+    var txt = [state.f.sum, state.f.ach, state.f.extra, state.f.skills].concat(state.exp.map(function (e) { return e.d; })).join('\n');
+    return /\[[^\]]{1,40}\]/.test(txt);
   }
   function lines(s) { return String(s || '').split(/\n/).map(function (x) { return x.replace(/^[\-•\u2022*\s]+/, '').replace(/^[\d\u0660-\u0669]+\s*[.)\-\u2013]\s*/, '').trim(); }).filter(Boolean); }
   function parts() {
@@ -207,12 +279,13 @@ function initCV() {
     var allSecs = state.order.map(function (s) { return secHtml(P, s, ats); }).join('');
     if (forDoc) return { dir: dir, html: '<h1>' + hb.name + '</h1>' + (state.f.role ? '<div>' + esc(state.f.role) + '</div>' : '') + '<div>' + ct + '</div>' + state.order.map(function (s) { return state.hide[s] ? '' : secHtml(P, s, true); }).join('').replace(/<section class="[^"]*">/g, '').replace(/<\/section>/g, '') };
     if (ats) return '<div class="cvp ats ' + cls + '" dir="' + dir + '"><div class="hd"><h1>' + hb.name + '</h1>' + hb.role + '<div class="ct">' + ct + '</div></div>' + allSecs + '</div>';
-    var head = '<div class="tx"><h1>' + hb.name + '</h1>' + hb.role + '<div class="ct">' + ct + '</div></div>';
+    var ph = state.photo ? '<img class="ph" src="' + esc(state.photo) + '" alt="">' : '';
+    var head = ph + '<div class="tx"><h1>' + hb.name + '</h1>' + hb.role + '<div class="ct">' + ct + '</div></div>';
     var wrapOpen = '<div class="cvp ' + state.tpl + ' ' + cls + '" dir="' + dir + '" style="--cv:' + esc(state.color) + '">';
     if (state.tpl === 'modern') return wrapOpen + '<div class="hd">' + head + '</div><div class="bd">' + allSecs + '</div></div>';
     if (state.tpl === 'sidebar') {
       var side = ['skills', 'langs', 'extra'], main = state.order.filter(function (s) { return side.indexOf(s) < 0; });
-      var sideHtml = '<div class="sbc">' + P.contacts.map(function (c) { return '<div><bdi dir="ltr">' + esc(c) + '</bdi></div>'; }).join('') + '</div>' + state.order.filter(function (s) { return side.indexOf(s) >= 0; }).map(function (s) { return secHtml(P, s, false); }).join('');
+      var sideHtml = ph + '<div class="sbc">' + P.contacts.map(function (c) { return '<div><bdi dir="ltr">' + esc(c) + '</bdi></div>'; }).join('') + '</div>' + state.order.filter(function (s) { return side.indexOf(s) >= 0; }).map(function (s) { return secHtml(P, s, false); }).join('');
       return wrapOpen + '<div class="sb"><aside class="sbi">' + sideHtml + '</aside><div class="mn"><div class="hd"><h1>' + hb.name + '</h1>' + hb.role + '</div>' + main.map(function (s) { return secHtml(P, s, false); }).join('') + '</div></div></div>';
     }
     return wrapOpen + '<div class="hd">' + head + '</div>' + allSecs + '</div>';
@@ -225,12 +298,12 @@ function initCV() {
       [lines(f.ach).length >= 3, U2.clAch],
       [state.edu.some(function (e) { return e.a; }), LANG === 'ar' ? 'مؤهل واحد على الأقل' : 'At least one education entry'],
       [state.exp.some(function (e) { return e.a && lines(e.d).length >= 2; }), LANG === 'ar' ? 'خبرة واحدة بنقطتين على الأقل' : 'One experience with at least 2 bullets'],
-      [sk >= 5, LANG === 'ar' ? '5 مهارات على الأقل' : 'At least 5 skills'], [!!f.langs, LANG === 'ar' ? 'اللغات' : 'Languages']
+      [sk >= 5, LANG === 'ar' ? '5 مهارات على الأقل' : 'At least 5 skills'], [!!f.langs, LANG === 'ar' ? 'اللغات' : 'Languages'], [!leftover(), U3.clBr]
     ];
     var done = items.filter(function (i) { return i[0]; }).length;
     $('cvCheck').innerHTML = '<strong>' + U.cl + ': ' + done + '/' + items.length + ' ' + U.clDone + '</strong><div class="pbar"><i style="width:' + Math.round(done / items.length * 100) + '%"></i></div><ul class="check">' + items.map(function (i) { return '<li class="' + (i[0] ? 'ok' : 'no') + '">' + (i[0] ? '✓ ' : '○ ') + i[1] + '</li>'; }).join('') + '</ul>';
   }
-  function update() { $('cvPrev').innerHTML = build(); checklist(); store('cv', state); }
+  function update() { cur.s = state; $('cvPrev').innerHTML = build(); checklist(); store('cv', state); store('cvs', cvs); }
   root.addEventListener('input', function (e) {
     var el = e.target;
     if (ids[el.id]) { state.f[ids[el.id]] = el.value; }
@@ -251,7 +324,7 @@ function initCV() {
     else if (mb) { state.mode = mb.getAttribute('data-v'); setValues(); update(); }
     else if (sw) { state.color = sw.getAttribute('data-c'); setValues(); update(); }
     else if (mv) { var s = mv.closest('.ordr').getAttribute('data-s'), i = state.order.indexOf(s), j = i + (+mv.getAttribute('data-mv')); if (j >= 0 && j < state.order.length) { state.order.splice(i, 1); state.order.splice(j, 0, s); renderOrder(); update(); } }
-    else if (el.classList.contains('chip')) { var cur = $('cvSkills').value.trim(); $('cvSkills').value = cur ? cur.replace(/[,،]\s*$/, '') + ', ' + el.textContent : el.textContent; state.f.skills = $('cvSkills').value; update(); }
+    else if (el.classList.contains('chip')) { var skCur = $('cvSkills').value.trim(); $('cvSkills').value = skCur ? skCur.replace(/[,،]\s*$/, '') + ', ' + el.textContent : el.textContent; state.f.skills = $('cvSkills').value; update(); }
     else if (el.classList.contains('rm')) { var c = el.closest('.card-in'), k = c.getAttribute('data-k'); state[k].splice(+c.getAttribute('data-i'), 1); if (!state[k].length) state[k] = [{}]; renderRows(); update(); }
     else if (el.id === 'addEdu') { state.edu.push({}); renderRows(); update(); }
     else if (el.id === 'addExp') { state.exp.push({}); renderRows(); update(); }
@@ -263,9 +336,26 @@ function initCV() {
       if (!(f.role || f.skills || pay.exp.length || pay.edu.length)) { $('cvAiMsg').textContent = AT.need; return; }
       aiCall(pay, el, function (txt) { f.sum = txt; $('cvSummary').value = txt; $('cvAiMsg').textContent = AI_TXT[LANG].note; update(); }, function (m) { $('cvAiMsg').textContent = m; });
     }
-    else if (el.id === 'cvPrint') { window.print(); }
-    else if (el.id === 'cvWord') { var d = build(true); downloadDoc((state.f.name || 'CV').replace(/[^\w\u0600-\u06FF ]+/g, '').trim().replace(/\s+/g, '_') + '_CV.doc', d.html, d.dir); }
-    else if (el.id === 'cvClear') { if (confirm(LANG === 'ar' ? 'مسح كل البيانات المحفوظة؟' : 'Clear all saved data?')) { state = { preset: state.preset, tpl: state.tpl, lang: state.lang, color: state.color, order: state.order, hide: state.hide, mode: state.mode, f: {}, edu: [{}], exp: [{}] }; setValues(); renderRows(); update(); } }
+    else if (el.id === 'cvNew') { if (cvs.list.length >= 10) { alert(U3.max); return; } cvs.n++; var nid = 'c' + Date.now().toString(36); cvs.list.push({ id: nid, name: U3.defName + ' ' + cvs.n, s: norm({ preset: state.preset, tpl: state.tpl, lang: state.lang, color: state.color, f: {}, edu: [{}], exp: [{}] }) }); switchTo(nid); }
+    else if (el.id === 'cvDup') { if (cvs.list.length >= 10) { alert(U3.max); return; } var did = 'c' + Date.now().toString(36); cvs.list.push({ id: did, name: cur.name + (LANG === 'ar' ? ' (نسخة)' : ' (copy)'), s: JSON.parse(JSON.stringify(state)) }); switchTo(did); }
+    else if (el.id === 'cvRen') { var nn = prompt(U3.nameP, cur.name); if (nn && nn.trim()) { cur.name = nn.trim().slice(0, 40); renderSel(); update(); } }
+    else if (el.id === 'cvDel') { if (cvs.list.length <= 1) { alert(U3.lastDel); return; } if (confirm(U3.delQ)) { var ix = cvs.list.indexOf(cur); cvs.list.splice(ix, 1); switchTo(cvs.list[Math.max(0, ix - 1)].id); } }
+    else if (el.id === 'cvPhBtn') { $('cvPhFile').click(); }
+    else if (el.id === 'cvPhRm') { delete state.photo; renderPhoto(); update(); }
+    else if (el.id === 'sgGo' || el.id === 'sgAi') {
+      var inp = $('sgIn').value.trim(); if (!inp) { $('sgMsg').textContent = U3.sgNeed; return; }
+      if (el.id === 'sgAi') { aiCall({ task: 'cv_bullet', lang: state.lang, role: state.f.role, text: inp }, el, function (txt) { showSg([txt]); }, function (m) { $('sgMsg').textContent = m; }); return; }
+      showSg(sgSuggest(inp, state.lang));
+    }
+    else if (el.hasAttribute('data-sga') || el.hasAttribute('data-sge')) {
+      var line = el.getAttribute('data-line');
+      if (el.hasAttribute('data-sga')) { var a = $('cvAch'); a.value = (a.value.trim() ? a.value.replace(/\s+$/, '') + '\n' : '') + line; state.f.ach = a.value; }
+      else { var ex = state.exp[0]; ex.d = (ex.d && ex.d.trim() ? ex.d.replace(/\s+$/, '') + '\n' : '') + line; renderRows(); }
+      $('sgMsg').textContent = U3.sgDone; update();
+    }
+    else if (el.id === 'cvPrint') { if (leftover() && !confirm(U3.warnBr)) return; window.print(); }
+    else if (el.id === 'cvWord') { if (leftover() && !confirm(U3.warnBr)) return; var d = build(true); downloadDoc((state.f.name || 'CV').replace(/[^\w\u0600-\u06FF ]+/g, '').trim().replace(/\s+/g, '_') + '_CV.doc', d.html, d.dir); }
+    else if (el.id === 'cvClear') { if (confirm(LANG === 'ar' ? 'مسح كل البيانات المحفوظة؟' : 'Clear all saved data?')) { state = { preset: state.preset, tpl: state.tpl, lang: state.lang, color: state.color, order: state.order, hide: state.hide, mode: state.mode, f: {}, edu: [{}], exp: [{}] }; cur.s = state; setValues(); renderRows(); update(); } }
     else if (el.id === 'cvSample') {
       var en = state.lang === 'en';
       state.f = en ? { name: 'Sara Ahmed', role: 'English Teacher', email: 'sara@example.com', phone: '+20 100 000 0000', loc: 'Cairo, Egypt', sum: 'English teacher with 5 years of experience teaching secondary students. Focused on active learning and clear, measurable progress.', ach: 'Raised class pass rate from 78% to 91% in two years\nLaunched a reading club with 45 student members\nTrained 6 new teachers on formative assessment', skills: 'Classroom management, Lesson planning, Formative assessment, Google Classroom, Parent communication', langs: 'Arabic: native, English: advanced', extra: 'CELTA, 2022\nGoogle Certified Educator Level 1, 2023' } : { name: 'سارة أحمد', role: 'معلمة لغة إنجليزية', email: 'sara@example.com', phone: '+20 100 000 0000', loc: 'القاهرة، مصر', sum: 'معلمة لغة إنجليزية بخبرة 5 سنوات في تدريس طلاب المرحلة الثانوية، أركّز على التعلم النشط وقياس تقدم الطلاب بوضوح.', ach: 'رفعت نسبة النجاح في الفصل من 78% إلى 91% خلال عامين\nأطلقت نادي قراءة ضمّ 45 طالبًا\nدرّبت 6 معلمين جدد على التقييم التكويني', skills: 'إدارة الصف، تخطيط الدروس، التقييم التكويني، Google Classroom، التواصل مع أولياء الأمور', langs: 'العربية: اللغة الأم، الإنجليزية: متقدم', extra: 'CELTA، 2022\nمعلم معتمد من Google المستوى الأول، 2023' };
@@ -273,6 +363,23 @@ function initCV() {
       state.exp = [en ? { a: 'English Teacher', b: 'Nile International School', c: '2021 - 2026', d: 'Taught 120 students across 4 classes\nRaised class pass rate from 78% to 91%' } : { a: 'معلمة لغة إنجليزية', b: 'مدرسة النيل الدولية', c: '2021 - 2026', d: 'تدريس 120 طالبًا في 4 فصول\nرفع نسبة النجاح من 78% إلى 91%' }, en ? { a: 'Assistant Teacher', b: 'Al Amal Language School', c: '2018 - 2021', d: 'Supported lesson delivery for 3 classes\nPrepared weekly worksheets and quizzes' } : { a: 'مساعدة معلم', b: 'مدرسة الأمل للغات', c: '2018 - 2021', d: 'دعم تنفيذ الدروس في 3 فصول\nإعداد أوراق عمل واختبارات قصيرة أسبوعية' }];
       setValues(); renderRows(); update();
     }
+  });
+  function showSg(list) {
+    $('sgOut').innerHTML = list.map(function (l) { return '<div class="sgi"><p>' + esc(l) + '</p><div><button type="button" class="btn secondary" data-sga data-line="' + esc(l) + '">' + U3.sgAdd + '</button><button type="button" class="btn secondary" data-sge data-line="' + esc(l) + '">' + U3.sgExp + '</button></div></div>'; }).join('');
+    $('sgMsg').textContent = U3.sgHint;
+  }
+  $('cvSel').addEventListener('change', function (e) { switchTo(e.target.value); });
+  $('cvPhFile').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0]; if (!file) return;
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var sz = 240, c = document.createElement('canvas'); c.width = c.height = sz; var x = c.getContext('2d');
+      var side = Math.min(img.width, img.height), sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+      x.fillStyle = '#fff'; x.fillRect(0, 0, sz, sz); x.drawImage(img, sx, sy, side, side, 0, 0, sz, sz);
+      state.photo = c.toDataURL('image/jpeg', 0.85); URL.revokeObjectURL(url); e.target.value = ''; renderPhoto(); update();
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); alert(U3.phErr); };
+    img.src = url;
   });
   var prevMode = null;
   window.addEventListener('beforeprint', function () { prevMode = null; });
