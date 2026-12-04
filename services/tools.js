@@ -1197,7 +1197,7 @@ function initWorksheet() {
     fillCount();
   }
   function fillCount() {
-    var max = maxFor(), opts = [5, 10, 15, 20, 25, 30].filter(function (n) { return n <= max; });
+    var max = maxFor(), opts = [5, 8, 10, 15, 20, 25, 30].filter(function (n) { return n <= max; });
     if (!opts.length) opts = [Math.max(1, max)];
     if (opts.indexOf(cfg.count) < 0) cfg.count = opts[Math.min(opts.length - 1, 1)];
     $('wsCount').innerHTML = opts.map(function (n) { return '<option value="' + n + '"' + (n === cfg.count ? ' selected' : '') + '>' + n + '</option>'; }).join('');

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://teachgrant.tech';
-const V = '7';
+const V = '8';
 
 const TOOLS = {
   cv: {
@@ -48,10 +48,10 @@ const TOOLS = {
   },
   sheet: {
     slug: 'worksheet', key: 'sheet', ico: '✎',
-    ar: { name: 'منشئ أوراق العمل', short: 'ورقة عمل ومفتاح إجابة جاهزان للطباعة من الجوال', title: 'منشئ أوراق العمل والاختبارات القصيرة للمعلمين مجانًا | TeachGrant', desc: 'أنشئ ورقة عمل أو اختبارًا قصيرًا في الرياضيات والعلوم والعربية والإنجليزية: اختيار من متعدد وإجابة قصيرة وأكمل الفراغ وصح أو خطأ، مع مفتاح إجابة، وطباعة نظيفة من الجوال.',
+    ar: { name: 'منشئ أوراق العمل', short: 'ورقة عمل ومفتاح إجابة جاهزان للطباعة من الجوال', title: 'منشئ أوراق العمل والاختبارات القصيرة للمعلمين مجانًا | TeachGrant', desc: 'أنشئ ورقة عمل أو اختبارًا قصيرًا في الرياضيات والعلوم والعربية والإنجليزية والتربية الإسلامية والدراسات الاجتماعية والحاسب: ثلاثة مستويات صعوبة، واختيار من متعدد وإجابة قصيرة وأكمل الفراغ وصح أو خطأ، مع مفتاح إجابة منفصل وتنزيل Word وطباعة نظيفة من الجوال.',
       intro: 'اختر المادة والصف والموضوع وعدد الأسئلة، وستحصل على ورقة عمل نظيفة جاهزة للطباعة مع مفتاح إجابتها، بالعربية أو الإنجليزية. كل شيء يعمل داخل متصفحك، بلا حساب وبلا ذكاء اصطناعي.',
       faq: [['هل الأسئلة مولّدة بالذكاء الاصطناعي؟', 'لا. الأسئلة تأتي من بنك أسئلة مكتوب ومراجع لكل مادة وصف، ومن مولّد حسابي في الرياضيات، ولذلك تصلح للاستخدام في الفصل مباشرة.'], ['هل يمكنني الحصول على أسئلة أخرى؟', 'نعم. اضغط «ورقة جديدة بنفس الإعدادات» وستحصل على أسئلة مختلفة من البنك نفسه.'], ['هل تُحفظ بياناتي؟', 'يُحفظ آخر إعداد استخدمته على جهازك فقط، ولا يُرسل شيء إلى أي خادم.'], ['هل تصلح للطباعة من الجوال؟', 'نعم، صُممت على مقاس A4 بهوامش مناسبة، ومفتاح الإجابة يبدأ في صفحة جديدة لتطبعه منفصلًا.']] },
-    en: { name: 'Worksheet Generator', short: 'A printable worksheet and answer key, even from a phone', title: 'Free Worksheet and Quiz Generator for Teachers | TeachGrant', desc: 'Build a worksheet or short quiz in maths, science, Arabic or English: multiple choice, short answer, fill in the blank and true or false, with an answer key and clean printing from a phone.',
+    en: { name: 'Worksheet Generator', short: 'A printable worksheet and answer key, even from a phone', title: 'Free Worksheet and Quiz Generator for Teachers | TeachGrant', desc: 'Build a worksheet or short quiz in maths, science, Arabic, English, Islamic studies, social studies or computer science: three difficulty levels, four question types, a separate answer key, Word download and clean printing from a phone.',
       intro: 'Choose the subject, grade, topic and number of questions and get a clean printable worksheet with its answer key, in English or Arabic. Everything runs in your browser: no account, no AI.',
       faq: [['Are the questions written by AI?', 'No. Questions come from a written, checked bank for each subject and grade, plus a maths generator, so they are ready to use in class.'], ['Can I get a different set?', 'Yes. Press "New worksheet, same settings" and you get different questions from the same bank.'], ['Is my data saved?', 'Only your last settings, on your device. Nothing is sent to a server.'], ['Does it print well from a phone?', 'Yes. It is laid out for A4 with sensible margins, and the answer key starts on a new page so you can print it separately.']] }
   }
