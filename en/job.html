@@ -118,9 +118,14 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
    document.querySelector('meta[property="og:url"]').content=canonical;
    addBreadcrumbs(title,canonical);
    const apply=safeUrl(j.apply_link),source=safeUrl(meta.source);
+   const _num=v=>v===null||v===undefined||v===''?null:Number(v);
+   const _lo=_num(meta.salaryMin),_hi=_num(meta.salaryMax),_cur=String(meta.salaryCurrency||'').toUpperCase(),_unit=String(meta.salaryUnit||'').toUpperCase();
+   const _unitsEn={HOUR:'per hour',DAY:'per day',WEEK:'per week',MONTH:'per month',YEAR:'per year'};
+   const _okSal=n=>n!==null&&Number.isFinite(n)&&n>=0;
+   const salaryLabel=(_cur&&_unitsEn[_unit]&&(_okSal(_lo)||_okSal(_hi)))?(_cur+' '+(_okSal(_lo)&&_okSal(_hi)&&_lo!==_hi?_lo.toLocaleString('en-US')+' - '+_hi.toLocaleString('en-US'):(_okSal(_lo)?_lo:_hi).toLocaleString('en-US'))+' '+_unitsEn[_unit]):'';
    root.innerHTML='<span class="tag">Teaching job</span><h1>'+esc(title)+'</h1><div class="org">'+esc(j.company_en||j.company||'Employer not specified')+'</div>'+
     '<div class="tg-detail-actions"><button type="button" class="tg-share" onclick="shareOpportunity()">Share this job</button><button type="button" onclick="window.print()">Print</button><span id="tgShareStatus" role="status" aria-live="polite"></span></div>'+
-    '<div class="facts"><div class="fact"><b>Country</b><span>'+esc(j.location_en||j.location||'Not specified')+'</span></div><div class="fact"><b>City</b><span>'+esc(meta.city_en||meta.city||'Not specified')+'</span></div><div class="fact"><b>Subject</b><span>'+esc(meta.specialty_en||meta.specialty||'Not specified')+'</span></div><div class="fact"><b>Job type</b><span>'+esc(j.type_en||j.type||'Not specified')+'</span></div><div class="fact"><b>Application deadline</b><span>'+esc(j.deadline||'Check with the employer')+'</span></div></div>'+
+    '<div class="facts"><div class="fact"><b>Country</b><span>'+esc(j.location_en||j.location||'Not specified')+'</span></div><div class="fact"><b>City</b><span>'+esc(meta.city_en||meta.city||'Not specified')+'</span></div><div class="fact"><b>Subject</b><span>'+esc(meta.specialty_en||meta.specialty||'Not specified')+'</span></div><div class="fact"><b>Job type</b><span>'+esc(j.type_en||j.type||'Not specified')+'</span></div><div class="fact"><b>Application deadline</b><span>'+esc(j.deadline||'Check with the employer')+'</span></div>'+(salaryLabel?'<div class="fact"><b>Advertised salary</b><span>'+esc(salaryLabel)+'</span></div>':'')+'</div>'+
     '<h2>Job description</h2><div class="copy">'+(cleanRichText(description)||'No detailed job description has been added yet.')+'</div>'+
     '<h2>Qualifications and requirements</h2><div class="copy">'+(cleanRichText(j.requirements_en||j.requirements)||'Please review the employer requirements through the official application link.')+'</div>'+
     (source?'<a class="source" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">View original job posting ↗</a>':'')+
