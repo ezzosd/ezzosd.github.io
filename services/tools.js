@@ -816,49 +816,145 @@ function initFinder() {
 
 /* ====================================================== INTERVIEW PREP */
 var IV_UI = {
-  ar: { cat: 'المجال', lvl: 'المستوى', all: 'الكل', basic: 'أساسي', adv: 'متقدم', time: 'وقت الإجابة', start: 'ابدأ الجلسة', next: 'السؤال التالي', show: 'عناصر الإجابة', hide: 'إخفاء', good: 'أجبت جيدًا', weak: 'أحتاج مراجعة', weakList: 'أسئلتي الضعيفة', review: 'راجع الأسئلة الضعيفة', none: 'لا أسئلة ضعيفة محفوظة بعد.', star: 'طريقة STAR للإجابة', starT: ['الموقف (Situation): ما السياق؟ جملة أو اثنتان.', 'المهمة (Task): ما المطلوب منك تحديدًا؟', 'الإجراء (Action): ماذا فعلتَ أنت بالتفصيل؟', 'النتيجة (Result): ما الأثر؟ يفضل رقم، وماذا تعلمت.'], progress: 'تقدمك', q: 'سؤال', of: 'من', done: 'انتهت الجلسة. راجع أسئلتك الضعيفة أو ابدأ جلسة جديدة.', ready: 'اضغط «ابدأ الجلسة» وستحصل على أسئلة بدون تكرار.', sec: 'ث', clearW: 'مسح القائمة', hint: 'فكّر في إجابتك بصوت عالٍ قبل عرض العناصر.', note: 'العناصر نقاط إرشادية وليست نصًا للحفظ. استخدم أمثلة حقيقية من تجربتك.' },
-  en: { cat: 'Category', lvl: 'Level', all: 'All', basic: 'Basic', adv: 'Advanced', time: 'Answer time', start: 'Start session', next: 'Next question', show: 'Answer points', hide: 'Hide', good: 'I answered well', weak: 'Needs review', weakList: 'My weak questions', review: 'Review weak questions', none: 'No weak questions saved yet.', star: 'The STAR method', starT: ['Situation: what was the context? One or two sentences.', 'Task: what exactly were you responsible for?', 'Action: what did you do, in detail?', 'Result: what changed? A number helps, plus what you learned.'], progress: 'Progress', q: 'Question', of: 'of', done: 'Session finished. Review your weak questions or start a new session.', ready: 'Press "Start session" and you get questions without repeats.', sec: 's', clearW: 'Clear list', hint: 'Say your answer out loud before you reveal the points.', note: 'The points are guidance, not a script. Use real examples from your own experience.' }
+  ar: { cat: 'المجال', lvl: 'المستوى', all: 'الكل', basic: 'أساسي', adv: 'متقدم', time: 'وقت الإجابة', start: 'ابدأ الجلسة', next: 'السؤال التالي', show: 'عناصر الإجابة', hide: 'إخفاء', good: 'أجبت جيدًا', weak: 'أحتاج مراجعة', weakList: 'أسئلتي الضعيفة', review: 'راجع الأسئلة الضعيفة', none: 'لا أسئلة ضعيفة محفوظة بعد.', star: 'طريقة STAR للإجابة', starT: ['الموقف (Situation): ما السياق؟ جملة أو اثنتان.', 'المهمة (Task): ما المطلوب منك تحديدًا؟', 'الإجراء (Action): ماذا فعلتَ أنت بالتفصيل؟', 'النتيجة (Result): ما الأثر؟ يفضل رقم، وماذا تعلمت.'], progress: 'تقدمك', q: 'سؤال', of: 'من', done: 'انتهت الجلسة. راجع أسئلتك الضعيفة أو ابدأ جلسة جديدة.', ready: 'اضغط «ابدأ الجلسة» وستحصل على أسئلة بدون تكرار.', sec: 'ث', clearW: 'مسح القائمة', hint: 'فكّر في إجابتك بصوت عالٍ قبل عرض العناصر.', note: 'العناصر نقاط إرشادية وليست نصًا للحفظ. استخدم أمثلة حقيقية من تجربتك.', mid: 'متوسط', rolesT: 'جلسات جاهزة حسب الدور:', share: 'شارك الجلسة', shared: 'تم نسخ الرابط', shareNote: 'الرابط يحمل الأسئلة داخل العنوان نفسه، ولا يُخزَّن أي شيء على أي سيرفر.', myAns: 'اكتب إجابتك هنا', myAnsPh: 'اكتب أو سجّل إجابتك، ثم اضغط «قيّم إجابتي» لترى نموذجًا للإجابة ونقاط ضعفك.', aiBtn: 'قيّم إجابتي', aiNote: 'تُرسل إجابتك وحدها لتوليد النموذج والملاحظات. لا تكتب اسمك أو بريدك أو رقم هاتفك في الإجابة.', aiNeed: 'ابدأ الجلسة أولًا ثم اكتب إجابتك.', aiShort: 'اكتب إجابة من سطرين على الأقل حتى يستفيد التقييم.', modelT: 'نموذج للإجابة', weakT: 'نقاط تحتاج تحسينًا', tipsT: 'خطوات للتحسين', rec: 'تسجيل صوتي', recStop: 'إيقاف التسجيل', recDel: 'حذف التسجيل', recNote: 'التسجيل يبقى في هذه الصفحة فقط ولا يُرفع ولا يُخزَّن. إذا أعدت تحميل الصفحة يختفي.', recNo: 'المتصفح لا يسمح بالتسجيل الآن. تحقق من إذن الميكروفون أو اكتب إجابتك نصًا.' },
+  en: { cat: 'Category', lvl: 'Level', all: 'All', basic: 'Basic', adv: 'Advanced', time: 'Answer time', start: 'Start session', next: 'Next question', show: 'Answer points', hide: 'Hide', good: 'I answered well', weak: 'Needs review', weakList: 'My weak questions', review: 'Review weak questions', none: 'No weak questions saved yet.', star: 'The STAR method', starT: ['Situation: what was the context? One or two sentences.', 'Task: what exactly were you responsible for?', 'Action: what did you do, in detail?', 'Result: what changed? A number helps, plus what you learned.'], progress: 'Progress', q: 'Question', of: 'of', done: 'Session finished. Review your weak questions or start a new session.', ready: 'Press "Start session" and you get questions without repeats.', sec: 's', clearW: 'Clear list', hint: 'Say your answer out loud before you reveal the points.', note: 'The points are guidance, not a script. Use real examples from your own experience.', mid: 'Intermediate', rolesT: 'Ready sessions by role:', share: 'Share session', shared: 'Link copied', shareNote: 'The link carries the questions in its own address; nothing is stored on any server.', myAns: 'Write your answer here', myAnsPh: 'Type or record your answer, then press "Rate my answer" to see a model answer and your weak spots.', aiBtn: 'Rate my answer', aiNote: 'Only your answer is sent to generate the model and the notes. Do not type your name, email or phone number in the answer.', aiNeed: 'Start a session first, then write your answer.', aiShort: 'Write at least two lines so the feedback has something to work with.', modelT: 'Model answer', weakT: 'What to improve', tipsT: 'How to improve', rec: 'Record audio', recStop: 'Stop recording', recDel: 'Delete recording', recNote: 'The recording stays on this page only; it is never uploaded or saved. Reloading the page deletes it.', recNo: 'The browser will not record right now. Check the microphone permission or type your answer.' }
 };
 var IV_CATS = { teaching: { ar: 'التدريس والتخطيط', en: 'Teaching & planning' }, mgmt: { ar: 'إدارة الصف والسلوك', en: 'Classroom management' }, subject: { ar: 'اللغة والمادة', en: 'Subject & language' }, intl: { ar: 'مدارس دولية وخارجية', en: 'International schools' }, pro: { ar: 'المواقف المهنية', en: 'Professional situations' }, schol: { ar: 'مقابلة المنح والفيزا', en: 'Scholarship & visa' } };
 function initInterview() {
   var U = IV_UI[LANG], BANK = window.TG_IV || [];
   var weak = store('iv_weak') || [];
+  var ROLES = {
+    primary: { ar: 'ابتدائي', en: 'Primary', c: ['teaching', 'subject'], l: '1', t: '180' },
+    secondary: { ar: 'ثانوي', en: 'Secondary', c: ['subject', 'teaching', 'mgmt'], l: '2', t: '120' },
+    coord: { ar: 'منسق مادة', en: 'Subject coordinator', c: ['mgmt', 'pro', 'teaching'], l: '2', t: '120' },
+    head: { ar: 'مدير مدرسة', en: 'School leader', c: ['pro', 'mgmt', 'intl'], l: '2', t: '90' }
+  };
+  function lvSel() { return [['all', U.all], ['1', U.basic], ['2', U.mid], ['3', U.adv]]; }
   root.innerHTML = '<div class="panel active"><div class="cols"><div class="noprint"><div class="form-grid">' +
     field('iCat', U.cat, { type: 'select', options: [['all', U.all]].concat(Object.keys(IV_CATS).map(function (k) { return [k, t(IV_CATS[k])]; })) }) +
-    field('iLvl', U.lvl, { type: 'select', options: [['all', U.all], ['1', U.basic], ['2', U.adv]] }) +
+    field('iLvl', U.lvl, { type: 'select', options: lvSel() }) +
     field('iTime', U.time, { type: 'select', options: [['60', '1 ' + (LANG === 'ar' ? 'دقيقة' : 'min')], ['90', '90 ' + U.sec], ['120', '2 ' + (LANG === 'ar' ? 'دقيقة' : 'min')], ['180', '3 ' + (LANG === 'ar' ? 'دقائق' : 'min')]] }) +
-    '</div><div class="actions"><button class="btn" id="iStart" type="button">' + U.start + '</button><button class="btn secondary" id="iReview" type="button">' + U.review + '</button></div>' +
+    '</div>' +
+    '<p class="hint">' + U.rolesT + '</p><div class="chips">' + Object.keys(ROLES).map(function (k) { return '<button type="button" class="chip" data-role="' + k + '">' + t(ROLES[k]) + '</button>'; }).join('') + '</div>' +
+    '<div class="actions" style="margin-top:10px"><button class="btn" id="iStart" type="button">' + U.start + '</button><button class="btn secondary" id="iReview" type="button">' + U.review + '</button><button class="btn secondary" id="iShare" type="button">' + U.share + '</button></div>' +
+    '<p class="hint" id="iShareMsg" role="status">' + U.shareNote + '</p>' +
     '<div class="seo" style="margin:16px 0 0;padding:14px"><strong>' + U.star + '</strong><ul>' + U.starT.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
     '<div class="notice">' + U.note + '</div></div>' +
-    '<div><div class="pbar"><i id="iBar"></i></div><div class="question-card" id="iCard"><span class="pill" id="iPill">' + U.progress + '</span><h3 id="iQ">' + U.ready + '</h3><div class="timer" id="iTimer" aria-live="off"></div><p class="hint" id="iHint"></p>' +
+    '<div><div class="pbar"><i id="iBar"></i></div><div class="question-card" id="iCard"><span class="pill" id="iPill">' + U.progress + '</span><h3 id="iQ" dir="auto">' + U.ready + '</h3><div class="timer" id="iTimer" aria-live="off"></div><p class="hint" id="iHint"></p>' +
+    '<div class="noprint" style="margin-top:10px"><label for="iMyAns" style="font-weight:700">' + U.myAns + '</label><textarea id="iMyAns" placeholder="' + esc(U.myAnsPh) + '" style="min-height:110px;margin-top:6px"></textarea>' +
+    '<div class="actions" style="margin-top:8px"><button class="btn secondary" id="iAi" type="button">' + U.aiBtn + '</button><button class="btn secondary" id="iRec" type="button">' + U.rec + '</button><button class="btn secondary" id="iDel" type="button" hidden>' + U.recDel + '</button></div>' +
+    '<div id="iRecBox"></div><p class="hint" id="iAiMsg" role="status">' + U.aiNote + '</p></div>' +
+    '<div class="ivfb" id="iFb"></div>' +
     '<div class="answer" id="iAns"></div><div class="actions" id="iBtns" style="display:none"><button class="btn secondary" id="iShow" type="button">' + U.show + '</button><button class="btn green" id="iGood" type="button">' + U.good + '</button><button class="btn secondary" id="iWeak" type="button">' + U.weak + '</button><button class="btn" id="iNext" type="button">' + U.next + '</button></div></div>' +
     '<h3 class="h3s">' + U.weakList + ' <button type="button" class="chip" id="iClearW">' + U.clearW + '</button></h3><ul id="iWeakList" class="check"></ul></div></div></div>';
-  var deck = [], idx = -1, cur = null, tmr = null, left = 0;
-  function renderWeak() { var items = weak.map(function (id) { return BANK.filter(function (b) { return b.id === id; })[0]; }).filter(Boolean); $('iWeakList').innerHTML = items.length ? items.map(function (b) { return '<li class="no">○ ' + esc(t(b.q)) + '</li>'; }).join('') : '<li>' + U.none + '</li>'; }
+  var deck = [], idx = -1, cur = null, tmr = null, left = 0, rec = null, recUrl = null, stream = null;
+  function renderWeak() { var items = weak.map(function (id) { return BANK.filter(function (b) { return b.id === id; })[0]; }).filter(Boolean); $('iWeakList').innerHTML = items.length ? items.map(function (b) { return '<li class="no">○ ' + esc(t(b.q)) + '</li>'; }).join('') : '<li class="hint">' + U.none + '</li>'; }
   function stopTimer() { clearInterval(tmr); tmr = null; }
   function fmt(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function stopRec(keep) {
+    if (rec && rec.state !== 'inactive') rec.stop();
+    if (stream) { stream.getTracks().forEach(function (tr) { tr.stop(); }); stream = null; }
+    if (!keep) { $('iRecBox').innerHTML = ''; if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; } $('iDel').hidden = true; $('iRec').textContent = U.rec; }
+  }
+  function clearFb() { $('iFb').innerHTML = ''; $('iAiMsg').textContent = U.aiNote; }
   function show(i) {
-    stopTimer(); idx = i;
-    if (i >= deck.length) { $('iQ').textContent = U.done; $('iTimer').textContent = ''; $('iHint').textContent = ''; $('iAns').className = 'answer'; $('iBtns').style.display = 'none'; $('iBar').style.width = '100%'; $('iPill').textContent = U.progress; return; }
-    cur = deck[i]; $('iPill').textContent = U.q + ' ' + (i + 1) + ' ' + U.of + ' ' + deck.length + ' · ' + t(IV_CATS[cur.c]);
+    stopTimer(); stopRec(false); clearFb(); $('iMyAns').value = ''; idx = i;
+    if (i >= deck.length) { $('iQ').textContent = U.done; $('iTimer').textContent = ''; $('iHint').textContent = ''; $('iAns').className = 'answer'; $('iBtns').style.display = 'none'; $('iBar').style.width = '100%'; $('iPill').textContent = ''; return; }
+    cur = deck[i];
+    $('iPill').textContent = U.q + ' ' + (i + 1) + ' ' + U.of + ' ' + deck.length + ' · ' + t(IV_CATS[cur.c]);
     $('iQ').textContent = t(cur.q); $('iHint').textContent = U.hint; $('iBar').style.width = Math.round(i / deck.length * 100) + '%';
-    $('iAns').className = 'answer'; $('iAns').innerHTML = '<ul>' + t(cur.a).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; $('iBtns').style.display = 'flex'; $('iShow').textContent = U.show;
+    $('iAns').className = 'answer'; $('iAns').innerHTML = '<ul dir="auto">' + t(cur.a).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; $('iBtns').style.display = 'flex'; $('iShow').textContent = U.show;
     left = +$('iTime').value; $('iTimer').className = 'timer'; $('iTimer').textContent = fmt(left);
     tmr = setInterval(function () { left--; $('iTimer').textContent = fmt(Math.max(left, 0)); if (left <= 10) $('iTimer').classList.add('low'); if (left <= 0) stopTimer(); }, 1000);
   }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
-  function start(pool) { deck = shuffle(pool).slice(0, 10); if (!deck.length) { $('iQ').textContent = U.none; return; } show(0); }
+  function pool(cats, lvl) {
+    return BANK.filter(function (b) {
+      if (cats.length && cats.indexOf(b.c) < 0) return false;
+      if (lvl === '1') return b.l === 1;
+      if (lvl === '2') return true;
+      if (lvl === '3') return b.l === 2;
+      return true;
+    });
+  }
+  function start(p) { deck = shuffle(p).slice(0, 10); if (!deck.length) { $('iQ').textContent = U.none; return; } show(0); }
+  function encSession() { try { return btoa(unescape(encodeURIComponent(JSON.stringify({ ids: deck.map(function (b) { return b.id; }), t: $('iTime').value })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return ''; } }
+  function loadSession(s) {
+    try {
+      var o = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
+      var items = (o.ids || []).map(function (id) { return BANK.filter(function (b) { return b.id === id; })[0]; }).filter(Boolean);
+      if (!items.length) return false;
+      deck = items; if (o.t) $('iTime').value = o.t; show(0); return true;
+    } catch (e) { return false; }
+  }
+  function feedback(txt) {
+    var model = txt, wl = [], tips = [];
+    try {
+      var o = JSON.parse(txt.replace(/^[^{]*/, '').replace(/[^}]*$/, ''));
+      if (o && (o.model || o.weak)) { model = o.model || ''; wl = o.weak || []; tips = o.tips || []; }
+    } catch (e) { }
+    $('iFb').innerHTML = '<div class="ivf"><strong>' + U.modelT + '</strong><p>' + esc(model) + '</p>' +
+      (wl.length ? '<strong>' + U.weakT + '</strong><ul>' + wl.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      (tips.length ? '<strong>' + U.tipsT + '</strong><ul>' + tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+  }
   root.addEventListener('click', function (e) {
     var id = e.target.id;
-    if (id === 'iStart') { var c = $('iCat').value, l = $('iLvl').value; start(BANK.filter(function (b) { return (c === 'all' || b.c === c) && (l === 'all' || String(b.l) === l); })); }
+    if (id === 'iStart') {
+      var c = $('iCat').value, l = $('iLvl').value;
+      start(pool(c === 'all' ? [] : [c], l));
+    }
     else if (id === 'iReview') { start(BANK.filter(function (b) { return weak.indexOf(b.id) > -1; })); }
     else if (id === 'iNext') { show(idx + 1); }
     else if (id === 'iShow') { var a = $('iAns'); a.classList.toggle('show'); e.target.textContent = a.classList.contains('show') ? U.hide : U.show; }
     else if (id === 'iGood') { weak = weak.filter(function (w) { return w !== cur.id; }); store('iv_weak', weak); renderWeak(); show(idx + 1); }
     else if (id === 'iWeak') { if (weak.indexOf(cur.id) < 0) weak.push(cur.id); store('iv_weak', weak); renderWeak(); show(idx + 1); }
     else if (id === 'iClearW') { weak = []; store('iv_weak', weak); renderWeak(); }
+    else if (id === 'iShare') {
+      var s = encSession(); if (!s) return;
+      var link = location.origin + location.pathname + '#s=' + s;
+      try { navigator.clipboard.writeText(link); e.target.textContent = U.shared; setTimeout(function () { e.target.textContent = U.share; }, 1600); } catch (x) { prompt(U.shareNote, link); }
+      $('iShareMsg').textContent = U.shareNote;
+    }
+    else if (id === 'iAi') {
+      if (!cur) { $('iAiMsg').textContent = U.aiNeed; return; }
+      var ans = $('iMyAns').value.trim();
+      if (ans.length < 15) { $('iAiMsg').textContent = U.aiShort; return; }
+      aiCall({ task: 'interview_feedback', lang: LANG, q: t(cur.q), a: ans, level: $('iLvl').value, role: t(IV_CATS[cur.c]) }, e.target,
+        function (txt) { feedback(txt); $('iAiMsg').textContent = U.aiNote; },
+        function (m) { $('iAiMsg').textContent = m; });
+    }
+    else if (id === 'iRec') {
+      if (rec && rec.state === 'recording') { stopRec(true); $('iRec').textContent = U.rec; return; }
+      if (!navigator.mediaDevices || !window.MediaRecorder) { $('iAiMsg').textContent = U.recNo; return; }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
+        stream = st; rec = new MediaRecorder(st); var chunks = [];
+        rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
+        rec.onstop = function () {
+          var blob = new Blob(chunks, { type: 'audio/webm' });
+          if (recUrl) URL.revokeObjectURL(recUrl);
+          recUrl = URL.createObjectURL(blob);
+          $('iRecBox').innerHTML = '<audio controls src="' + recUrl + '" style="width:100%;margin-top:8px"></audio><p class="hint">' + U.recNote + '</p>';
+          $('iDel').hidden = false;
+        };
+        rec.start(); $('iRec').textContent = U.recStop;
+      }).catch(function () { $('iAiMsg').textContent = U.recNo; });
+    }
+    else if (id === 'iDel') { stopRec(false); }
+    else if (e.target.hasAttribute('data-role')) {
+      var r = ROLES[e.target.getAttribute('data-role')];
+      $('iCat').value = 'all'; $('iLvl').value = r.l; $('iTime').value = r.t;
+      start(pool(r.c, r.l));
+    }
+  });
+  root.addEventListener('change', function (e) {
+    if (e.target.id === 'iLvl') {
+      var v = $('iLvl').value;
+      $('iTime').value = v === '1' ? '180' : v === '3' ? '90' : '120';
+    }
   });
   renderWeak();
+  var h = location.hash || '';
+  if (h.indexOf('#s=') === 0) { if (loadSession(h.slice(3))) { } }
 }
 
 var inits = { cv: initCV, letter: initLetter, finder: initFinder, interview: initInterview };

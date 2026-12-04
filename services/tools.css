@@ -61,3 +61,12 @@
 .fsaved ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
 .fsaved li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .fprof .form-grid{gap:10px}
+/* Interview prep v2: answer box, AI feedback, recording, role chips */
+.ivfb{margin-top:12px}
+.ivf{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdff}
+.ivf strong{display:block;margin:6px 0 4px;color:var(--navy)}
+.ivf p{margin:0 0 6px;line-height:1.9}
+.ivf ul{margin:0 0 6px;padding-inline-start:20px}
+.ivf li{margin:3px 0;font-size:.9rem}
+#iMyAns{width:100%;box-sizing:border-box;min-height:110px;font-family:inherit;line-height:1.8;padding:10px 12px;border:1px solid #d6e0ec;border-radius:10px}
+.question-card .actions{flex-wrap:wrap}
