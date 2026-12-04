@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://teachgrant.tech';
-const V = '1';
+const V = '6';
 
 const TOOLS = {
   cv: {
@@ -45,12 +45,21 @@ const TOOLS = {
     en: { name: 'Interview Prep', short: '44 questions, timer, self-rating, review list', title: 'Teacher and Scholarship Interview Practice: 44 Questions with Timer | TeachGrant', desc: 'Practise teacher, scholarship and visa interview questions with an answer timer, self-rating, a saved list of weak questions and a STAR method guide.',
       intro: 'A practice session of 10 questions with no repeats. Think and answer out loud against the timer, then reveal the answer points and rate yourself. Questions that need work are saved on your device so you can come back to them.',
       faq: [['Are these answers to memorise?', 'No. They are guidance points. Answer with real examples from your own experience; interviewers can tell a memorised answer.'], ['What is the STAR method?', 'Situation, Task, Action, Result. It gives you a clear structure for behavioural questions.'], ['Is my data saved?', 'The weak-questions list is stored on your device only and you can clear it.']] }
+  },
+  sheet: {
+    slug: 'worksheet', key: 'sheet', ico: '✎',
+    ar: { name: 'منشئ أوراق العمل', short: 'ورقة عمل ومفتاح إجابة جاهزان للطباعة من الجوال', title: 'منشئ أوراق العمل والاختبارات القصيرة للمعلمين مجانًا | TeachGrant', desc: 'أنشئ ورقة عمل أو اختبارًا قصيرًا في الرياضيات والعلوم والعربية والإنجليزية: اختيار من متعدد وإجابة قصيرة وأكمل الفراغ وصح أو خطأ، مع مفتاح إجابة، وطباعة نظيفة من الجوال.',
+      intro: 'اختر المادة والصف والموضوع وعدد الأسئلة، وستحصل على ورقة عمل نظيفة جاهزة للطباعة مع مفتاح إجابتها، بالعربية أو الإنجليزية. كل شيء يعمل داخل متصفحك، بلا حساب وبلا ذكاء اصطناعي.',
+      faq: [['هل الأسئلة مولّدة بالذكاء الاصطناعي؟', 'لا. الأسئلة تأتي من بنك أسئلة مكتوب ومراجع لكل مادة وصف، ومن مولّد حسابي في الرياضيات، ولذلك تصلح للاستخدام في الفصل مباشرة.'], ['هل يمكنني الحصول على أسئلة أخرى؟', 'نعم. اضغط «ورقة جديدة بنفس الإعدادات» وستحصل على أسئلة مختلفة من البنك نفسه.'], ['هل تُحفظ بياناتي؟', 'يُحفظ آخر إعداد استخدمته على جهازك فقط، ولا يُرسل شيء إلى أي خادم.'], ['هل تصلح للطباعة من الجوال؟', 'نعم، صُممت على مقاس A4 بهوامش مناسبة، ومفتاح الإجابة يبدأ في صفحة جديدة لتطبعه منفصلًا.']] },
+    en: { name: 'Worksheet Generator', short: 'A printable worksheet and answer key, even from a phone', title: 'Free Worksheet and Quiz Generator for Teachers | TeachGrant', desc: 'Build a worksheet or short quiz in maths, science, Arabic or English: multiple choice, short answer, fill in the blank and true or false, with an answer key and clean printing from a phone.',
+      intro: 'Choose the subject, grade, topic and number of questions and get a clean printable worksheet with its answer key, in English or Arabic. Everything runs in your browser: no account, no AI.',
+      faq: [['Are the questions written by AI?', 'No. Questions come from a written, checked bank for each subject and grade, plus a maths generator, so they are ready to use in class.'], ['Can I get a different set?', 'Yes. Press "New worksheet, same settings" and you get different questions from the same bank.'], ['Is my data saved?', 'Only your last settings, on your device. Nothing is sent to a server.'], ['Does it print well from a phone?', 'Yes. It is laid out for A4 with sensible margins, and the answer key starts on a new page so you can print it separately.']] }
   }
 };
-const ORDER = ['cv', 'letter', 'finder', 'interview'];
+const ORDER = ['cv', 'letter', 'finder', 'interview', 'sheet'];
 const HUB = {
-  ar: { title: 'مركز الأدوات التعليمية والمهنية | TeachGrant', desc: 'أدوات TeachGrant المجانية: منشئ السيرة الذاتية، خطابات التقديم، مساعد البحث عن المنح، والاستعداد للمقابلات.', h1: 'أدوات عملية لخطوتك القادمة', eyebrow: 'مركز الأدوات', p: 'أربع أدوات مجانية تعمل داخل متصفحك، وبياناتك تبقى على جهازك.', open: 'افتح الأداة ←' },
-  en: { title: 'Education & Career Tools Hub | TeachGrant', desc: 'Free TeachGrant tools: CV builder, cover letters, scholarship finder and interview prep.', h1: 'Practical tools for your next step', eyebrow: 'Tools hub', p: 'Four free tools that run in your browser. Your data stays on your device.', open: 'Open tool →' }
+  ar: { title: 'مركز الأدوات التعليمية والمهنية | TeachGrant', desc: 'أدوات TeachGrant المجانية: منشئ السيرة الذاتية، خطابات التقديم، مساعد البحث عن المنح، الاستعداد للمقابلات، ومنشئ أوراق العمل.', h1: 'أدوات عملية لخطوتك القادمة', eyebrow: 'مركز الأدوات', p: 'خمس أدوات مجانية تعمل داخل متصفحك، وبياناتك تبقى على جهازك.', open: 'افتح الأداة ←' },
+  en: { title: 'Education & Career Tools Hub | TeachGrant', desc: 'Free TeachGrant tools: CV builder, cover letters, scholarship finder, interview prep and a worksheet generator.', h1: 'Practical tools for your next step', eyebrow: 'Tools hub', p: 'Five free tools that run in your browser. Your data stays on your device.', open: 'Open tool →' }
 };
 const UI = {
   ar: { dir: 'rtl', home: 'الرئيسية', hub: 'مركز الأدوات', other: 'English', faq: 'أسئلة شائعة', foot: 'أدوات مجانية لمساندة رحلتك التعليمية والمهنية.', priv: 'سياسة الخصوصية', terms: 'الشروط والأحكام', noscript: 'يتطلب تشغيل هذه الأداة تفعيل JavaScript في المتصفح.', base: '/services/', pre: '' },
@@ -110,7 +119,7 @@ for (const lang of ['ar', 'en']) {
     let p = head(lang, D.title, D.desc, T.slug, ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n') + '\n');
     p += `<section class="hero"><div class="wrap"><div class="crumbs"><a href="${U.base}">${U.hub}</a> / ${D.name}</div><h1>${D.name}</h1><p>${D.intro}</p></div></section>\n<main class="wrap">${subnav(lang, k)}\n<div id="app" data-tool="${T.key}"><noscript><div class="notice">${U.noscript}</div></noscript></div>\n`;
     p += `<section class="seo"><h2>${U.faq}</h2>${D.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section></main>\n`;
-    p += foot(lang, (k === 'interview' ? `<script src="/services/interview-data.js?v=${V}"></script>\n` : '') + `<script src="/services/tools.js?v=${V}"></script>\n`);
+    p += foot(lang, (k === 'interview' ? `<script src="/services/interview-data.js?v=${V}"></script>\n` : '') + (k === 'sheet' ? `<script src="/services/worksheet-data.js?v=${V}"></script>\n` : '') + `<script src="/services/tools.js?v=${V}"></script>\n`);
     await write(`${dirRel}/${T.slug}/index.html`, p);
   }
 }
