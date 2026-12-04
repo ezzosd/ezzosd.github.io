@@ -41,7 +41,7 @@
     { re: /مؤقت|بدل\s*إجازة|محدد\s*المدة|فصلان|شهران|3\s*أشهر|temporary|fixed[\s-]*term/i, label: 'عقد محدد المدة' },
     { re: /إداري|إدارة|administrative|administration/i, label: 'إداري' },
     { re: /دوام\s*كامل|full[\s-]*time|عقد\s*دائم|لمدة\s*سنتين/i, label: 'دوام كامل' },
-    { re: /تدريس|تعليم|teaching|teacher|وظيفة\s*تعليمية|وظائف\s*تعليمية|education/i, label: 'تدريس' }
+    { re: /تدريس|تعليم|teaching|teacher|tgt|معلم|وظيفة\s*تعليمية|وظائف\s*تعليمية|education/i, label: 'تدريس' }
   ];
   var SUBJECTS = [
     { re: /إنجليزي|english/i, label: 'اللغة الإنجليزية' },
@@ -50,17 +50,17 @@
     { re: /فيزياء|physics/i, label: 'الفيزياء' },
     { re: /كيمياء|chemistry/i, label: 'الكيمياء' },
     { re: /أحياء|biology/i, label: 'الأحياء' },
+    { re: /دراسات\s*ال?اجتماعية|اجتماعيات|تاريخ|جغرافيا|سياسية|social\s*studies/i, label: 'الدراسات الاجتماعية' },
     { re: /علوم|science/i, label: 'العلوم' },
     { re: /حاسب|كمبيوتر|computer|ict/i, label: 'الحاسب الآلي' },
-    { re: /دراسات\s*اجتماعية|تاريخ|جغرافيا|سياسية|social/i, label: 'الدراسات الاجتماعية' },
     { re: /موسيقى|music/i, label: 'الموسيقى' },
-    { re: /فنون|art/i, label: 'الفنون' },
+    { re: /فنون|art\b/i, label: 'الفنون' },
     { re: /تربية\s*بدنية|رياضة|physical/i, label: 'التربية البدنية' },
-    { re: /طفولة\s*مبكرة|early\s*years|pyp|ابتدائي|primary|homeroom/i, label: 'الطفولة المبكرة والمرحلة الابتدائية' },
     { re: /دعم\s*التعلم|special|sen\b|احتياجات/i, label: 'دعم التعلم والاحتياجات الخاصة' },
     { re: /قيادة|إدارة\s*مدرسية|principal|leadership|إرشاد/i, label: 'القيادة والإدارة المدرسية' },
     { re: /نفس|psycholog/i, label: 'علم النفس والإرشاد' },
-    { re: /رياض\s*أطفال|kindergarten|kg\b/i, label: 'رياض الأطفال' }
+    { re: /رياض\s*أطفال|kindergarten|kg\b/i, label: 'رياض الأطفال' },
+    { re: /طفولة\s*مبكرة|early\s*years|pyp|ابتدائي|primary|homeroom/i, label: 'الطفولة المبكرة والمرحلة الابتدائية' }
   ];
   function clean(v) {
     return String(v == null ? '' : v)

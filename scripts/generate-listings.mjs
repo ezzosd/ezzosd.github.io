@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const { tgWin } = createRequire(import.meta.url)('../tg-windows.js');
+const TGFilters = createRequire(import.meta.url)('../tg-filters.js');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://dutpuwqybdzhjbiwrvcc.supabase.co';
@@ -82,5 +83,5 @@ await inject('index.html', 'jobsGrid', cards(jobs, true));
 await inject('index.html', 'scholarshipsGrid', cards(verified, false));
 await inject('index.html', 'tgStatJobs', num(jobs.length));
 await inject('index.html', 'tgStatScholarships', num(verified.length));
-await inject('index.html', 'tgStatCountries', num(new Set(jobs.concat(verified).map((x) => String(x.location || '').trim()).filter(Boolean)).size));
+await inject('index.html', 'tgStatCountries', num(new Set(jobs.concat(verified).map((x) => TGFilters.countryOf(x.location) || TGFilters.clean(x.location)).filter(Boolean)).size));
 console.log('Listing snapshot: ' + jobs.length + ' jobs, ' + scholarships.length + ' scholarships (' + verified.length + ' verified).');

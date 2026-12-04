@@ -718,7 +718,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
 <div class="search-box tg-search-box"><input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن وظيفة أو منحة أو تخصص أو دولة..." aria-label="Search jobs and scholarships"><button type="button" onclick="searchData()" data-i18n="searchButton">ابحث الآن</button></div>
 <div class="tg-hero-filter" id="heroFilter"><div class="tg-hero-tabs" role="tablist"><button type="button" class="active" id="heroTabJobs" role="tab" aria-selected="true" onclick="heroSetTab('jobs')" data-i18n="heroTabJobs">وظائف</button><button type="button" id="heroTabSch" role="tab" aria-selected="false" onclick="heroSetTab('scholarships')" data-i18n="heroTabSch">منح دراسية</button></div><div class="tg-hero-selects"><select id="heroCountry" aria-label="Country"><option value="" data-i18n="heroAllCountries">كل الدول</option></select><select id="heroType" aria-label="Type"><option value="" data-i18n="heroAllTypes">كل الأنواع</option></select><button type="button" onclick="heroGo()" data-i18n="heroGo">عرض النتائج</button></div></div><div class="tg-hero-actions"><a class="tg-btn tg-btn-primary" href="#jobs" data-i18n="heroBrowseJobs">تصفح الوظائف</a><a class="tg-btn tg-btn-ghost" href="#scholarships" data-i18n="heroBrowseSch">تصفح المنح الدراسية</a></div></div>
 <div class="tg-hero-visual" aria-hidden="true"><img class="tg-hero-owl" src="/owl/t4.webp" alt="" width="150" height="163" loading="eager" decoding="async"><div class="tg-visual-orbit"></div><div class="tg-visual-main"><img class="tg-visual-logo" src="/teachgrant-logo-transparent.svg?v=1" alt="TeachGrant" width="186" height="186" decoding="async"></div><div class="tg-visual-card tg-visual-card-one"><i class="fas fa-briefcase"></i><span data-i18n="visualJobs">فرص مهنية</span></div><div class="tg-visual-card tg-visual-card-two"><i class="fas fa-award"></i><span data-i18n="visualScholarships">منح أكاديمية</span></div></div></div></section>
-<section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs"><!--TG_SSR:tgStatJobs-->155<!--/TG_SSR:tgStatJobs--></strong><span data-i18n="statJobs">وظيفة تعليمية</span></div><div class="tg-stat"><strong id="tgStatScholarships"><!--TG_SSR:tgStatScholarships-->39<!--/TG_SSR:tgStatScholarships--></strong><span data-i18n="statScholarships">منحة دراسية</span></div><div class="tg-stat"><strong id="tgStatCountries"><!--TG_SSR:tgStatCountries-->68<!--/TG_SSR:tgStatCountries--></strong><span data-i18n="statCountries">دولة / وجهة</span></div></section>
+<section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs"><!--TG_SSR:tgStatJobs-->155<!--/TG_SSR:tgStatJobs--></strong><span data-i18n="statJobs">وظيفة تعليمية</span></div><div class="tg-stat"><strong id="tgStatScholarships"><!--TG_SSR:tgStatScholarships-->39<!--/TG_SSR:tgStatScholarships--></strong><span data-i18n="statScholarships">منحة دراسية</span></div><div class="tg-stat"><strong id="tgStatCountries"><!--TG_SSR:tgStatCountries-->32<!--/TG_SSR:tgStatCountries--></strong><span data-i18n="statCountries">دولة / وجهة</span></div></section>
 <section class="container tg-soon" id="closingSoon" hidden><h2 id="closingSoonTitle">تغلق قريبًا</h2><div class="tg-soon-list" id="closingSoonList"></div></section><section class="container tg-latest" id="latest"><div class="tg-latest-head"><h2 data-i18n="latestJobsHome">أحدث الوظائف</h2><a href="/jobs/" data-i18n="viewAllJobs">عرض كل الوظائف ←</a></div><div class="tg-rail" id="latestJobsRail"><!--TG_SSR:latestJobsRail--><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
     <h3>معلم موسيقى للمرحلة الابتدائية – PYP/Elementary Music Teacher</h3>
@@ -1286,7 +1286,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
     </div>
 
 
-    <script src="/tg-stories.js"></script><script src="/tg-windows.js"></script>
+    <script src="/tg-filters.js"></script><script src="/tg-stories.js"></script><script src="/tg-windows.js"></script>
     <script>
 
         const TG_TEXT = {
@@ -1421,7 +1421,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
             const locale = tgLanguage === 'en' ? 'en' : 'ar';
             if (jobsEl) jobsEl.textContent = jobsData.length.toLocaleString(locale);
             if (scholarshipsEl) scholarshipsEl.textContent = scholarshipsData.length.toLocaleString(locale);
-            if (countriesEl) { const locations = jobsData.concat(scholarshipsData).map(x => String(x.location || '').trim()).filter(Boolean); countriesEl.textContent = new Set(locations).size.toLocaleString(locale); }
+            if (countriesEl) { const F = tgFiltersApi(); const keys = new Set(); jobsData.concat(scholarshipsData).forEach(x => { const key = tgListingCountry(x, F); if (key) keys.add(key); }); countriesEl.textContent = keys.size.toLocaleString(locale); }
         }
         function toggleLanguage() { const target = tgLanguage === "ar" ? "/en/" : "/"; window.location.href = target + window.location.hash; }
         (function() { let lang = location.pathname.indexOf("/en/") === 0 ? "en" : ""; if (!lang) { try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("teachgrant-language") || ""; } catch (e) {} } applyTeachGrantLanguage(lang === "en" ? "en" : "ar", false); })();
@@ -1747,6 +1747,20 @@ const TG_SNAP = {};
         function closeModal() { document.getElementById('detailsModal').style.display = 'none'; }
         document.getElementById('detailsModal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
 
+        function tgFiltersApi() {
+            const fallback = { clean: v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim(), countryOf: () => '', cityOf: () => '', jobTypeOf: () => '', subjectOf: () => '' };
+            return (typeof window !== 'undefined' && window.TGFilters) ? window.TGFilters : fallback;
+        }
+        function tgListingCountry(item, F) {
+            return F.countryOf(item && item.location) || F.clean(item && item.location);
+        }
+        function tgListingType(item, prefix, F) {
+            if (prefix !== 'jobs') return F.clean(item && item.type);
+            return F.jobTypeOf(item && item.type) || F.clean(item && item.type);
+        }
+        function tgListingCity(city, F) { return F.cityOf(city) || F.clean(city); }
+        function tgListingSubject(subject, F) { return F.subjectOf(subject); }
+
         function fillFilterOptions(selectId, values, emptyLabel) {
             const select = document.getElementById(selectId);
             if (!select) return;
@@ -1761,11 +1775,12 @@ const TG_SNAP = {};
         }
 
         function updateListingFilterOptions() {
-            fillFilterOptions('jobsCountryFilter', jobsData.map(x => x.location), 'كل الدول');
-            fillFilterOptions('jobsTypeFilter', jobsData.map(x => x.type), 'كل أنواع الوظائف');
-            fillFilterOptions('jobsCityFilter', jobsData.map(x => getJobMeta(x.description).city), 'كل المدن');
-            fillFilterOptions('jobsSpecialtyFilter', jobsData.map(x => getJobMeta(x.description).specialty), 'كل التخصصات');
-            fillFilterOptions('scholarshipsCountryFilter', scholarshipsData.map(x => x.location), 'كل الدول');
+            const F = tgFiltersApi();
+            fillFilterOptions('jobsCountryFilter', jobsData.map(x => tgListingCountry(x, F)), 'كل الدول');
+            fillFilterOptions('jobsTypeFilter', jobsData.map(x => tgListingType(x, 'jobs', F)), 'كل أنواع الوظائف');
+            fillFilterOptions('jobsCityFilter', jobsData.map(x => tgListingCity(getJobMeta(x.description).city, F)), 'كل المدن');
+            fillFilterOptions('jobsSpecialtyFilter', jobsData.map(x => tgListingSubject(getJobMeta(x.description).specialty, F)), 'كل التخصصات');
+            fillFilterOptions('scholarshipsCountryFilter', scholarshipsData.map(x => tgListingCountry(x, F)), 'كل الدول');
             fillFilterOptions('scholarshipsTypeFilter', scholarshipsData.map(x => x.type), 'كل أنواع التمويل');
         }
 
@@ -1789,8 +1804,9 @@ const TG_SNAP = {};
                 const searchable = [item.title,item.company,item.location,item.type,item.description,item.requirements,jobMeta.city,jobMeta.specialty]
                     .map(v => String(v || '').toLocaleLowerCase('ar')).join(' ');
                 if (query && !searchable.includes(query)) return false;
-                if (country && String(item.location || '') !== country) return false;
-                if (type && String(item.type || '') !== type) return false;
+                const F = tgFiltersApi();
+                if (country && tgListingCountry(item, F) !== country) return false;
+                if (type && tgListingType(item, prefix, F) !== type) return false;
                 if (prefix === 'scholarships') {
                     if (scholarshipLevel && item.study_level !== scholarshipLevel) return false;
                     if (scholarshipFunding && item.funding_type !== scholarshipFunding) return false;
@@ -1800,8 +1816,8 @@ const TG_SNAP = {};
                     const eligible = Array.isArray(item.eligible_countries) ? item.eligible_countries.join(' ').toLocaleLowerCase('ar') : '';
                     if (scholarshipEligibility && !eligible.includes(scholarshipEligibility)) return false;
                 }
-                if (city && String(jobMeta.city || '') !== city) return false;
-                if (specialty && String(jobMeta.specialty || '') !== specialty) return false;
+                if (city && tgListingCity(jobMeta.city, F) !== city) return false;
+                if (specialty && tgListingSubject(jobMeta.specialty, F) !== specialty) return false;
                 if (scholarshipSpecialty && !searchable.includes(scholarshipSpecialty)) return false;
                 if (publishedAfter) {
                     const publishedAt = item.created_at ? new Date(item.created_at) : null;
