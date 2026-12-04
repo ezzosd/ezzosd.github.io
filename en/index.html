@@ -994,10 +994,26 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
             const target = document.getElementById(jobs ? 'jobs' : 'scholarships');
             if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
+        function pickDiverseJobs(rows, n) {
+            const groups = new Map();
+            rows.slice().sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || ''))).forEach(function (r) {
+                const key = String((r && r.company) || '').trim() || ('id:' + r.id);
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push(r);
+            });
+            const lists = Array.from(groups.values());
+            const out = [];
+            while (out.length < n && lists.some(function (l) { return l.length; })) {
+                for (let i = 0; i < lists.length && out.length < n; i++) {
+                    if (lists[i].length) out.push(lists[i].shift());
+                }
+            }
+            return out;
+        }
         function renderLatestRails() {
             const fill = function(id, items, isJob) {
                 const el = document.getElementById(id); if (!el || !items.length) return;
-                const sorted = items.slice().sort(function(a, b) { return String(b.created_at || '').localeCompare(String(a.created_at || '')); }).slice(0, 6);
+                const sorted = isJob ? pickDiverseJobs(items, 6) : items.slice().sort(function(a, b) { return String(b.created_at || '').localeCompare(String(a.created_at || '')); }).slice(0, 6);
                 el.innerHTML = '';
                 sorted.forEach(function(item) { try { el.insertAdjacentHTML('beforeend', createCard(item, isJob)); } catch (e) { console.error(e); } });
             };

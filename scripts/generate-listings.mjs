@@ -76,8 +76,23 @@ const createCard = new Function('tgLanguage', 'window', 'tgWin', home.slice(a, b
 const verified = scholarships.filter((s) => s.is_verified === true && s.eligibility_confirmed === true && s.status === 'open');
 const latest = (rows) => rows.slice().sort((x, y) => String(y.created_at || '').localeCompare(String(x.created_at || ''))).slice(0, 6);
 const cards = (rows, isJob) => latest(rows).map((r) => createCard(r, isJob)).join('');
+const pickDiverseJobs = (rows, n) => {
+  const groups = new Map();
+  rows.slice().sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || ''))).forEach((r) => {
+    const key = String((r && r.company) || '').trim() || ('id:' + r.id);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(r);
+  });
+  const lists = [...groups.values()];
+  const out = [];
+  while (out.length < n && lists.some((l) => l.length)) {
+    for (let i = 0; i < lists.length && out.length < n; i++) if (lists[i].length) out.push(lists[i].shift());
+  }
+  return out;
+};
+const diverseJobCards = (rows, n) => pickDiverseJobs(rows, n).map((r) => createCard(r, true)).join('');
 const num = (n) => n.toLocaleString('ar');
-await inject('index.html', 'latestJobsRail', cards(jobs, true));
+await inject('index.html', 'latestJobsRail', diverseJobCards(jobs, 6));
 await inject('index.html', 'latestScholarshipsRail', cards(verified, false));
 await inject('index.html', 'jobsGrid', cards(jobs, true));
 await inject('index.html', 'scholarshipsGrid', cards(verified, false));
