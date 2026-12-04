@@ -26,7 +26,8 @@
       '.tg-page-ad{direction:rtl;text-align:center;margin:24px auto;padding:12px 10px;border:1px solid #e7edf3;border-radius:14px;background:#f8fafc;max-width:100%;overflow:hidden}' +
       '.tg-page-ad-label{display:block;color:#8492a1;font-size:11px;margin-bottom:8px}' +
       '.tg-page-ad-slot{margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;max-width:100%}' +
-      '.tg-page-ad-slot{width:' + unit.w + 'px!important;min-height:' + unit.h + 'px!important}';
+      '.tg-page-ad{overflow:visible!important}' +
+      '.tg-page-ad-slot{width:' + unit.w + 'px!important;min-height:' + unit.h + 'px!important;max-width:none!important;margin-left:calc((100% - ' + unit.w + 'px)/2)!important;margin-right:calc((100% - ' + unit.w + 'px)/2)!important}';
     (d.head || d.documentElement).appendChild(st);
   } catch (e) {}
 
