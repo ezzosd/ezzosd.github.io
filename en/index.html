@@ -4,7 +4,7 @@
 
 
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><style id="tg-font">@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -21,7 +21,7 @@
 
     <link rel="icon" type="image/png" sizes="48x48" href="/owl/favicon-48.png?v=1"><link rel="icon" type="image/png" sizes="192x192" href="/owl/favicon-192.png?v=1">
     <link rel="apple-touch-icon" href="/owl/favicon-192.png?v=1">
-    <link rel="shortcut icon" href="/teachgrant-banner.png?v=2">
+    <link rel="shortcut icon" href="/teachgrant-icon-192.png">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_US">
@@ -39,14 +39,11 @@
     <title>TeachGrant | Education & Career Platform</title>
 
     
-    <link rel="preload" as="image" href="/teachgrant-banner.png?v=2" fetchpriority="high">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="/teachgrant-banner-160.webp" fetchpriority="high">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"></noscript>
+    <noscript></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <noscript></noscript>
 
     <style>
         :root {
@@ -660,7 +657,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
 #tg-whatsapp-float span{display:none}
 }
 </style>
-</head>
+<link rel="preload" href="/data/jobs.json" as="fetch" crossorigin><link rel="preload" href="/data/scholarships.json" as="fetch" crossorigin><link rel="preload" href="/data/settings.json" as="fetch" crossorigin></head>
 <body>
 
     <div id="publicSite">
@@ -672,7 +669,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
         </div>
 
         <header class="tg-header"><div class="container header-content">
-<a href="/" class="logo" id="siteLogo" aria-label="TeachGrant home"><img src="/teachgrant-banner.png?v=2" alt="TeachGrant" width="240" height="60" fetchpriority="high" decoding="async" style="height:60px;width:auto;object-fit:contain;"></a>
+<a href="/" class="logo" id="siteLogo" aria-label="TeachGrant home"><img src="/teachgrant-banner-160.webp" alt="TeachGrant" width="240" height="60" fetchpriority="high" decoding="async" style="height:60px;width:auto;object-fit:contain;"></a>
 <nav aria-label="Main navigation"><ul><li><a href="/" class="active" data-i18n="navHome">الرئيسية</a></li><li><a href="#jobs" data-i18n="navJobs">الوظائف التعليمية</a></li><li><a href="#scholarships" data-i18n="navScholarships">المنح الدراسية</a></li><li><a href="#platform-services" data-i18n="navServices">مركز الخدمات</a></li><li><a href="#professional-development" data-i18n="navDevelopment">التطوير المهني</a></li><li><a href="/en/about/" data-i18n="navAbout">عن المنصة</a></li></ul></nav>
 <div class="header-actions"><button type="button" id="tgBurger" class="tg-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><button type="button" id="languageToggle" class="tg-language-toggle" onclick="toggleLanguage()" aria-label="Switch language">English</button></div>
 </div></header>
@@ -968,7 +965,37 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
         let jobsData = [];
         let scholarshipsData = [];
         let socialsData = { fb: "#", li: "#", wa: "#", tg: "#", bot: "#", ig: "#" };
-async function loadJobs() {
+const TG_SNAP = {};
+        function tgSnap(name) { return TG_SNAP[name] || (TG_SNAP[name] = fetch('/data/' + name + '.json').then(function (r) { if (!r.ok) throw new Error('snapshot'); return r.json(); }).then(function (j) { if (!j || !Array.isArray(j.rows)) throw new Error('snapshot'); return j.rows; })); }
+        function tgCairoToday() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
+        function tgSig(rows) { return (rows || []).map(function (x) { return [x.id, x.title, x.deadline, x.company, x.location, String(x.description || '').length].join('|'); }).join('~'); }
+        function tgOpen(rows) { const t = tgCairoToday(); return rows.filter(function (x) { const d = String(x.deadline || '').slice(0, 10); return !d || d >= t; }); }
+        // Listings come from the static snapshot first (no database round trip before first paint);
+        // the live table is re-read after load and the page re-renders only if something changed.
+        function tgRevalidate(key, first, liveFn) {
+            const run = function () { setTimeout(function () { liveFn().then(function (rows) { if (tgSig(rows) !== tgSig(first)) { publicDataRequests[key] = Promise.resolve(rows); renderPublicData(); } }).catch(function () {}); }, 1500); };
+            if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+        }
+        async function loadJobs() {
+            let rows; try { rows = tgOpen(await tgSnap('jobs')); } catch (e) { return loadJobsLive(); }
+            tgRevalidate('jobs', rows, loadJobsLive); return rows;
+        }
+        async function loadScholarships() {
+            let rows; try { rows = tgFilterScholarships(tgOpen(await tgSnap('scholarships'))); } catch (e) { return loadScholarshipsLive(); }
+            tgRevalidate('scholarships', rows, loadScholarshipsLive); return rows;
+        }
+        function tgFilterScholarships(rows) {
+            const now = new Date();
+            const todayLocal = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+            return rows.filter(item => item.is_verified === true && item.eligibility_confirmed === true && item.status === 'open' && (!item.deadline || String(item.deadline).slice(0,10) >= todayLocal));
+        }
+        async function loadSocials() {
+            let data; try { data = await tgSnap('settings'); } catch (e) { return loadSocialsLive(); }
+            const map = {}; data.forEach(function (row) { map[row.key] = row.value; });
+            socialsData.fb = "https://www.facebook.com/teachgrant.tech";
+            socialsData.li = map.li || "#"; socialsData.wa = map.wa || "#"; socialsData.tg = map.tg || "#"; socialsData.bot = map.bot || "#"; socialsData.ig = map.ig || "#";
+        }
+async function loadJobsLive() {
             const { data, error } = await supabaseClient.from('jobs').select('*').or('deadline.is.null,deadline.gte.'+new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})).order('created_at', { ascending: false });
             if (error) {
                 console.error('خطأ في تحميل الوظائف:', error);
@@ -977,7 +1004,7 @@ async function loadJobs() {
             return Array.isArray(data) ? data : [];
         }
 
-        async function loadScholarships() {
+        async function loadScholarshipsLive() {
             const { data, error } = await supabaseClient.from('scholarships').select('*').order('created_at', { ascending: false });
             if (error) {
                 console.error('خطأ في تحميل المنح:', error);
@@ -994,7 +1021,7 @@ async function loadJobs() {
             );
         }
 
-        async function loadSocials() {
+        async function loadSocialsLive() {
             const { data, error } = await supabaseClient.from('settings').select('key, value');
             if (error) {
                 console.error('خطأ في تحميل الإعدادات:', error);

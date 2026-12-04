@@ -1,0 +1,86 @@
+// Builds the static listing snapshot (data/*.json) and pre-renders the first screenful of
+// cards into /, /jobs/ and /scholarships/ so visitors see listings without waiting for a
+// database round trip. Pages still refresh from Supabase after load (see tg-sb.js and the
+// loaders in index.html). Read-only against Supabase; writes only data/ and the marked
+// <!--TG_SSR:...--> blocks of the three pages.
+
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const { tgWin } = createRequire(import.meta.url)('../tg-windows.js');
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://dutpuwqybdzhjbiwrvcc.supabase.co';
+const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk';
+
+function fail(m) { console.error('ERROR: ' + m); process.exit(1); }
+
+async function fetchAll(table, order = '&order=created_at.desc') {
+  const rows = [];
+  for (let from = 0; ; from += 500) {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/' + table + '?select=*' + order, {
+      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, Range: from + '-' + (from + 499), 'Range-Unit': 'items' },
+    });
+    if (!r.ok) fail('Supabase "' + table + '" failed with HTTP ' + r.status);
+    const page = await r.json();
+    if (!Array.isArray(page)) fail('Unexpected response for ' + table);
+    rows.push(...page);
+    if (page.length < 500) break;
+  }
+  return rows;
+}
+
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+const open = (x) => { const d = String(x.deadline || '').slice(0, 10); return !d || d >= today; };
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+const jobs = (await fetchAll('jobs')).filter(open);
+const scholarships = (await fetchAll('scholarships')).filter(open);
+const settings = await fetchAll('settings', '');
+if (!jobs.length || !scholarships.length) fail('Refusing to publish an empty snapshot (jobs ' + jobs.length + ', scholarships ' + scholarships.length + ').');
+
+await mkdir(path.join(ROOT, 'data'), { recursive: true });
+const generated = new Date().toISOString();
+const put = (name, rows) => writeFile(path.join(ROOT, 'data', name + '.json'), JSON.stringify({ generated, rows }));
+await put('jobs', jobs);
+await put('scholarships', scholarships);
+await put('settings', settings.map((r) => ({ key: r.key, value: r.value })));
+
+async function inject(file, id, html) {
+  const f = path.join(ROOT, file);
+  let s = await readFile(f, 'utf8');
+  const a = '<!--TG_SSR:' + id + '-->', b = '<!--/TG_SSR:' + id + '-->';
+  const i = s.indexOf(a), j = s.indexOf(b);
+  if (i < 0 || j < i) fail('Marker ' + id + ' missing in ' + file);
+  s = s.slice(0, i + a.length) + html + s.slice(j);
+  await writeFile(f, s);
+}
+
+// ---- /jobs/ and /scholarships/ (same card markup as their own render functions) ----
+const clean = (d) => String(d || '').replace(/<!--TG_JOB_META:[\s\S]*?-->/g, ' ').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
+const jobCard = (j) => { const s = clean(j.description).slice(0, 150); return '<article class="card"><h2><a class="scholarship-title" href="/job/' + encodeURIComponent(j.id) + '/">' + esc(j.title || 'وظيفة تعليمية') + '</a></h2><div class="muted">' + esc(j.company || 'الجهة المعلنة') + '</div><div class="tags"><span class="tag">' + esc(j.location || 'غير محدد') + '</span>' + (j.type ? '<span class="tag">' + esc(j.type) + '</span>' : '') + '</div>' + (s ? '<p class="muted">' + esc(s) + '…</p>' : '') + '<a class="apply" href="/job/' + encodeURIComponent(j.id) + '/">عرض تفاصيل الوظيفة ←</a></article>'; };
+const url = (x) => { try { const u = new URL(x); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch { return ''; } };
+const schCard = (s) => { const l = url(s.apply_link || s.link), W = tgWin(s.id, 'ar'); return '<article class="card"><h2><a class="scholarship-title" href="/scholarship/' + encodeURIComponent(s.id) + '/">' + esc(s.title || 'منحة دراسية') + '</a></h2><div class="muted">' + esc(s.company || 'الجهة المعلنة') + '</div><div class="tags"><span class="tag">' + esc(s.country || s.location || 'الدولة غير محددة') + '</span><span class="tag">' + esc(s.funding || s.type || 'تفاصيل التمويل بالإعلان') + '</span></div><p class="muted">' + (W && W.cardDeadline ? esc(W.status) : 'آخر موعد: ' + esc(s.deadline || 'راجع المصدر')) + '</p>' + (l ? '<a class="apply" target="_blank" rel="noopener noreferrer" href="' + esc(l) + '">' + (W ? W.applyLabel : 'التفاصيل والتقديم الرسمي ↗') + '</a>' : '<span class="apply">رابط التقديم غير متوفر</span>') + '</article>'; };
+await inject('jobs/index.html', 'grid', jobs.slice(0, 12).map(jobCard).join(''));
+await inject('jobs/index.html', 'count', 'الوظائف المتاحة: ' + jobs.length);
+await inject('scholarships/index.html', 'grid', scholarships.slice(0, 12).map(schCard).join(''));
+await inject('scholarships/index.html', 'count', 'الفرص المتاحة ضمن هذا التصنيف: ' + scholarships.length);
+
+// ---- Homepage: reuse the page's own createCard so the markup is identical ----
+const home = await readFile(path.join(ROOT, 'index.html'), 'utf8');
+const a = home.indexOf('const JOB_META_MARKER'), b = home.indexOf('function bindCardEvents');
+if (a < 0 || b < a) fail('createCard source not found in index.html');
+const createCard = new Function('tgLanguage', 'window', 'tgWin', home.slice(a, b) + '; return createCard;')('ar', { tgWin }, tgWin);
+const verified = scholarships.filter((s) => s.is_verified === true && s.eligibility_confirmed === true && s.status === 'open');
+const latest = (rows) => rows.slice().sort((x, y) => String(y.created_at || '').localeCompare(String(x.created_at || ''))).slice(0, 6);
+const cards = (rows, isJob) => latest(rows).map((r) => createCard(r, isJob)).join('');
+const num = (n) => n.toLocaleString('ar');
+await inject('index.html', 'latestJobsRail', cards(jobs, true));
+await inject('index.html', 'latestScholarshipsRail', cards(verified, false));
+await inject('index.html', 'jobsGrid', cards(jobs, true));
+await inject('index.html', 'scholarshipsGrid', cards(verified, false));
+await inject('index.html', 'tgStatJobs', num(jobs.length));
+await inject('index.html', 'tgStatScholarships', num(verified.length));
+await inject('index.html', 'tgStatCountries', num(new Set(jobs.concat(verified).map((x) => String(x.location || '').trim()).filter(Boolean)).size));
+console.log('Listing snapshot: ' + jobs.length + ' jobs, ' + scholarships.length + ' scholarships (' + verified.length + ' verified).');

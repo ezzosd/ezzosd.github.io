@@ -4,7 +4,7 @@
 
 
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><style id="tg-font">@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -21,7 +21,7 @@
 
     <link rel="icon" type="image/png" sizes="48x48" href="/owl/favicon-48.png?v=1"><link rel="icon" type="image/png" sizes="192x192" href="/owl/favicon-192.png?v=1">
     <link rel="apple-touch-icon" href="/owl/favicon-192.png?v=1">
-    <link rel="shortcut icon" href="/teachgrant-banner.png?v=2">
+    <link rel="shortcut icon" href="/teachgrant-icon-192.png">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ar_AR">
@@ -39,16 +39,11 @@
     <title>TeachGrant | وظائف ومنح للمعلمين حول العالم</title>
 
     
-    <link rel="preload" as="image" href="/teachgrant-banner.png?v=2" fetchpriority="high">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://dutpuwqybdzhjbiwrvcc.supabase.co" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" as="image" href="/teachgrant-banner-160.webp" fetchpriority="high">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"></noscript>
+    <noscript></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <noscript></noscript>
 
     <style>
         :root {
@@ -662,7 +657,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
 #tg-whatsapp-float span{display:none}
 }
 </style>
-</head>
+<link rel="preload" href="/data/jobs.json" as="fetch" crossorigin><link rel="preload" href="/data/scholarships.json" as="fetch" crossorigin><link rel="preload" href="/data/settings.json" as="fetch" crossorigin></head>
 <body>
 
     <div id="publicSite">
@@ -674,7 +669,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
         </div>
 
         <header class="tg-header"><div class="container header-content">
-<a href="/" class="logo" id="siteLogo" aria-label="TeachGrant home"><img src="/teachgrant-banner.png?v=2" alt="TeachGrant" width="240" height="60" fetchpriority="high" decoding="async" style="height:60px;width:auto;object-fit:contain;"></a>
+<a href="/" class="logo" id="siteLogo" aria-label="TeachGrant home"><img src="/teachgrant-banner-160.webp" alt="TeachGrant" width="240" height="60" fetchpriority="high" decoding="async" style="height:60px;width:auto;object-fit:contain;"></a>
 <nav aria-label="Main navigation"><ul><li><a href="/" class="active" data-i18n="navHome">الرئيسية</a></li><li><a href="#jobs" data-i18n="navJobs">الوظائف التعليمية</a></li><li><a href="#scholarships" data-i18n="navScholarships">المنح الدراسية</a></li><li><a href="#platform-services" data-i18n="navServices">مركز الخدمات</a></li><li><a href="#professional-development" data-i18n="navDevelopment">التطوير المهني</a></li><li><a href="/guides/" data-i18n="navGuides">الأدلة</a></li><li><a href="/about/" data-i18n="navAbout">عن المنصة</a></li></ul></nav>
 <div class="header-actions"><button type="button" id="tgBurger" class="tg-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><button type="button" id="languageToggle" class="tg-language-toggle" onclick="toggleLanguage()" aria-label="Switch language">English</button></div>
 </div></header>
@@ -686,8 +681,212 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
 <div class="search-box tg-search-box"><input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن وظيفة أو منحة أو تخصص أو دولة..." aria-label="Search jobs and scholarships"><button type="button" onclick="searchData()" data-i18n="searchButton">ابحث الآن</button></div>
 <div class="tg-hero-filter" id="heroFilter"><div class="tg-hero-tabs" role="tablist"><button type="button" class="active" id="heroTabJobs" role="tab" aria-selected="true" onclick="heroSetTab('jobs')" data-i18n="heroTabJobs">وظائف</button><button type="button" id="heroTabSch" role="tab" aria-selected="false" onclick="heroSetTab('scholarships')" data-i18n="heroTabSch">منح دراسية</button></div><div class="tg-hero-selects"><select id="heroCountry" aria-label="Country"><option value="" data-i18n="heroAllCountries">كل الدول</option></select><select id="heroType" aria-label="Type"><option value="" data-i18n="heroAllTypes">كل الأنواع</option></select><button type="button" onclick="heroGo()" data-i18n="heroGo">عرض النتائج</button></div></div></div>
 <div class="tg-hero-visual" aria-hidden="true"><img class="tg-hero-owl" src="/owl/t4.webp" alt="" width="150" height="163" loading="eager" decoding="async"><div class="tg-visual-orbit"></div><div class="tg-visual-main"><img class="tg-visual-logo" src="/teachgrant-logo-transparent.svg?v=1" alt="TeachGrant" width="186" height="186" decoding="async"></div><div class="tg-visual-card tg-visual-card-one"><i class="fas fa-briefcase"></i><span data-i18n="visualJobs">فرص مهنية</span></div><div class="tg-visual-card tg-visual-card-two"><i class="fas fa-award"></i><span data-i18n="visualScholarships">منح أكاديمية</span></div></div></div></section>
-<section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs">—</strong><span data-i18n="statJobs">وظيفة تعليمية</span></div><div class="tg-stat"><strong id="tgStatScholarships">—</strong><span data-i18n="statScholarships">منحة دراسية</span></div><div class="tg-stat"><strong id="tgStatCountries">—</strong><span data-i18n="statCountries">دولة / وجهة</span></div></section>
-<section class="container tg-soon" id="closingSoon" hidden><h2 id="closingSoonTitle">تغلق قريبًا</h2><div class="tg-soon-list" id="closingSoonList"></div></section><section class="container tg-latest" id="latest"><div class="tg-latest-head"><h2 data-i18n="latestJobsHome">أحدث الوظائف</h2><a href="/jobs/" data-i18n="viewAllJobs">عرض كل الوظائف ←</a></div><div class="tg-rail" id="latestJobsRail"><p class="loading-text" data-i18n="loadingShort">جاري التحميل...</p></div><div class="tg-latest-head"><h2 data-i18n="latestSchHome">أحدث المنح الدراسية</h2><a href="/scholarships/" data-i18n="viewAllSch">عرض كل المنح ←</a></div><div class="tg-rail" id="latestScholarshipsRail"><p class="loading-text" data-i18n="loadingShort">جاري التحميل...</p></div></section>
+<section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs"><!--TG_SSR:tgStatJobs-->121<!--/TG_SSR:tgStatJobs--></strong><span data-i18n="statJobs">وظيفة تعليمية</span></div><div class="tg-stat"><strong id="tgStatScholarships"><!--TG_SSR:tgStatScholarships-->35<!--/TG_SSR:tgStatScholarships--></strong><span data-i18n="statScholarships">منحة دراسية</span></div><div class="tg-stat"><strong id="tgStatCountries"><!--TG_SSR:tgStatCountries-->58<!--/TG_SSR:tgStatCountries--></strong><span data-i18n="statCountries">دولة / وجهة</span></div></section>
+<section class="container tg-soon" id="closingSoon" hidden><h2 id="closingSoonTitle">تغلق قريبًا</h2><div class="tg-soon-list" id="closingSoonList"></div></section><section class="container tg-latest" id="latest"><div class="tg-latest-head"><h2 data-i18n="latestJobsHome">أحدث الوظائف</h2><a href="/jobs/" data-i18n="viewAllJobs">عرض كل الوظائف ←</a></div><div class="tg-rail" id="latestJobsRail"><!--TG_SSR:latestJobsRail--><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم المرحلتين KS1 وKS2 – Teacher of KS1 &amp; KS2 (المرحلة الابتدائية)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> British School Muscat (BSM)</div>
+    <p class="tg-card-summary">وظيفة لمعلم في المرحلتين الابتدائيتين KS1 وKS2 بمدرسة British School Muscat في مسقط، تبدأ في أغسطس 2027. تبحث المدرسة عن معلم مؤهل ومبتكر يعمل مع طلاب وأولياء أمور م…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> مسقط، عُمان</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٧ يناير ٢٠٢٧</span>
+      <a href="/job/150/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم الصف الأول – Year 1 Class Teacher (بدل إجازة أمومة، يناير 2027)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> GEMS Wellington School – Qatar</div>
+    <p class="tg-card-summary">وظيفة لمعلم الصف الأول في المرحلة الابتدائية ببدل إجازة أمومة من يناير إلى يوليو 2027، بدوام كامل. الوظيفة للتوظيف المحلي فقط، ويشترط أن يكون المتقدم مقيمًا في قطر و…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> الدوحة، قطر</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل، عقد بدل إجازة أمومة (فصلان دراسيان)</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١١ ديسمبر ٢٠٢٦</span>
+      <a href="/job/160/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم العلوم – Science Teacher (يناير 2027)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> GEMS Wesgreen International School – Sharjah</div>
+    <p class="tg-card-summary">وظيفة لمعلم علوم في مدرسة بريطانية بالشارقة تضم نحو 4000 طالب، تبدأ في يناير 2027، لتدريس العلوم وفق المنهج الإنجليزي. تذكر المدرسة أنها تشجع المعلمين في مرحلة التدر…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> الشارقة، الإمارات العربية المتحدة</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٢١ ديسمبر ٢٠٢٦</span>
+      <a href="/job/159/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم المرحلة الابتدائية – Primary Teacher (يناير 2027)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> GEMS FirstPoint School – The Villa</div>
+    <p class="tg-card-summary">وظيفة لمعلم مرحلة ابتدائية في مدرسة بريطانية بدبي تضم نحو 2000 طالب من الحضانة إلى الصف 13، تبدأ في يناير 2027. تذكر المدرسة أنه قد تتاح للمرشحين المؤهلين مسؤوليات ق…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> دبي، الإمارات العربية المتحدة</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١١ ديسمبر ٢٠٢٦</span>
+      <a href="/job/158/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم اللغة العربية – Arabic Teacher (يناير 2027)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> GEMS Al Barsha National School</div>
+    <p class="tg-card-summary">وظيفة لمعلم اللغة العربية (A/B) للانضمام إلى مدرسة GEMS Al Barsha National School في دبي ابتداءً من يناير 2027، لتدريس المرحلتين الابتدائية والثانوية.</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> دبي، الإمارات العربية المتحدة</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٢٣ ديسمبر ٢٠٢٦</span>
+      <a href="/job/157/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم المرحلة التحضيرية – Preparatory Teacher</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> British International School Al Khobar (BISAK)</div>
+    <p class="tg-card-summary">وظيفة لمعلم في المرحلة التحضيرية في BISAK، تبدأ في 1 سبتمبر 2027، لتدريس المنهج الإنجليزي في مدرسة دولية متنوعة. تبحث المدرسة عن معلم صف مؤهل وطموح يقدم دروسًا عالية…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> الخبر، السعودية</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل، عقد محدد المدة</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٦ ديسمبر ٢٠٢٦</span>
+      <a href="/job/156/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><!--/TG_SSR:latestJobsRail--></div><div class="tg-latest-head"><h2 data-i18n="latestSchHome">أحدث المنح الدراسية</h2><a href="/scholarships/" data-i18n="viewAllSch">عرض كل المنح ←</a></div><div class="tg-rail" id="latestScholarshipsRail"><!--TG_SSR:latestScholarshipsRail--><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>زمالات الدراسات العليا بالجامعة الأمريكية بالقاهرة 2027 – AUC Graduate Fellowships</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> الجامعة الأمريكية بالقاهرة (AUC)</div>
+    <p class="tg-card-summary">زمالات جامعية وخارجية للطلاب الجدد والمستمرين في برامج الدراسات العليا بجامعة AUC. دورة التقديم لخريف 2027 الأولى تفتح في 22 ديسمبر 2026 وتنتهي في 17 يناير 2027، وال…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> القاهرة الجديدة، مصر</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير – زمالات جامعية وممولة من جهات خارجية</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٧ يناير ٢٠٢٧</span>
+      <a href="/scholarship/68/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>منحة الحكومة الصينية CSC 2027/2028 – بكالوريوس وماجستير ودكتوراه</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> مجلس المنح الدراسية الصيني (CSC) – التقديم عبر الجامعات الصينية</div>
+    <p class="tg-card-summary">منحة الحكومة الصينية للعام الدراسي 2027/2028 مفتوحة الآن عبر مسار التقديم المباشر إلى الجامعات الصينية (Type B). مثال موثق: جامعة تشانغآن أعلنت دفعتين، الأولى من 9 ن…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> جامعات صينية مشاركة (لكل جامعة موعدها)</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> زمالة / أخرى</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة بالكامل</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> بكالوريوس وماجستير ودكتوراه</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٢٨ فبراير ٢٠٢٧</span>
+      <a href="/scholarship/67/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>زمالة التفوق للماجستير في EPFL 2027 – Master Excellence Fellowship</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> المعهد الفدرالي السويسري للتكنولوجيا في لوزان (EPFL)</div>
+    <p class="tg-card-summary">زمالات تفوق يقدمها EPFL لعدد محدود من الطلاب المتميزين الذين يبدأون دراسة الماجستير، مع سكن مضمون، بهدف تمكينهم من التركيز على الدراسة. تذكر الجامعة أن التقديم على ا…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> لوزان، سويسرا</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٥ ديسمبر ٢٠٢٦</span>
+      <a href="/scholarship/66/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>منح جامعة وارويك للدكتوراه 2027 – Warwick PGR Scholarships</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> جامعة وارويك – Doctoral College</div>
+    <p class="tg-card-summary">تقدم جامعة وارويك ما يصل إلى 80 منحة لدراسات الدكتوراه للقبول في خريف 2027، عبر ستة مسارات منها Faculty Chancellors وInterdisciplinary Chancellors وChina Scholarship…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> كوفنتري، المملكة المتحدة</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> دكتوراه</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة بالكامل</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دكتوراه</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٧ ديسمبر ٢٠٢٦</span>
+      <a href="/scholarship/64/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>منحة التميز للبكالوريوس بجامعة ريدينغ 2027 – Undergraduate Excellence Scholarship</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> جامعة ريدينغ</div>
+    <p class="tg-card-summary">منحة لدعم الطلاب الدوليين المتفوقين الملتحقين بدرجة بكالوريوس مؤهلة في جامعة ريدينغ للعام الجامعي 2027/2028، وتمنح خصمًا قدره 5,000 جنيه إسترليني من الرسوم الدراسية …</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> ريدينغ، المملكة المتحدة</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> بكالوريوس</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> بكالوريوس</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٣١ ديسمبر ٢٠٢٦</span>
+      <a href="/scholarship/65/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>بعثات علماء المستقبل – العام الخامس 2026/2027 (قطاع الشئون الثقافية والبعثات)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> وزارة التعليم العالي والبحث العلمي – الإدارة المركزية للبعثات</div>
+    <p class="tg-card-summary">أعلنت وزارة التعليم العالي والبحث العلمي – قطاع الشئون الثقافية والبعثات (الإدارة المركزية للبعثات) – فتح باب التقدم للبعثات المصرية «برنامج علماء المستقبل» للعام ال…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> جامعات ومؤسسات بحثية خارج مصر بحسب دولة الإيفاد</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> دكتوراه</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة بالكامل</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دكتوراه وإشراف مشترك ومهمات ما بعد الدكتوراه</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٥ فبراير ٢٠٢٧</span>
+      <a href="/scholarship/62/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><!--/TG_SSR:latestScholarshipsRail--></div></section>
 <div class="container">
             <section id="jobs" style="padding: 40px 0;">
                 <h2 class="section-title" data-i18n="latestJobs">أحدث الوظائف التعليمية</h2>
@@ -705,7 +904,109 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
                     </select>
                     <button type="button" onclick="resetListingFilters('jobs')">إعادة ضبط</button>
                 </div>
-                <div class="grid-container" id="jobsGrid"><p class="loading-text">جاري التحميل...</p></div>
+                <div class="grid-container" id="jobsGrid"><!--TG_SSR:jobsGrid--><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم المرحلتين KS1 وKS2 – Teacher of KS1 &amp; KS2 (المرحلة الابتدائية)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> British School Muscat (BSM)</div>
+    <p class="tg-card-summary">وظيفة لمعلم في المرحلتين الابتدائيتين KS1 وKS2 بمدرسة British School Muscat في مسقط، تبدأ في أغسطس 2027. تبحث المدرسة عن معلم مؤهل ومبتكر يعمل مع طلاب وأولياء أمور م…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> مسقط، عُمان</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٧ يناير ٢٠٢٧</span>
+      <a href="/job/150/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم الصف الأول – Year 1 Class Teacher (بدل إجازة أمومة، يناير 2027)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> GEMS Wellington School – Qatar</div>
+    <p class="tg-card-summary">وظيفة لمعلم الصف الأول في المرحلة الابتدائية ببدل إجازة أمومة من يناير إلى يوليو 2027، بدوام كامل. الوظيفة للتوظيف المحلي فقط، ويشترط أن يكون المتقدم مقيمًا في قطر و…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> الدوحة، قطر</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل، عقد بدل إجازة أمومة (فصلان دراسيان)</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١١ ديسمبر ٢٠٢٦</span>
+      <a href="/job/160/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم العلوم – Science Teacher (يناير 2027)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> GEMS Wesgreen International School – Sharjah</div>
+    <p class="tg-card-summary">وظيفة لمعلم علوم في مدرسة بريطانية بالشارقة تضم نحو 4000 طالب، تبدأ في يناير 2027، لتدريس العلوم وفق المنهج الإنجليزي. تذكر المدرسة أنها تشجع المعلمين في مرحلة التدر…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> الشارقة، الإمارات العربية المتحدة</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٢١ ديسمبر ٢٠٢٦</span>
+      <a href="/job/159/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم المرحلة الابتدائية – Primary Teacher (يناير 2027)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> GEMS FirstPoint School – The Villa</div>
+    <p class="tg-card-summary">وظيفة لمعلم مرحلة ابتدائية في مدرسة بريطانية بدبي تضم نحو 2000 طالب من الحضانة إلى الصف 13، تبدأ في يناير 2027. تذكر المدرسة أنه قد تتاح للمرشحين المؤهلين مسؤوليات ق…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> دبي، الإمارات العربية المتحدة</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١١ ديسمبر ٢٠٢٦</span>
+      <a href="/job/158/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم اللغة العربية – Arabic Teacher (يناير 2027)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> GEMS Al Barsha National School</div>
+    <p class="tg-card-summary">وظيفة لمعلم اللغة العربية (A/B) للانضمام إلى مدرسة GEMS Al Barsha National School في دبي ابتداءً من يناير 2027، لتدريس المرحلتين الابتدائية والثانوية.</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> دبي، الإمارات العربية المتحدة</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٢٣ ديسمبر ٢٠٢٦</span>
+      <a href="/job/157/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم المرحلة التحضيرية – Preparatory Teacher</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> British International School Al Khobar (BISAK)</div>
+    <p class="tg-card-summary">وظيفة لمعلم في المرحلة التحضيرية في BISAK، تبدأ في 1 سبتمبر 2027، لتدريس المنهج الإنجليزي في مدرسة دولية متنوعة. تبحث المدرسة عن معلم صف مؤهل وطموح يقدم دروسًا عالية…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> الخبر، السعودية</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل، عقد محدد المدة</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٦ ديسمبر ٢٠٢٦</span>
+      <a href="/job/156/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><!--/TG_SSR:jobsGrid--></div>
             </section>
 
             <div class="teachgrant-ad-slot teachgrant-ad-banner" id="tg-300x250-slot" aria-label="مساحة إعلانية">
@@ -734,7 +1035,109 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
                     </select>
                     <button type="button" onclick="resetListingFilters('scholarships')">إعادة ضبط</button>
                 </div>
-                <div class="grid-container" id="scholarshipsGrid"><p class="loading-text">جاري التحميل...</p></div>
+                <div class="grid-container" id="scholarshipsGrid"><!--TG_SSR:scholarshipsGrid--><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>زمالات الدراسات العليا بالجامعة الأمريكية بالقاهرة 2027 – AUC Graduate Fellowships</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> الجامعة الأمريكية بالقاهرة (AUC)</div>
+    <p class="tg-card-summary">زمالات جامعية وخارجية للطلاب الجدد والمستمرين في برامج الدراسات العليا بجامعة AUC. دورة التقديم لخريف 2027 الأولى تفتح في 22 ديسمبر 2026 وتنتهي في 17 يناير 2027، وال…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> القاهرة الجديدة، مصر</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير – زمالات جامعية وممولة من جهات خارجية</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٧ يناير ٢٠٢٧</span>
+      <a href="/scholarship/68/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>منحة الحكومة الصينية CSC 2027/2028 – بكالوريوس وماجستير ودكتوراه</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> مجلس المنح الدراسية الصيني (CSC) – التقديم عبر الجامعات الصينية</div>
+    <p class="tg-card-summary">منحة الحكومة الصينية للعام الدراسي 2027/2028 مفتوحة الآن عبر مسار التقديم المباشر إلى الجامعات الصينية (Type B). مثال موثق: جامعة تشانغآن أعلنت دفعتين، الأولى من 9 ن…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> جامعات صينية مشاركة (لكل جامعة موعدها)</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> زمالة / أخرى</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة بالكامل</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> بكالوريوس وماجستير ودكتوراه</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٢٨ فبراير ٢٠٢٧</span>
+      <a href="/scholarship/67/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>زمالة التفوق للماجستير في EPFL 2027 – Master Excellence Fellowship</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> المعهد الفدرالي السويسري للتكنولوجيا في لوزان (EPFL)</div>
+    <p class="tg-card-summary">زمالات تفوق يقدمها EPFL لعدد محدود من الطلاب المتميزين الذين يبدأون دراسة الماجستير، مع سكن مضمون، بهدف تمكينهم من التركيز على الدراسة. تذكر الجامعة أن التقديم على ا…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> لوزان، سويسرا</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٥ ديسمبر ٢٠٢٦</span>
+      <a href="/scholarship/66/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>منح جامعة وارويك للدكتوراه 2027 – Warwick PGR Scholarships</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> جامعة وارويك – Doctoral College</div>
+    <p class="tg-card-summary">تقدم جامعة وارويك ما يصل إلى 80 منحة لدراسات الدكتوراه للقبول في خريف 2027، عبر ستة مسارات منها Faculty Chancellors وInterdisciplinary Chancellors وChina Scholarship…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> كوفنتري، المملكة المتحدة</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> دكتوراه</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة بالكامل</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دكتوراه</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٧ ديسمبر ٢٠٢٦</span>
+      <a href="/scholarship/64/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>منحة التميز للبكالوريوس بجامعة ريدينغ 2027 – Undergraduate Excellence Scholarship</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> جامعة ريدينغ</div>
+    <p class="tg-card-summary">منحة لدعم الطلاب الدوليين المتفوقين الملتحقين بدرجة بكالوريوس مؤهلة في جامعة ريدينغ للعام الجامعي 2027/2028، وتمنح خصمًا قدره 5,000 جنيه إسترليني من الرسوم الدراسية …</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> ريدينغ، المملكة المتحدة</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> بكالوريوس</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> بكالوريوس</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٣١ ديسمبر ٢٠٢٦</span>
+      <a href="/scholarship/65/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>بعثات علماء المستقبل – العام الخامس 2026/2027 (قطاع الشئون الثقافية والبعثات)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> وزارة التعليم العالي والبحث العلمي – الإدارة المركزية للبعثات</div>
+    <p class="tg-card-summary">أعلنت وزارة التعليم العالي والبحث العلمي – قطاع الشئون الثقافية والبعثات (الإدارة المركزية للبعثات) – فتح باب التقدم للبعثات المصرية «برنامج علماء المستقبل» للعام ال…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> جامعات ومؤسسات بحثية خارج مصر بحسب دولة الإيفاد</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> دكتوراه</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة بالكامل</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دكتوراه وإشراف مشترك ومهمات ما بعد الدكتوراه</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٥ فبراير ٢٠٢٧</span>
+      <a href="/scholarship/62/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><!--/TG_SSR:scholarshipsGrid--></div>
             </section>
 
         </div>
@@ -988,7 +1391,37 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
         let jobsData = [];
         let scholarshipsData = [];
         let socialsData = { fb: "#", li: "#", wa: "#", tg: "#", bot: "#", ig: "#" };
-async function loadJobs() {
+const TG_SNAP = {};
+        function tgSnap(name) { return TG_SNAP[name] || (TG_SNAP[name] = fetch('/data/' + name + '.json').then(function (r) { if (!r.ok) throw new Error('snapshot'); return r.json(); }).then(function (j) { if (!j || !Array.isArray(j.rows)) throw new Error('snapshot'); return j.rows; })); }
+        function tgCairoToday() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
+        function tgSig(rows) { return (rows || []).map(function (x) { return [x.id, x.title, x.deadline, x.company, x.location, String(x.description || '').length].join('|'); }).join('~'); }
+        function tgOpen(rows) { const t = tgCairoToday(); return rows.filter(function (x) { const d = String(x.deadline || '').slice(0, 10); return !d || d >= t; }); }
+        // Listings come from the static snapshot first (no database round trip before first paint);
+        // the live table is re-read after load and the page re-renders only if something changed.
+        function tgRevalidate(key, first, liveFn) {
+            const run = function () { setTimeout(function () { liveFn().then(function (rows) { if (tgSig(rows) !== tgSig(first)) { publicDataRequests[key] = Promise.resolve(rows); renderPublicData(); } }).catch(function () {}); }, 1500); };
+            if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+        }
+        async function loadJobs() {
+            let rows; try { rows = tgOpen(await tgSnap('jobs')); } catch (e) { return loadJobsLive(); }
+            tgRevalidate('jobs', rows, loadJobsLive); return rows;
+        }
+        async function loadScholarships() {
+            let rows; try { rows = tgFilterScholarships(tgOpen(await tgSnap('scholarships'))); } catch (e) { return loadScholarshipsLive(); }
+            tgRevalidate('scholarships', rows, loadScholarshipsLive); return rows;
+        }
+        function tgFilterScholarships(rows) {
+            const now = new Date();
+            const todayLocal = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+            return rows.filter(item => item.is_verified === true && item.eligibility_confirmed === true && item.status === 'open' && (!item.deadline || String(item.deadline).slice(0,10) >= todayLocal));
+        }
+        async function loadSocials() {
+            let data; try { data = await tgSnap('settings'); } catch (e) { return loadSocialsLive(); }
+            const map = {}; data.forEach(function (row) { map[row.key] = row.value; });
+            socialsData.fb = "https://www.facebook.com/teachgrant.tech";
+            socialsData.li = map.li || "#"; socialsData.wa = map.wa || "#"; socialsData.tg = map.tg || "#"; socialsData.bot = map.bot || "#"; socialsData.ig = map.ig || "#";
+        }
+        async function loadJobsLive() {
             const { data, error } = await supabaseClient.from('jobs').select('*').or('deadline.is.null,deadline.gte.'+new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})).order('created_at', { ascending: false });
             if (error) {
                 console.error('خطأ في تحميل الوظائف:', error);
@@ -997,7 +1430,7 @@ async function loadJobs() {
             return Array.isArray(data) ? data : [];
         }
 
-        async function loadScholarships() {
+        async function loadScholarshipsLive() {
             const { data, error } = await supabaseClient.from('scholarships').select('*').order('created_at', { ascending: false });
             if (error) {
                 console.error('خطأ في تحميل المنح:', error);
@@ -1014,7 +1447,7 @@ async function loadJobs() {
             );
         }
 
-        async function loadSocials() {
+        async function loadSocialsLive() {
             const { data, error } = await supabaseClient.from('settings').select('key, value');
             if (error) {
                 console.error('خطأ في تحميل الإعدادات:', error);
@@ -1653,7 +2086,8 @@ var w=document.getElementById('tg-visitor-ad'),t=document.getElementById('tg-vis
   function ymd(d){return d.toISOString().slice(0,10)}
   var now=new Date(),today=ymd(now),end=ymd(new Date(now.getTime()+14*864e5));
   var en=false;try{en=localStorage.getItem("teachgrant-language")==="en"||/[?&]lang=en/.test(location.search)}catch(e){}
-  function get(t,cols,extra){return fetch(U+t+"?select="+cols+"&deadline=gte."+today+"&deadline=lte."+end+extra+"&order=deadline.asc&limit=6",{headers:{apikey:K,Authorization:"Bearer "+K}}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []})}
+  function get(t,cols,extra){return fetch("/data/"+t+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return j.rows.filter(function(x){var d=String(x.deadline||"").slice(0,10);return d>=today&&d<=end&&(t!=="scholarships"||x.status==="open")}).sort(function(a,b){return String(a.deadline)<String(b.deadline)?-1:1}).slice(0,6).map(function(x){return{id:x.id,title:x.title,deadline:String(x.deadline).slice(0,10)}})}).catch(function(){return getLive(t,cols,extra)})}
+  function getLive(t,cols,extra){return fetch(U+t+"?select="+cols+"&deadline=gte."+today+"&deadline=lte."+end+extra+"&order=deadline.asc&limit=6",{headers:{apikey:K,Authorization:"Bearer "+K}}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []})}
   Promise.all([get("jobs","id,title,deadline",""),get("scholarships","id,title,deadline","&status=eq.open")]).then(function(r){
     var items=[];
     r[0].forEach(function(x){items.push({k:"job",x:x})});r[1].forEach(function(x){items.push({k:"scholarship",x:x})});

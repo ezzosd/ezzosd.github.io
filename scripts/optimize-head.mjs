@@ -1,0 +1,63 @@
+// Idempotent head/asset clean-up applied to every public page after the generators run:
+//  - Cairo is served from /fonts/ (preloaded, font-display: swap) instead of the render-blocking
+//    Google Fonts stylesheet, which cost two extra cross-origin connections before first text.
+//  - The header logo uses a 160px WebP instead of the 1600px, 84 KB PNG (shown at ~60px).
+//  - The favicon uses a small PNG instead of the full banner.
+//  - Pages that read listings through /tg-sb.js preload the matching snapshot.
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SKIP = new Set(['.git', 'node_modules', 'admin', 'scripts', 'data', 'fonts']);
+
+const FONT_CSS = '<style id="tg-font">' +
+  '@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}' +
+  '@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}' +
+  '@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}' +
+  '</style>';
+const FONT_PRELOAD = '<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>';
+
+async function* walk(dir) {
+  for (const e of await readdir(dir, { withFileTypes: true })) {
+    if (SKIP.has(e.name)) continue;
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) yield* walk(p);
+    else if (e.name.endsWith('.html')) yield p;
+  }
+}
+
+function transform(html) {
+  let s = html;
+  // 1. fonts
+  if (/fonts\.googleapis\.com\/css2?\?family=Cairo/.test(s) || !s.includes('id="tg-font"')) {
+    s = s.replace(/<link[^>]*href="https:\/\/fonts\.googleapis\.com\/css2?\?family=Cairo[^>]*>\s*/g, '');
+    s = s.replace(/<link[^>]*rel="preconnect"[^>]*href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\s*/g, '');
+    s = s.replace(/<link[^>]*href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*rel="preconnect"[^>]*>\s*/g, '');
+    if (!s.includes('id="tg-font"')) {
+      const m = /<meta charset[^>]*>/i.exec(s) || /<head[^>]*>/i.exec(s);
+      if (m) s = s.slice(0, m.index + m[0].length) + FONT_PRELOAD + FONT_CSS + s.slice(m.index + m[0].length);
+    }
+  }
+  // 2. logo + favicon
+  s = s.replace(/(<img\b[^>]*?\bsrc=")\/teachgrant-banner\.png(?:\?v=\d+)?(")/g, '$1/teachgrant-banner-160.webp$2');
+  s = s.replace(/(<link rel="preload" as="image" href=")\/teachgrant-banner\.png(?:\?v=\d+)?(")/g, '$1/teachgrant-banner-160.webp$2');
+  s = s.replace(/(<link rel="(?:shortcut )?icon" href=")\/teachgrant-banner\.png(?:\?v=\d+)?(")/g, '$1/teachgrant-icon-192.png$2');
+  // 3. snapshot preloads for pages that read listings through tg-sb.js
+  if (s.includes('/tg-sb.js') && !s.includes('data-tg-preload')) {
+    const pre = [];
+    if (/from\((["'])jobs\1\)/.test(s)) pre.push('<link rel="preload" href="/data/jobs.json" as="fetch" crossorigin data-tg-preload>');
+    if (/from\((["'])scholarships\1\)/.test(s)) pre.push('<link rel="preload" href="/data/scholarships.json" as="fetch" crossorigin data-tg-preload>');
+    if (pre.length) s = s.replace('</head>', pre.join('') + '</head>');
+  }
+  return s;
+}
+
+let changed = 0, total = 0;
+for await (const file of walk(ROOT)) {
+  total++;
+  const before = await readFile(file, 'utf8');
+  const after = transform(before);
+  if (after !== before) { await writeFile(file, after); changed++; }
+}
+console.log('optimize-head: ' + changed + ' of ' + total + ' pages updated.');
