@@ -960,7 +960,7 @@ function initInterview() {
 /* ====================================================== WORKSHEET & QUIZ GENERATOR */
 var WS_UI = {
   ar: {
-    subject: 'المادة', grade: 'الصف', topic: 'الموضوع', count: 'عدد الأسئلة', types: 'أنواع الأسئلة',
+    subject: 'المادة', grade: 'الصف', topic: 'الموضوع', count: 'عدد الأسئلة', types: 'أنواع الأسئلة', diff: 'مستوى الصعوبة', diffL: { e: 'سهل: اختيار وصح/خطأ وأكمل الفراغ', m: 'متوسط: مزيج كل الأنواع', h: 'صعب: إجابة قصيرة وأكمل الفراغ' }, word: 'تنزيل Word', wordKey: 'تنزيل مفتاح الإجابة Word', wordNote: 'تنزيل Word يحفظ ورقة الطالب في ملف Word. وعند عرض مفتاح الإجابة يظهر زر منفصل لتنزيله في ملف آخر.',
     title: 'عنوان الورقة (اختياري)', teacher: 'اسم المعلم (اختياري)', school: 'اسم المدرسة (اختياري)',
     go: 'أنشئ الورقة', again: 'ورقة جديدة بنفس الإعدادات', print: 'طباعة / حفظ PDF', keyBtn: 'مفتاح الإجابة', keyHide: 'إخفاء المفتاح',
     formT: 'إعداد الورقة', note: 'الأسئلة تُبنى من بنك أسئلة مكتوب ومراجع لكل مادة وصف، ومن مولّد حسابي في الرياضيات. لا تُرسل بياناتك إلى أي خادم ولا يعمل هذا بذكاء اصطناعي.',
@@ -969,14 +969,14 @@ var WS_UI = {
     empty: 'اختر المادة والصف والموضوع ثم اضغط «أنشئ الورقة».',
     capNote: 'أقصى عدد متاح لهذا الموضوع: ', bankNote: 'سؤالًا في البنك', mixNote: 'الموضوع: كل مواضيع الصف',
     typeMix: 'مزيج', ok: 'تم إنشاء الورقة. راجعها ثم اطبعها.', noType: 'اختر نوعًا واحدًا على الأقل.',
-    subj: { math: 'الرياضيات', science: 'العلوم', arabic: 'اللغة العربية', english: 'اللغة الإنجليزية' },
+    subj: { math: 'الرياضيات', science: 'العلوم', arabic: 'اللغة العربية', english: 'اللغة الإنجليزية', islamic: 'التربية الإسلامية', social: 'الدراسات الاجتماعية', computer: 'الحاسب وتقنية المعلومات' },
     gradeL: { a: 'الصفوف 1-4', b: 'الصفوف 5-8', c: 'الصفوف 9-12' },
     tType: { mcq: 'اختيار من متعدد', short: 'إجابة قصيرة', blank: 'أكمل الفراغ', tf: 'صح أو خطأ' },
     keyNote: 'مفتاح الإجابة للورقة نفسها. اطبعها منفصلة عن ورقة الطالب.',
     tt: 'ورقة عمل جاهزة للطباعة'
   },
   en: {
-    subject: 'Subject', grade: 'Grade', topic: 'Topic', count: 'Number of questions', types: 'Question types',
+    subject: 'Subject', grade: 'Grade', topic: 'Topic', count: 'Number of questions', types: 'Question types', diff: 'Difficulty', diffL: { e: 'Easy: multiple choice, true/false, fill in the blank', m: 'Medium: mixed', h: 'Hard: short answer and fill in the blank' }, word: 'Download Word', wordKey: 'Download answer key (Word)', wordNote: 'Download Word saves the student sheet as a Word file. When the answer key is showing, a separate button downloads it as its own file.',
     title: 'Worksheet title (optional)', teacher: 'Teacher name (optional)', school: 'School name (optional)',
     go: 'Create worksheet', again: 'New worksheet, same settings', print: 'Print / Save PDF', keyBtn: 'Answer key', keyHide: 'Hide key',
     formT: 'Worksheet setup', note: 'Questions come from a written, checked bank for each subject and grade, plus a maths generator. Nothing is sent to a server and no AI is used.',
@@ -985,15 +985,17 @@ var WS_UI = {
     empty: 'Pick a subject, grade and topic, then press "Create worksheet".',
     capNote: 'Maximum for this topic: ', bankNote: 'questions in the bank', mixNote: 'Topic: all topics for this grade',
     typeMix: 'Mixed', ok: 'Worksheet created. Check it, then print.', noType: 'Choose at least one question type.',
-    subj: { math: 'Mathematics', science: 'Science', arabic: 'Arabic', english: 'English' },
+    subj: { math: 'Mathematics', science: 'Science', arabic: 'Arabic', english: 'English', islamic: 'Islamic studies', social: 'Social studies', computer: 'Computer science' },
     gradeL: { a: 'Grades 1-4', b: 'Grades 5-8', c: 'Grades 9-12' },
     tType: { mcq: 'Multiple choice', short: 'Short answer', blank: 'Fill in the blank', tf: 'True or false' },
     keyNote: 'Answer key for the same worksheet. Print it separately from the student sheet.',
     tt: 'Printable worksheet'
   }
 };
-var WS_SUBJECTS = { ar: ['math', 'science', 'arabic', 'english'], en: ['math', 'science', 'english'] };
+var WS_SUBJECTS = { ar: ['math', 'science', 'arabic', 'english', 'islamic', 'social', 'computer'], en: ['math', 'science', 'english', 'islamic', 'social', 'computer'] };
 var WS_GRADES = ['a', 'b', 'c'];
+var WS_DIFF = { e: ['mcq', 'tf', 'blank'], m: ['mcq', 'short', 'blank', 'tf'], h: ['blank', 'short', 'mcq'] };
+function uniqOpts(a) { var seen = {}, out = []; a.forEach(function (v) { var k = String(v); if (!seen[k]) { seen[k] = 1; out.push(v); } }); return out; }
 function wsT(ar, en) { return LANG === 'en' ? en : ar; }
 function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
 function pickOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -1011,62 +1013,71 @@ function numOpts(ans, spread) {
 }
 var WS_MATH = {
   a: {
-    addsub: { ar: 'الجمع والطرح', en: 'Addition and subtraction', gen: function () {
-      var x = ri(15, 89), y = ri(6, 40), add = Math.random() < 0.5, a = add ? x + y : x - y;
+    addsub: { ar: 'الجمع والطرح', en: 'Addition and subtraction', gen: function (lvl) {
+      var R = lvl === 'e' ? [5, 20, 2, 9] : lvl === 'h' ? [120, 480, 40, 190] : [15, 89, 6, 40];
+      var x = ri(R[0], R[1]), y = ri(R[2], R[3]), add = Math.random() < 0.5, a = add ? x + y : x - y;
       if (!add && x < y) { var t = x; x = y; y = t; a = x - y; }
       return { q: (LANG === 'en' ? (add ? 'Add: ' : 'Subtract: ') : (add ? 'اجمع: ' : 'اطرح: ')) + x + (add ? ' + ' : ' - ') + y,
         a: String(a), d: numOpts(a, [1, 2, 9, 10, 11]),
-        blank: x + (add ? ' + ' : ' - ') + ' ___ = ' + a };
+        blank: x + (add ? ' + ' : ' - ') + ' ___ = ' + a, bv: String(y) };
     } },
-    muldiv: { ar: 'الضرب والقسمة', en: 'Multiplication and division', gen: function () {
-      var x = ri(2, 12), y = ri(2, 12), p = x * y, mul = Math.random() < 0.5;
+    muldiv: { ar: 'الضرب والقسمة', en: 'Multiplication and division', gen: function (lvl) {
+      var R = lvl === 'e' ? [2, 6] : lvl === 'h' ? [7, 19] : [2, 12];
+      var x = ri(R[0], R[1]), y = ri(R[0], R[1]), p = x * y, mul = Math.random() < 0.5;
       return { q: (LANG === 'en' ? (mul ? 'Multiply: ' : 'Divide: ') : (mul ? 'اضرب: ' : 'اقسم: ')) + (mul ? x + ' × ' + y : p + ' ÷ ' + y),
-        a: String(mul ? p : x), d: numOpts(mul ? p : x, [1, 2, x, y, 10]),
-        blank: mul ? x + ' × ___ = ' + p : p + ' ÷ ___ = ' + x };
+        a: String(mul ? p : x), d: mul ? numOpts(p, [1, 2, x, y, 10]) : [String(y + 1), String(y > 1 ? y - 1 : y + 2), String(y + 3)],
+        blank: mul ? x + ' × ___ = ' + p : p + ' ÷ ___ = ' + x, bv: String(y) };
     } },
-    place: { ar: 'الأعداد والمنازل', en: 'Place value', gen: function () {
-      var n = ri(102, 987), s = String(n), i = ri(0, 2), d = +s[i], val = d * Math.pow(10, 2 - i);
+    place: { ar: 'الأعداد والمنازل', en: 'Place value', gen: function (lvl) {
+      var n = lvl === 'h' ? ri(1024, 9876) : lvl === 'e' ? ri(102, 598) : ri(102, 987);
+      var s = String(n), cand = [], k;
+      for (k = 0; k < s.length; k++) { if (s[k] !== '0' && s.indexOf(s[k]) === s.lastIndexOf(s[k])) cand.push(k); }
+      if (!cand.length) { for (k = 0; k < s.length; k++) { if (s[k] !== '0') cand.push(k); } }
+      var i = cand.length ? pickOne(cand) : 0, d = +s[i], val = d * Math.pow(10, s.length - 1 - i);
       return { q: (LANG === 'en' ? 'What is the value of the digit ' + d + ' in ' + n + '?' : 'ما قيمة الرقم ' + d + ' في العدد ' + n + '؟'),
         a: String(val), d: [String(d), String(val * 10), String(val / 10)].filter(function (v) { return v !== String(val); }),
         blank: (LANG === 'en' ? 'In ' + n + ', the digit ' + d + ' is worth ___.' : 'في العدد ' + n + '، قيمة الرقم ' + d + ' تساوي ___') };
     } }
   },
   b: {
-    fractions: { ar: 'الكسور والأعداد العشرية', en: 'Fractions and decimals', gen: function () {
+    fractions: { ar: 'الكسور والأعداد العشرية', en: 'Fractions and decimals', gen: function (lvl) {
       var d = pickOne([4, 6, 8, 10, 12]), a1 = ri(1, d - 2), a2 = ri(1, d - a1 - 1), n = a1 + a2;
       return { q: (LANG === 'en' ? 'Add: ' + a1 + '/' + d + ' + ' + a2 + '/' + d : 'اجمع: ' + a1 + '/' + d + ' + ' + a2 + '/' + d),
         a: frac(n, d), d: [frac(n, d * 2), frac(n + 1, d), String(n + '/' + (d + d))],
-        blank: a1 + '/' + d + ' + ___ = ' + frac(n, d) };
+        blank: a1 + '/' + d + ' + ___ = ' + frac(n, d), bv: frac(a2, d) };
     } },
-    percent: { ar: 'النسبة المئوية', en: 'Percentages', gen: function () {
-      var p = pickOne([10, 20, 25, 50]), base = pickOne([40, 60, 80, 120, 200, 240]), a = base * p / 100;
+    percent: { ar: 'النسبة المئوية', en: 'Percentages', gen: function (lvl) {
+      var P = lvl === 'e' ? [[10, 50], [20, 40, 60, 100]] : lvl === 'h' ? [[15, 30, 45, 60, 75], [80, 120, 160, 200, 240, 400]] : [[10, 20, 25, 50], [40, 60, 80, 120, 200, 240]];
+      var p = pickOne(P[0]), base = pickOne(P[1]), a = base * p / 100;
       return { q: (LANG === 'en' ? 'Find ' + p + '% of ' + base : 'أوجد ' + p + '% من ' + base),
         a: String(a), d: numOpts(a, [1, 2, 5, 10, base / 10]),
         blank: (LANG === 'en' ? p + '% of ' + base + ' = ___.' : p + '% من ' + base + ' = ___') };
     } },
-    area: { ar: 'المحيط والمساحة', en: 'Perimeter and area', gen: function () {
-      var l = ri(4, 15), w = ri(3, 12), area = Math.random() < 0.5;
+    area: { ar: 'المحيط والمساحة', en: 'Perimeter and area', gen: function (lvl) {
+      var R = lvl === 'e' ? [2, 8, 2, 6] : lvl === 'h' ? [12, 40, 8, 25] : [4, 15, 3, 12];
+      var l = ri(R[0], R[1]), w = ri(R[2], R[3]), area = Math.random() < 0.5;
       return { q: (LANG === 'en' ? (area ? 'Area of a rectangle ' : 'Perimeter of a rectangle ') : (area ? 'مساحة مستطيل طوله ' : 'محيط مستطيل طوله ')) + l + (LANG === 'en' ? ' by ' : ' وعرضه ') + w + (area ? (LANG === 'en' ? '?' : '؟') : (LANG === 'en' ? '?' : '؟')),
         a: String(area ? l * w : 2 * (l + w)), d: numOpts(area ? l * w : 2 * (l + w), [2, 4, 10, l, w]),
-        blank: (LANG === 'en' ? (area ? 'Area = ' + l + ' × ___ = ' : 'Perimeter = 2 × (' + l + ' + ___) = ') : (area ? 'المساحة = ' + l + ' × ___ = ' : 'المحيط = 2 × (' + l + ' + ___) = ')) + '___' };
+        blank: LANG === 'en' ? (area ? 'Area = ' + l + ' × ' + w + ' = ___' : 'Perimeter = 2 × (' + l + ' + ' + w + ') = ___') : (area ? 'المساحة = ' + l + ' × ' + w + ' = ___' : 'المحيط = 2 × (' + l + ' + ' + w + ') = ___') };
     } }
   },
   c: {
-    linear: { ar: 'المعادلات الخطية', en: 'Linear equations', gen: function () {
+    linear: { ar: 'المعادلات الخطية', en: 'Linear equations', gen: function (lvl) {
       var a = ri(2, 9), x = ri(1, 9), b = ri(1, 20), c = a * x + b;
       return { q: (LANG === 'en' ? 'Solve for x: ' : 'حل المعادلة: ') + a + 'x + ' + b + ' = ' + c,
-        a: 'x = ' + x, d: ['x = ' + (x + 1), 'x = ' + (c - b), 'x = ' + (x - 1)],
+        a: 'x = ' + x, bv: String(x), d: [String(x + 1), String(c - b), String(x - 1)],
         blank: a + 'x + ' + b + ' = ' + c + (LANG === 'en' ? ', so x = ___.' : '، إذن x = ___') };
     } },
-    quad: { ar: 'المعادلات التربيعية', en: 'Quadratic equations', gen: function () {
+    quad: { ar: 'المعادلات التربيعية', en: 'Quadratic equations', gen: function (lvl) {
       var r1 = ri(1, 6), r2 = ri(1, 6); if (r1 === r2) r2 = r1 + 1;
       var b = -(r1 + r2), c = r1 * r2, bs = b === 0 ? '' : (b > 0 ? ' + ' + b : ' - ' + Math.abs(b));
       return { q: (LANG === 'en' ? 'Solve: ' : 'حل المعادلة: ') + 'x²' + bs + 'x + ' + c + ' = 0',
-        a: 'x = ' + Math.min(r1, r2) + (LANG === 'en' ? ' or ' : ' أو ') + 'x = ' + Math.max(r1, r2),
-        d: ['x = ' + r1, 'x = ' + (r1 + 1) + (LANG === 'en' ? ' or ' : ' أو ') + 'x = ' + (r2 + 1), 'x = -' + r1 + (LANG === 'en' ? ' or ' : ' أو ') + 'x = -' + r2],
-        blank: 'x²' + bs + 'x + ' + c + ' = 0' + (LANG === 'en' ? ', so x = ___' : '، إذن x = ___') };
+        a: 'x = ' + Math.min(r1, r2) + (LANG === 'en' ? ' or x = ' : ' أو x = ') + Math.max(r1, r2),
+        d: [String(r1), Math.min(r1, r2 + 1) + (LANG === 'en' ? ' or ' : ' أو ') + Math.max(r1, r2 + 1), '-' + r1 + (LANG === 'en' ? ' or -' : ' أو -') + r2],
+        blank: 'x²' + bs + 'x + ' + c + ' = 0' + (LANG === 'en' ? ', so x = ___' : '، إذن x = ___'),
+        bv: Math.min(r1, r2) + (LANG === 'en' ? ' or ' : ' أو ') + Math.max(r1, r2) };
     } },
-    geometry: { ar: 'فيثاغورس والهندسة', en: 'Pythagoras and geometry', gen: function () {
+    geometry: { ar: 'فيثاغورس والهندسة', en: 'Pythagoras and geometry', gen: function (lvl) {
       var t = pickOne([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25]]);
       return { q: (LANG === 'en' ? 'A right triangle has legs ' + t[0] + ' cm and ' + t[1] + ' cm. Find the hypotenuse.' : 'مثلث قائم الزاوية طول ضلعيه ' + t[0] + ' سم و' + t[1] + ' سم. أوجد طول الوتر.'),
         a: t[2] + (LANG === 'en' ? ' cm' : ' سم'), d: [String(t[0] + t[1]), String(t[2] + 1), String(t[2] - 1)],
@@ -1079,10 +1090,11 @@ function initWorksheet() {
   var U = WS_UI[LANG];
   var D = window.WSDATA || { ar: { banks: {} }, en: { banks: {} } };
   var SUBJ = WS_SUBJECTS[LANG];
-  var cfg = store('ws_cfg') || { subject: SUBJ[0], grade: 'b', topic: 'all', count: 10, types: ['mcq', 'short', 'blank', 'tf'], title: '', teacher: '', school: '' };
+  var cfg = store('ws_cfg') || { subject: SUBJ[0], grade: 'b', topic: 'all', count: 10, diff: 'm', types: ['mcq', 'short', 'blank', 'tf'], title: '', teacher: '', school: '' };
   if (SUBJ.indexOf(cfg.subject) < 0) cfg.subject = SUBJ[0];
   if (WS_GRADES.indexOf(cfg.grade) < 0) cfg.grade = 'b';
-  if (!cfg.types || !cfg.types.length) cfg.types = ['mcq', 'short', 'blank', 'tf'];
+  if (!WS_DIFF[cfg.diff]) cfg.diff = 'm';
+  if (!cfg.types || !cfg.types.length) cfg.types = WS_DIFF[cfg.diff].slice();
   var questions = null, showKey = false;
 
   function bankOf(subject, grade) {
@@ -1098,24 +1110,27 @@ function initWorksheet() {
   function pool(subject, grade, topic, types) {
     var b = bankOf(subject, grade); if (!b) return [];
     var keys = topic === 'all' ? Object.keys(b) : [topic], out = [];
-    keys.forEach(function (k) { if (b[k] && b[k].items) b[k].items.forEach(function (it) { var o = { t: it[0], q: it[1], a: it[2], d: it[3] || [] }; if (o.t === 'mcq') o.opts = shuffle([o.a].concat(o.d.slice(0, 3))); out.push(o); }); });
+    keys.forEach(function (k) { if (b[k] && b[k].items) b[k].items.forEach(function (it) { var o = { t: it[0], q: it[1], a: it[2], d: it[3] || [] }; if (o.t === 'mcq') o.opts = shuffle(uniqOpts([o.a].concat(o.d))).slice(0, 4); out.push(o); }); });
     if (types && types.length) out = out.filter(function (x) { return types.indexOf(x.t) >= 0; });
     return out;
   }
+  function allowed() { return WS_DIFF[cfg.diff]; }
+  function typesNow() { var t = (cfg.types || []).filter(function (x) { return allowed().indexOf(x) >= 0; }); return t.length ? t : allowed().slice(); }
   function maxFor() {
     if (cfg.subject === 'math') return 40;
-    return pool(cfg.subject, cfg.grade, cfg.topic, cfg.types).length;
+    return pool(cfg.subject, cfg.grade, cfg.topic, typesNow()).length;
   }
   function fromCore(core, ty) {
-    if (ty === 'mcq') return { t: 'mcq', q: core.q, a: core.a, opts: shuffle([core.a].concat((core.d || []).slice(0, 3))) };
-    if (ty === 'blank') return { t: 'blank', q: core.blank, a: core.a };
+    var bv = core.bv !== undefined ? core.bv : core.a;
+    if (ty === 'mcq') return { t: 'mcq', q: core.q, a: core.a, opts: shuffle(uniqOpts([core.a].concat(core.d || []))).slice(0, 4) };
+    if (ty === 'blank') return { t: 'blank', q: core.blank, a: bv };
     if (ty === 'short') return { t: 'short', q: core.q, a: core.a };
     var wrong = (core.d && core.d[0]) || '?';
-    var useRight = Math.random() < 0.5, val = useRight ? core.a : wrong;
-    return { t: 'tf', q: String(core.blank).replace('___', val), a: useRight ? 'true' : 'false' };
+    var val = Math.random() < 0.5 ? bv : wrong;
+    return { t: 'tf', q: String(core.blank).replace('___', val), a: String(val) === String(bv) ? 'true' : 'false' };
   }
   function build() {
-    var types = cfg.types.slice(); if (!types.length) return null;
+    var types = typesNow(); if (!types.length) return null;
     var qs = [], n = Math.max(1, Math.min(cfg.count, maxFor()));
     if (cfg.subject === 'math') {
       var m = WS_MATH[cfg.grade] || {};
@@ -1123,7 +1138,7 @@ function initWorksheet() {
       if (!keys.length) return null;
       var guard = 0, seen = {};
       while (qs.length < n && guard++ < n * 60) {
-        var core = m[keys[qs.length % keys.length]].gen();
+        var core = m[keys[qs.length % keys.length]].gen(cfg.diff);
         var item = fromCore(core, types[qs.length % types.length]);
         if (seen[core.q] && Object.keys(seen).length < 80) continue;
         seen[core.q] = 1; qs.push(item);
@@ -1172,6 +1187,7 @@ function initWorksheet() {
     if (!questions) { $('wsOut').innerHTML = '<div class="notice">' + U.empty + '</div>'; return; }
     $('wsOut').innerHTML = paperHtml();
     $('wsKey').textContent = showKey ? U.keyHide : U.keyBtn;
+    if ($('wsWordKey')) $('wsWordKey').style.display = showKey ? '' : 'none';
   }
   function fillTopic() {
     var list = topicList(cfg.subject, cfg.grade);
@@ -1192,20 +1208,22 @@ function initWorksheet() {
     '<h3 class="h3s">' + U.formT + '</h3><div class="form-grid">' +
     field('wsSubj', U.subject, { type: 'select', options: SUBJ.map(function (s) { return [s, U.subj[s]]; }) }) +
     field('wsGrade', U.grade, { type: 'select', options: WS_GRADES.map(function (g) { return [g, U.gradeL[g]]; }) }) +
+    field('wsDiff', U.diff, { type: 'select', options: [['e', U.diffL.e], ['m', U.diffL.m], ['h', U.diffL.h]] }) +
     field('wsTopic', U.topic, { type: 'select', options: [['all', U.mixNote]] }) +
     field('wsCount', U.count, { type: 'select', options: [[5, '5']], hint: '<span id="wsCap"></span>' }) +
     '<div class="field full"><label>' + U.types + '</label><div class="seg" id="wsTypes">' +
     ['mcq', 'short', 'blank', 'tf'].map(function (k) { return '<button type="button" data-ty="' + k + '"' + (cfg.types.indexOf(k) >= 0 ? ' class="on"' : '') + '>' + U.tType[k] + '</button>'; }).join('') + '</div></div>' +
     field('wsTitle', U.title, { full: true }) + field('wsTeacher', U.teacher) + field('wsSchool', U.school) +
-    '</div><div class="actions"><button type="button" class="btn green" id="wsGo">' + U.go + '</button><button type="button" class="btn secondary" id="wsPrint">' + U.print + '</button><button type="button" class="btn secondary" id="wsKey">' + U.keyBtn + '</button></div>' +
+    '</div><div class="actions"><button type="button" class="btn green" id="wsGo">' + U.go + '</button><button type="button" class="btn secondary" id="wsPrint">' + U.print + '</button><button type="button" class="btn secondary" id="wsWord">' + U.word + '</button><button type="button" class="btn secondary" id="wsWordKey" style="display:none">' + U.wordKey + '</button><button type="button" class="btn secondary" id="wsKey">' + U.keyBtn + '</button></div><p class="hint">' + U.wordNote + '</p>' +
     '<div class="notice" id="wsMsg">' + U.note + '</div></div>' +
     '<div><div class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px"><h3 class="h3s" style="margin:0">' + U.tt + '</h3><button type="button" class="btn secondary noprint" id="wsAgain">' + U.again + '</button></div><div id="wsOut"></div></div></div></div>';
 
-  $('wsSubj').value = cfg.subject; $('wsGrade').value = cfg.grade;
+  $('wsSubj').value = cfg.subject; $('wsGrade').value = cfg.grade; $('wsDiff').value = cfg.diff;
   fillTopic();
   $('wsTitle').value = cfg.title || ''; $('wsTeacher').value = cfg.teacher || ''; $('wsSchool').value = cfg.school || '';
   renderOut();
 
+  function syncTypes() { ['mcq', 'short', 'blank', 'tf'].forEach(function (k) { var b = root.querySelector('[data-ty="' + k + '"]'); if (b) b.classList.toggle('on', cfg.types.indexOf(k) >= 0); }); }
   function save() {
     cfg.title = $('wsTitle').value.trim(); cfg.teacher = $('wsTeacher').value.trim(); cfg.school = $('wsSchool').value.trim();
     store('ws_cfg', cfg);
@@ -1223,8 +1241,45 @@ function initWorksheet() {
     if (id === 'wsSubj') { cfg.subject = e.target.value; cfg.topic = 'all'; fillTopic(); save(); }
     else if (id === 'wsGrade') { cfg.grade = e.target.value; cfg.topic = 'all'; fillTopic(); save(); }
     else if (id === 'wsTopic') { cfg.topic = e.target.value; fillCount(); save(); }
+    else if (id === 'wsDiff') { cfg.diff = e.target.value; cfg.types = allowed().slice(); syncTypes(); fillCount(); save(); }
     else if (id === 'wsCount') { cfg.count = +e.target.value || Math.min(10, maxFor()) || 5; save(); }
   });
+  function docHead(title) {
+    var meta = [cfg.school, U.subj[cfg.subject], U.gradeL[cfg.grade]].filter(Boolean).join(' · ');
+    return '<h1>' + esc(title) + '</h1><p>' + esc(meta) + (cfg.teacher ? ' · ' + esc(cfg.teacher) : '') + '</p>' +
+      '<p>' + U.name + ': ____________________ &nbsp; ' + U.cls + ': ____________ &nbsp; ' + U.date + ': ____________ &nbsp; ' + U.mark + ': ______</p>';
+  }
+  function docBody(withAnswers) {
+    var title = cfg.title || topicName();
+    var letters = LANG === 'en' ? ['a', 'b', 'c', 'd'] : ['أ', 'ب', 'ج', 'د'];
+    var out = docHead(withAnswers ? U.keyT + ' — ' + title : title);
+    out += '<p><b>' + (withAnswers ? U.keyT : U.instr) + '</b></p><ol>';
+    questions.forEach(function (q) {
+      var ans = q.t === 'tf' ? (q.a === 'true' ? U.trueL : U.falseL) : q.a;
+      if (withAnswers) {
+        if (q.t === 'mcq') ans = '(' + letters[q.opts.indexOf(q.a)] + ') ' + q.a;
+        return out += '<li>' + esc(q.q) + '<br><b>' + esc(ans) + '</b></li>';
+      }
+      var line = '<li>' + esc(q.q);
+      if (q.t === 'mcq') line += '<br>' + q.opts.map(function (o, k) { return '<b>' + letters[k] + '</b>) ' + esc(o); }).join(' &nbsp;&nbsp; ');
+      else if (q.t === 'tf') line += '<br>( ) ' + U.trueL + ' &nbsp;&nbsp;&nbsp; ( ) ' + U.falseL;
+      else line += '<br>______________________________________________';
+      return out += line + '</li>';
+    });
+    out += '</ol>';
+    if (withAnswers) out += '<p>' + U.keyNote + '</p>';
+    return out;
+  }
+  function wordBase() { return (cfg.title || topicName()).replace(/[\\/:*?"<>|]/g, '').slice(0, 60) || 'worksheet'; }
+  function wordOut() {
+    if (!questions) return;
+    downloadDoc(wordBase() + '.doc', docBody(false), LANG === 'en' ? 'ltr' : 'rtl');
+    $('wsMsg').textContent = U.ok;
+  }
+  function wordKeyOut() {
+    if (!questions) return;
+    downloadDoc(wordBase() + '-key.doc', docBody(true), LANG === 'en' ? 'ltr' : 'rtl');
+  }
   root.addEventListener('click', function (e) {
     var ty = e.target.getAttribute && e.target.getAttribute('data-ty');
     if (ty) {
@@ -1237,6 +1292,8 @@ function initWorksheet() {
     var id = e.target.id;
     if (id === 'wsGo' || id === 'wsAgain') make();
     else if (id === 'wsPrint') { if (!questions) make(); window.print(); }
+    else if (id === 'wsWord') { if (!questions) make(); wordOut(); }
+    else if (id === 'wsWordKey') { if (!questions) make(); wordKeyOut(); }
     else if (id === 'wsKey') { if (!questions) make(); showKey = !showKey; renderOut(); }
   });
 }
