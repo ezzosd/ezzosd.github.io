@@ -99,6 +99,19 @@ function jobMeta(description) {
   }
 }
 
+function salaryLabel(meta) {
+  const num = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
+  const lo = num(meta.salaryMin), hi = num(meta.salaryMax);
+  const cur = String(meta.salaryCurrency || '').toUpperCase();
+  const unit = String(meta.salaryUnit || '').toUpperCase();
+  const units = { HOUR: 'بالساعة', DAY: 'يوميًا', WEEK: 'أسبوعيًا', MONTH: 'شهريًا', YEAR: 'سنويًا' };
+  const ok = (n) => n !== null && Number.isFinite(n) && n >= 0;
+  if (!cur || !units[unit] || (!ok(lo) && !ok(hi))) return '';
+  const f = (n) => n.toLocaleString('en-US');
+  const amount = ok(lo) && ok(hi) && lo !== hi ? f(lo) + ' - ' + f(hi) : f(ok(lo) ? lo : hi);
+  return cur + ' ' + amount + ' ' + units[unit];
+}
+
 function stripJobMeta(value) {
   return String(value || '').replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g, '').trim();
 }
@@ -260,6 +273,7 @@ function renderPage(kind, item, allRows = []) {
     ? [
         ['الدولة', location], ['المدينة', meta.city || 'غير محددة'], ['التخصص', meta.specialty || 'غير محدد'],
         ['نوع الوظيفة', item.type || 'غير محدد'], ['آخر موعد للتقديم', deadlineLabel(item.deadline, 'راجع جهة العمل')],
+        ...(salaryLabel(meta) ? [['الراتب المعلن', salaryLabel(meta)]] : []),
       ]
     : [
         ['الدولة', location],
