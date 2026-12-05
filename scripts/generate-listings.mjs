@@ -71,9 +71,8 @@ const url = (x) => { try { const u = new URL(x); return /^https?:$/.test(u.proto
 const schCard = (s) => { const l = url(s.apply_link || s.link), W = tgWin(s.id, 'ar'); return '<article class="card"><h2><a class="scholarship-title" href="/scholarship/' + encodeURIComponent(s.id) + '/">' + esc(s.title || 'منحة دراسية') + '</a></h2><div class="muted">' + esc(s.company || 'الجهة المعلنة') + '</div><div class="tags"><span class="tag">' + esc(s.country || s.location || 'الدولة غير محددة') + '</span><span class="tag">' + esc(s.funding || s.type || 'تفاصيل التمويل بالإعلان') + '</span></div><p class="muted">' + (W && W.cardDeadline ? esc(W.status) : 'آخر موعد: ' + esc(s.deadline || 'راجع المصدر')) + '</p>' + (l ? '<a class="apply" target="_blank" rel="noopener noreferrer" href="' + esc(l) + '">' + (W ? W.applyLabel : 'التفاصيل والتقديم الرسمي ↗') + '</a>' : '<span class="apply">رابط التقديم غير متوفر</span>') + '</article>'; };
 await inject('jobs/index.html', 'grid', jobs.slice(0, 12).map(jobCard).join(''));
 await inject('jobs/index.html', 'count', 'الوظائف المتاحة: ' + jobs.length);
-await inject('scholarships/index.html', 'grid', scholarships.slice(0, 12).map(schCard).join(''));
+await inject('scholarships/index.html', 'grid', scholarships.map((s) => '<li><a href="/scholarship/' + encodeURIComponent(s.id) + '/">' + esc(s.title || 'منحة دراسية') + '</a>' + (s.country || s.location ? ' — ' + esc(s.country || s.location) : '') + '</li>').join(''));
 await inject('scholarships/index.html', 'count', 'الفرص المتاحة ضمن هذا التصنيف: ' + scholarships.length);
-await inject('scholarships/index.html', 'allScholarships', scholarships.map((s) => '<li><a href="/scholarship/' + encodeURIComponent(s.id) + '/">' + esc(s.title || 'منحة دراسية') + '</a>' + (s.country || s.location ? ' — ' + esc(s.country || s.location) : '') + '</li>').join(''));
 
 // ---- Homepage: reuse the page's own createCard so the markup is identical ----
 const home = await readFile(path.join(ROOT, 'index.html'), 'utf8');
