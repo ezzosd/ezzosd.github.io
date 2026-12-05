@@ -70,15 +70,19 @@ function isPublicScholarship(item) {
 
 function short(v, n) { const t = plainText(v); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t.replace(/[.،。]+$/, ''); }
 
+const MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
 function deadlineLabel(value, fallback) {
   const d = String(value || '').slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return fallback;
   const days = Math.round((Date.parse(d + 'T00:00:00Z') - Date.parse(todayCairo() + 'T00:00:00Z')) / 86400000);
-  if (days < 0) return d + ' (انتهى التقديم)';
-  if (days === 0) return d + ' (آخر يوم اليوم)';
-  if (days === 1) return d + ' (متبقي يوم واحد)';
-  if (days === 2) return d + ' (متبقي يومان)';
-  return d + ' (متبقي ' + days + (days <= 10 ? ' أيام' : ' يومًا') + ')';
+  const [year, month, day] = d.split('-');
+  const label = Number(day) + ' ' + MONTHS_AR[Number(month) - 1] + ' ' + year;
+  if (days < 0) return label + ' (انتهى التقديم)';
+  if (days === 0) return label + ' (آخر يوم اليوم)';
+  if (days === 1) return label + ' (متبقي يوم واحد)';
+  if (days === 2) return label + ' (متبقي يومان)';
+  return label + ' (متبقي ' + days + (days <= 10 ? ' أيام' : ' يومًا') + ')';
 }
 
 function escapeHtml(value) {
