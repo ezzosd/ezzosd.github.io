@@ -24,13 +24,16 @@ export default {
     if (!env.MANUAL_KEY || url.searchParams.get('key') !== env.MANUAL_KEY) {
       return new Response('Not found', { status: 404 });
     }
-    return new Response(await run(env, 'manual') + '\n', {
+    // ?force=1 dispatches even when nothing changed, so the dispatch path can
+    // be proved after a deploy instead of assumed.
+    const force = url.searchParams.get('force') === '1';
+    return new Response(await run(env, force ? 'manual force' : 'manual', force) + '\n', {
       headers: { 'content-type': 'text/plain; charset=utf-8' },
     });
   },
 };
 
-async function run(env, trigger) {
+async function run(env, trigger, force) {
   const lines = [];
   try {
     const [live, snap] = await Promise.all([liveSignature(env), snapshotSignature()]);
@@ -47,10 +50,11 @@ async function run(env, trigger) {
       lines.push('workflow already ' + gh.busy + ', not dispatching');
       return lines.join('; ');
     }
-    if (!lines.length && gh.lastSuccessAgeHours !== null && gh.lastSuccessAgeHours < STALE_HOURS) {
+    if (!force && !lines.length && gh.lastSuccessAgeHours !== null && gh.lastSuccessAgeHours < STALE_HOURS) {
       lines.push('no change, last success ' + gh.lastSuccessAgeHours.toFixed(1) + 'h ago, nothing to do');
       return lines.join('; ');
     }
+    if (force && !lines.length) lines.push('forced');
     if (!lines.length) {
       lines.push(gh.lastSuccessAgeHours === null
         ? 'no successful run on record, dispatching'

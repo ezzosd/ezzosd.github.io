@@ -60,7 +60,8 @@ The values below are already in `wrangler.toml`. Only the token is secret.
    trigger `*/15 * * * *` under Settings -> Triggers.
 3. Test without waiting for the cron: open
    `https://tg-refresh.<your-subdomain>.workers.dev/?key=<MANUAL_KEY>`.
-   It answers with one line, for example
+   Add `&force=1` to dispatch even when nothing changed, which is how the
+   dispatch path is proved after a deploy. It answers with one line, for example
    `no change, last success 0.1h ago, nothing to do`, or
    `jobs changed: live 340 rows, snapshot 339; dispatched update-sitemap.yml (manual)`.
    Without the key the URL answers 404, so it cannot be used as a free
