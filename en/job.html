@@ -76,9 +76,9 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
   {'@type':'ListItem','position':3,'name':title,'item':url}
  ]})}
  function loadRelatedJobs(currentId){
-  client.from('jobs').select('*').or('deadline.is.null,deadline.gte.'+new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})).neq('id',currentId).order('created_at',{ascending:false}).limit(3).then(({data,error})=>{
+  window.TGXReady.then(function(){return client.from('jobs').select('*').or('deadline.is.null,deadline.gte.'+new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})).neq('id',currentId).order('created_at',{ascending:false}).limit(3)}).then(({data,error})=>{
    if(error||!data?.length)return;
-   const html=data.map(item=>'<a class="related-item" href="/en/job.html?id='+encodeURIComponent(item.id)+'"><strong>'+esc(item.title||'Teaching job')+'</strong><span>'+esc(item.company||'Employer')+' · '+esc(item.location||'')+'</span></a>').join('');
+   const html=data.map(item=>'<a class="related-item" href="/en/job.html?id='+encodeURIComponent(item.id)+'"><strong>'+esc(((window.TGX&&window.TGX.get('jobs',item.id))||{}).title_en||item.title||'Teaching job')+'</strong><span>'+esc(item.company||'Employer')+' · '+esc(item.location||'')+'</span></a>').join('');
    root.insertAdjacentHTML('beforeend','<section class="related" aria-label="Related jobs"><h2>Other jobs you may like</h2><div class="related-list">'+html+'</div></section>');
   });
  }
@@ -109,11 +109,11 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
    const marker=String(j.description||'').match(/<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/);
    let meta={};if(marker){try{meta=JSON.parse(decodeURIComponent(escape(atob(marker[1]))))}catch(e){}}
    const description=String(j.description_en||j.description||'').replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g,'').trim();
-   document.title=title+(j.company?' at '+j.company:'')+' | Requirements and how to apply | TeachGrant';
+   document.title=title+((j.company&&title.toLowerCase().indexOf(String(j.company).toLowerCase())<0)?' at '+j.company:'')+' | Requirements and how to apply | TeachGrant';
    const plain=String(description.replace(/<[^>]*>/g,' ').replace(/\s+/g,' '));
-   const desc=plain.slice(0,155)||('A job at '+(j.company||'Employer')+' on TeachGrant.');
+   const _sum=String(_tgx.summary_en||'').trim();const desc=(_sum||plain).slice(0,155)||('A job at '+(j.company||'Employer')+' on TeachGrant.');
    document.querySelector('meta[name="description"]').content=desc;
-   document.querySelector('meta[property="og:title"]').content=title+(j.company?' at '+j.company:'')+' | TeachGrant';
+   document.querySelector('meta[property="og:title"]').content=title+((j.company&&title.toLowerCase().indexOf(String(j.company).toLowerCase())<0)?' at '+j.company:'')+' | TeachGrant';
    document.querySelector('meta[property="og:description"]').content=desc;
    const canonical=location.origin+location.pathname+'?id='+encodeURIComponent(j.id);
    document.querySelector('link[rel="canonical"]').href=canonical;
@@ -141,7 +141,7 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
    const typeRaw=has(j.type_en)?j.type_en:(has(j.type)?j.type:'');
    const typeEn=typeRaw?tr(typeRaw):'Not specified';
    const fmtDate=v=>{const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m) return norm(v); const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])); return isNaN(d.getTime())?norm(v):d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});};
-   const deadlineEn=fmtDate(j.deadline)||'Check with the employer';
+   const deadlineEn=fmtDate(j.deadline)||'Check the official announcement for dates';
    const curriculum=String(meta.curriculum||'').trim();
    const factRows=[['Country',countryEn],['City',cityEn],['Subject',subjectEn],['Curriculum',curriculum],['Job type',typeEn],['Application deadline',deadlineEn],['Advertised salary',salaryLabel]];
    const factsHtml=factRows.filter(r=>r[1]).map(r=>'<div class="fact"><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></div>').join('');
@@ -158,7 +158,7 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
    root.innerHTML='<span class="tag">Teaching job</span><h1>'+esc(title)+'</h1><div class="org">'+(function(){const sl=j.school||(window.TG_SCHOOL_SLUGS||{})[String(j.id)]||'';return sl?'<a href="/en/school/'+encodeURIComponent(sl)+'/" style="color:#2563eb;text-decoration:underline">'+esc(j.company_en||j.company||'Employer not specified')+'</a>':esc(j.company_en||j.company||'Employer not specified');})()+'</div>'+
     '<div class="tg-detail-actions"><button type="button" class="tg-share" onclick="shareOpportunity()">Share this job</button><button type="button" onclick="window.print()">Print</button><span id="tgShareStatus" role="status" aria-live="polite"></span></div>'+
     '<div class="facts">'+factsHtml+'</div>'+hubLinks+
-    '<h2>Job description</h2>'+(/[\u0600-\u06FF]/.test(description)?'<p style="color:#5a6b85;font-size:.92rem;margin:0 0 .6rem">The description below is the original wording from the employer, in Arabic.</p>':'')+'<div class="copy">'+(cleanRichText(description)||'No detailed job description has been added yet.')+'</div>'+
+    '<h2>Job description</h2>'+(/[\u0600-\u06FF]/.test(description)?'<p style="color:#5a6b85;font-size:.92rem;margin:0 0 .6rem">The description below is available in Arabic only.</p>':'')+'<div class="copy">'+(cleanRichText(description)||'No detailed job description has been added yet.')+'</div>'+
     '<h2>Qualifications and requirements</h2><div class="copy">'+(cleanRichText(j.requirements_en||j.requirements)||'Please review the employer requirements through the official application link.')+'</div>'+
     (source?'<a class="source" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">View original job posting ↗</a>':'')+
     '<div class="tg-page-ad" aria-label="Advertisement area"><span class="tg-page-ad-label">Advertisement</span><div class="tg-page-ad-slot" id="tg-page-ad-slot"></div></div>'+

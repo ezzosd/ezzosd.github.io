@@ -870,7 +870,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
                     <p style="max-width:820px;margin:0 auto 12px;font-size:.85rem;line-height:1.8;opacity:.85">TeachGrant is not an employer and does not represent any school, university or funder. To apply, use the official page of the school or organisation that posted the listing. Never pay money to get a job or scholarship.</p>&copy; <span id="year"></span> TeachGrant. All rights reserved.
                 </div>
             </div>
-        <p class="tg-tm" style="margin:10px 0 64px;font-size:12px;line-height:1.7;opacity:.72;text-align:center">Tegy™ is a trademark of TeachGrant. All rights reserved.</p></footer>
+        <p class="tg-tm" style="margin:10px 0 64px;font-size:12px;line-height:1.7;opacity:.72;text-align:center">Tegy™ is a trademark of TeachGrant.</p></footer>
 
     </div>
 
@@ -931,7 +931,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
             storiesEyebrow:"Success stories", storiesTitle:"Real experiences", storiesDescription:"We publish only what people send us in their own name. No quotes written on anyone's behalf.",
             storiesCtaTitle:"Share your story", storiesCtaText:"Did you land a job or a scholarship through TeachGrant? Send your story and we will publish it under your name if you wish.",
             storiesCta:"Send your story by email", storiesCtaAlt:"Or share it in the WhatsApp group",
-            communityTg:"Telegram channel", communityWa:"WhatsApp group", communityTools:"Try the free tools →", navJobs:"Teaching Jobs", navScholarships:"Scholarships", navServices:"Services", navDevelopment:"Professional Growth", navAbout:"About",
+            communityTg:"Telegram channel", communityWa:"WhatsApp group", communityTools:"Try the free tools →", navJobs:"Teaching jobs", navScholarships:"Scholarships", navServices:"Services", navDevelopment:"Professional Growth", navAbout:"About",
             heroEyebrow:"An integrated education and career platform", heroTitle:"Your next opportunity shapes your future", heroDescription:"Discover teaching jobs and scholarships, and use practical tools and resources to move forward academically and professionally.",
             searchPlaceholder:"Search jobs, scholarships, subjects or countries...", searchButton:"Search now", heroJobs:"Explore jobs", heroScholarships:"Browse scholarships", visualTagline:"Learn • Grow • Achieve", visualJobs:"Career opportunities", visualScholarships:"Academic funding",
             statJobs:"Teaching jobs", statScholarships:"Scholarships", statCountries:"Countries / destinations",
@@ -940,7 +940,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
             studentsTitle:"For Students", studentsDescription:"Scholarships, university opportunities and practical application guidance.", studentsCta:"Explore scholarships →",
             servicesEyebrow:"More than an opportunity directory", servicesTitle:"Tools to help you reach your goals", servicesDescription:"We are building practical services to make searching, applying and developing your skills easier.",
             serviceCv:"CV Builder", serviceCvDesc:"Create a professional CV for teachers and students.", serviceLetter:"Application Letters", serviceLetterDesc:"Prepare structured cover letters and motivation letters.",
-            serviceFinder:"Scholarship Finder", serviceFinderDesc:"Discover opportunities by degree, subject and eligibility.", serviceInterview:"Interview Preparation", serviceInterviewDesc:"Practice for teaching job interviews.", serviceOpen:"Open tool →", comingSoon:"Coming soon",
+            serviceFinder:"Scholarship Finder", serviceFinderDesc:"Discover opportunities by degree, subject and eligibility.", serviceInterview:"Interview Prep", serviceInterviewDesc:"Practice for teaching job interviews.", serviceOpen:"Open tool →", comingSoon:"Coming soon",
             developmentEyebrow:"Continuous learning • Career growth", developmentTitle:"Invest in your skills and be ready for your next opportunity", developmentDescription:"The professional development center brings together practical guides, articles and learning resources that help teachers and students take their next steps with confidence.",
             communityTitle:"Become part of the TeachGrant community", communityDescription:"Follow new opportunities and updates through our official channels.", communityCta:"Join our community", facebook:"Facebook", whatsapp:"WhatsApp", telegram:"Telegram", instagram:"Instagram",
             heroTabJobs:"Jobs", heroTabSch:"Scholarships", heroAllCountries:"All countries", heroAllTypes:"All types", heroAllLevels:"All levels", heroGo:"Show results", latestJobsHome:"Latest jobs", latestSchHome:"Latest scholarships", viewAllJobs:"View all jobs →", viewAllSch:"View all scholarships →", loadingShort:"Loading...", latestJobs:"Latest Teaching Jobs", latestScholarships:"Latest Scholarships", contentLanguageNote:"Opportunity details remain in the publisher's original language when a verified translation is not available.",
@@ -970,7 +970,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
           });
           document.querySelectorAll(".listing-toolbar button").forEach(function(button) { button.textContent = tgLanguage === "en" ? "Reset filters" : "إعادة ضبط"; });
           const button = document.getElementById("languageToggle");
-          if (button) { button.textContent = tgLanguage === "ar" ? "English" : "Arabic"; button.setAttribute("aria-label", tgLanguage === "ar" ? "Switch to English" : "Switch to Arabic"); }
+          if (button) { button.textContent = tgLanguage === "ar" ? "English" : "العربية"; button.setAttribute("aria-label", tgLanguage === "ar" ? "Switch to English" : "Switch to Arabic"); }
           document.title = tgLanguage === "ar" ? "TeachGrant | منصة تعليمية ومهنية متكاملة" : "TeachGrant | Education & Career Platform";
           const description = document.querySelector('meta[name="description"]');
           if (description) description.content = tgLanguage === "ar" ? "TeachGrant منصة تعليمية ومهنية متكاملة للمعلمين والطلاب." : "TeachGrant is an education and career platform for teachers and students.";
@@ -1167,7 +1167,7 @@ async function loadJobsLive() {
   const eligibleCountries = !isJob && Array.isArray(item.eligible_countries) ? item.eligible_countries : [];
   const summarySource = tgLanguage === 'en' ? (isJob ? (item.description_en || tgTr.summary_en || item.description) : (item.description_en || tgTr.summary_en || item.description || item.requirements_en || item.requirements)) : (isJob ? item.description : (item.description || item.requirements));
   const summary = String(isJob ? stripJobMeta(summarySource) : (summarySource || '')).replace(/<!--TG_JOB_META:[\s\S]*?-->/g,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim().slice(0,165);
-  const deadlineDateText = item.deadline ? (()=>{const parts=String(item.deadline).slice(0,10).split('-').map(Number);const date=parts.length===3&&parts.every(Number.isFinite)?new Date(parts[0],parts[1]-1,parts[2]):new Date(item.deadline);return Number.isNaN(date.getTime())?String(item.deadline):new Intl.DateTimeFormat(tgLanguage==='en'?'en-US':'ar-EG',{year:'numeric',month:'short',day:'numeric'}).format(date);})() : '';
+  const deadlineDateText = item.deadline ? (()=>{const parts=String(item.deadline).slice(0,10).split('-').map(Number);const date=parts.length===3&&parts.every(Number.isFinite)?new Date(parts[0],parts[1]-1,parts[2]):new Date(item.deadline);return Number.isNaN(date.getTime())?String(item.deadline):new Intl.DateTimeFormat(tgLanguage==='en'?'en-GB':'ar-EG',tgLanguage==='en'?{year:'numeric',month:'long',day:'numeric'}:{year:'numeric',month:'short',day:'numeric'}).format(date);})() : '';
   const deadlineText = tgW && tgW.cardDeadline ? tgW.cardDeadline : (item.deadline ? (tgLanguage === 'en' ? 'Deadline: ' : 'آخر موعد: ') + deadlineDateText : '');
   const opportunityType = tgLanguage === 'en' && item.type_en ? item.type_en : item.type;
   const link = isJob ? (tgLanguage === 'en' ? '/en/job.html' : '/job.html') : (tgLanguage === 'en' ? '/en/scholarship.html' : '/scholarship.html');
