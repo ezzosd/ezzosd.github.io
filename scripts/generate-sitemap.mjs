@@ -97,7 +97,14 @@ if (urlBlocks.length === 0) fail('No <url> entries found in sitemap.xml');
 const TEMPLATE_ENTRY = /<loc>https:\/\/teachgrant\.tech\/(?:en\/)?(?:job|scholarship)\.html<\/loc>/;
 // School pages are rebuilt from the generated folders below, so old copies are dropped here.
 const SCHOOL_ENTRY = /<loc>https:\/\/teachgrant\.tech\/(?:en\/)?schools?\//;
-const staticBlocks = urlBlocks.filter((b) => !ID_ENTRY.test(b) && !TEMPLATE_ENTRY.test(b) && !SCHOOL_ENTRY.test(b));
+// Merged ids keep a forwarding page for old links but must never be listed here.
+const REDIRECTS = await readFile(path.join(ROOT, 'data', 'redirects.json'), 'utf8')
+  .then((raw) => JSON.parse(raw)).catch(() => ({}));
+const redirectPaths = Object.entries(REDIRECTS)
+  .filter(([kind]) => kind === 'job' || kind === 'scholarship')
+  .flatMap(([kind, map]) => Object.keys(map || {}).map((id) => '/' + kind + '/' + String(id).trim() + '/'));
+const isRedirect = (block) => redirectPaths.some((p) => block.includes(p));
+const staticBlocks = urlBlocks.filter((b) => !ID_ENTRY.test(b) && !TEMPLATE_ENTRY.test(b) && !SCHOOL_ENTRY.test(b) && !isRedirect(b));
 const oldIdCount = urlBlocks.length - staticBlocks.length;
 
 const { jobs, scholarships } = await loadData();
