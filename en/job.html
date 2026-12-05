@@ -108,7 +108,7 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
    const j=data;const _tgx=(window.TGX&&window.TGX.get('jobs',j.id))||{};const title=j.title_en||_tgx.title_en||j.title||'Teaching job';
    const marker=String(j.description||'').match(/<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/);
    let meta={};if(marker){try{meta=JSON.parse(decodeURIComponent(escape(atob(marker[1]))))}catch(e){}}
-   const description=String(j.description_en||j.description||'').replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g,'').trim();
+   const description=String(j.description_en||_tgx.description_en||j.description||'').replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g,'').trim();
    document.title=title+((j.company&&title.toLowerCase().indexOf(String(j.company).toLowerCase())<0)?' at '+j.company:'')+' | Requirements and how to apply | TeachGrant';
    const plain=String(description.replace(/<[^>]*>/g,' ').replace(/\s+/g,' '));
    const _sum=String(_tgx.summary_en||'').trim();const desc=(_sum||plain).slice(0,155)||('A job at '+(j.company||'Employer')+' on TeachGrant.');
@@ -158,8 +158,8 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
    root.innerHTML='<span class="tag">Teaching job</span><h1>'+esc(title)+'</h1><div class="org">'+(function(){const sl=j.school||(window.TG_SCHOOL_SLUGS||{})[String(j.id)]||'';return sl?'<a href="/en/school/'+encodeURIComponent(sl)+'/" style="color:#2563eb;text-decoration:underline">'+esc(j.company_en||j.company||'Employer not specified')+'</a>':esc(j.company_en||j.company||'Employer not specified');})()+'</div>'+
     '<div class="tg-detail-actions"><button type="button" class="tg-share" onclick="shareOpportunity()">Share this job</button><button type="button" onclick="window.print()">Print</button><span id="tgShareStatus" role="status" aria-live="polite"></span></div>'+
     '<div class="facts">'+factsHtml+'</div>'+hubLinks+
-    '<h2>Job description</h2>'+(/[\u0600-\u06FF]/.test(description)?'<p style="color:#5a6b85;font-size:.92rem;margin:0 0 .6rem">The description below is available in Arabic only.</p>':'')+'<div class="copy">'+(cleanRichText(description)||'No detailed job description has been added yet.')+'</div>'+
-    '<h2>Qualifications and requirements</h2><div class="copy">'+(cleanRichText(j.requirements_en||j.requirements)||'Please review the employer requirements through the official application link.')+'</div>'+
+    '<h2>Job description</h2>'+((!j.description_en&&!_tgx.description_en&&/[\u0600-\u06FF]/.test(description))?'<p style="color:#5a6b85;font-size:.92rem;margin:0 0 .6rem">The description below is available in Arabic only.</p>':'')+'<div class="copy">'+(cleanRichText(description)||'No detailed job description has been added yet.')+'</div>'+
+    '<h2>Qualifications and requirements</h2><div class="copy">'+(cleanRichText(j.requirements_en||_tgx.requirements_en||j.requirements)||'Please review the employer requirements through the official application link.')+'</div>'+
     (source?'<a class="source" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">View original job posting ↗</a>':'')+
     '<div class="tg-page-ad" aria-label="Advertisement area"><span class="tg-page-ad-label">Advertisement</span><div class="tg-page-ad-slot" id="tg-page-ad-slot"></div></div>'+
     (apply?'<a class="apply" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">Apply on the official website ↗</a>':'<p class="muted">No application link has been added yet.</p>');
