@@ -787,6 +787,29 @@ function pageMatcher(html) {
   }
   return () => true;
 }
+// One job card, built exactly like the hub page's own renderer so the pre-rendered list and the
+// client-side list are the same markup (see the guard in the page's inline script).
+function hubJobCard(row) {
+  const meta = jobMeta(row.description);
+  return '<article class="job"><h3><a href="/job/' + encodeURIComponent(String(row.id)) + '/">' + escapeHtml(row.title || '') +
+    '</a></h3><p>' + escapeHtml(row.company || '') + '</p><p>' + escapeHtml(row.location || '') +
+    (meta.city ? ' - ' + escapeHtml(meta.city) : '') + '</p></article>';
+}
+// Writes the listing into <!--TG_SSR:jobs--> and the id signature the page compares against before
+// re-rendering, so a matching snapshot never replaces the list that is already on screen.
+function preRenderHubJobs(html, list, total) {
+  const a = '<!--TG_SSR:jobs-->', b = '<!--/TG_SSR:jobs-->';
+  const i = html.indexOf(a), j = html.indexOf(b);
+  if (i < 0 || j < i) return html;
+  const ids = list.map((row) => String(row.id)).join(',');
+  const inner = list.length
+    ? '<p class="muted">' + total + ' وظيفة مطابقة حاليًا</p>' + list.map(hubJobCard).join('') + '<a class="btn" href="/jobs/">عرض كل الوظائف</a>'
+    : '<p class="muted">لا توجد حاليًا وظائف منشورة مطابقة. تابع الصفحة لاحقًا أو تصفح كل الوظائف.</p>';
+  const withIds = html.replace(/<div id="tg-jobs" data-tg-ids="[^"]*"/, '<div id="tg-jobs" data-tg-ids="' + ids + '"');
+  const k = withIds.indexOf(a), m = withIds.indexOf(b);
+  if (k < 0 || m < k) return withIds;
+  return withIds.slice(0, k + a.length) + inner + withIds.slice(m);
+}
 async function updateHubPages(rows) {
   const open = rows.filter((row) => !isExpired(row));
   const pages = [
@@ -800,11 +823,17 @@ async function updateHubPages(rows) {
     const file = path.join(ROOT, page.file);
     let html;
     try { html = await readFile(file, 'utf8'); } catch { continue; }
-    const count = page.noCount ? null : open.filter(pageMatcher(html)).length;
+    const matches = page.noCount ? [] : open.filter(pageMatcher(html));
+    const count = page.noCount ? null : matches.length;
     const heading = count === null ? page.heading : page.heading + ': ' + countPhrase(count);
-    const next = html
+    let next = html
       .replace(/<title>[^<]*<\/title>/, '<title>' + escapeHtml(heading + ' | تيتش جرانت') + '</title>')
       .replace(/<h1([^>]*)>[^<]*<\/h1>/, (match, attrs) => '<h1' + attrs.replace(/\s*data-hub-label="[^"]*"/g, '') + ' data-hub-label="' + escapeHtml(page.heading) + '">' + escapeHtml(heading) + '</h1>');
+    if (!page.noCount) {
+      const maxMatch = html.match(/MAX=(\d+)/);
+      const maxN = maxMatch ? Number(maxMatch[1]) : 999;
+      next = preRenderHubJobs(next, matches.slice(0, maxN), count);
+    }
     if (next !== html) { await writeFile(file, next, 'utf8'); updated += 1; }
   }
   console.log('Hub pages updated with live counts: ' + updated + ' of ' + pages.length + '.');

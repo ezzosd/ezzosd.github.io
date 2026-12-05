@@ -78,7 +78,7 @@ def page(path, title, desc, h1, lead, body, lang='ar', cur='', jsonld=None, eyeb
     return fp
 
 JOBS_JS = '''
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/tg-sb.js"></script>
 <script>
 (function(){
 var KW=%s,MAX=%d,box=document.getElementById("tg-jobs");if(!box)return;
@@ -90,20 +90,20 @@ function norm(s){return String(s||"").toLowerCase()}
 client.from("jobs").select("*").or("deadline.is.null,deadline.gte."+new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"})).order("created_at",{ascending:false}).then(function(r){
  if(r.error)throw r.error;
  var rows=(r.data||[]).filter(function(j){var m=meta(j.description);var t=norm([j.title,m.specialty,m.stage,j.location,m.city].join(" "));if(!KW.length)return true;return KW.some(function(k){return t.indexOf(norm(k))>-1})});
- var total=rows.length;rows=rows.slice(0,MAX);
+ var total=rows.length;rows=rows.slice(0,MAX);if(window.tgSetHubCount)window.tgSetHubCount(total);var ids=rows.map(function(j){return String(j.id)}).join(",");if(box.getAttribute("data-tg-ids")===ids)return;box.setAttribute("data-tg-ids",ids);
  if(!rows.length){box.innerHTML='<p class="muted">%s</p>';return}
  box.innerHTML='<p class="muted">'+total+' %s</p>'+rows.map(function(j){var m=meta(j.description);return '<article class="job"><h3><a href="/job/'+encodeURIComponent(j.id)+'/">'+esc(j.title||"")+'</a></h3><p>'+esc(j.company||"")+'</p><p>'+esc(j.location||"")+(m.city?" - "+esc(m.city):"")+'</p></article>'}).join("")+'<a class="btn" href="/jobs/">%s</a>';
 }).catch(function(e){console.error(e);box.innerHTML='<p class="muted">%s</p><a class="btn" href="/jobs/">%s</a>'});
 })();
 </script>
 '''
-def jobs_js(kw, maxn=12):
+def jobs_js(kw, maxn=999):
     return JOBS_JS % (json.dumps(kw, ensure_ascii=False), maxn,
         'لا توجد حاليًا وظائف منشورة مطابقة. تابع الصفحة لاحقًا أو تصفح كل الوظائف.',
         'وظيفة مطابقة حاليًا', 'عرض كل الوظائف', 'تعذر تحميل الوظائف الآن.', 'تصفح الوظائف')
 
 def jobs_panel(title):
-    return '<section class="panel"><h2>%s</h2><div id="tg-jobs"><p class="muted">جارٍ تحميل الوظائف...</p></div></section>' % title
+    return '<section class="panel"><h2>%s</h2><div id="tg-jobs" data-tg-ids=""><!--TG_SSR:jobs--><p class="muted">جارٍ تحميل الوظائف...</p><!--/TG_SSR:jobs--></div></section>' % title
 
 def crumbs(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
