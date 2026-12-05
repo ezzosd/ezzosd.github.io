@@ -108,11 +108,11 @@ body{background:#f3f6fb;color:#172b43}.top{position:sticky;top:0;z-index:20;box-
    let meta={};if(marker){try{meta=JSON.parse(decodeURIComponent(escape(atob(marker[1]))))}catch(e){}}
    const description=String(j.description||'').replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g,'').trim();
    const salaryLabel=(()=>{const n=v=>v===null||v===undefined||v===''?null:Number(v);const lo=n(meta.salaryMin),hi=n(meta.salaryMax),cur=String(meta.salaryCurrency||'').toUpperCase(),unit=String(meta.salaryUnit||'').toUpperCase();const U={HOUR:'بالساعة',DAY:'يوميًا',WEEK:'أسبوعيًا',MONTH:'شهريًا',YEAR:'سنويًا'};const ok=x=>x!==null&&Number.isFinite(x)&&x>=0;if(!cur||!U[unit]||(!ok(lo)&&!ok(hi)))return '';const f=x=>x.toLocaleString('en-US');return cur+' '+(ok(lo)&&ok(hi)&&lo!==hi?f(lo)+' - '+f(hi):f(ok(lo)?lo:hi))+' '+U[unit]})();
-   document.title=title+' | الشروط وطريقة التقديم | TeachGrant';
+   document.title=title+(j.company?' في '+j.company:'')+' | الشروط وطريقة التقديم | تيتش جرانت';
    const plain=String(description.replace(/<[^>]*>/g,' ').replace(/\s+/g,' '));
    const desc=plain.slice(0,155)||('وظيفة لدى '+(j.company||'جهة العمل')+' عبر TeachGrant.');
    document.querySelector('meta[name="description"]').content=desc;
-   document.querySelector('meta[property="og:title"]').content=title+' | TeachGrant';
+   document.querySelector('meta[property="og:title"]').content=title+(j.company?' في '+j.company:'')+' | تيتش جرانت';
    document.querySelector('meta[property="og:description"]').content=desc;
    const canonical=location.origin+'/job/'+encodeURIComponent(j.id)+'/';
    document.querySelector('link[rel="canonical"]').href=canonical;

@@ -109,11 +109,11 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
    const marker=String(j.description||'').match(/<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/);
    let meta={};if(marker){try{meta=JSON.parse(decodeURIComponent(escape(atob(marker[1]))))}catch(e){}}
    const description=String(j.description_en||j.description||'').replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g,'').trim();
-   document.title=title+' | Requirements and how to apply | TeachGrant';
+   document.title=title+(j.company?' at '+j.company:'')+' | Requirements and how to apply | TeachGrant';
    const plain=String(description.replace(/<[^>]*>/g,' ').replace(/\s+/g,' '));
    const desc=plain.slice(0,155)||('A job at '+(j.company||'Employer')+' on TeachGrant.');
    document.querySelector('meta[name="description"]').content=desc;
-   document.querySelector('meta[property="og:title"]').content=title+' | TeachGrant';
+   document.querySelector('meta[property="og:title"]').content=title+(j.company?' at '+j.company:'')+' | TeachGrant';
    document.querySelector('meta[property="og:description"]').content=desc;
    const canonical=location.origin+location.pathname+'?id='+encodeURIComponent(j.id);
    document.querySelector('link[rel="canonical"]').href=canonical;
