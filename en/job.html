@@ -66,6 +66,7 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
    return;
  }
  const client=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const SLUGS_READY=fetch('/data/school-slugs.json').then(r=>r.ok?r.json():null).then(d=>{window.TG_SCHOOL_SLUGS=(d&&d.map)||{};return window.TG_SCHOOL_SLUGS}).catch(()=>({}));
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const safeUrl=v=>{try{const u=new URL(String(v||''));return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}};
  function addJsonLd(value){const node=document.createElement('script');node.type='application/ld+json';node.textContent=JSON.stringify(value);document.head.appendChild(node)}
@@ -101,7 +102,7 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
  if(!rawId||!Number.isFinite(id)||id<=0){
    root.innerHTML='<div class="muted"><strong>The job ID could not be read from the link.</strong><br>URL: <code>'+esc(window.location.href)+'</code><br><a href="/en/#jobs">Back to jobs</a></div>';return;
  }
- window.TGXReady.then(function(){return Promise.race([client.from('jobs').select('*').eq('id',id).maybeSingle(),new Promise(resolve=>setTimeout(()=>resolve({data:null,error:{code:'TIMEOUT',message:'Database request timed out. Please try again.'}}),15000))])}).then(({data,error})=>{
+ Promise.all([window.TGXReady,SLUGS_READY]).then(function(){return Promise.race([client.from('jobs').select('*').eq('id',id).maybeSingle(),new Promise(resolve=>setTimeout(()=>resolve({data:null,error:{code:'TIMEOUT',message:'Database request timed out. Please try again.'}}),15000))])}).then(({data,error})=>{
    if(error){console.error('TeachGrant job query failed:',error);root.innerHTML='<div class="muted"><strong>Unable to load job data.</strong><br>Error code: '+esc(error.code||'Unknown')+'<br>Details: '+esc(error.message||'No error details were returned')+'<br><a href="/en/#jobs">Back to jobs</a></div>';return}
    if(!data){root.innerHTML='<div class="muted">No job was found with this ID ('+esc(id)+'). <a href="/en/#jobs">Back to jobs</a></div>';return}
    const j=data;const _tgx=(window.TGX&&window.TGX.get('jobs',j.id))||{};const title=j.title_en||_tgx.title_en||j.title||'Teaching job';
@@ -141,9 +142,10 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
    const typeEn=typeRaw?tr(typeRaw):'Not specified';
    const fmtDate=v=>{const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m) return norm(v); const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])); return isNaN(d.getTime())?norm(v):d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});};
    const deadlineEn=fmtDate(j.deadline)||'Check with the employer';
-   const factRows=[['Country',countryEn],['City',cityEn],['Subject',subjectEn],['Job type',typeEn],['Application deadline',deadlineEn],['Advertised salary',salaryLabel]];
+   const curriculum=String(meta.curriculum||'').trim();
+   const factRows=[['Country',countryEn],['City',cityEn],['Subject',subjectEn],['Curriculum',curriculum],['Job type',typeEn],['Application deadline',deadlineEn],['Advertised salary',salaryLabel]];
    const factsHtml=factRows.filter(r=>r[1]).map(r=>'<div class="fact"><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></div>').join('');
-   root.innerHTML='<span class="tag">Teaching job</span><h1>'+esc(title)+'</h1><div class="org">'+esc(j.company_en||j.company||'Employer not specified')+'</div>'+
+   root.innerHTML='<span class="tag">Teaching job</span><h1>'+esc(title)+'</h1><div class="org">'+(function(){const sl=j.school||(window.TG_SCHOOL_SLUGS||{})[String(j.id)]||'';return sl?'<a href="/en/school/'+encodeURIComponent(sl)+'/" style="color:#2563eb;text-decoration:underline">'+esc(j.company_en||j.company||'Employer not specified')+'</a>':esc(j.company_en||j.company||'Employer not specified');})()+'</div>'+
     '<div class="tg-detail-actions"><button type="button" class="tg-share" onclick="shareOpportunity()">Share this job</button><button type="button" onclick="window.print()">Print</button><span id="tgShareStatus" role="status" aria-live="polite"></span></div>'+
     '<div class="facts">'+factsHtml+'</div>'+
     '<h2>Job description</h2>'+(/[\u0600-\u06FF]/.test(description)?'<p style="color:#5a6b85;font-size:.92rem;margin:0 0 .6rem">The description below is the original wording from the employer, in Arabic.</p>':'')+'<div class="copy">'+(cleanRichText(description)||'No detailed job description has been added yet.')+'</div>'+

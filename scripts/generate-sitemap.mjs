@@ -11,7 +11,7 @@
 // Test:   SITEMAP_FIXTURE=path/to/data.json node scripts/generate-sitemap.mjs
 //         (fixture format: { "jobs": [...], "scholarships": [...] })
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -95,13 +95,34 @@ if (urlBlocks.length === 0) fail('No <url> entries found in sitemap.xml');
 
 // Detail templates without an id are not individual opportunities and should not be indexed.
 const TEMPLATE_ENTRY = /<loc>https:\/\/teachgrant\.tech\/(?:en\/)?(?:job|scholarship)\.html<\/loc>/;
-const staticBlocks = urlBlocks.filter((b) => !ID_ENTRY.test(b) && !TEMPLATE_ENTRY.test(b));
+// School pages are rebuilt from the generated folders below, so old copies are dropped here.
+const SCHOOL_ENTRY = /<loc>https:\/\/teachgrant\.tech\/(?:en\/)?schools?\//;
+const staticBlocks = urlBlocks.filter((b) => !ID_ENTRY.test(b) && !TEMPLATE_ENTRY.test(b) && !SCHOOL_ENTRY.test(b));
 const oldIdCount = urlBlocks.length - staticBlocks.length;
 
 const { jobs, scholarships } = await loadData();
 const publicScholarships = scholarships.filter(isPublicScholarship);
 // Closed jobs (deadline before today) keep their page but leave the sitemap. No deadline means open.
 const openJobs = jobs.filter((j) => !j.deadline || String(j.deadline).slice(0, 10) >= todayLocal());
+
+// School pages come from the folders the page generator just wrote, so the sitemap can never
+// list a school page that does not exist.
+async function listSchools(base) {
+  try {
+    const names = await readdir(base, { withFileTypes: true });
+    return names.filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
+  } catch {
+    return [];
+  }
+}
+const arSchools = await listSchools(path.join(ROOT, 'school'));
+const enSchools = await listSchools(path.join(ROOT, 'en', 'school'));
+const schoolUrls = [
+  '  <url><loc>' + SITE + '/schools/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>',
+  ...arSchools.map((slug) => '  <url><loc>' + SITE + '/school/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>'),
+  '  <url><loc>' + SITE + '/en/schools/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>',
+  ...enSchools.map((slug) => '  <url><loc>' + SITE + '/en/school/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>'),
+];
 
 const newIdCount = openJobs.length + publicScholarships.length;
 if (newIdCount === 0) fail('Supabase returned no jobs and no scholarships; leaving sitemap.xml untouched.');
@@ -117,6 +138,7 @@ const output =
     ...staticBlocks.map((b) => b.replace(/\s+$/, '')),
     ...openJobs.map((j) => entry('job', j, '0.8')),
     ...publicScholarships.map((s) => entry('scholarship', s, '0.8')),
+    ...schoolUrls,
   ].join('\n') +
   '\n</urlset>\n';
 
@@ -125,6 +147,6 @@ if (output === xml) {
 } else {
   await writeFile(SITEMAP, output, 'utf8');
   console.log(
-    `sitemap.xml updated: ${staticBlocks.length} static, ${openJobs.length} jobs, ${publicScholarships.length} scholarships (was ${oldIdCount} detail URLs).`,
+    `sitemap.xml updated: ${staticBlocks.length} static, ${openJobs.length} jobs, ${publicScholarships.length} scholarships, ${arSchools.length} schools (was ${oldIdCount} detail URLs).`,
   );
 }

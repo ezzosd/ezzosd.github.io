@@ -205,6 +205,266 @@ function postalCodeFrom(text) {
   const m = String(text || '').match(/(?:الرمز\s*البريدي|postal\s*code|zip\s*code|zip)\s*[:\-]?\s*([0-9]{4,6})/i);
   return m ? m[1] : '';
 }
+
+// ── School pages: /school/<slug>/ and /en/school/<slug>/ ──────────────────
+const SCHOOL_COUNTRY_PAGE = { QA: 'qatar', SA: 'saudi-arabia', AE: 'uae' };
+const COUNTRY_EN = { QA:'Qatar', SA:'Saudi Arabia', AE:'United Arab Emirates', KW:'Kuwait', BH:'Bahrain', OM:'Oman', EG:'Egypt', JO:'Jordan', IQ:'Iraq', MA:'Morocco', DZ:'Algeria', SD:'Sudan', TN:'Tunisia', LY:'Libya', YE:'Yemen', LB:'Lebanon', TR:'Turkey', GB:'United Kingdom', US:'United States', CA:'Canada', AU:'Australia', DE:'Germany', FR:'France', MY:'Malaysia', SG:'Singapore', CN:'China', JP:'Japan', KR:'Korea', IN:'India', PK:'Pakistan', NG:'Nigeria', KE:'Kenya' };
+// English spellings for the cities our listings use. Anything unmapped keeps the stored Arabic name.
+const CITY_EN = { 'دبي':'Dubai', 'الدوحة':'Doha', 'مسقط':'Muscat', 'القاهرة':'Cairo', 'الشارقة':'Sharjah', 'عجمان':'Ajman', 'أبوظبي':'Abu Dhabi', 'حولي':'Hawalli', 'الخبر':'Khobar', 'مدينة الكويت':'Kuwait City', 'مسيعيد':'Mesaieed', 'دخان':'Dukhan', 'العين':'Al Ain', 'المنامة':'Manama', 'الظهران':'Dhahran', 'السلماباد':'Salmabad', 'الوكرة':'Al Wakrah', 'بركاء':'Barka', 'الرياض':'Riyadh', 'دلمونيا':'Dilmunia', 'حمالة':'Hamala' };
+// Arabic country labels for the school directory headings.
+const COUNTRY_AR = { QA:'قطر', SA:'السعودية', AE:'الإمارات', KW:'الكويت', BH:'البحرين', OM:'عُمان', EG:'مصر', JO:'الأردن', IQ:'العراق', MA:'المغرب', DZ:'الجزائر', SD:'السودان', TN:'تونس', LY:'ليبيا', YE:'اليمن', LB:'لبنان', TR:'تركيا', GB:'المملكة المتحدة', US:'الولايات المتحدة', CA:'كندا', AU:'أستراليا', DE:'ألمانيا', FR:'فرنسا', MY:'ماليزيا', SG:'سنغافورة', CN:'الصين', JP:'اليابان', KR:'كوريا', IN:'الهند', PK:'باكستان', NG:'نيجيريا', KE:'كينيا' };
+const SCHOOL_CSS = '.school-roles{margin:18px 0 0}.school-role{display:block;padding:14px 16px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc;margin:0 0 10px}.school-role strong{display:block;color:#102b46;line-height:1.6}.school-role span{display:block;color:#64748b;font-size:.88rem;margin-top:4px}.school-role:hover{border-color:#b8ccec;background:#fff}.school-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.school-card{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.school-card strong{display:block;color:#102b46;line-height:1.6}.school-card span{display:block;color:#64748b;font-size:.85rem;margin-top:3px}.school-card:hover{border-color:#b8ccec;background:#fff}';
+const SCHOOL_SLUGS = new Map();
+// The same school arrives with small variants (a trailing acronym, an en dash instead of a hyphen),
+// so the key strips those before grouping; the display name is the variant used most often.
+const schoolKey = (name) => String(name || '').trim().replace(/\s*\([^)]*\)\s*$/, '')
+  .replace(/[^a-z0-9\u0600-\u06FF]+/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+const schoolSlugFor = (name) => SCHOOL_SLUGS.get(schoolKey(name)) || '';
+function slugifySchool(name) {
+  return String(name || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '').slice(0, 72).replace(/-+$/, '');
+}
+function topKey(map) {
+  let best = ''; let count = -1;
+  for (const [key, value] of map) if (value > count) { best = key; count = value; }
+  return best;
+}
+function buildSchools(rows) {
+  const map = new Map();
+  for (const job of rows) {
+    const name = String(job.company || '').trim().replace(/\s+/g, ' ');
+    if (!name) continue;
+    const key = schoolKey(name);
+    let school = map.get(key);
+    if (!school) { school = { key, name, names: new Map(), jobs: [], cities: new Map(), countries: new Map(), isos: new Map() }; map.set(key, school); }
+    school.names.set(name, (school.names.get(name) || 0) + 1);
+    school.jobs.push(job);
+    const meta = jobMeta(job.description);
+    const city = jobCity(meta, job.location);
+    if (city) school.cities.set(city, (school.cities.get(city) || 0) + 1);
+    const parts = String(job.location || '').split(/[،,]/).map((x) => x.trim()).filter(Boolean);
+    const countryAr = parts.length > 1 ? parts[parts.length - 1] : '';
+    if (countryAr) school.countries.set(countryAr, (school.countries.get(countryAr) || 0) + 1);
+    const iso = isoCountry(job.location);
+    if (iso) school.isos.set(iso, (school.isos.get(iso) || 0) + 1);
+  }
+  const used = new Set();
+  const list = [...map.values()].sort((a, b) => b.jobs.length - a.jobs.length || a.name.localeCompare(b.name));
+  for (const school of list) {
+    const base = slugifySchool(school.key || school.name) || 'school';
+    let slug = base; let n = 2;
+    while (used.has(slug)) { slug = base + '-' + n; n += 1; }
+    used.add(slug); school.slug = slug;
+    SCHOOL_SLUGS.set(school.key, slug);
+    school.name = topKey(school.names) || school.name;
+    school.cityName = topKey(school.cities);
+    school.countryName = topKey(school.countries);
+    school.isoCode = topKey(school.isos);
+    school.jobs.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+  }
+  return list;
+}
+// Curriculum wording. The listings agent stores an English value in the listing metadata;
+// anything not in this map is shown exactly as the listing states it.
+const CURRICULUM_AR = { british: 'بريطاني', american: 'أمريكي', ib: 'البكالوريا الدولية (IB)', indian: 'هندي', national: 'وطني' };
+function curriculumAr(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  return CURRICULUM_AR[raw.toLowerCase()] || raw;
+}
+const TYPE_EN = [['دوام كامل', 'Full time'], ['دوام جزئي', 'Part time'], ['عقد', 'Fixed-term contract'], ['تدريس', 'Teaching'], ['إداري', 'Administrative']];
+function schoolRoleMeta(job, ar) {
+  const bits = [];
+  if (job.type) {
+    if (ar) bits.push(String(job.type));
+    else {
+      const stored = String(job.type);
+      const hit = TYPE_EN.find((pair) => stored.includes(pair[0]));
+      if (hit) bits.push(hit[1]);
+    }
+  }
+  const d = String(job.deadline || '').slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d)) {
+    if (ar) bits.push(deadlineLabel(job.deadline, ''));
+    else {
+      const days = Math.round((Date.parse(d + 'T00:00:00Z') - Date.parse(todayCairo() + 'T00:00:00Z')) / 86400000);
+      bits.push(d + (days < 0 ? ' (closed)' : days === 0 ? ' (closes today)' : ' (closes in ' + days + (days === 1 ? ' day)' : ' days)')));
+    }
+  }
+  return bits.filter(Boolean).join(' · ');
+}
+function renderSchool(school, lang) {
+  const ar = lang === 'ar';
+  const open = school.jobs.filter((job) => !isExpired(job));
+  const count = open.length;
+  const pathBase = ar ? '/school/' : '/en/school/';
+  const canonical = SITE + pathBase + school.slug + '/';
+  const altPath = (ar ? '/en/school/' : '/school/') + school.slug + '/';
+  const countryEn = COUNTRY_EN[school.isoCode] || '';
+  const cityEn = school.cityName ? (CITY_EN[school.cityName] || school.cityName) : '';
+  const place = ar ? [school.cityName, school.countryName].filter(Boolean).join('، ') : [cityEn, countryEn].filter(Boolean).join(', ');
+  const roleWord = ar ? (count === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة') : (count === 1 ? 'open role' : 'open roles');
+  const titleTag = school.name + ' — ' + count + ' ' + roleWord + ' | TeachGrant';
+  const summary = ar
+    ? 'الوظائف التعليمية المفتوحة في ' + school.name + (place ? ' (' + place + ')' : '') + ' على TeachGrant: ' + count + ' ' + roleWord + ' مع روابط التفاصيل.'
+    : 'Teaching roles open at ' + school.name + (place ? ' (' + place + ')' : '') + ' on TeachGrant: ' + count + ' ' + roleWord + ' with detail links.';
+  const facts = (ar
+    ? [['الدولة', school.countryName], ['المدينة', school.cityName], ['الوظائف المفتوحة', String(count)]]
+    : [['Country', countryEn], ['City', cityEn], ['Open roles', String(count)]])
+    .filter((fact) => String(fact[1] || '').trim())
+    .map((fact) => '<div class="fact"><b>' + escapeHtml(fact[0]) + '</b><span>' + escapeHtml(fact[1]) + '</span></div>').join('');
+  const roleTitle = (job) => (!ar && String(job.title_en || '').trim()) ? String(job.title_en).trim() : String(job.title || '');
+  const rolesHtml = open.map((job) => {
+    const bits = schoolRoleMeta(job, ar);
+    const href = ar ? '/job/' + encodeURIComponent(String(job.id)) + '/' : '/en/job.html?id=' + encodeURIComponent(String(job.id));
+    return '<a class="school-role" href="' + href + '"><strong>' +
+      escapeHtml(roleTitle(job)) + '</strong>' + (bits ? '<span>' + escapeHtml(bits) + '</span>' : '') + '</a>';
+  }).join('');
+  const countryPage = SCHOOL_COUNTRY_PAGE[school.isoCode];
+  const moreLinks = [
+    ar && countryPage ? '<a href="/jobs/' + countryPage + '/">تصفح كل وظائف ' + escapeHtml(school.countryName || countryEn) + '</a>' : '',
+    '<a href="' + (ar ? '/#jobs' : '/#jobs') + '">' + (ar ? 'كل الوظائف على TeachGrant' : 'All jobs on TeachGrant') + '</a>',
+  ].filter(Boolean).join(' · ');
+  const emptyNote = count ? '' : '<p>' + (ar ? 'لا توجد وظائف مفتوحة في هذه المدرسة الآن. تُضاف الوظائف الجديدة أولًا بأول.' : 'No roles are open at this school right now. New listings appear here first.') + '</p>';
+  const orgSchema = {
+    '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: school.name, url: canonical,
+    ...(place ? {
+      address: {
+        '@type': 'PostalAddress',
+        ...(school.cityName ? { addressLocality: school.cityName } : {}),
+        ...(school.countryName ? { addressRegion: school.countryName } : {}),
+        ...(school.isoCode ? { addressCountry: school.isoCode } : {}),
+      },
+    } : {}),
+  };
+  const listSchema = {
+    '@context': 'https://schema.org', '@type': 'ItemList',
+    name: (ar ? 'وظائف مفتوحة في ' : 'Open roles at ') + school.name,
+    numberOfItems: count,
+    itemListElement: open.map((job, index) => ({
+      '@type': 'ListItem', position: index + 1, name: roleTitle(job),
+      url: SITE + '/job/' + encodeURIComponent(String(job.id)) + '/',
+    })),
+  };
+  const crumbSchema = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'TeachGrant', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: ar ? 'المدارس' : 'Schools', item: SITE + (ar ? '/schools/' : '/en/schools/') },
+      { '@type': 'ListItem', position: 3, name: school.name, item: canonical },
+    ],
+  };
+  const jsonLd = schemaScript(orgSchema) + schemaScript(listSchema) + schemaScript(crumbSchema);
+  return [
+    '<!DOCTYPE html><html lang="' + (ar ? 'ar' : 'en') + '" dir="' + (ar ? 'rtl' : 'ltr') + '"><head>',
+    GENERATED_MARKER,
+    '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<meta name="robots" content="' + (count ? 'index,follow,max-image-preview:large' : 'noindex,follow') + '">',
+    '<meta name="description" content="' + escapeHtml(summary) + '">',
+    '<link rel="canonical" href="' + canonical + '">',
+    '<link rel="alternate" hreflang="ar" href="' + (ar ? canonical : SITE + altPath) + '">',
+    '<link rel="alternate" hreflang="en" href="' + (ar ? SITE + altPath : canonical) + '">',
+    '<meta property="og:type" content="website"><meta property="og:site_name" content="TeachGrant">',
+    '<meta property="og:title" content="' + escapeHtml(titleTag) + '">',
+    '<meta property="og:description" content="' + escapeHtml(summary) + '"><meta property="og:url" content="' + canonical + '">',
+    '<meta property="og:image" content="' + SITE + '/teachgrant-banner.png?v=2">',
+    '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+    '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
+    '<title>' + escapeHtml(titleTag) + '</title>',
+    '<style>' + CSS + SCHOOL_CSS + '</style>' + jsonLd + '</head><body>',
+    '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + (ar ? '/schools/' : '/en/schools/') + '">' + (ar ? 'المدارس' : 'Schools') + '</a><a href="' + altPath + '" lang="' + (ar ? 'en' : 'ar') + '" hreflang="' + (ar ? 'en' : 'ar') + '">' + (ar ? 'English' : 'العربية') + '</a></nav></header>',
+    '<main><div class="crumb"><a href="/">' + (ar ? 'الرئيسية' : 'Home') + '</a><span>‹</span><a href="' + (ar ? '/schools/' : '/en/schools/') + '">' + (ar ? 'المدارس' : 'Schools') + '</a><span>‹</span><span>' + escapeHtml(school.name) + '</span></div>',
+    '<article><span class="tag">' + (ar ? 'مدرسة' : 'School') + '</span>',
+    '<h1>' + escapeHtml(school.name) + '</h1><div class="org">' + escapeHtml(place) + '</div>',
+    '<div class="facts">' + facts + '</div>',
+    '<h2>' + (ar ? 'الوظائف المفتوحة' : 'Open roles') + '</h2>' + emptyNote +
+      (rolesHtml ? '<div class="school-roles">' + rolesHtml + '</div>' : ''),
+    '<p>' + moreLinks + '</p>',
+    '<div class="tgjoin"><div><strong>' + (ar ? 'وظائف جديدة كل يوم على تيليجرام' : 'New roles every day on Telegram') + '</strong><span>' + (ar ? 'انضم إلى قناة TeachGrant لتصلك الفرص الجديدة فور نشرها.' : 'Join the TeachGrant channel to get new opportunities as they publish.') + '</span></div><div class="tgjoin-actions"><a href="https://t.me/TeachGrant" target="_blank" rel="noopener noreferrer">' + (ar ? 'انضم إلى القناة' : 'Join the channel') + '</a></div></div>',
+    '</article></main><footer>TeachGrant — ' + (ar ? 'فرص تعليمية ومنح دراسية حول العالم' : 'teaching jobs and scholarships around the world') + '</footer>',
+    '</body></html>',
+  ].join('\n');
+}
+function renderSchoolIndex(schools, lang) {
+  const ar = lang === 'ar';
+  const canonical = SITE + (ar ? '/schools/' : '/en/schools/');
+  const altPath = ar ? '/en/schools/' : '/schools/';
+  const groups = new Map();
+  for (const school of schools) {
+    const label = ar
+      ? (COUNTRY_AR[school.isoCode] || school.countryName || COUNTRY_EN[school.isoCode] || '')
+      : (COUNTRY_EN[school.isoCode] || school.countryName || '');
+    if (!label) continue;
+    const key = school.isoCode || label;
+    if (!groups.has(key)) groups.set(key, { label, list: [] });
+    groups.get(key).list.push(school);
+  }
+  const sections = [...groups.values()].sort((a, b) => b.list.length - a.list.length || a.label.localeCompare(b.label)).map(({ label, list }) => {
+    const cards = list.map((school) => {
+      const open = school.jobs.filter((job) => !isExpired(job)).length;
+      const cityShown = ar ? school.cityName : (school.cityName ? (CITY_EN[school.cityName] || school.cityName) : '');
+      const bits = [cityShown, open + (ar ? (open === 1 ? ' وظيفة' : ' وظائف') : (open === 1 ? ' role' : ' roles'))].filter(Boolean).join(' · ');
+      return '<a class="school-card" href="' + (ar ? '/school/' : '/en/school/') + school.slug + '/"><strong>' + escapeHtml(school.name) + '</strong><span>' + escapeHtml(bits) + '</span></a>';
+    }).join('');
+    return '<h2>' + escapeHtml(label) + ' (' + list.length + ')</h2><div class="school-grid">' + cards + '</div>';
+  }).join('');
+  const titleTag = (ar ? 'المدارس والجهات المعلنة على TeachGrant' : 'Schools hiring on TeachGrant') + ' | TeachGrant';
+  const summary = ar
+    ? 'دليل المدارس والجهات التي تنشر وظائفها التعليمية على TeachGrant، مرتبة بالدولة، مع عدد الوظائف المفتوحة في كل مدرسة.'
+    : 'A directory of the schools hiring on TeachGrant, grouped by country, with the number of open roles at each school.';
+  return [
+    '<!DOCTYPE html><html lang="' + (ar ? 'ar' : 'en') + '" dir="' + (ar ? 'rtl' : 'ltr') + '"><head>',
+    GENERATED_MARKER,
+    '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<meta name="robots" content="index,follow,max-image-preview:large">',
+    '<meta name="description" content="' + escapeHtml(summary) + '">',
+    '<link rel="canonical" href="' + canonical + '">',
+    '<link rel="alternate" hreflang="ar" href="' + (ar ? canonical : SITE + altPath) + '">',
+    '<link rel="alternate" hreflang="en" href="' + (ar ? SITE + altPath : canonical) + '">',
+    '<meta property="og:title" content="' + escapeHtml(titleTag) + '"><meta property="og:description" content="' + escapeHtml(summary) + '"><meta property="og:url" content="' + canonical + '">',
+    '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+    '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
+    '<title>' + escapeHtml(titleTag) + '</title>',
+    '<style>' + CSS + SCHOOL_CSS + '</style></head><body>',
+    '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + (ar ? '/#jobs' : '/#jobs') + '">' + (ar ? 'الوظائف' : 'Jobs') + '</a><a href="' + altPath + '" lang="' + (ar ? 'en' : 'ar') + '" hreflang="' + (ar ? 'en' : 'ar') + '">' + (ar ? 'English' : 'العربية') + '</a></nav></header>',
+    '<main><div class="crumb"><a href="/">' + (ar ? 'الرئيسية' : 'Home') + '</a><span>‹</span><span>' + (ar ? 'المدارس' : 'Schools') + '</span></div>',
+    '<article><span class="tag">' + (ar ? 'دليل المدارس' : 'School directory') + '</span>',
+    '<h1>' + (ar ? 'المدارس والجهات المعلنة' : 'Schools hiring on TeachGrant') + '</h1>',
+    '<p>' + escapeHtml(summary) + '</p>' + sections + '</article></main>',
+    '<footer>TeachGrant</footer></body></html>',
+  ].join('\n');
+}
+async function writeSchools(schools) {
+  const arBase = path.join(ROOT, 'school');
+  const enBase = path.join(ROOT, 'en', 'school');
+  const keep = new Set(schools.map((school) => school.slug));
+  for (const [base, lang] of [[arBase, 'ar'], [enBase, 'en']]) {
+    await mkdir(base, { recursive: true });
+    for (const name of await readdir(base, { withFileTypes: true })) {
+      if (!name.isDirectory() || keep.has(name.name)) continue;
+      const oldFile = path.join(base, name.name, 'index.html');
+      try {
+        const oldContent = await readFile(oldFile, 'utf8');
+        if (oldContent.includes(GENERATED_MARKER)) await rm(path.join(base, name.name), { recursive: true, force: true });
+      } catch { /* Keep unknown folders untouched. */ }
+    }
+    for (const school of schools) {
+      const dir = path.join(base, school.slug);
+      await mkdir(dir, { recursive: true });
+      await writeFile(path.join(dir, 'index.html'), renderSchool(school, lang), 'utf8');
+    }
+  }
+  await mkdir(path.join(ROOT, 'schools'), { recursive: true });
+  await writeFile(path.join(ROOT, 'schools', 'index.html'), renderSchoolIndex(schools, 'ar'), 'utf8');
+  await mkdir(path.join(ROOT, 'en', 'schools'), { recursive: true });
+  await writeFile(path.join(ROOT, 'en', 'schools', 'index.html'), renderSchoolIndex(schools, 'en'), 'utf8');
+  // Job id -> school slug, so the client-rendered job views can link the employer's school page.
+  const slugMap = {};
+  for (const school of schools) for (const job of school.jobs) slugMap[String(job.id)] = school.slug;
+  await mkdir(path.join(ROOT, 'data'), { recursive: true });
+  await writeFile(path.join(ROOT, 'data', 'school-slugs.json'), JSON.stringify({ generated: new Date().toISOString(), map: slugMap }), 'utf8');
+}
+
 function reminderLink(title, deadline, url) {
   const d = String(deadline || '').slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return '';
@@ -272,6 +532,7 @@ function renderPage(kind, item, allRows = []) {
   const facts = isJob
     ? [
         ['الدولة', location], ['المدينة', meta.city || 'غير محددة'], ['التخصص', meta.specialty || 'غير محدد'],
+        ['المنهج', curriculumAr(meta.curriculum)],
         ['نوع الوظيفة', item.type || 'غير محدد'], ['آخر موعد للتقديم', deadlineLabel(item.deadline, 'راجع جهة العمل')],
         ...(salaryLabel(meta) ? [['الراتب المعلن', salaryLabel(meta)]] : []),
       ]
@@ -404,7 +665,9 @@ function renderPage(kind, item, allRows = []) {
     '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + backPath + '">' + (isJob ? 'جميع الوظائف' : 'جميع المنح') + '</a><a href="' + enPath + '" lang="en" hreflang="en">English</a></nav></header>',
     '<main><div class="crumb"><a href="/">الرئيسية</a><span>‹</span><a href="' + backPath + '">' + (isJob ? 'الوظائف' : 'المنح') + '</a><span>‹</span><span>التفاصيل</span></div>',
     '<article id="content"' + (guard ? ' data-deadline="' + dl + '"' : '') + '><span class="tag">' + (isJob ? 'وظيفة تعليمية' : 'منحة دراسية') + '</span>',
-    '<h1>' + escapeHtml(title) + '</h1><div class="org">' + escapeHtml(company) + '</div>',
+    '<h1>' + escapeHtml(title) + '</h1><div class="org">' + (isJob && schoolSlugFor(company)
+      ? '<a href="/school/' + schoolSlugFor(company) + '/" style="color:#2563eb;text-decoration:underline">' + escapeHtml(company) + '</a>'
+      : escapeHtml(company)) + '</div>',
     ...(expired ? [closedNotice] : []),
     '<div class="actions"><button type="button" onclick="sharePage()">مشاركة</button>' +
       '<a class="act" href="https://wa.me/?text=' + encodeURIComponent(title + ' ' + canonical) + '" target="_blank" rel="noopener noreferrer">واتساب</a>' +
@@ -455,6 +718,8 @@ const publicScholarships = scholarships.filter(isPublicScholarship);
 if (jobs.length < 10 || publicScholarships.length < 5) {
   fail('Supabase returned suspiciously little public content (jobs: ' + jobs.length + ', scholarships: ' + publicScholarships.length + '); no generated files were changed.');
 }
+const schools = buildSchools(jobs);
 await writeGenerated('job', jobs);
 await writeGenerated('scholarship', publicScholarships);
-console.log('Static pages generated: ' + jobs.length + ' jobs and ' + publicScholarships.length + ' public scholarships.');
+await writeSchools(schools);
+console.log('Static pages generated: ' + jobs.length + ' jobs, ' + publicScholarships.length + ' public scholarships and ' + schools.length + ' schools.');

@@ -41,6 +41,12 @@ const scholarships = (await fetchAll('scholarships')).filter(open);
 const settings = await fetchAll('settings', '');
 if (!jobs.length || !scholarships.length) fail('Refusing to publish an empty snapshot (jobs ' + jobs.length + ', scholarships ' + scholarships.length + ').');
 
+// Attach the school page slug written by generate-static-opportunities.mjs so the job views can link it.
+try {
+  const slugMap = JSON.parse(await readFile(path.join(ROOT, 'data', 'school-slugs.json'), 'utf8')).map || {};
+  for (const job of jobs) if (slugMap[String(job.id)]) job.school = slugMap[String(job.id)];
+} catch { /* No slug map yet: the views show the employer as plain text. */ }
+
 await mkdir(path.join(ROOT, 'data'), { recursive: true });
 const generated = new Date().toISOString();
 const put = (name, rows) => writeFile(path.join(ROOT, 'data', name + '.json'), JSON.stringify({ generated, rows }));
