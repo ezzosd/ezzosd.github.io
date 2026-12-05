@@ -1,0 +1,82 @@
+name: Update sitemap
+
+# Rebuilds the job / scholarship detail URLs in sitemap.xml from Supabase.
+# Generated detail pages and sitemap.xml are committed. Source records and admin data are never changed.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Every 30 minutes, but off :00 and :30: GitHub's own docs name the top of
+    # the hour as the busiest moment, when scheduled runs are most likely to be
+    # delayed or dropped. This is a fallback only - worker/refresh dispatches
+    # this workflow when the data actually changes, because GitHub drops most
+    # scheduled fires (six in five days on 5 Dec 2026).
+    - cron: '7,37 * * * *'
+  workflow_dispatch:       # lets you run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-sitemap
+  cancel-in-progress: false
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate static opportunity pages
+        run: node scripts/generate-static-opportunities.mjs
+
+      - name: Generate sitemap.xml
+        run: node scripts/generate-sitemap.mjs
+
+      - name: Build listing snapshot and pre-rendered first screen
+        run: node scripts/generate-listings.mjs
+
+      - name: Optimise page heads (fonts, logo, favicon)
+        run: node scripts/optimize-head.mjs
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: refresh listings, pages and sitemap"
+          # Another push can land between our checkout and this push: a person,
+          # the worker, or a scheduled run. When the push is rejected, take the
+          # newest main, regenerate from live data and try again, instead of
+          # failing the whole run on a race.
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected on attempt $attempt; taking the newest main and regenerating."
+            sleep $((attempt * 10))
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/generate-static-opportunities.mjs
+            node scripts/generate-sitemap.mjs
+            node scripts/generate-listings.mjs
+            node scripts/optimize-head.mjs
+            git add -A
+            if git diff --cached --quiet; then
+              echo "Nothing left to commit after taking the newest main."
+              exit 0
+            fi
+            git commit -m "chore: refresh listings, pages and sitemap"
+          done
+          echo "Push was still rejected after 5 attempts."
+          exit 1

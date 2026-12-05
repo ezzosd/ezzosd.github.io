@@ -1,0 +1,48 @@
+/* Display-only application windows for opportunities whose official calendar has several rounds.
+   Keyed by scholarship id. Dates are ISO (YYYY-MM-DD). Does not change database rows. */
+(function (g) {
+  var WINDOWS = { 57: [['2027-01-18', '2027-02-26'], ['2027-03-29', '2027-05-21']] };
+  var AR_M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var EN_M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var AR_N = ['الأولى', 'الثانية', 'الثالثة'], EN_N = ['first', 'second', 'third'];
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function todayIso() {
+    try {
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(p)) return p;
+    } catch (e) {}
+    var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function fmt(iso, en) { var a = iso.split('-').map(Number); return en ? EN_M[a[1] - 1] + ' ' + a[2] + ', ' + a[0] : a[2] + ' ' + AR_M[a[1] - 1] + ' ' + a[0]; }
+  function fmtShort(iso, en) { var a = iso.split('-').map(Number); return en ? EN_M[a[1] - 1] + ' ' + a[2] : a[2] + ' ' + AR_M[a[1] - 1]; }
+  function range(w, en) {
+    var y = w[1].slice(0, 4);
+    return fmtShort(w[0], en) + (en ? ' to ' : ' – ') + fmtShort(w[1], en) + ' ' + y;
+  }
+  function tgWin(id, lang, today) {
+    var W = WINDOWS[Number(id)]; if (!W) return null;
+    var en = lang === 'en', t = today || todayIso(), i, cur = -1, next = -1;
+    for (i = 0; i < W.length; i++) {
+      if (t >= W[i][0] && t <= W[i][1]) { cur = i; break; }
+      if (t < W[i][0] && next < 0) next = i;
+    }
+    var state, status, nextText = '';
+    if (cur >= 0) {
+      state = 'open';
+      status = en ? 'Open now (' + EN_N[cur] + ' window closes ' + fmt(W[cur][1], true) + ')' : 'مفتوحة الآن (تنتهي النافذة ' + AR_N[cur] + ' في ' + fmt(W[cur][1]) + ')';
+    } else if (next >= 0) {
+      state = 'upcoming';
+      nextText = en ? 'The ' + EN_N[next] + ' window opens ' + fmt(W[next][0], true) : 'تفتح النافذة ' + AR_N[next] + ' في ' + fmt(W[next][0]);
+      status = en ? 'Upcoming (' + nextText + ')' : 'قريبًا (' + nextText + ')';
+    } else { state = 'closed'; status = en ? 'Closed' : 'مغلقة'; }
+    var list = W.map(function (w, k) { return (en ? 'Window ' + (k + 1) + ': ' : 'النافذة ' + AR_N[k] + ': ') + range(w, en); });
+    var windowsText = list.join(en ? ' | ' : ' · ');
+    var cardDeadline = state === 'upcoming' ? (en ? 'Opens: ' : 'تبدأ: ') + fmt(W[next][0], en) : state === 'open' ? (en ? 'Closes: ' : 'تنتهي: ') + fmt(W[cur][1], en) : '';
+    var note = en
+      ? 'How to apply: start with the university. The application form link is only sent to candidates who are admitted unconditionally (except for funding) to a participating master\'s program and shortlisted by that university. Contact the university offering your target program first, then apply in its window. Check the official World Bank page for the current list of programs per window.'
+      : 'طريقة التقديم: ابدأ بالجامعة. لا يُنشر رابط استمارة المنحة للعامة، وإنما تُرسله الجامعة فقط للمرشحين المقبولين قبولًا غير مشروط (باستثناء التمويل) في أحد برامج الماجستير المشاركة والذين تدرجهم ضمن المؤهلين. تواصل أولًا مع الجامعة التي تقدم البرنامج الذي تستهدفه، ثم قدّم في نافذته. راجع صفحة البنك الدولي الرسمية لقائمة البرامج الحالية لكل نافذة.';
+    return { state: state, status: status, windowsText: windowsText, cardDeadline: cardDeadline, note: note, applyLabel: en ? 'Official program page ↗' : 'الصفحة الرسمية للبرنامج ↗', windows: W };
+  }
+  g.tgWin = tgWin;
+  if (typeof module !== 'undefined' && module.exports) module.exports = { tgWin: tgWin };
+})(typeof window !== 'undefined' ? window : globalThis);
