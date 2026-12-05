@@ -7,7 +7,12 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0,30 * * * *'   # every 30 minutes (listing snapshot + detail pages + sitemap)
+    # Every 30 minutes, but off :00 and :30: GitHub's own docs name the top of
+    # the hour as the busiest moment, when scheduled runs are most likely to be
+    # delayed or dropped. This is a fallback only - worker/refresh dispatches
+    # this workflow when the data actually changes, because GitHub drops most
+    # scheduled fires (six in five days on 5 Dec 2026).
+    - cron: '7,37 * * * *'
   workflow_dispatch:       # lets you run it manually from the Actions tab
 
 permissions:
