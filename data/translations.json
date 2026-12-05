@@ -2442,31 +2442,54 @@
  "scholarships": {
   "14": {
    "summary_en": "A funded scholarship for students from developing African countries and eligible coastal and island states to study marine sciences and related specialisms. It covers tuition, accommodation or a housing allowance, a monthly stipend of CNY 3,000 for master's and CNY 3,500 for PhD, and insurance.",
-   "title_en": "Marine Scholarship of China 2027"
+   "title_en": "Marine Scholarship of China 2027",
+   "country_en": "China",
+   "location_en": "Shanghai, China",
+   "type_en": "Fully funded, Master's and PhD"
   },
   "15": {
    "summary_en": "The Commonwealth Shared Scholarships for the 2027/2028 academic year, for study on approved full-time master's programmes at participating UK universities, with study starting in September/October 2027. Applications are open through the CSC Central system until 8 December 2026.",
-   "title_en": "Commonwealth Shared Scholarships 2027-2028 for Study in the United Kingdom"
+   "title_en": "Commonwealth Shared Scholarships 2027-2028 for Study in the United Kingdom",
+   "country_en": "United Kingdom",
+   "location_en": "Participating UK universities and Master's programmes approved by the Commonwealth Scholarship Commission",
+   "type_en": "Fully funded"
   },
   "19": {
    "summary_en": "Mohamed bin Zayed University of Artificial Intelligence funding for students admitted to eligible master's and PhD programmes for autumn 2027. There is no separate scholarship form; every completed admission application is considered for funding as part of the admission review.",
-   "title_en": "MBZUAI Funding for Master's and PhD 2027"
+   "title_en": "MBZUAI Funding for Master's and PhD 2027",
+   "company_en": "Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)",
+   "country_en": "United Arab Emirates",
+   "location_en": "Masdar City, Abu Dhabi, United Arab Emirates",
+   "type_en": "Full funding for eligible Master's and PhD students"
   },
   "25": {
    "summary_en": "Graduate admission at King Abdullah University of Science and Technology for the autumn 2027 semester, with the KAUST Fellowship for admitted eligible students. The second round is open for master's, master's/PhD and PhD programmes, and the semester begins on 29 August 2027.",
-   "title_en": "KAUST Fellowship for Graduate Studies 2027 – Saudi Arabia"
+   "title_en": "KAUST Fellowship for Graduate Studies 2027 – Saudi Arabia",
+   "country_en": "Saudi Arabia",
+   "location_en": "Thuwal, Jeddah, Saudi Arabia",
+   "type_en": "Master's and PhD"
   },
   "31": {
    "summary_en": "A Bachelor of Medicine and Surgery with a Master of Science in Global Health Delivery (MBBS-MGHD) at UGHE in Rwanda, lasting about 6.8 years. Admitted eligible students study without application or tuition fees, with on-campus housing covered.",
-   "title_en": "University of Global Health Equity (UGHE) Scholarship for MBBS-MGHD Medicine in Rwanda 2027"
+   "title_en": "University of Global Health Equity (UGHE) Scholarship for MBBS-MGHD Medicine in Rwanda 2027",
+   "country_en": "Rwanda",
+   "location_en": "Butaro, Rwanda",
+   "type_en": "Tuition, accommodation, living and academic costs, under the terms of the public service agreement"
   },
   "33": {
    "summary_en": "A scholarship for students from the African continent wishing to study a two-year master's programme at Sciences Po. It covers the full financial need of selected students and provides support throughout the period of study.",
-   "title_en": "Mastercard Foundation – Sciences Po Scholarship for Master's 2027 | for African Students"
+   "title_en": "Mastercard Foundation – Sciences Po Scholarship for Master's 2027 | for African Students",
+   "country_en": "France",
+   "location_en": "Paris, France",
+   "type_en": "Master's scholarship"
   },
   "34": {
    "summary_en": "The MOPGA 2027 programme hosts young international researchers in France to carry out research in earth system sciences, climate and sustainability, the energy transition, environmental societal challenges, and human, animal and ecosystem health under a One Health approach. The deadline is 15 December.",
-   "title_en": "MOPGA 2027 Research Fellowship in France – for Young International Researchers"
+   "title_en": "MOPGA 2027 Research Fellowship in France – for Young International Researchers",
+   "company_en": "Campus France / French Ministry for Europe and Foreign Affairs",
+   "country_en": "France",
+   "location_en": "France, at a host laboratory or research institution",
+   "type_en": "Postdoctoral research fellowship, 12 months"
   },
   "38": {
    "summary_en": "Scholarships for study in the United Kingdom for the 2027/2028 academic year, through approved university programmes within the Commonwealth Shared Scholarships.",
@@ -2474,139 +2497,356 @@
   },
   "39": {
    "summary_en": "The Academy has opened applications for its September 2027 programmes in international humanitarian law, human rights, international crimes and justice. The scholarship application deadline comes before the general deadline.",
-   "title_en": "Geneva Academy LLM-MAS Programmes 2027 – Switzerland"
+   "title_en": "Geneva Academy LLM-MAS Programmes 2027 – Switzerland",
+   "country_en": "Switzerland",
+   "location_en": "Geneva",
+   "type_en": "Master's, international law"
   },
   "40": {
    "summary_en": "Plekhanov University in Dubai announced that registration for the Global Scholarship Challenge opened on 23 November 2026. The competition is for 2026 and 2027 secondary and bachelor's graduates and awards 20 prizes covering 30% to 100% of tuition depending on the result.",
-   "title_en": "Global Scholarship Challenge 2027 – Plekhanov University in Dubai"
+   "title_en": "Global Scholarship Challenge 2027 – Plekhanov University in Dubai",
+   "country_en": "United Arab Emirates",
+   "location_en": "Dubai, United Arab Emirates",
+   "type_en": "Undergraduate scholarship competition, Bachelor's and Master's"
   },
   "44": {
    "summary_en": "A competition for international applicants to master's programmes at Southern Federal University. Registration and the qualifying stage run from 13 November 2026 to 26 January 2027, the final stage from 3 to 10 February 2027, and final results are announced on 15 March 2027.",
-   "title_en": "Southern Federal University Master's Olympiad 2027"
+   "title_en": "Southern Federal University Master's Olympiad 2027",
+   "country_en": "Russia",
+   "location_en": "Rostov-on-Don, Russia",
+   "type_en": "Scholarship"
   },
   "47": {
    "summary_en": "International applications for autumn 2027 have opened; the first deadline for CSC applications through the university is 15 December 2026, and some scholarship routes continue until February or March 2027.",
-   "title_en": "International Graduate Programmes 2027 – Shanghai Jiao Tong University"
+   "title_en": "International Graduate Programmes 2027 – Shanghai Jiao Tong University",
+   "country_en": "China",
+   "location_en": "Shanghai, China",
+   "type_en": "Master's and PhD"
   },
   "48": {
    "summary_en": "A tuition fee discount for international students enrolling on master's programmes at the University of Reading, worth between GBP 4,000 and GBP 10,000 depending on the strength of the academic record: 10,000 for a First, 9,000 for an Upper Second (2:1) and 4,000 for a Lower Second.",
-   "title_en": "University of Reading Master's Excellence Scholarships"
+   "title_en": "University of Reading Master's Excellence Scholarships",
+   "country_en": "United Kingdom",
+   "location_en": "Reading, United Kingdom",
+   "type_en": "Master's"
   },
   "49": {
    "summary_en": "A fully funded scholarship for a two-year master's degree. Applications are open from 26 November 2026 until 13 January 2027 at 15:00 UTC.",
-   "title_en": "Queen Elizabeth Commonwealth Scholarships 2027/2028 – Fully Funded Master's"
+   "title_en": "Queen Elizabeth Commonwealth Scholarships 2027/2028 – Fully Funded Master's",
+   "country_en": "Low and middle income Commonwealth countries",
+   "location_en": "ACU member universities in low and middle income Commonwealth countries",
+   "type_en": "Two-year Master's"
   },
   "50": {
    "summary_en": "A fully funded scholarship for specific master's programmes at the University of Oxford for 2027/2028. The deadline differs by subject; check the date shown on the programme page before applying.",
-   "title_en": "Weidenfeld-Hoffmann 2027/2028 – University of Oxford"
+   "title_en": "Weidenfeld-Hoffmann 2027/2028 – University of Oxford",
+   "country_en": "United Kingdom",
+   "location_en": "Oxford, United Kingdom",
+   "type_en": "Master's"
   },
   "51": {
    "summary_en": "A partial excellence scholarship for international students enrolling on eligible bachelor's programmes in September 2027. The first round closes on 7 December 2026, with later rounds in March and May 2027.",
-   "title_en": "Durham Inspiring Excellence 2027 – Undergraduate"
+   "title_en": "Durham Inspiring Excellence 2027 – Undergraduate",
+   "country_en": "United Kingdom",
+   "location_en": "Durham, United Kingdom",
+   "type_en": "Bachelor's"
   },
   "52": {
    "summary_en": "A partial excellence scholarship for international students on eligible taught master's programmes in September 2027. The first round closes on 7 December 2026, with later rounds in March and May 2027.",
-   "title_en": "Durham Inspiring Excellence 2027 – Postgraduate"
+   "title_en": "Durham Inspiring Excellence 2027 – Postgraduate",
+   "country_en": "United Kingdom",
+   "location_en": "Durham, United Kingdom",
+   "type_en": "Taught Master's"
   },
   "54": {
    "summary_en": "A master's scholarship for 2027-2028 covering a full tuition waiver (with an administrative fee of about EUR 140) and EUR 13,200 per year for up to two years. Only one scholarship is available. The deadline is 15 January 2027 at 23:59 Central European Time.",
-   "title_en": "KU Leuven Inspiring the Outstanding Scholarship 2027-2028"
+   "title_en": "KU Leuven Inspiring the Outstanding Scholarship 2027-2028",
+   "country_en": "Belgium",
+   "location_en": "Belgium",
+   "type_en": "Master's, fully funded"
   },
   "55": {
    "summary_en": "18 full scholarships are available each year, covering a tuition waiver and a living allowance (EUR 20,150 for 13 months or EUR 38,750 for 25 months) plus insurance.",
-   "title_en": "Maastricht University NL-High Potential Scholarship 2027-2028"
+   "title_en": "Maastricht University NL-High Potential Scholarship 2027-2028",
+   "country_en": "Netherlands",
+   "location_en": "Netherlands",
+   "type_en": "Master's, fully funded"
   },
   "56": {
    "summary_en": "The number of scholarships is very limited. The master's programme application period runs from 7 December 2026 to 5 January 2027. No official published amount was found, so no amount is stated. Check the university page to confirm.",
-   "title_en": "Aalto University Excellence Scholarship (Master's – Autumn 2027)"
+   "title_en": "Aalto University Excellence Scholarship (Master's – Autumn 2027)",
+   "country_en": "Finland",
+   "location_en": "Finland",
+   "type_en": "Master's"
   },
   "57": {
    "summary_en": "A scholarship programme funded by Japan and run by the World Bank, supporting study on participating master's programmes in core development fields, including economic policy management, tax policy and infrastructure management. According to the official site, the programme covers 44 programmes.",
-   "title_en": "Japan/World Bank Graduate Scholarship Program JJ/WBGSP 2027 – Master's in Development Topics"
+   "title_en": "Japan/World Bank Graduate Scholarship Program JJ/WBGSP 2027 – Master's in Development Topics",
+   "company_en": "World Bank – Japan/World Bank Graduate Scholarship Program (JJ/WBGSP)",
+   "country_en": "Eligible developing countries (official 2027 list)",
+   "location_en": "Participating universities in the United States, Europe, Africa, Oceania and Japan",
+   "type_en": "Master's in development topics"
   },
   "58": {
    "summary_en": "A scholarship from KTH Royal Institute of Technology in Stockholm for international students enrolled on master's programmes. It covers full tuition for the first year and is renewed for the second year subject to satisfactory academic results in the first year. The scholarship does not cover living costs.",
-   "title_en": "KTH Royal Institute of Technology Scholarship 2027 – Master's in Sweden"
+   "title_en": "KTH Royal Institute of Technology Scholarship 2027 – Master's in Sweden",
+   "company_en": "KTH Royal Institute of Technology",
+   "country_en": "Sweden",
+   "location_en": "Stockholm, Sweden",
+   "type_en": "Master's"
   },
   "59": {
    "summary_en": "A two-year European joint master's in artificial intelligence delivered by four universities: Pompeu Fabra University in Barcelona, Sapienza University in Rome, Radboud University in Nijmegen and the University of Ljubljana. Applications for the fifth cohort (2027-2029) opened on 25 November.",
-   "title_en": "Tuition Waiver for the European Joint Master's in Artificial Intelligence (EMAI) 2027"
+   "title_en": "Tuition Waiver for the European Joint Master's in Artificial Intelligence (EMAI) 2027",
+   "company_en": "EMAI consortium (Erasmus Mundus)",
+   "country_en": "Spain, Italy, the Netherlands and Slovenia",
+   "location_en": "Barcelona (Spain), Rome (Italy), Nijmegen (the Netherlands) and Ljubljana (Slovenia)",
+   "type_en": "Joint Master's in artificial intelligence"
   },
   "6": {
    "summary_en": "The European Commission's official guide to Erasmus Mundus Joint Masters programmes for the 2027 academic year. It lists joint master's programmes delivered by consortia of universities in several countries. Some programmes offer competitive scholarships that may cover participation costs.",
-   "title_en": "Erasmus Mundus Joint Masters 2027 Programme Guide and European Scholarships"
+   "title_en": "Erasmus Mundus Joint Masters 2027 Programme Guide and European Scholarships",
+   "country_en": "Multiple European countries",
+   "location_en": "Participating European universities in joint programmes",
+   "type_en": "Master's programmes; full scholarships available for some programmes"
   },
   "60": {
    "summary_en": "A scholarship from the University of Twente for outstanding students from outside the EU and EEA enrolled on the university's master's programmes for 2027/2028 (starting September 2027). Egypt is on the official list of eligible countries.",
-   "title_en": "University of Twente Scholarship (UTS) 2027 – Master's in the Netherlands"
+   "title_en": "University of Twente Scholarship (UTS) 2027 – Master's in the Netherlands",
+   "company_en": "University of Twente",
+   "country_en": "Netherlands",
+   "location_en": "Enschede, Netherlands",
+   "type_en": "Master's"
   },
   "61": {
    "summary_en": "A scholarship from the Government of Western Australia for new international students coming from abroad to study at one of the five participating universities: Curtin, Edith Cowan, Murdoch, Notre Dame Fremantle and the University of Western Australia, for the first semester of 2027.",
-   "title_en": "Western Australian Premier's University Scholarship – Semester 1 2027"
+   "title_en": "Western Australian Premier's University Scholarship – Semester 1 2027",
+   "company_en": "Government of Western Australia",
+   "country_en": "Australia",
+   "location_en": "Perth, Western Australia",
+   "type_en": "Bachelor's or postgraduate"
   },
   "62": {
    "summary_en": "The Ministry of Higher Education and Scientific Research - Cultural Affairs and Missions Sector (Central Administration for Missions) announced the opening of applications for the Egyptian missions 'Future Scientists programme' for the fifth year 2026/2027 under the ninth five-year plan for missions 2022-2027.",
-   "title_en": "Future Scientists Missions – Fifth Year 2026/2027 (Cultural Affairs and Missions Sector)"
+   "title_en": "Future Scientists Missions – Fifth Year 2026/2027 (Cultural Affairs and Missions Sector)",
+   "company_en": "Ministry of Higher Education and Scientific Research, Central Administration for Missions",
+   "country_en": "Egypt (missions to universities abroad)",
+   "location_en": "Universities and research institutions outside Egypt, depending on the host country",
+   "type_en": "PhD, joint supervision and postdoctoral missions"
   },
   "63": {
    "summary_en": "The Ministry of Higher Education and Scientific Research and the French Embassy in Egypt announced the opening of applications for the Egyptian-French PhD scholarship programme (FEDS), which aims to enable Egyptian doctoral students to carry out research at universities and institutions.",
-   "title_en": "Egyptian-French PhD Scholarships (FEDS) 2027"
+   "title_en": "Egyptian-French PhD Scholarships (FEDS) 2027",
+   "company_en": "Egyptian Ministry of Higher Education and Scientific Research and the French Embassy in Cairo",
+   "country_en": "France",
+   "location_en": "French universities and research institutions",
+   "type_en": "PhD (research stays in France)"
   },
   "64": {
    "summary_en": "The University of Warwick offers up to 80 PhD scholarships for entry in autumn 2027, across six routes including Faculty Chancellors, Interdisciplinary Chancellors and the China Scholarship Council; some routes accept all nationalities and others have specific restrictions.",
-   "title_en": "University of Warwick PhD Scholarships 2027 – Warwick PGR Scholarships"
+   "title_en": "University of Warwick PhD Scholarships 2027 – Warwick PGR Scholarships",
+   "company_en": "University of Warwick – Doctoral College",
+   "country_en": "United Kingdom",
+   "location_en": "Coventry, United Kingdom",
+   "type_en": "PhD"
   },
   "65": {
    "summary_en": "A scholarship supporting outstanding international students enrolling on an eligible undergraduate degree at the University of Reading for the 2027/2028 academic year, giving a GBP 5,000 discount on tuition fees for each year of study. Selection is based mainly on academic merit.",
-   "title_en": "University of Reading Undergraduate Excellence Scholarship 2027"
+   "title_en": "University of Reading Undergraduate Excellence Scholarship 2027",
+   "company_en": "University of Reading",
+   "country_en": "United Kingdom",
+   "location_en": "Reading, United Kingdom",
+   "type_en": "Bachelor's"
   },
   "66": {
    "summary_en": "Excellence fellowships offered by EPFL to a limited number of outstanding students beginning a master's degree, with guaranteed accommodation, to enable them to focus on their studies. The university says the fellowship is applied for by ticking the dedicated box in the master's programme application form.",
-   "title_en": "EPFL Master Excellence Fellowship 2027"
+   "title_en": "EPFL Master Excellence Fellowship 2027",
+   "company_en": "École Polytechnique Fédérale de Lausanne (EPFL)",
+   "country_en": "Switzerland",
+   "location_en": "Lausanne, Switzerland",
+   "type_en": "Master's"
   },
   "67": {
    "summary_en": "The Chinese Government Scholarship for the 2027/2028 academic year is open now through the direct application route to Chinese universities (Type B). One documented example: Chang'an University announced two rounds, the first from 9 November 2026 to 28 February 2027 and the second from 1 to 31 March 2027.",
-   "title_en": "Chinese Government Scholarship CSC 2027/2028 – Bachelor's, Master's and PhD"
+   "title_en": "Chinese Government Scholarship CSC 2027/2028 – Bachelor's, Master's and PhD",
+   "company_en": "China Scholarship Council (CSC) – apply through Chinese universities",
+   "country_en": "China",
+   "location_en": "Participating Chinese universities (each has its own deadline)",
+   "type_en": "Bachelor's, Master's and PhD"
   },
   "68": {
    "summary_en": "University and external fellowships for new and continuing students on graduate programmes at AUC. The first application round for autumn 2027 opens on 22 December 2026 and closes on 17 January 2027, and the second runs from 6 April to 6 May 2027. The fellowship application is separate from the programme application.",
-   "title_en": "AUC Graduate Fellowships 2027"
+   "title_en": "AUC Graduate Fellowships 2027",
+   "company_en": "The American University in Cairo (AUC)",
+   "country_en": "Egypt",
+   "location_en": "New Cairo, Egypt",
+   "type_en": "Master's, university and externally funded fellowships"
   },
   "69": {
    "summary_en": "King Fahd University of Petroleum and Minerals accepts outstanding applicants with high grades as full-time students on a research master's or PhD with a full scholarship. The university offers scholarships for all PhD programmes and direct-entry PhD programmes, lasting five years.",
-   "title_en": "KFUPM Graduate Scholarship – Full Research Master's and PhD Scholarship"
+   "title_en": "KFUPM Graduate Scholarship – Full Research Master's and PhD Scholarship",
+   "company_en": "King Fahd University of Petroleum and Minerals (KFUPM)",
+   "country_en": "Saudi Arabia",
+   "location_en": "Dhahran, Saudi Arabia",
+   "type_en": "Research Master's and PhD"
   },
   "7": {
    "summary_en": "An official guide for finding DAAD scholarships and funding opportunities open to international students, graduates and researchers for study or research in Germany. Programmes differ in degree, subject, funding, nationality requirements and deadlines, so there is no single deadline or funding amount.",
-   "title_en": "DAAD Scholarship Guide for Study and Research in Germany 2027"
+   "title_en": "DAAD Scholarship Guide for Study and Research in Germany 2027",
+   "country_en": "Germany",
+   "location_en": "Universities and research institutions in Germany",
+   "type_en": "Multiple study and research scholarships"
   },
   "70": {
    "summary_en": "The University of Copenhagen awards a limited number of Danish Government Scholarships to outstanding master's students from outside the EU, EEA and Switzerland. There is no separate scholarship application: all eligible applicants from outside the EU are considered automatically.",
-   "title_en": "Danish Government Scholarship at the University of Copenhagen for Master's 2027"
+   "title_en": "Danish Government Scholarship at the University of Copenhagen for Master's 2027",
+   "company_en": "University of Copenhagen",
+   "country_en": "Denmark",
+   "location_en": "Copenhagen, Denmark",
+   "type_en": "Master's"
   },
   "71": {
    "summary_en": "VLIR-UOS has opened applications for ICP Connect scholarships for students starting study in September 2027, offering full scholarships for 12 English-taught programmes at Flemish universities. The call deadline is 28 February 2027, and application dates may differ for each programme.",
-   "title_en": "VLIR-UOS ICP Connect Scholarship for Study in Belgium 2027-2028 (Morocco and Palestine Among the Arab Countries)"
+   "title_en": "VLIR-UOS ICP Connect Scholarship for Study in Belgium 2027-2028 (Morocco and Palestine Among the Arab Countries)",
+   "company_en": "VLIR-UOS (Flemish universities, Belgium)",
+   "country_en": "Belgium",
+   "location_en": "Flemish universities, Belgium",
+   "type_en": "International study programmes (Master's)"
   },
   "72": {
    "summary_en": "Monash University offers the MITS scholarship to support international students on a research PhD or research master's at one of its Australian campuses. Scholarships are awarded competitively on academic excellence, research outputs and previous research experience, and the scholarship request is submitted with the admission application.",
-   "title_en": "Monash International Tuition Scholarship (MITS) for Research Degrees in Australia"
+   "title_en": "Monash International Tuition Scholarship (MITS) for Research Degrees in Australia",
+   "company_en": "Monash University",
+   "country_en": "Australia",
+   "location_en": "Monash, Australia",
+   "type_en": "Research Master's and PhD"
   },
   "73": {
    "summary_en": "Swedish government scholarship for master's study in Sweden, open to citizens of 34 eligible countries; applications run 8-24 February 2027 and cover full tuition plus a monthly allowance of SEK 12,000.",
-   "title_en": "Swedish Institute Scholarship for Global Professionals 2027/2028 (SISGP) – Master's in Sweden"
+   "title_en": "Swedish Institute Scholarship for Global Professionals 2027/2028 (SISGP) – Master's in Sweden",
+   "company_en": "Swedish Institute",
+   "country_en": "Sweden",
+   "location_en": "Stockholm, Sweden",
+   "type_en": "Master's"
   },
   "74": {
    "summary_en": "Khalifa University has opened Fall 2027 PhD admissions with applications accepted until 1 February 2027 and directs postgraduate applicants to its scholarships page.",
-   "title_en": "Khalifa University Postgraduate Scholarships 2027 – PhD (Abu Dhabi)"
+   "title_en": "Khalifa University Postgraduate Scholarships 2027 – PhD (Abu Dhabi)",
+   "company_en": "Khalifa University",
+   "country_en": "United Arab Emirates",
+   "location_en": "Abu Dhabi, United Arab Emirates",
+   "type_en": "PhD"
   },
   "75": {
-   "summary_en": "Turkey's government scholarship programme lists its general application period as 10 January to 20 February, covering bachelor's, master's and PhD study.",
-   "title_en": "Türkiye Bursları (Türkiye Scholarships) 2027 – Bachelor's, Master's and PhD"
+   "summary_en": "Türkiye's government scholarship programme lists its general application period as 10 January to 20 February, covering bachelor's, master's and PhD study.",
+   "title_en": "Türkiye Bursları (Türkiye Scholarships) 2027 – Bachelor's, Master's and PhD",
+   "company_en": "Türkiye Bursları (Turkish Government Scholarships)",
+   "country_en": "Türkiye",
+   "location_en": "Türkiye",
+   "type_en": "Bachelor's, Master's and PhD"
   },
   "9": {
    "summary_en": "The French government's France Excellence Eiffel scholarship for 2027, for outstanding international students wishing to study a master's or PhD in France in seven priority fields. A monthly stipend of EUR 1,200 for the master's stage and EUR 2,000 for the PhD.",
-   "title_en": "France Excellence Eiffel 2027 Scholarship for Master's and PhD in France"
+   "title_en": "France Excellence Eiffel 2027 Scholarship for Master's and PhD in France",
+   "country_en": "France",
+   "location_en": "French universities and higher education institutions",
+   "type_en": "Master's and PhD scholarship; monthly allowance and extra benefits, tuition not covered"
   }
+ },
+ "labels": {
+  "قطر": "Qatar",
+  "الإمارات": "United Arab Emirates",
+  "الإمارات العربية المتحدة": "United Arab Emirates",
+  "سلطنة عمان": "Oman",
+  "عُمان": "Oman",
+  "البحرين": "Bahrain",
+  "السعودية": "Saudi Arabia",
+  "المملكة العربية السعودية": "Saudi Arabia",
+  "مصر": "Egypt",
+  "الكويت": "Kuwait",
+  "دبي": "Dubai",
+  "دبي (أبراج بحيرات جميرا)": "Dubai (Jumeirah Lakes Towers)",
+  "أبوظبي": "Abu Dhabi",
+  "ابوظبي": "Abu Dhabi",
+  "الشارقة": "Sharjah",
+  "عجمان": "Ajman",
+  "العين": "Al Ain",
+  "الدوحة": "Doha",
+  "الدوحة (الغرافة)": "Doha (Al Gharrafa)",
+  "مسيعيد": "Mesaieed",
+  "دخان": "Dukhan",
+  "الوكرة": "Al Wakrah",
+  "مسقط": "Muscat",
+  "بركاء": "Barka",
+  "الخبر": "Khobar",
+  "الرياض": "Riyadh",
+  "الظهران": "Dhahran",
+  "المنامة": "Manama",
+  "حمالة": "Hamala",
+  "دلمونيا": "Dilmunia",
+  "السلماباد": "Salmabad",
+  "مدينة الكويت (شرق)": "Kuwait City (Sharq)",
+  "حولي": "Hawalli",
+  "القاهرة": "Cairo",
+  "دوام كامل": "Full time",
+  "وظيفة تعليمية": "Teaching role",
+  "تدريس": "Teaching",
+  "تعليم": "Education",
+  "وظائف تعليمية": "Teaching roles",
+  "إداري": "Administrative",
+  "دوام كامل (عقد محدد المدة)": "Full time (fixed-term contract)",
+  "دوام كامل، عقد محدد المدة": "Full time, fixed-term contract",
+  "دوام كامل (عقد دائم)": "Full time (permanent contract)",
+  "دوام كامل (عقد لمدة سنتين)": "Full time (two-year contract)",
+  "عقد مؤقت 3 أشهر": "3-month temporary contract",
+  "دوام كامل - يبدأ أغسطس 2027": "Full time, starting August 2027",
+  "دوام كامل - يبدأ فبراير 2027": "Full time, starting February 2027",
+  "دوام كامل - بدء فوري": "Full time, immediate start",
+  "دوام كامل - إداري مدرسي": "Full time, school administration",
+  "دوام كامل - قيادة تعليمية": "Full time, school leadership",
+  "دوام كامل، عقد بدل إجازة أمومة (فصلان دراسيان)": "Full time, maternity cover (two semesters)",
+  "دوام كامل، عقد بدل إجازة أمومة (شهران)": "Full time, maternity cover (two months)",
+  "معلم مرحلة متوسطة (TGT).": "Middle school teacher (TGT)",
+  "اللغة الإنجليزية": "English",
+  "الدراسات الاجتماعية - التاريخ - العلوم السياسية": "Social studies, history and political science",
+  "بكالوريوس أو ماجستير في مادة العلوم": "Bachelor\\'s or Master\\'s in Science",
+  "بكالوريوس أو ماجستير في اللغة الإنجليزية أو المادة ذات الصلة": "Bachelor\\'s or Master\\'s in English or a related subject",
+  "بكالاريوس علم النفس": "Bachelor\\'s in Psychology",
+  "بكالوريوس في التربية أو تخصص ذي صلة باللغة الإنجليزية": "Bachelor\\'s in Education or a related English specialism",
+  "درجة جامعية أو مؤهل في إدارة الأعمال أو إدارة الضيافة أو تخصص ذي صلة": "Degree or qualification in business administration, hospitality management or a related field",
+  "بكالاريوس تربيه": "Bachelor\\'s in Education",
+  "قيادة مدرسية - المرحلة الابتدائية": "School leadership, primary",
+  "إدارة مدرسية - إرشاد جامعي": "School administration, university guidance",
+  "الرياضيات والعلوم - المرحلة الابتدائية": "Mathematics and science, primary",
+  "المرحلة الابتدائية": "Primary stage",
+  "الدراسات الاجتماعية": "Social studies",
+  "الحاسب الآلي": "Computer science",
+  "الرياضيات": "Mathematics",
+  "دعم التعلم": "Learning support",
+  "الطفولة المبكرة - PYP": "Early childhood, PYP",
+  "الرياضيات - DP": "Mathematics, DP",
+  "الفيزياء - DP": "Physics, DP",
+  "اللغة الإنجليزية - DP": "English, DP",
+  "اللغة العربية - DP": "Arabic, DP",
+  "الموسيقى - PYP": "Music, PYP",
+  "الخور": "Al Khor",
+  "مدينة الكويت": "Kuwait City",
+  "القيادة والإدارة المدرسية": "School leadership and administration",
+  "الموسيقى": "Music",
+  "الفيزياء": "Physics",
+  "العلوم": "Science",
+  "الطفولة المبكرة والمرحلة الابتدائية": "Early years and primary",
+  "اللغة العربية": "Arabic",
+  "دعم التعلم والاحتياجات الخاصة": "Learning support and special educational needs",
+  "الكيمياء": "Chemistry",
+  "الأحياء": "Biology",
+  "علم النفس والإرشاد": "Psychology and counselling",
+  "رياض الأطفال": "Kindergarten",
+  "التربية البدنية": "Physical education",
+  "الفنون": "Arts",
+  "دوام كامل - تدريس": "Full time, teaching",
+  "دوام كامل - قيادة مدرسية": "Full time, school leadership",
+  "اللؤلؤة": "The Pearl",
+  "لوسيل": "Lusail"
  }
 }
