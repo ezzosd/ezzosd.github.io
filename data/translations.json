@@ -2445,14 +2445,65 @@
    "title_en": "Marine Scholarship of China 2027",
    "country_en": "China",
    "location_en": "Shanghai, China",
-   "type_en": "Fully funded, Master's and PhD"
+   "type_en": "Fully funded, Master's and PhD",
+   "description_en": "A funded scholarship for students from developing African countries and eligible coastal and island states to study marine sciences and related specialisms. It covers tuition, accommodation or a housing allowance, a monthly stipend of CNY 3,000 for Master's and CNY 3,500 for PhD, and medical insurance. It does not include international flight tickets.",
+   "requirements_en": "For Master's: a Bachelor's degree in a related field, and usually under 35 years of age. For PhD: a Master's degree in a related field, and usually under 40 years of age. Approval from an academic supervisor is required, and you must complete your application through the CSC system and the Tongji University system. Eligibility depends on the applicant's nationality.",
+   "eligible_countries_en": []
   },
   "15": {
    "summary_en": "The Commonwealth Shared Scholarships for the 2027/2028 academic year, for study on approved full-time master's programmes at participating UK universities, with study starting in September/October 2027. Applications are open through the CSC Central system until 8 December 2026.",
    "title_en": "Commonwealth Shared Scholarships 2027-2028 for Study in the United Kingdom",
    "country_en": "United Kingdom",
    "location_en": "Participating UK universities and Master's programmes approved by the Commonwealth Scholarship Commission",
-   "type_en": "Fully funded"
+   "type_en": "Fully funded",
+   "description_en": "The Commonwealth Shared Scholarships for the 2027/2028 academic year, for full-time approved Master's programmes at participating UK universities, with study starting in September or October 2027. Applications are open through the CSC Central system until 8 December 2026 at 16:00 GMT. You must also apply separately to the university and your chosen programme, following the university's deadlines. The scholarship covers the approved tuition fees in full, approved return flights, a monthly living allowance (the currently published rate is £1,712, or £2,000 for universities in the London area), and approved additional grants such as thesis support and study travel. Allowances may change according to the scholarship guide.",
+   "requirements_en": "Applicants must be citizens of, or hold refugee status in, an eligible Commonwealth country, and be permanently resident in an eligible country. By September 2027 you must hold a first degree at upper second class (2:1) level or equivalent at least, or a lower degree plus a relevant postgraduate qualification (usually a Master's). You must not have studied or worked for more than one academic year in a high-income country, and you must show that you could not afford to study in the UK without the scholarship. You must apply to an approved Master's programme at a participating university and upload proof of nationality or refugee status, full transcripts and at least two references as PDFs through CSC Central before the deadline. No age limit is stated. You must comply with the conditions on returning to your home country before your student visa expires.",
+   "funding_en": "Funding for a Master's degree under the programme's conditions; check the coverage details for each scholarship and university",
+   "eligible_countries_en": [
+    "Bangladesh",
+    "Belize",
+    "Botswana",
+    "Dominica",
+    "Eswatini",
+    "Fiji",
+    "Gabon",
+    "Ghana",
+    "Grenada",
+    "Guyana",
+    "India",
+    "Jamaica",
+    "Kenya",
+    "Kiribati",
+    "Lesotho",
+    "Malawi",
+    "Malaysia",
+    "Maldives",
+    "Mauritius",
+    "Montserrat",
+    "Mozambique",
+    "Namibia",
+    "Nauru",
+    "Nigeria",
+    "Pakistan",
+    "Papua New Guinea",
+    "Rwanda",
+    "Saint Helena",
+    "Saint Lucia",
+    "Saint Vincent and the Grenadines",
+    "Samoa",
+    "Sierra Leone",
+    "Solomon Islands",
+    "South Africa",
+    "Sri Lanka",
+    "Tanzania",
+    "The Gambia",
+    "Togo",
+    "Tonga",
+    "Tuvalu",
+    "Uganda",
+    "Vanuatu",
+    "Zambia"
+   ]
   },
   "19": {
    "summary_en": "Mohamed bin Zayed University of Artificial Intelligence funding for students admitted to eligible master's and PhD programmes for autumn 2027. There is no separate scholarship form; every completed admission application is considered for funding as part of the admission review.",
@@ -2460,28 +2511,59 @@
    "company_en": "Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)",
    "country_en": "United Arab Emirates",
    "location_en": "Masdar City, Abu Dhabi, United Arab Emirates",
-   "type_en": "Full funding for eligible Master's and PhD students"
+   "type_en": "Full funding for eligible Master's and PhD students",
+   "description_en": "Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) funding for students admitted to eligible Master's and PhD programmes for Fall 2027. There is no separate scholarship application; every completed admission application is automatically considered for funding as part of the admission review, and applicants are told the funding decision together with the admission decision. For international students, MSc funding covers full tuition and a monthly stipend of AED 15,500, an annual return flight ticket to the student's home country, health insurance, and a residence visa and Emirates ID sponsored by the university where the conditions apply. PhD funding covers full tuition and a monthly stipend of AED 17,500 and the other benefits, under the university's conditions. Funding continues for the standard length of the programme, provided the student makes satisfactory academic progress, follows university policies and attends on campus. The Master in Applied Artificial Intelligence (MAAI) is a fee-paying programme and is not eligible for university funding. The deadline is 15 December 2026 at 5 pm Gulf time for most graduate programmes; the MSc and PhD in Computational Biology have a separate deadline of 22 January 2027 and are listed in a separate entry, number 21.",
+   "requirements_en": "Applicants must hold a degree in a relevant STEM field from an accredited university recognised by the UAE Ministry of Education, with a cumulative GPA of at least 3.0 or 3.5 out of 4 depending on the programme. Application requirements include a CV, a statement of purpose, a research statement for PhD applicants, recommendation letters (two for Master's and three for PhD), proof of English proficiency, transcripts and certificates, a copy of the passport, and passing the screening test; the process may include an interview. Detailed requirements differ by programme. Applications are open to international students of all nationalities. The funding does not cover the fee-paying MAAI programme.",
+   "funding_en": "Full funding for eligible programmes, covering tuition, a monthly stipend, health insurance and an annual flight ticket, under the university's conditions",
+   "eligible_countries_en": [
+    "All nationalities, subject to admission and programme conditions"
+   ]
   },
   "25": {
    "summary_en": "Graduate admission at King Abdullah University of Science and Technology for the autumn 2027 semester, with the KAUST Fellowship for admitted eligible students. The second round is open for master's, master's/PhD and PhD programmes, and the semester begins on 29 August 2027.",
    "title_en": "KAUST Fellowship for Graduate Studies 2027 – Saudi Arabia",
    "country_en": "Saudi Arabia",
    "location_en": "Thuwal, Jeddah, Saudi Arabia",
-   "type_en": "Master's and PhD"
+   "type_en": "Master's and PhD",
+   "description_en": "Graduate admissions at King Abdullah University of Science and Technology for Fall 2027, with the KAUST Fellowship for eligible admitted students. The second round is open for Master's, Master's/PhD and PhD programmes, and the semester starts on 29 August 2027.",
+   "requirements_en": "Open to international applicants with a strong academic record to graduate programmes. Applications require academic documents, recommendation letters and proof of English proficiency according to programme requirements. The deadline for the second round is 3 January 2027, and dates may change.",
+   "funding_en": "Full funding covering tuition, an annual living stipend (USD 20,000 to 30,000 depending on qualifications and academic progress), housing, medical insurance and relocation support.",
+   "eligible_countries_en": []
   },
   "31": {
    "summary_en": "A Bachelor of Medicine and Surgery with a Master of Science in Global Health Delivery (MBBS-MGHD) at UGHE in Rwanda, lasting about 6.8 years. Admitted eligible students study without application or tuition fees, with on-campus housing covered.",
    "title_en": "University of Global Health Equity (UGHE) Scholarship for MBBS-MGHD Medicine in Rwanda 2027",
    "country_en": "Rwanda",
    "location_en": "Butaro, Rwanda",
-   "type_en": "Tuition, accommodation, living and academic costs, under the terms of the public service agreement"
+   "type_en": "Tuition, accommodation, living and academic costs, under the terms of the public service agreement",
+   "description_en": "The Bachelor of Medicine and Surgery with Master of Science in Global Health Delivery (MBBS-MGHD) programme at UGHE in Rwanda, lasting about 6.8 years. Eligible admitted students study with no application fee and no tuition fees, with on-campus accommodation covered. Students must sign a public service agreement committing the graduate to work for a set number of years serving the neediest communities in their home country. Admission is open for the eighth cohort (MBBS Class of 2033) from 28 October 2026 to 17 January 2027 at 11:59 pm CAT.",
+   "requirements_en": "For applicants from the officially listed countries: a high school diploma or A-Levels or equivalent that includes Biology and Chemistry among the accepted subjects, achieving the required grades in Biology, Chemistry and a third subject (Mathematics or Physics), good English, and a NESA equivalence certificate for foreign qualifications. Admission also includes some holders of Bachelor's degrees in health fields, under UGHE's conditions. Check the official admission criteria for the applicant's country. The funding is tied to the public service agreement after graduation. It is not a cash scholarship without obligations.",
+   "eligible_countries_en": [
+    "Burundi",
+    "Democratic Republic of the Congo",
+    "Eritrea",
+    "Lesotho",
+    "Liberia",
+    "Malawi",
+    "Sierra Leone",
+    "South Sudan",
+    "Sudan",
+    "Tanzania",
+    "Rwanda",
+    "Non-Rwandans who completed high school in Rwanda and live there full time",
+    "Non-Rwandan refugees in Rwanda or in any African country"
+   ]
   },
   "33": {
    "summary_en": "A scholarship for students from the African continent wishing to study a two-year master's programme at Sciences Po. It covers the full financial need of selected students and provides support throughout the period of study.",
    "title_en": "Mastercard Foundation – Sciences Po Scholarship for Master's 2027 | for African Students",
    "country_en": "France",
    "location_en": "Paris, France",
-   "type_en": "Master's scholarship"
+   "type_en": "Master's scholarship",
+   "description_en": "A scholarship for students from the African continent who want to study a two-year Master's programme at Sciences Po. It covers the full financial needs of the selected students and provides support throughout their studies. You must apply to the Master's programme and complete the scholarship eligibility check through the dedicated platform. The deadline is 14 December 2026 for those who want an admission decision by 1 April 2027.",
+   "requirements_en": "For African students. You must meet Sciences Po's academic admission requirements and the Mastercard Foundation's requirements, and apply to an eligible two-year Master's programme. Dual degree programmes and one-year Master's programmes are not included. You must complete both the university application and the scholarship application.",
+   "funding_en": "Full funding of the admitted students' financial needs for the length of the Master's degree (under the programme's conditions)",
+   "eligible_countries_en": []
   },
   "34": {
    "summary_en": "The MOPGA 2027 programme hosts young international researchers in France to carry out research in earth system sciences, climate and sustainability, the energy transition, environmental societal challenges, and human, animal and ecosystem health under a One Health approach. The deadline is 15 December.",
@@ -2489,7 +2571,11 @@
    "company_en": "Campus France / French Ministry for Europe and Foreign Affairs",
    "country_en": "France",
    "location_en": "France, at a host laboratory or research institution",
-   "type_en": "Postdoctoral research fellowship, 12 months"
+   "type_en": "Postdoctoral research fellowship, 12 months",
+   "description_en": "The MOPGA 2027 programme hosts young international researchers in France to carry out research in Earth system sciences, climate and sustainability, energy transition, environmental societal challenges, and human, animal and environmental health under a One Health approach. The deadline is 15 December 2026 at 23:59 Central European Time. The project requires hosting or support from a French laboratory.",
+   "requirements_en": "All nationalities except French; a PhD defended between December 2021 and December 2026; the applicant must not be resident and working in France at the time of application; must not have previously received a MOPGA fellowship; a project within the announced research areas; a letter of support from a supervisor and a host laboratory. This is not a Bachelor's, Master's or PhD scholarship for students.",
+   "funding_en": "€2,500 per month for 12 months, plus a €500 settling-in allowance, health and civil liability insurance and repatriation assistance; international travel is not included, according to the programme page",
+   "eligible_countries_en": []
   },
   "38": {
    "summary_en": "Scholarships for study in the United Kingdom for the 2027/2028 academic year, through approved university programmes within the Commonwealth Shared Scholarships.",
@@ -2500,84 +2586,132 @@
    "title_en": "Geneva Academy LLM-MAS Programmes 2027 – Switzerland",
    "country_en": "Switzerland",
    "location_en": "Geneva",
-   "type_en": "Master's, international law"
+   "type_en": "Master's, international law",
+   "description_en": "The Academy has opened applications for its September 2027 programmes in international humanitarian law, human rights, international crimes and justice. The deadline for scholarship applications is earlier than the general deadline.",
+   "requirements_en": "Applicants normally need a law degree that qualifies them to practise law in their own country; other fields may be accepted case by case with professional experience and university study in international law. Applications are open internationally under the programme's conditions. This is not an automatic scholarship for every applicant.",
+   "funding_en": "Scholarship opportunities are linked to the specialised Master's programmes; the amount and availability of support depend on the programme's conditions and the applicant's file",
+   "eligible_countries_en": []
   },
   "40": {
    "summary_en": "Plekhanov University in Dubai announced that registration for the Global Scholarship Challenge opened on 23 November 2026. The competition is for 2026 and 2027 secondary and bachelor's graduates and awards 20 prizes covering 30% to 100% of tuition depending on the result.",
    "title_en": "Global Scholarship Challenge 2027 – Plekhanov University in Dubai",
    "country_en": "United Arab Emirates",
    "location_en": "Dubai, United Arab Emirates",
-   "type_en": "Undergraduate scholarship competition, Bachelor's and Master's"
+   "type_en": "Undergraduate scholarship competition, Bachelor's and Master's",
+   "description_en": "Plekhanov University in Dubai announced on 23 November 2026 that registration is open for the Global Scholarship Challenge. The competition is for 2026 and 2027 high school and Bachelor's graduates and awards 20 prizes covering 30% to 100% of tuition fees depending on the result. The selection stages include an online test, an in-person stage in Dubai or Moscow and a final interview. The scholarship covers tuition fees only and does not include travel, accommodation or living costs. Studies begin in September 2027.",
+   "requirements_en": "Open to applicants from all countries; 2026 or 2027 high school graduates for the Bachelor's track, and 2026 or 2027 Bachelor's graduates for the Master's track, under the competition rules. The competition is in English and includes an in-person stage; read the university's official rules before applying.",
+   "eligible_countries_en": [
+    "All nationalities"
+   ]
   },
   "44": {
    "summary_en": "A competition for international applicants to master's programmes at Southern Federal University. Registration and the qualifying stage run from 13 November 2026 to 26 January 2027, the final stage from 3 to 10 February 2027, and final results are announced on 15 March 2027.",
    "title_en": "Southern Federal University Master's Olympiad 2027",
    "country_en": "Russia",
    "location_en": "Rostov-on-Don, Russia",
-   "type_en": "Scholarship"
+   "type_en": "Scholarship",
+   "description_en": "A competition for international applicants to Master's programmes at Southern Federal University. Registration and the qualifying stage run from 13 November 2026 to 26 January 2027, the final stage from 3 to 10 February 2027, and the final results are announced on 15 March 2027. Winners who score 75 points or more can choose a Master's programme taught in English, or a programme taught in Russian with a preparatory year. The competition offers a place funded from the Russian government quota, according to the university's announcement.",
+   "requirements_en": "For foreign citizens applying to the Master's programmes listed in the university's announcement. The competition is held in Russian or English. Check the list of programmes, the requirements of each programme and the registration procedure on the university's official page.",
+   "funding_en": "Full tuition waiver through a government quota place for winners; other allowances are not confirmed in the announcement",
+   "eligible_countries_en": [
+    "All foreign nationalities, subject to the university's conditions"
+   ]
   },
   "47": {
    "summary_en": "International applications for autumn 2027 have opened; the first deadline for CSC applications through the university is 15 December 2026, and some scholarship routes continue until February or March 2027.",
    "title_en": "International Graduate Programmes 2027 – Shanghai Jiao Tong University",
    "country_en": "China",
    "location_en": "Shanghai, China",
-   "type_en": "Master's and PhD"
+   "type_en": "Master's and PhD",
+   "description_en": "International applications for Fall 2027 have opened. The first deadline for CSC applications through the university is 15 December 2026, and some scholarship tracks continue until February or March 2027.",
+   "requirements_en": "For international applicants who meet the admission requirements; the maximum age is 35 for Master's and 40 for PhD according to the scholarship guide; it cannot be combined with other funding, and some departments may require an acceptance letter from a supervisor. Check your scholarship track and subject before applying.",
+   "funding_en": "Funding opportunities through the Chinese Government Scholarship (CSC), the Shanghai Government Scholarship and university scholarships; the amount and conditions depend on the programme and type of scholarship.",
+   "eligible_countries_en": []
   },
   "48": {
    "summary_en": "A tuition fee discount for international students enrolling on master's programmes at the University of Reading, worth between GBP 4,000 and GBP 10,000 depending on the strength of the academic record: 10,000 for a First, 9,000 for an Upper Second (2:1) and 4,000 for a Lower Second.",
    "title_en": "University of Reading Master's Excellence Scholarships",
    "country_en": "United Kingdom",
    "location_en": "Reading, United Kingdom",
-   "type_en": "Master's"
+   "type_en": "Master's",
+   "description_en": "A tuition fee discount for international students joining Master's programmes at the University of Reading, ranging from £4,000 to £10,000 depending on the strength of the academic record: £10,000 for a First, £9,000 for an upper second (2:1), and £4,000 for a lower second (2:2) or equivalent.\n\nThe discount is awarded automatically based on performance in the previous degree; no separate scholarship application is needed and there is no separate deadline.",
+   "requirements_en": "The applicant must be an international student paying international fees, and hold a first degree of at least lower second class (2:2) or equivalent (or be expected to achieve it). There is no separate application; the candidate is assessed automatically.",
+   "funding_en": "A tuition fee discount of between £4,000 and £10,000 depending on the degree classification: First £10,000, upper second (2:1) £9,000, lower second (2:2) £4,000.",
+   "eligible_countries_en": []
   },
   "49": {
    "summary_en": "A fully funded scholarship for a two-year master's degree. Applications are open from 26 November 2026 until 13 January 2027 at 15:00 UTC.",
    "title_en": "Queen Elizabeth Commonwealth Scholarships 2027/2028 – Fully Funded Master's",
    "country_en": "Low and middle income Commonwealth countries",
    "location_en": "ACU member universities in low and middle income Commonwealth countries",
-   "type_en": "Two-year Master's"
+   "type_en": "Two-year Master's",
+   "description_en": "A fully funded scholarship for a two-year Master's degree. Applications are open from 26 November 2026 until 13 January 2027 at 15:00 UTC.",
+   "requirements_en": "The applicant must be a citizen of, or hold refugee status in, an eligible Commonwealth country. You cannot choose to study in your country of nationality. Egypt and Sudan are not Commonwealth countries; check the official list of eligible countries, universities and subjects.",
+   "funding_en": "Full funding of tuition fees and a living allowance for the length of the scholarship, return flight tickets and a one-time arrival allowance.",
+   "eligible_countries_en": []
   },
   "50": {
    "summary_en": "A fully funded scholarship for specific master's programmes at the University of Oxford for 2027/2028. The deadline differs by subject; check the date shown on the programme page before applying.",
    "title_en": "Weidenfeld-Hoffmann 2027/2028 – University of Oxford",
    "country_en": "United Kingdom",
    "location_en": "Oxford, United Kingdom",
-   "type_en": "Master's"
+   "type_en": "Master's",
+   "description_en": "A fully funded scholarship for specific Master's programmes at the University of Oxford for 2027/2028. The deadline varies by subject; check the deadline shown on the programme page before applying.",
+   "requirements_en": "For applicants who are normally resident in the countries on the official eligibility list, and for specific Master's programmes only. You must submit the admission application and the scholarship application before the deadline for your subject. Check the list of countries, programmes and their deadlines on the official website.",
+   "funding_en": "Full funding of tuition fees and a living allowance of at least £21,805 at the 2026/27 rate, with a leadership development programme.",
+   "eligible_countries_en": []
   },
   "51": {
    "summary_en": "A partial excellence scholarship for international students enrolling on eligible bachelor's programmes in September 2027. The first round closes on 7 December 2026, with later rounds in March and May 2027.",
    "title_en": "Durham Inspiring Excellence 2027 – Undergraduate",
    "country_en": "United Kingdom",
    "location_en": "Durham, United Kingdom",
-   "type_en": "Bachelor's"
+   "type_en": "Bachelor's",
+   "description_en": "A partial excellence scholarship for international students joining eligible Bachelor's programmes in September 2027. The first round closes on 7 December 2026, with later rounds in March and May 2027.",
+   "requirements_en": "For international students with Overseas fee status who are self-funded, who have applied for an eligible full-time on-campus programme and who select Durham as their Firm choice through UCAS before the required date. Some programmes are excluded, and it cannot be combined with other funding.",
+   "funding_en": "A tuition fee discount of £5,000 or £10,000 per year depending on the award.",
+   "eligible_countries_en": []
   },
   "52": {
    "summary_en": "A partial excellence scholarship for international students on eligible taught master's programmes in September 2027. The first round closes on 7 December 2026, with later rounds in March and May 2027.",
    "title_en": "Durham Inspiring Excellence 2027 – Postgraduate",
    "country_en": "United Kingdom",
    "location_en": "Durham, United Kingdom",
-   "type_en": "Taught Master's"
+   "type_en": "Taught Master's",
+   "description_en": "A partial excellence scholarship for international students joining eligible taught Master's programmes in September 2027. The first round closes on 7 December 2026, with later rounds in March and May 2027.",
+   "requirements_en": "For international students with Overseas fee status who are self-funded, who have applied for an eligible full-time on-campus one-year programme. It does not cover the MBA, the MSW and some other programmes, and it cannot be combined with other funding.",
+   "funding_en": "A tuition fee discount of £5,000 or £10,000 depending on the award.",
+   "eligible_countries_en": []
   },
   "54": {
    "summary_en": "A master's scholarship for 2027-2028 covering a full tuition waiver (with an administrative fee of about EUR 140) and EUR 13,200 per year for up to two years. Only one scholarship is available. The deadline is 15 January 2027 at 23:59 Central European Time.",
    "title_en": "KU Leuven Inspiring the Outstanding Scholarship 2027-2028",
    "country_en": "Belgium",
    "location_en": "Belgium",
-   "type_en": "Master's, fully funded"
+   "type_en": "Master's, fully funded",
+   "description_en": "A Master's scholarship for 2027-2028 that includes a full tuition waiver (with an administrative fee of about €140) and €13,200 per year for up to two years. Only one scholarship is available. The last date is 15 January 2027 at 23:59 Central European Time.",
+   "requirements_en": "Open to all nationalities. A high academic average. A previous degree from outside Flanders, and the applicant must not currently be enrolled at a Flemish institution. An English language test before 15 January for non-native speakers (the result may arrive after the deadline). Check the official link for details.",
+   "eligible_countries_en": []
   },
   "55": {
    "summary_en": "18 full scholarships are available each year, covering a tuition waiver and a living allowance (EUR 20,150 for 13 months or EUR 38,750 for 25 months) plus insurance.",
    "title_en": "Maastricht University NL-High Potential Scholarship 2027-2028",
    "country_en": "Netherlands",
    "location_en": "Netherlands",
-   "type_en": "Master's, fully funded"
+   "type_en": "Master's, fully funded",
+   "description_en": "18 full scholarships are available each year, including a tuition waiver and a living allowance (€20,150 for 13 months or €38,750 for 25 months) with insurance.",
+   "requirements_en": "Nationality from outside the European Union and the European Economic Area. An average of 7.5/10 or higher. Aged 35 or under on 1 September 2027. You must not have previously studied at university level in the Netherlands. Apply to a participating programme only. Your admission file must be complete before 10 December 2026. Check the official link for details.",
+   "eligible_countries_en": []
   },
   "56": {
    "summary_en": "The number of scholarships is very limited. The master's programme application period runs from 7 December 2026 to 5 January 2027. No official published amount was found, so no amount is stated. Check the university page to confirm.",
    "title_en": "Aalto University Excellence Scholarship (Master's – Autumn 2027)",
    "country_en": "Finland",
    "location_en": "Finland",
-   "type_en": "Master's"
+   "type_en": "Master's",
+   "description_en": "The number of scholarships is very limited. The application period for Master's programmes is from 7 December 2026 to 5 January 2027. No official amount was found, so no amount is stated. Check the university's page to confirm.",
+   "requirements_en": "A scholarship based on academic excellence for applicants who are liable to pay tuition fees. There is no separate scholarship form; it is considered as part of the admission application. The conditions come from the official FAQ: https://www.aalto.fi/en/admission-services/masters-admissions-frequently-asked-questions",
+   "eligible_countries_en": []
   },
   "57": {
    "summary_en": "A scholarship programme funded by Japan and run by the World Bank, supporting study on participating master's programmes in core development fields, including economic policy management, tax policy and infrastructure management. According to the official site, the programme covers 44 programmes.",
@@ -2585,7 +2719,11 @@
    "company_en": "World Bank – Japan/World Bank Graduate Scholarship Program (JJ/WBGSP)",
    "country_en": "Eligible developing countries (official 2027 list)",
    "location_en": "Participating universities in the United States, Europe, Africa, Oceania and Japan",
-   "type_en": "Master's in development topics"
+   "type_en": "Master's in development topics",
+   "description_en": "A scholarship programme funded by Japan and administered by the World Bank. It supports study on participating Master's programmes in key development fields, including economic policy management, tax policy and infrastructure management. According to the official website, the programme includes 44 Master's programmes at 24 universities in the United States, Europe, Africa, Oceania and Japan, subject to funding availability.\n\nWhat the scholarship covers: tuition fees, a monthly living allowance, a return flight ticket, health insurance and a travel allowance. The provider does not announce specific amounts for these items.\n\n2027 application dates: the first window is from 18 January to 26 February 2027, and the second window is from 29 March to 21 May 2027. Each window has its own programmes, so check the window of the programme you are targeting.\n\nHow to apply: the application form link is not published to the public. The university sends it only to candidates who have received unconditional admission (except for funding) to one of the participating programmes and whom the university lists as eligible. So contact the university that offers your target programme to find out whether you meet both conditions.\n\nNote: anyone who has not been admitted to one of the participating programmes cannot apply for the scholarship in 2027.",
+   "requirements_en": "The applicant must be a citizen of one of the eligible developing countries on the official 2027 list (Annex 1 of the application guide); must not hold dual nationality of a developed country; must have held a Bachelor's degree for at least three years before the application date; must have at least three years of paid development work experience after the Bachelor's degree within the six years before the deadline, and be in full-time paid development work at the time of application, taking into account the limited job opportunities for citizens of fragile and conflict-affected countries; must have unconditional admission (except for funding) to one of the participating programmes outside the country of nationality and the country of residence; must not be a World Bank Group employee or a relative within a specified degree of kinship of an employee or executive director there; must not have been offered a JJ/WBGSP scholarship and declined it, or received one and not graduated; and must not currently be a student on a participating programme. Two professional references, the Bachelor's certificate and a CV are also required. See the official application guide for details of the documents.",
+   "funding_en": "Funding covering tuition fees, a monthly living allowance, a return flight ticket, health insurance and a travel allowance; the programme does not announce specific amounts.",
+   "eligible_countries_en": []
   },
   "58": {
    "summary_en": "A scholarship from KTH Royal Institute of Technology in Stockholm for international students enrolled on master's programmes. It covers full tuition for the first year and is renewed for the second year subject to satisfactory academic results in the first year. The scholarship does not cover living costs.",
@@ -2593,7 +2731,11 @@
    "company_en": "KTH Royal Institute of Technology",
    "country_en": "Sweden",
    "location_en": "Stockholm, Sweden",
-   "type_en": "Master's"
+   "type_en": "Master's",
+   "description_en": "A scholarship from KTH Royal Institute of Technology in Stockholm for international students joining Master's programmes. It covers the full tuition fee for the first year and is renewed for the second year provided the student achieves satisfactory academic results in the first year. The scholarship does not cover living costs.\n\n2027 round dates: applications open on 1 December 2026 and close on 15 January 2027, the last date to complete documents is 1 February 2027, and results are announced on 1 April 2027.\n\nHow to apply: first apply to one of the KTH Master's programmes as your first choice through the universityadmissions.se platform and pay the application fee, then fill in the scholarship form from KTH's official page.\n\nSelection is based on academic excellence and motivation for sustainable development. The scholarship does not apply to the joint Erasmus Mundus and EIT programmes or to the Computer Simulations for Science and Engineering programme.",
+   "requirements_en": "The applicant must be a student who is required to pay tuition fees; apply to one of the KTH Master's programmes as a first choice through universityadmissions.se and pay the application fee; meet the admission requirements of the target programme; and submit the required documents by 1 February 2027 at the latest. The scholarship is not available for the joint Erasmus Mundus and EIT programmes or the Computer Simulations for Science and Engineering programme.",
+   "funding_en": "Full coverage of tuition fees for the first year and the second year, provided satisfactory academic results are achieved in the first year; the scholarship does not cover living costs.",
+   "eligible_countries_en": []
   },
   "59": {
    "summary_en": "A two-year European joint master's in artificial intelligence delivered by four universities: Pompeu Fabra University in Barcelona, Sapienza University in Rome, Radboud University in Nijmegen and the University of Ljubljana. Applications for the fifth cohort (2027-2029) opened on 25 November.",
@@ -2601,14 +2743,23 @@
    "company_en": "EMAI consortium (Erasmus Mundus)",
    "country_en": "Spain, Italy, the Netherlands and Slovenia",
    "location_en": "Barcelona (Spain), Rome (Italy), Nijmegen (the Netherlands) and Ljubljana (Slovenia)",
-   "type_en": "Joint Master's in artificial intelligence"
+   "type_en": "Joint Master's in artificial intelligence",
+   "description_en": "A two-year joint European Master's programme in artificial intelligence offered by four universities: Pompeu Fabra University in Barcelona, Sapienza University of Rome, Radboud University in Nijmegen and the University of Ljubljana. Applications for the fifth cohort (2027-2029) opened on 25 November 2026.\n\nThe funding available in this cohort is tuition waivers only: two waivers for EU candidates and two for candidates from outside the EU. The waiver covers tuition fees for the two years of the programme, the summer school, the spring event and health insurance for two years. It does not cover travel, visa or accommodation and living costs. The fifth cohort does not offer full Erasmus Mundus scholarships with a living allowance.\n\nApplication dates: the first period, for candidates applying for the tuition waiver, runs from 25 November 2026 to 2 February 2027 (23:59 Central European Time); the second period, for self-funded students, runs from 3 February to 5 June 2027; then a period for EU citizens only from 6 June to 6 July 2027.\n\nThere is no application fee for candidates applying for the tuition waiver.",
+   "requirements_en": "A first degree of at least 180 ECTS credits in information technology, engineering, physics, mathematics or other fields, with prerequisite courses met; a minimum of 12 ECTS credits in each of mathematics, programming and computing; proof of English (TOEFL iBT 90 or above with no section below 22, or IELTS 6.5 or above in all sections, or a Cambridge C1/C2 certificate); a CV of two pages at most; a motivation letter of 600 to 800 words; a one-minute introduction video (not required of applicants studying at their own expense); two recommendation letters (one letter for self-funded applicants); and completion of the EMAI questionnaire.",
+   "funding_en": "A full tuition waiver for the two years of the programme, including the summer school, the spring event and health insurance for two years; it does not cover travel, visa or accommodation and living costs. The fifth cohort does not offer Erasmus Mundus scholarships with a living allowance.",
+   "eligible_countries_en": []
   },
   "6": {
    "summary_en": "The European Commission's official guide to Erasmus Mundus Joint Masters programmes for the 2027 academic year. It lists joint master's programmes delivered by consortia of universities in several countries. Some programmes offer competitive scholarships that may cover participation costs.",
    "title_en": "Erasmus Mundus Joint Masters 2027 Programme Guide and European Scholarships",
    "country_en": "Multiple European countries",
    "location_en": "Participating European universities in joint programmes",
-   "type_en": "Master's programmes; full scholarships available for some programmes"
+   "type_en": "Master's programmes; full scholarships available for some programmes",
+   "description_en": "The European Commission's official guide to the Erasmus Mundus Joint Masters programmes for the 2027 academic year. It lists joint Master's programmes offered by consortia of universities in several countries. Some programmes offer competitive scholarships that may cover participation fees and contribute to travel, visa and living costs. There is no single application form or common deadline for all programmes. Choose a programme from the catalogue, then apply directly to the university or programme consortium and check from its official website whether a scholarship is available and what the deadline is.",
+   "requirements_en": "Applicants are normally required to hold a Bachelor's degree, or be in the final year of one and graduate before the programme starts. Applications are open to students from all over the world, but the required subject area, language requirements, documents and admission criteria differ by programme. Check the requirements of your chosen programme before applying.",
+   "eligible_countries_en": [
+    "All countries"
+   ]
   },
   "60": {
    "summary_en": "A scholarship from the University of Twente for outstanding students from outside the EU and EEA enrolled on the university's master's programmes for 2027/2028 (starting September 2027). Egypt is on the official list of eligible countries.",
@@ -2616,7 +2767,11 @@
    "company_en": "University of Twente",
    "country_en": "Netherlands",
    "location_en": "Enschede, Netherlands",
-   "type_en": "Master's"
+   "type_en": "Master's",
+   "description_en": "A scholarship from the University of Twente for outstanding students from outside the European Union and the European Economic Area joining the university's Master's programmes for 2027/2028 (starting September 2027). Egypt is among the eligible countries on the official list.\n\nThe scholarship is worth between €3,000 and €22,000 for one year, paid as compensation for costs related to study. It is not a full scholarship and does not pay tuition fees on the student's behalf, and the candidate must be able to cover the remaining costs.\n\nDates for the September 2027 round: the form opened on 15 October 2026 and closes on 1 April 2027 (16:00 Central European Time), and results are announced in the first week of May 2027. It cannot be combined with another University of Twente scholarship.\n\nScholarship holders can also apply for the additional Kipaji scholarship (for September 2027 programmes only) by stating their wish in the motivation letter.",
+   "requirements_en": "Admission (conditional or final) to one of the eligible Master's programmes at the University of Twente for 2027/2028 (apply to the programme first; the admission process can take up to eight weeks); a student number from the university; the applicant must not be a former graduate of a University of Twente programme; meet visa requirements where applicable; meet the English language requirement as part of the academic application; not be eligible for a Dutch student loan; and be in the top 5 to 10% of the graduating class. The scholarship is not available to Dutch students, current students of the university, EU and EEA students, ITC faculty programmes, pre-Master's programmes, or students who pay the statutory fee.",
+   "funding_en": "A partial scholarship worth between €3,000 and €22,000 for one academic year, paid as compensation for costs related to study; for two-year Master's programmes, an equal amount may be awarded for the second year provided a grade average of 7 out of 10 is achieved and 50% of the credits are completed by the end of the third semester of the first year. Tuition fees are not paid on the student's behalf, and the scholarship does not cover the full cost of study and living.",
+   "eligible_countries_en": []
   },
   "61": {
    "summary_en": "A scholarship from the Government of Western Australia for new international students coming from abroad to study at one of the five participating universities: Curtin, Edith Cowan, Murdoch, Notre Dame Fremantle and the University of Western Australia, for the first semester of 2027.",
@@ -2624,7 +2779,11 @@
    "company_en": "Government of Western Australia",
    "country_en": "Australia",
    "location_en": "Perth, Western Australia",
-   "type_en": "Bachelor's or postgraduate"
+   "type_en": "Bachelor's or postgraduate",
+   "description_en": "A scholarship from the Government of Western Australia for new international students coming from overseas to study at one of the five participating universities: Curtin, Edith Cowan, Murdoch, Notre Dame Fremantle and the University of Western Australia, for the first semester of 2027.\n\nThe scholarship is worth AUD 50,000, deducted from tuition fees and other university costs, with two recipients selected for each of the five universities every year.\n\nThe round information was published on 30 November 2026, and applications close at 3 pm Western Australia time on Friday 19 March 2027. Applications are made directly through the university the candidate chooses.\n\nImportant note: eligibility is limited to specific nationalities on the 2027 round list, Egypt is not on it this year, and the eligibility criteria are reviewed annually.",
+   "requirements_en": "The applicant must be a new international student coming from outside Australia, enrolled in a Bachelor's or postgraduate degree at one of the five participating universities, and a citizen of one of the countries on the 2027 round list: Bangladesh, Bhutan, Brazil, China, Colombia, Hong Kong, India, Indonesia, Japan, Kenya, Malaysia, Nepal, Oman, South Korea, Saudi Arabia, Singapore, Sri Lanka, the Philippines, the UAE, the United Kingdom, Vietnam. Egypt is not on the list for this round. Applications are made directly through the chosen university.",
+   "funding_en": "AUD 50,000, deducted from tuition fees and other university costs.",
+   "eligible_countries_en": []
   },
   "62": {
    "summary_en": "The Ministry of Higher Education and Scientific Research - Cultural Affairs and Missions Sector (Central Administration for Missions) announced the opening of applications for the Egyptian missions 'Future Scientists programme' for the fifth year 2026/2027 under the ninth five-year plan for missions 2022-2027.",
@@ -2632,7 +2791,11 @@
    "company_en": "Ministry of Higher Education and Scientific Research, Central Administration for Missions",
    "country_en": "Egypt (missions to universities abroad)",
    "location_en": "Universities and research institutions outside Egypt, depending on the host country",
-   "type_en": "PhD, joint supervision and postdoctoral missions"
+   "type_en": "PhD, joint supervision and postdoctoral missions",
+   "description_en": "The Egyptian Ministry of Higher Education and Scientific Research, Cultural Affairs and Missions Sector (Central Administration for Missions), announced that applications are open for the Egyptian missions \"Future Scientists Programme\" for the fifth year, 2026/2027, of the ninth five-year missions plan 2022-2027, for faculty members and their assistants at universities, research centres, institutes and bodies listed in the missions plan.\n\nTypes of mission: an external PhD mission (GM) lasting three to four years; a joint supervision mission (JS) of one year abroad for research for a PhD thesis registered at an Egyptian university; and a postdoctoral scientific mission (PD) of six months at most.\n\nDates: applications opened on 15 November 2026 and close on Monday 15 February 2027 at 23:59. Applications are electronic only through the missions portal. The deadline will not be extended.\n\nThe annexes to the announcement are available on the official website: the programme's themes, an FAQ file, application forms for each type of mission, and the selection criteria.",
+   "requirements_en": "The applicant must be a faculty member or assistant at a body listed in the missions plan under Missions Law No. 149 of 2020; be in post at the time of application and at the time of the mission; age limits: 33 for the external mission (no exceptions), 35 for joint supervision, and for the postdoctoral mission 40 for a lecturer, 50 for an assistant professor and 55 for a professor; special conditions on PhD registration for each type; good English with at least 6 on academic IELTS or 78 on TOEFL iBT, with a certificate valid when the announcement started (waived for those whose language of study is not English, provided they show the required level in the language of the host country); completed military service or exemption from it; and not previously having received a mission or scholarship offered by the state to obtain a PhD.",
+   "funding_en": "Government missions funded by the Egyptian missions plan under Missions Law No. 149 of 2020; funding covers the mission items set for each type.",
+   "eligible_countries_en": []
   },
   "63": {
    "summary_en": "The Ministry of Higher Education and Scientific Research and the French Embassy in Egypt announced the opening of applications for the Egyptian-French PhD scholarship programme (FEDS), which aims to enable Egyptian doctoral students to carry out research at universities and institutions.",
@@ -2640,7 +2803,11 @@
    "company_en": "Egyptian Ministry of Higher Education and Scientific Research and the French Embassy in Cairo",
    "country_en": "France",
    "location_en": "French universities and research institutions",
-   "type_en": "PhD (research stays in France)"
+   "type_en": "PhD (research stays in France)",
+   "description_en": "The Egyptian Ministry of Higher Education and Scientific Research and the French Embassy in the Arab Republic of Egypt announced that applications are open for the Egyptian-French PhD scholarship programme (FEDS). The programme aims to enable Egyptian PhD students to carry out scientific research at French universities and research institutions.\n\nTypes of scholarship: dual registration (Cotutelle) with a total of 18 months in France over three stays of 6 months each, with dual registration at the Egyptian and French universities; joint supervision (Co-direction) with 12 months over two stays of 6 months each; and a PhD research stay of 6 months while registered at an Egyptian university or research institution.\n\nTimeline: the announcement began on 15 November 2026, the last date to apply is 15 March 2027, and the provisional departure date is 1 October 2027. Applications are electronic through the missions portal.\n\nApplications are accepted in all academic and research fields, with priority for national themes, including energy, water, medical and health sciences, agriculture, food security and the environment. For enquiries: cdm.feds@cdm.edu.eg and coopscience@ifegypte.com.",
+   "requirements_en": "The applicant must be of Egyptian nationality and not hold French nationality; be in post at the time of application and at the time of the mission; be no older than 35 at the start date of the announcement; be an assistant lecturer or assistant researcher at a state Egyptian university or state research centre or a body listed in the missions plan; hold a Master's degree in the subject of the mission; be registered for a PhD thesis at an Egyptian university, with registration no longer than three years from the start date of the announcement; not have previously received a mission or scholarship to obtain a PhD from any programme funded by the Egyptian or French government; show a level of French equivalent to DELF B2 at minimum, or English of at least IELTS 5.5, with a certificate valid when the announcement started (a language test receipt is not accepted); for men, completed military service or exemption from it; and have spent at least one year in service. Documents include an invitation letter from the French supervisor and a research project summary of 6 to 10 pages.",
+   "funding_en": "A monthly salary that includes housing and living costs in France, return flight tickets according to each programme, health insurance, and visa fees.",
+   "eligible_countries_en": []
   },
   "64": {
    "summary_en": "The University of Warwick offers up to 80 PhD scholarships for entry in autumn 2027, across six routes including Faculty Chancellors, Interdisciplinary Chancellors and the China Scholarship Council; some routes accept all nationalities and others have specific restrictions.",
@@ -2648,7 +2815,11 @@
    "company_en": "University of Warwick – Doctoral College",
    "country_en": "United Kingdom",
    "location_en": "Coventry, United Kingdom",
-   "type_en": "PhD"
+   "type_en": "PhD",
+   "description_en": "The University of Warwick offers up to 80 scholarships for PhD study for entry in Fall 2027, through six routes including Faculty Chancellors, Interdisciplinary Chancellors and China Scholarship Council; some routes accept all nationalities and some have special restrictions. One application is submitted to be considered for all routes.\n\nThe scholarship covers full tuition fees (home or international) and a tax-free living stipend, with the option to study full time or part time under visa conditions.\n\nDeadlines (all at 16:59 GMT, and late applications are not accepted): programme application 7 December 2026, scholarship application 10 December 2026, and recommendation letters 21 December 2026. You must apply for the PhD programme before the scholarship application deadline.",
+   "requirements_en": "Apply to one of the University of Warwick PhD programmes for entry in Fall 2027 before 7 December 2026; then submit the scholarship application by 10 December 2026 and the recommendation letters by 21 December 2026. Eligibility conditions differ between the six routes, and some are restricted to specific nationalities or criteria; see the official competition page for the details of each route.",
+   "funding_en": "Full coverage of tuition fees (for home and international students) and a tax-free living stipend; the university announces up to 80 scholarships across six routes.",
+   "eligible_countries_en": []
   },
   "65": {
    "summary_en": "A scholarship supporting outstanding international students enrolling on an eligible undergraduate degree at the University of Reading for the 2027/2028 academic year, giving a GBP 5,000 discount on tuition fees for each year of study. Selection is based mainly on academic merit.",
@@ -2656,7 +2827,11 @@
    "company_en": "University of Reading",
    "country_en": "United Kingdom",
    "location_en": "Reading, United Kingdom",
-   "type_en": "Bachelor's"
+   "type_en": "Bachelor's",
+   "description_en": "A scholarship to support outstanding international students joining an eligible Bachelor's degree at the University of Reading for the 2027/2028 academic year, giving a £5,000 discount from tuition fees for each year of study. Selection is based mainly on academic merit.\n\nApplications are considered in rounds: the first round for applications submitted from 1 September to 31 December 2026 (results announced on 28 January 2027), the second from 1 January to 31 March 2027, the third from 1 April to 30 June 2027, and the fourth (the clearing round) from 1 July to 20 August 2027.\n\nThe application form is made available to eligible students through the me@reading applicant portal. This scholarship cannot be combined with the Global Sustainability Leaders scholarship.",
+   "requirements_en": "Hold an offer of admission to an eligible Bachelor's programme at the University of Reading (including integrated Master's degrees) for entry in the 2027/2028 academic year; be classed as an international student for tuition fee purposes; and apply through the me@reading portal before the end of the target round.",
+   "funding_en": "A £5,000 discount from the annual tuition fee for each year of study on the eligible programme; the university announces 80 scholarships.",
+   "eligible_countries_en": []
   },
   "66": {
    "summary_en": "Excellence fellowships offered by EPFL to a limited number of outstanding students beginning a master's degree, with guaranteed accommodation, to enable them to focus on their studies. The university says the fellowship is applied for by ticking the dedicated box in the master's programme application form.",
@@ -2664,7 +2839,11 @@
    "company_en": "École Polytechnique Fédérale de Lausanne (EPFL)",
    "country_en": "Switzerland",
    "location_en": "Lausanne, Switzerland",
-   "type_en": "Master's"
+   "type_en": "Master's",
+   "description_en": "Excellence fellowships offered by EPFL to a limited number of outstanding students starting a Master's degree, with guaranteed housing, so that they can focus on their studies. The university states that you apply for the fellowship by ticking the dedicated box in the Master's programme application form.",
+   "requirements_en": "Submit the Master's application within the first application window: 15 December 2026 through IS-Academia (31 January for current EPFL students); tick the fellowship box in the application form and attach the required file; an outstanding academic record and excellence in extracurricular activities (research, entrepreneurship, community work); open to all nationalities.",
+   "funding_en": "A fellowship of CHF 10,000 per semester, with guaranteed housing; renewed for the second year if the student achieves at least 50 ECTS points and an average of 5.0 out of 6.",
+   "eligible_countries_en": []
   },
   "67": {
    "summary_en": "The Chinese Government Scholarship for the 2027/2028 academic year is open now through the direct application route to Chinese universities (Type B). One documented example: Chang'an University announced two rounds, the first from 9 November 2026 to 28 February 2027 and the second from 1 to 31 March 2027.",
@@ -2672,7 +2851,11 @@
    "company_en": "China Scholarship Council (CSC) – apply through Chinese universities",
    "country_en": "China",
    "location_en": "Participating Chinese universities (each has its own deadline)",
-   "type_en": "Bachelor's, Master's and PhD"
+   "type_en": "Bachelor's, Master's and PhD",
+   "description_en": "The Chinese Government Scholarship for the 2027/2028 academic year is now open through the direct application route to Chinese universities (Type B). A documented example: Chang'an University announced two rounds, the first from 9 November 2026 to 28 February 2027 and the second from 1 to 31 March 2027, with priority given to the first round. Each university sets its own deadline, so check the announcement of your target university.",
+   "requirements_en": "A secondary school certificate for a Bachelor's degree, or a Bachelor's degree for a Master's (or equivalent); meet the language requirements according to the language of the programme (HSK for programmes in Chinese, or IELTS/TOEFL for programmes in English); a research plan for Master's and PhD; a motivation letter; apply through the CSC portal and then the university portal; open to all nationalities.",
+   "funding_en": "The scholarship covers tuition fees, university accommodation, a monthly allowance and health insurance under the terms of the Chinese Government programme; details vary between universities and programmes.",
+   "eligible_countries_en": []
   },
   "68": {
    "summary_en": "University and external fellowships for new and continuing students on graduate programmes at AUC. The first application round for autumn 2027 opens on 22 December 2026 and closes on 17 January 2027, and the second runs from 6 April to 6 May 2027. The fellowship application is separate from the programme application.",
@@ -2680,7 +2863,11 @@
    "company_en": "The American University in Cairo (AUC)",
    "country_en": "Egypt",
    "location_en": "New Cairo, Egypt",
-   "type_en": "Master's, university and externally funded fellowships"
+   "type_en": "Master's, university and externally funded fellowships",
+   "description_en": "Undergraduate and external fellowships for new and continuing students in graduate programmes at AUC. The first application cycle for Fall 2027 opens on 22 December 2026 and closes on 17 January 2027, and the second runs from 6 April to 6 May 2027. The fellowship application is separate from the admission application, and the admission application must be submitted at least two weeks before the fellowship deadline.",
+   "requirements_en": "Submit an admission application to a graduate programme first; submit the fellowship application electronically through the university account; priority goes to academically outstanding students, with financial need taken into account; not available to diploma students, MEng and MComp programmes, or non-regular students; a cumulative GPA of at least 3.2 for continuing students; open to students of all nationalities admitted to a programme.",
+   "funding_en": "Full or partial coverage of tuition fees (up to 9 credit hours per semester), with a possible housing allowance for regular international students, renewed each semester under the terms of the fellowship.",
+   "eligible_countries_en": []
   },
   "69": {
    "summary_en": "King Fahd University of Petroleum and Minerals accepts outstanding applicants with high grades as full-time students on a research master's or PhD with a full scholarship. The university offers scholarships for all PhD programmes and direct-entry PhD programmes, lasting five years.",
@@ -2688,14 +2875,23 @@
    "company_en": "King Fahd University of Petroleum and Minerals (KFUPM)",
    "country_en": "Saudi Arabia",
    "location_en": "Dhahran, Saudi Arabia",
-   "type_en": "Research Master's and PhD"
+   "type_en": "Research Master's and PhD",
+   "description_en": "King Fahd University of Petroleum and Minerals accepts outstanding applicants with high grades as full-time research Master's or PhD students on a full scholarship. The university offers scholarships for all PhD programmes and direct-track PhD programmes, which last five years, four of which are funded. The scholarship can give the opportunity to work as a research assistant (RA) and take part in paid research projects, and funding to attend conferences under conditions. The university website shows that applications for research Master's and PhD programmes are currently open until 15 December 2026.",
+   "requirements_en": "Apply to a research Master's or PhD programme through the university admissions portal; academic excellence and a high cumulative GPA; full-time study. Applications are open to international students according to the university's announcement (flight tickets for international students only). See the scholarship page and the admissions portal for the detailed conditions.",
+   "funding_en": "A full scholarship: tuition fee waiver, a monthly stipend according to category, furnished air-conditioned university housing including utilities and maintenance, flight tickets for international students only, medical and dental care, subsidised meals and free books.",
+   "eligible_countries_en": []
   },
   "7": {
    "summary_en": "An official guide for finding DAAD scholarships and funding opportunities open to international students, graduates and researchers for study or research in Germany. Programmes differ in degree, subject, funding, nationality requirements and deadlines, so there is no single deadline or funding amount.",
    "title_en": "DAAD Scholarship Guide for Study and Research in Germany 2027",
    "country_en": "Germany",
    "location_en": "Universities and research institutions in Germany",
-   "type_en": "Multiple study and research scholarships"
+   "type_en": "Multiple study and research scholarships",
+   "description_en": "An official guide to finding DAAD scholarships and funding opportunities for international students, graduates and researchers who want to study or do research in Germany. Programmes differ in degree level, subject, funding, nationality conditions and application dates, so there is no single deadline or standard funding amount for all DAAD scholarships. Select your country of residence or application, the category and the programme in the official database, then read the announcement for the specific scholarship and submit your application according to its instructions.",
+   "requirements_en": "Requirements differ by programme. Some postgraduate scholarships, such as EPOS, target university graduates from developing countries and usually require a suitable Bachelor's degree and at least two years of professional experience, while other programmes for students and researchers have different requirements. Check the list of eligible countries, the language, the qualifications and the deadline on the page of your chosen programme.",
+   "eligible_countries_en": [
+    "Varies by programme"
+   ]
   },
   "70": {
    "summary_en": "The University of Copenhagen awards a limited number of Danish Government Scholarships to outstanding master's students from outside the EU, EEA and Switzerland. There is no separate scholarship application: all eligible applicants from outside the EU are considered automatically.",
@@ -2703,7 +2899,11 @@
    "company_en": "University of Copenhagen",
    "country_en": "Denmark",
    "location_en": "Copenhagen, Denmark",
-   "type_en": "Master's"
+   "type_en": "Master's",
+   "description_en": "The University of Copenhagen awards a limited number of Danish Government scholarships to outstanding Master's students from outside the European Union, the European Economic Area and Switzerland. There is no separate scholarship application: all eligible applicants from outside the EU who are admitted to Master's programmes are considered automatically, and the university decides each year which programmes award scholarships. The criterion is the programme's selection criteria, and financial need is not taken into account. The deadline for admission applications for Master's programmes starting in September, for applicants who pay tuition fees, is 15 January at 23:59 Central European Time (the deadline for applicants from outside the EU).",
+   "requirements_en": "Be a citizen of a country outside the European Union, the European Economic Area and Switzerland; be admitted to a Master's programme at the University of Copenhagen; obtain a temporary residence permit for study in Denmark; not open to those with the rights of Danish citizens or those entitled to the Danish SU grant.",
+   "funding_en": "A full tuition fee waiver and an amount to cover basic living expenses for 22 months (2026 level: DKK 11,225 per month).",
+   "eligible_countries_en": []
   },
   "71": {
    "summary_en": "VLIR-UOS has opened applications for ICP Connect scholarships for students starting study in September 2027, offering full scholarships for 12 English-taught programmes at Flemish universities. The call deadline is 28 February 2027, and application dates may differ for each programme.",
@@ -2711,7 +2911,11 @@
    "company_en": "VLIR-UOS (Flemish universities, Belgium)",
    "country_en": "Belgium",
    "location_en": "Flemish universities, Belgium",
-   "type_en": "International study programmes (Master's)"
+   "type_en": "International study programmes (Master's)",
+   "description_en": "VLIR-UOS opens applications for ICP Connect scholarships for students starting in September 2027, offering full scholarships for 12 English-taught programmes at Flemish universities. The deadline for the call is 28 February 2027, and application dates may differ for each programme, so check each programme's page. Preference goes to those working in higher education, government or civil society, or aiming to work in these sectors, and recent graduates can be considered with a strong motivation statement.",
+   "requirements_en": "The scholarship is available to citizens of 25 eligible countries in Africa, Asia and Latin America, and the applicant must live in one of these countries at the time of application. The only Arab countries on the official list are Morocco and Palestine. See the official list, the maximum age and the conditions of each programme.",
+   "funding_en": "Full scholarships covering the entire programme, lasting from 12 to 36 months depending on the programme.",
+   "eligible_countries_en": []
   },
   "72": {
    "summary_en": "Monash University offers the MITS scholarship to support international students on a research PhD or research master's at one of its Australian campuses. Scholarships are awarded competitively on academic excellence, research outputs and previous research experience, and the scholarship request is submitted with the admission application.",
@@ -2719,7 +2923,11 @@
    "company_en": "Monash University",
    "country_en": "Australia",
    "location_en": "Monash, Australia",
-   "type_en": "Research Master's and PhD"
+   "type_en": "Research Master's and PhD",
+   "description_en": "Monash University offers the MITS scholarship to support international students in research PhD and research Master's programmes at one of its campuses in Australia. Scholarships are awarded competitively based on academic excellence, research output and previous research experience, and the scholarship application is submitted with the application for the programme. Applications close on 31 March and 31 July each year, and the next closing date is 31 March 2027.",
+   "requirements_en": "Be an international student; meet the university's competitive requirements; meet the English language proficiency requirement; apply to a research programme (PhD or research Master's) together with the admission application.",
+   "funding_en": "Covers the tuition fees the student would otherwise have to pay, plus one Overseas Student Health Cover (OSHC) policy.",
+   "eligible_countries_en": []
   },
   "73": {
    "summary_en": "Swedish government scholarship for master's study in Sweden, open to citizens of 34 eligible countries; applications run 8-24 February 2027 and cover full tuition plus a monthly allowance of SEK 12,000.",
@@ -2727,7 +2935,11 @@
    "company_en": "Swedish Institute",
    "country_en": "Sweden",
    "location_en": "Stockholm, Sweden",
-   "type_en": "Master's"
+   "type_en": "Master's",
+   "description_en": "A Swedish government scholarship for international students from 34 eligible countries, to study a scholarship-eligible Master's programme in Sweden. The scholarship application is submitted between 8 and 24 February 2027, and applications close at 14:59 Central European Time on the last day. The applicant must have applied to a Master's programme through the Swedish University Admissions portal and be required to pay tuition fees.",
+   "requirements_en": "Be a citizen of one of the 34 eligible countries; apply to a scholarship-eligible Master's programme; be required to pay tuition fees; show work experience of at least 3,000 hours before February 2027 and leadership experience; complete the application steps through University Admissions.",
+   "funding_en": "Full coverage of tuition fees and a monthly allowance of SEK 12,000, according to the official page.",
+   "eligible_countries_en": []
   },
   "74": {
    "summary_en": "Khalifa University has opened Fall 2027 PhD admissions with applications accepted until 1 February 2027 and directs postgraduate applicants to its scholarships page.",
@@ -2735,7 +2947,11 @@
    "company_en": "Khalifa University",
    "country_en": "United Arab Emirates",
    "location_en": "Abu Dhabi, United Arab Emirates",
-   "type_en": "PhD"
+   "type_en": "PhD",
+   "description_en": "Khalifa University announced that admission is open for PhD programmes for the Fall 2027 semester, and applications continue to be received until 1 February 2027, according to the official admissions page. Applicants for Master's programmes are invited to register their interest through the dedicated link so that they receive notifications when applications open, and the admissions page directs students to review the graduate scholarships.",
+   "requirements_en": "Apply to a PhD programme at the university and meet its admission requirements, and review the graduate scholarships page. Admission announced for Fall 2027 is open for PhD programmes only.",
+   "funding_en": "The university announces scholarships for graduate students; details of coverage are on the university's official scholarships page.",
+   "eligible_countries_en": []
   },
   "75": {
    "summary_en": "Türkiye's government scholarship programme lists its general application period as 10 January to 20 February, covering bachelor's, master's and PhD study.",
@@ -2743,14 +2959,23 @@
    "company_en": "Türkiye Bursları (Turkish Government Scholarships)",
    "country_en": "Türkiye",
    "location_en": "Türkiye",
-   "type_en": "Bachelor's, Master's and PhD"
+   "type_en": "Bachelor's, Master's and PhD",
+   "description_en": "The Turkish Government Scholarships programme announced in its official application calendar that the general application period is from 10 January to 20 February, and the scholarships cover the Bachelor's, Master's and PhD levels. This is followed by evaluation in March and April, then interviews from April to June, and results announced in early August.",
+   "requirements_en": "Apply through the official Türkiye Bursları portal during the announced application period, and meet the conditions of the programme and the chosen level of study.",
+   "funding_en": "A Turkish government scholarship for international students covering the Bachelor's, Master's and PhD levels; details of coverage are on the official website.",
+   "eligible_countries_en": []
   },
   "9": {
    "summary_en": "The French government's France Excellence Eiffel scholarship for 2027, for outstanding international students wishing to study a master's or PhD in France in seven priority fields. A monthly stipend of EUR 1,200 for the master's stage and EUR 2,000 for the PhD.",
    "title_en": "France Excellence Eiffel 2027 Scholarship for Master's and PhD in France",
    "country_en": "France",
    "location_en": "French universities and higher education institutions",
-   "type_en": "Master's and PhD scholarship; monthly allowance and extra benefits, tuition not covered"
+   "type_en": "Master's and PhD scholarship; monthly allowance and extra benefits, tuition not covered",
+   "description_en": "The French government's France Excellence Eiffel scholarship for 2027, for outstanding international students who want to study for a Master's or PhD in France in one of seven priority fields. It pays a monthly allowance of €1,200 for Master's students and €2,000 for PhD students from January 2026, plus services and benefits such as international and national transport, insurance, help finding housing and cultural activities. The programme does not cover tuition fees. Important: students cannot apply for the scholarship directly. You must contact the French university you want to join, and if it agrees to nominate you, the institution submits your file to Campus France. The deadline of 6 January 2027 is the last date for French institutions' files to reach Campus France. It is not necessarily the deadline the university sets for students, so check the university's deadline early.",
+   "requirements_en": "The scholarship is for students of foreign nationality. The maximum age for the 2027 round is 29 for Master's and 35 for PhD. Applications are accepted in these fields: biology and health, ecological transition, mathematics and digital technology, engineering sciences, French history, language and civilisation, law and political science, and economics and management. You need the approval and nomination of a French higher education institution; direct applications from students are not accepted. Academic admission requirements, language, documents and the internal deadline differ by university.",
+   "eligible_countries_en": [
+    "All foreign nationalities, subject to programme conditions"
+   ]
   }
  },
  "labels": {
