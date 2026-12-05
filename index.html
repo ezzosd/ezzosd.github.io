@@ -7,7 +7,21 @@
     <meta charset="UTF-8"><script src="/tg-ads.js"></script><link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><style id="tg-font">@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+/* The Telegram WebApp SDK is only useful inside Telegram. Loading it for everyone cost about two
+   seconds on a phone connection, so it is fetched only when the page really is running inside the
+   Telegram mini-app (the hash Telegram adds, or the bridge object it injects). */
+(function () {
+  var inTelegram = /tgWebApp(Data|Platform|Version)=/.test(location.hash) ||
+    typeof window.TelegramWebviewProxy !== 'undefined' ||
+    typeof window.TelegramWebviewProxyProto !== 'undefined';
+  if (!inTelegram) return;
+  var s = document.createElement('script');
+  s.src = 'https://telegram.org/js/telegram-web-app.js';
+  s.onload = function () { if (window.__tgInitWebApp) window.__tgInitWebApp(); };
+  document.head.appendChild(s);
+})();
+</script></script>
     <meta name="google-site-verification" content="6J_JWN9bIs5f9eDtOn371bBYhVLjU8qiuOJk9-7I0r0" />
 
     <meta name="description" content="TeachGrant: وظائف تعليمية ومنح دراسية للمعلمين والطلاب حول العالم، مع تفاصيل التقديم ومواعيد الإغلاق وروابط رسمية للتقديم.">
@@ -716,7 +730,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
 <p data-i18n="heroDescription">اكتشف الوظائف التعليمية والمنح الدراسية، واستفد من الأدوات والموارد التي تساعدك على التقدم أكاديميًا ومهنيًا.</p>
 <div class="search-box tg-search-box"><input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن وظيفة أو منحة أو تخصص أو دولة..." aria-label="Search jobs and scholarships"><button type="button" onclick="searchData()" data-i18n="searchButton">ابحث الآن</button></div>
 <div class="tg-hero-filter" id="heroFilter"><div class="tg-hero-tabs" role="tablist"><button type="button" class="active" id="heroTabJobs" role="tab" aria-selected="true" onclick="heroSetTab('jobs')" data-i18n="heroTabJobs">وظائف</button><button type="button" id="heroTabSch" role="tab" aria-selected="false" onclick="heroSetTab('scholarships')" data-i18n="heroTabSch">منح دراسية</button></div><div class="tg-hero-selects"><select id="heroCountry" aria-label="Country"><option value="" data-i18n="heroAllCountries">كل الدول</option></select><select id="heroType" aria-label="Type"><option value="" data-i18n="heroAllTypes">كل الأنواع</option></select><button type="button" onclick="heroGo()" data-i18n="heroGo">عرض النتائج</button></div></div><div class="tg-hero-actions"><a class="tg-btn tg-btn-primary" href="#jobs" data-i18n="heroBrowseJobs">تصفح الوظائف</a><a class="tg-btn tg-btn-ghost" href="#scholarships" data-i18n="heroBrowseSch">تصفح المنح الدراسية</a></div></div>
-<div class="tg-hero-visual" aria-hidden="true"><img class="tg-hero-owl" src="/owl/t4.webp" alt="" width="150" height="163" loading="eager" decoding="async"><div class="tg-visual-orbit"></div><div class="tg-visual-main"><img class="tg-visual-logo" src="/teachgrant-logo-transparent.svg?v=1" alt="TeachGrant" width="186" height="186" decoding="async"></div><div class="tg-visual-card tg-visual-card-one"><i class="fas fa-briefcase"></i><span data-i18n="visualJobs">فرص مهنية</span></div><div class="tg-visual-card tg-visual-card-two"><i class="fas fa-award"></i><span data-i18n="visualScholarships">منح أكاديمية</span></div></div></div></section>
+<div class="tg-hero-visual" aria-hidden="true"><img class="tg-hero-owl" src="/owl/t4.webp" alt="" width="150" height="163" loading="eager" decoding="async"><div class="tg-visual-orbit"></div><div class="tg-visual-main"><img class="tg-visual-logo" src="/teachgrant-logo.webp?v=1" alt="TeachGrant" width="186" height="186" decoding="async"></div><div class="tg-visual-card tg-visual-card-one"><i class="fas fa-briefcase"></i><span data-i18n="visualJobs">فرص مهنية</span></div><div class="tg-visual-card tg-visual-card-two"><i class="fas fa-award"></i><span data-i18n="visualScholarships">منح أكاديمية</span></div></div></div></section>
 <section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs"><!--TG_SSR:tgStatJobs-->569<!--/TG_SSR:tgStatJobs--></strong><span data-i18n="statJobs">وظيفة تعليمية</span></div><div class="tg-stat"><strong id="tgStatScholarships"><!--TG_SSR:tgStatScholarships-->41<!--/TG_SSR:tgStatScholarships--></strong><span data-i18n="statScholarships">منحة دراسية</span></div><div class="tg-stat"><strong id="tgStatCountries"><!--TG_SSR:tgStatCountries-->33<!--/TG_SSR:tgStatCountries--></strong><span data-i18n="statCountries">دولة / وجهة</span></div></section>
 <section class="container tg-soon" id="closingSoon" hidden><h2 id="closingSoonTitle">تغلق قريبًا</h2><div class="tg-soon-list" id="closingSoonList"></div></section><section class="container tg-latest" id="latest"><div class="tg-latest-head"><h2 data-i18n="latestJobsHome">أحدث الوظائف</h2><a href="/jobs/" data-i18n="viewAllJobs">عرض كل الوظائف ←</a></div><div class="tg-rail" id="latestJobsRail"><!--TG_SSR:latestJobsRail--><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
@@ -2073,20 +2087,21 @@ const TG_SNAP = {};
 
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        window.addEventListener('load', function() {
-            if (window.Telegram && window.Telegram.WebApp) {
-                try {
-                    const tg = window.Telegram.WebApp;
-                    if (tg.initData) {
-                        tg.ready();
-                        tg.expand();
-                        tg.setHeaderColor('#0A2540');
-                    }
-                } catch (e) {
-                    console.warn('تم تجاهل تهيئة تيليجرام لأننا لسنا داخل التطبيق أو النسخة قديمة.');
+        window.__tgInitWebApp = function() {
+            if (window.__tgReady || !(window.Telegram && window.Telegram.WebApp)) return;
+            try {
+                const tg = window.Telegram.WebApp;
+                if (tg.initData) {
+                    window.__tgReady = 1;
+                    tg.ready();
+                    tg.expand();
+                    tg.setHeaderColor('#0A2540');
                 }
+            } catch (e) {
+                console.warn('تم تجاهل تهيئة تيليجرام لأننا لسنا داخل التطبيق أو النسخة قديمة.');
             }
-        });
+        };
+        window.addEventListener('load', function() { window.__tgInitWebApp(); });
 
         renderPublicData();
     
