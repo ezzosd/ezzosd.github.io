@@ -523,7 +523,19 @@ function renderPage(kind, item, allRows = []) {
     ? 'تفاصيل الوظيفة التعليمية وشروط التقديم عبر TeachGrant.'
     : 'تفاصيل المنحة الدراسية وشروط التقديم عبر TeachGrant.';
   // Keep the brand suffix inside a concise title length for search results.
-  const seoTitle = title.length > 40 ? title.slice(0, 39).trimEnd() + '…' : title;
+  const baseTitle = title.length > 40 ? title.slice(0, 39).trimEnd() + '…' : title;
+  // The employer belongs in the title: it keeps each listing's title unique and matches how
+  // teachers search ("English teacher <school>"). Everything stays inside a sensible length.
+  const employer = isJob ? String(item.company || '').replace(/\s+/g, ' ').trim() : '';
+  const seoTitle = (() => {
+    if (!employer) return baseTitle;
+    const emp = employer.length > 34 ? employer.slice(0, 33).trimEnd() + '…' : employer;
+    const suffix = ' في ' + emp;
+    const room = 58 - suffix.length;
+    if (baseTitle.length <= room) return baseTitle + suffix;
+    if (room < 18) return baseTitle;
+    return baseTitle.slice(0, room - 1).trimEnd() + '…' + suffix;
+  })();
   const meta = isJob ? jobMeta(item.description) : {};
   const apply = safeUrl(item.apply_link || item.link);
   const source = isJob ? safeUrl(meta.source) : safeUrl(item.verification_url);

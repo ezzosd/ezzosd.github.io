@@ -73,6 +73,7 @@ await inject('jobs/index.html', 'grid', jobs.slice(0, 12).map(jobCard).join(''))
 await inject('jobs/index.html', 'count', 'الوظائف المتاحة: ' + jobs.length);
 await inject('scholarships/index.html', 'grid', scholarships.slice(0, 12).map(schCard).join(''));
 await inject('scholarships/index.html', 'count', 'الفرص المتاحة ضمن هذا التصنيف: ' + scholarships.length);
+await inject('scholarships/index.html', 'allScholarships', scholarships.map((s) => '<li><a href="/scholarship/' + encodeURIComponent(s.id) + '/">' + esc(s.title || 'منحة دراسية') + '</a>' + (s.country || s.location ? ' — ' + esc(s.country || s.location) : '') + '</li>').join(''));
 
 // ---- Homepage: reuse the page's own createCard so the markup is identical ----
 const home = await readFile(path.join(ROOT, 'index.html'), 'utf8');
