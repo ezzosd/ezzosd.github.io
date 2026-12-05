@@ -54,4 +54,29 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "chore: refresh listings, pages and sitemap"
-          git push
+          # Another push can land between our checkout and this push: a person,
+          # the worker, or a scheduled run. When the push is rejected, take the
+          # newest main, regenerate from live data and try again, instead of
+          # failing the whole run on a race.
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected on attempt $attempt; taking the newest main and regenerating."
+            sleep $((attempt * 10))
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/generate-static-opportunities.mjs
+            node scripts/generate-sitemap.mjs
+            node scripts/generate-listings.mjs
+            node scripts/optimize-head.mjs
+            git add -A
+            if git diff --cached --quiet; then
+              echo "Nothing left to commit after taking the newest main."
+              exit 0
+            fi
+            git commit -m "chore: refresh listings, pages and sitemap"
+          done
+          echo "Push was still rejected after 5 attempts."
+          exit 1
