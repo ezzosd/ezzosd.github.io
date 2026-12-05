@@ -65,4 +65,16 @@
     };
   }
   w.supabase = { createClient: createClient };
+
+  /* Keeps a hub page's H1 count equal to the number of listings the page is showing,
+     whichever data source answered (static snapshot or live table). */
+  w.tgSetHubCount = function (n) {
+    var h = document.querySelector('h1[data-hub-label]');
+    if (!h) return;
+    var p = n === 0 ? '\u0644\u0627 \u0648\u0638\u0627\u0626\u0641 \u0645\u0641\u062a\u0648\u062d\u0629 \u0627\u0644\u0622\u0646'
+      : n === 1 ? '\u0648\u0638\u064a\u0641\u0629 \u0648\u0627\u062d\u062f\u0629'
+      : n === 2 ? '\u0648\u0638\u064a\u0641\u062a\u0627\u0646'
+      : (n >= 3 && n <= 10 ? n + ' \u0648\u0638\u0627\u0626\u0641' : n + ' \u0648\u0638\u064a\u0641\u0629');
+    h.textContent = h.getAttribute('data-hub-label') + ': ' + p;
+  };
 })(window);

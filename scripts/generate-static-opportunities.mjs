@@ -152,7 +152,7 @@ function schemaScript(schema) {
 
 const GUARD_JS = '(function(){try{var a=document.getElementById("content"),d=a&&a.getAttribute("data-deadline");if(!d||d>=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"}))return;var x=document.createElement("div");x.innerHTML=__NOTICE__;var n=x.firstChild,b=a.querySelector(".actions");b?b.parentNode.insertBefore(n,b):a.appendChild(n);var q=function(e){e&&e.parentNode&&e.parentNode.removeChild(e)};q(a.querySelector("a.apply"));[].slice.call(a.querySelectorAll("a.act")).forEach(function(e){if(/calendar\\.google\\.com/.test(e.href))q(e)});[].slice.call(a.querySelectorAll(".fact")).forEach(function(f){var k=f.querySelector("b");if(k&&k.textContent==="حالة التقديم")f.querySelector("span").textContent="انتهى التقديم"});[].slice.call(document.querySelectorAll(\'script[type="application/ld+json"]\')).forEach(function(e){if(/JobPosting/.test(e.textContent))q(e)});var m=document.querySelector(\'meta[name="robots"]\');if(m)m.setAttribute("content","noindex,follow");var s=document.createElement("style");s.textContent=CLOSED_CSS_PLACE;document.head.appendChild(s)}catch(e){}})();';
 const CLOSED_CSS = '.closed{margin:16px 0;padding:14px 18px;background:#fdecec;border:1px solid #f0b4b4;border-radius:14px;color:#8a1f1f}.closed strong{display:block;font-size:18px;margin-bottom:4px}.closed a{color:#8a1f1f;font-weight:700}';
-const CSS = '.notemp{margin:10px 0 0;font-size:.85rem;line-height:1.8;color:#64748b}.notemp a{color:#2563eb;text-decoration:underline}.overview{margin:18px 0;padding:14px 18px;background:#eef5fd;border-radius:14px}.overview p{margin:0}.howto{margin:22px 0;padding:16px 18px;background:#fff;border:1px solid #dde6f0;border-radius:14px}.howto ol{margin:0;padding-inline-start:22px}.howto a{color:#0b6bcb;font-weight:700}*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172b43;font-family:Cairo,Arial,sans-serif;line-height:1.9}a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:20;background:#102b46;color:#fff;padding:14px max(4%,calc((100% - 1180px)/2));min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 5px 22px rgba(16,43,70,.12)}.brand{font-size:1.25rem;font-weight:900;color:#f0c36b}.top nav{display:flex;align-items:center;gap:12px}.top nav a{font-weight:800}.top nav a:last-child{border:1px solid #64748b;border-radius:9px;padding:5px 10px}main{width:min(960px,92%);margin:30px auto 52px}.crumb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;color:#64748b;font-weight:600}.crumb a{color:#2563eb}article{position:relative;background:#fff;border:1px solid #e2eaf3;border-radius:22px;padding:clamp(22px,4.5vw,48px);box-shadow:0 16px 45px rgba(16,43,70,.075);overflow:hidden}article:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#d9a441,#2563eb)}.tag{display:inline-block;padding:5px 14px;border-radius:30px;background:#eaf2ff;color:#1d5cc2;font-size:.85rem;font-weight:800}h1{font-size:clamp(1.55rem,3.7vw,2.35rem);line-height:1.55;margin:12px 0 8px;color:#102b46;overflow-wrap:anywhere}.org{color:#52657b;font-weight:700;margin-bottom:20px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:22px 0 28px}.fact{border:1px solid #e3eaf3;border-radius:14px;padding:14px 16px;background:#f5f8fc;min-height:78px}.fact b{display:block;color:#64748b;font-size:.8rem}.fact span{display:block;font-weight:800;overflow-wrap:anywhere}.copy{color:#354a61;font-size:.98rem;line-height:2;overflow-wrap:anywhere}.copy p{margin:0 0 13px}.copy ul,.copy ol{padding-inline-start:24px}.copy li{margin:5px 0}.copy a{color:#2563eb;text-decoration:underline}.copy h2,.copy h3,.copy h4{color:#102b46}h2{font-size:1.18rem;color:#102b46;margin:28px 0 10px;padding-bottom:8px;border-bottom:1px solid #e8edf4}.apply{display:flex;justify-content:center;align-items:center;min-height:54px;margin-top:24px;padding:12px 18px;border-radius:13px;background:#0f9f75;color:#fff;font-weight:900}.source{display:inline-block;margin-top:16px;padding:8px 12px;border:1px solid #d9e5f5;border-radius:10px;background:#f6f9ff;color:#2563eb;font-weight:700}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}.actions button{border:1px solid #dce6f1;background:#fff;color:#29445f;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer}.tg-page-ad{direction:rtl;text-align:center;margin:28px auto 20px;padding:12px 10px;border:1px solid #e7edf3;border-radius:14px;background:#f8fafc;max-width:100%;overflow:hidden}.tg-page-ad-label{display:block;color:#8492a1;font-size:11px;margin-bottom:8px}.tg-page-ad-slot{width:300px;max-width:100%;min-height:250px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden}.related{margin-top:30px;padding-top:22px;border-top:1px solid #e5ebf3}.related-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.related-item{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.related-item strong{display:block;color:#102b46;line-height:1.6}.related-item span{display:block;color:#64748b;font-size:.85rem;margin-top:4px}.related-item:hover{border-color:#b8ccec;background:#fff}footer{text-align:center;color:#64748b;padding:20px;font-size:.9rem}@media(max-width:650px){.top{padding:12px 4%}.top nav{gap:8px}.top nav a{font-size:.86rem}main{margin:20px auto 36px}article{border-radius:17px;padding:22px 18px}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fact{padding:12px}.fact span{font-size:.9rem}}.actions a.act{border:1px solid #dce6f1;background:#fff;color:#29445f;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer;display:inline-block}.actions a.act:hover,.actions button:hover{background:#f2f7fd}.tgjoin{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:24px 0 6px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#e8f4fd,#eef6ff);border:1px solid #cfe3f7}.tgjoin strong{display:block;color:#102b46}.tgjoin span{color:#52657b;font-size:.92rem}.tgjoin a{display:inline-flex;align-items:center;gap:8px;background:#229ed9;color:#fff;font-weight:900;border-radius:12px;padding:10px 18px}.tgjoin-actions{display:flex;gap:8px;flex-wrap:wrap}.tgjoin a.tgjoin-alert{background:#fff;color:#0b6bcb;border:1px solid #9cc4ee}@media print{.tgjoin,.top,.crumb,.actions,.tg-page-ad,.apply,.source,footer{display:none!important}body{background:#fff}main{width:100%;margin:0}article{box-shadow:none;border:0;padding:0}}';
+const CSS = '.notemp{margin:10px 0 0;font-size:.85rem;line-height:1.8;color:#64748b}.notemp a{color:#2563eb;text-decoration:underline}.overview{margin:18px 0;padding:14px 18px;background:#eef5fd;border-radius:14px}.overview p{margin:0}.howto{margin:22px 0;padding:16px 18px;background:#fff;border:1px solid #dde6f0;border-radius:14px}.howto ol{margin:0;padding-inline-start:22px}.howto a{color:#0b6bcb;font-weight:700}*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172b43;font-family:Cairo,Arial,sans-serif;line-height:1.9}a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:20;background:#102b46;color:#fff;padding:14px max(4%,calc((100% - 1180px)/2));min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 5px 22px rgba(16,43,70,.12)}.brand{font-size:1.25rem;font-weight:900;color:#f0c36b}.top nav{display:flex;align-items:center;gap:12px}.top nav a{font-weight:800}.top nav a:last-child{border:1px solid #64748b;border-radius:9px;padding:5px 10px}main{width:min(960px,92%);margin:30px auto 52px}.crumb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;color:#64748b;font-weight:600}.crumb a{color:#2563eb}article{position:relative;background:#fff;border:1px solid #e2eaf3;border-radius:22px;padding:clamp(22px,4.5vw,48px);box-shadow:0 16px 45px rgba(16,43,70,.075);overflow:hidden}article:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#d9a441,#2563eb)}.tag{display:inline-block;padding:5px 14px;border-radius:30px;background:#eaf2ff;color:#1d5cc2;font-size:.85rem;font-weight:800}h1{font-size:clamp(1.55rem,3.7vw,2.35rem);line-height:1.55;margin:12px 0 8px;color:#102b46;overflow-wrap:anywhere}.org{color:#52657b;font-weight:700;margin-bottom:20px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:22px 0 28px}.fact{border:1px solid #e3eaf3;border-radius:14px;padding:14px 16px;background:#f5f8fc;min-height:78px}.fact b{display:block;color:#64748b;font-size:.8rem}.fact span{display:block;font-weight:800;overflow-wrap:anywhere}.copy{color:#354a61;font-size:.98rem;line-height:2;overflow-wrap:anywhere}.copy p{margin:0 0 13px}.copy ul,.copy ol{padding-inline-start:24px}.copy li{margin:5px 0}.copy a{color:#2563eb;text-decoration:underline}.copy h2,.copy h3,.copy h4{color:#102b46}h2{font-size:1.18rem;color:#102b46;margin:28px 0 10px;padding-bottom:8px;border-bottom:1px solid #e8edf4}.apply{display:flex;justify-content:center;align-items:center;min-height:54px;margin-top:24px;padding:12px 18px;border-radius:13px;background:#0f9f75;color:#fff;font-weight:900}.source{display:inline-block;margin-top:16px;padding:8px 12px;border:1px solid #d9e5f5;border-radius:10px;background:#f6f9ff;color:#2563eb;font-weight:700}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}.actions button{border:1px solid #dce6f1;background:#fff;color:#29445f;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer}.tg-page-ad{direction:rtl;text-align:center;margin:28px auto 20px;padding:12px 10px;border:1px solid #e7edf3;border-radius:14px;background:#f8fafc;max-width:100%;overflow:hidden}.tg-page-ad-label{display:block;color:#8492a1;font-size:11px;margin-bottom:8px}.tg-page-ad-slot{width:300px;max-width:100%;min-height:250px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden}.hublinks{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}.hublinks a{border:1px solid #d6e4f5;background:#f6f9ff;color:#1d5cc2;border-radius:10px;padding:8px 14px;font-weight:800;font-size:.92rem}.hublinks a:hover{background:#fff;border-color:#b8ccec}.related{margin-top:30px;padding-top:22px;border-top:1px solid #e5ebf3}.related-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.related-item{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.related-item strong{display:block;color:#102b46;line-height:1.6}.related-item span{display:block;color:#64748b;font-size:.85rem;margin-top:4px}.related-item:hover{border-color:#b8ccec;background:#fff}footer{text-align:center;color:#64748b;padding:20px;font-size:.9rem}@media(max-width:650px){.top{padding:12px 4%}.top nav{gap:8px}.top nav a{font-size:.86rem}main{margin:20px auto 36px}article{border-radius:17px;padding:22px 18px}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fact{padding:12px}.fact span{font-size:.9rem}}.actions a.act{border:1px solid #dce6f1;background:#fff;color:#29445f;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer;display:inline-block}.actions a.act:hover,.actions button:hover{background:#f2f7fd}.tgjoin{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:24px 0 6px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#e8f4fd,#eef6ff);border:1px solid #cfe3f7}.tgjoin strong{display:block;color:#102b46}.tgjoin span{color:#52657b;font-size:.92rem}.tgjoin a{display:inline-flex;align-items:center;gap:8px;background:#229ed9;color:#fff;font-weight:900;border-radius:12px;padding:10px 18px}.tgjoin-actions{display:flex;gap:8px;flex-wrap:wrap}.tgjoin a.tgjoin-alert{background:#fff;color:#0b6bcb;border:1px solid #9cc4ee}@media print{.tgjoin,.top,.crumb,.actions,.tg-page-ad,.apply,.source,footer{display:none!important}body{background:#fff}main{width:100%;margin:0}article{box-shadow:none;border:0;padding:0}}';
 
 function adMarkup() {
   return '<div class="tg-page-ad" aria-label="مساحة إعلانية"><span class="tg-page-ad-label">إعلان</span><div class="tg-page-ad-slot" id="tg-page-ad-slot"></div></div>' +
@@ -304,7 +304,7 @@ function renderSchool(school, lang) {
   const cityEn = school.cityName ? (CITY_EN[school.cityName] || school.cityName) : '';
   const place = ar ? [school.cityName, school.countryName].filter(Boolean).join('، ') : [cityEn, countryEn].filter(Boolean).join(', ');
   const roleWord = ar ? (count === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة') : (count === 1 ? 'open role' : 'open roles');
-  const titleTag = school.name + ' — ' + count + ' ' + roleWord + ' | TeachGrant';
+  const titleTag = school.name + ' — ' + count + ' ' + roleWord + (ar ? ' | تيتش جرانت' : ' | TeachGrant');
   const summary = ar
     ? 'الوظائف التعليمية المفتوحة في ' + school.name + (place ? ' (' + place + ')' : '') + ' على TeachGrant: ' + count + ' ' + roleWord + ' مع روابط التفاصيل.'
     : 'Teaching roles open at ' + school.name + (place ? ' (' + place + ')' : '') + ' on TeachGrant: ' + count + ' ' + roleWord + ' with detail links.';
@@ -408,7 +408,7 @@ function renderSchoolIndex(schools, lang) {
     }).join('');
     return '<h2>' + escapeHtml(label) + ' (' + list.length + ')</h2><div class="school-grid">' + cards + '</div>';
   }).join('');
-  const titleTag = (ar ? 'المدارس والجهات المعلنة على TeachGrant' : 'Schools hiring on TeachGrant') + ' | TeachGrant';
+  const titleTag = (ar ? 'المدارس والجهات المعلنة على تيتش جرانت' : 'Schools hiring on TeachGrant') + (ar ? ' | تيتش جرانت' : ' | TeachGrant');
   const summary = ar
     ? 'دليل المدارس والجهات التي تنشر وظائفها التعليمية على TeachGrant، مرتبة بالدولة، مع عدد الوظائف المفتوحة في كل مدرسة.'
     : 'A directory of the schools hiring on TeachGrant, grouped by country, with the number of open roles at each school.';
@@ -546,6 +546,12 @@ function renderPage(kind, item, allRows = []) {
   const factsHtml = facts
     .filter((fact) => !TG_PLACEHOLDERS.has(String(fact[1] == null ? '' : fact[1]).trim()))
     .map((fact) => '<div class="fact"><b>' + escapeHtml(fact[0]) + '</b><span>' + escapeHtml(fact[1]) + '</span></div>').join('');
+  const hubLinksHtml = isJob
+    ? (() => {
+        const links = hubLinksFor(item, meta);
+        return links.length ? '<div class="hublinks">' + links.map((l) => '<a href="' + l.href + '">' + escapeHtml(l.label) + '</a>').join('') + '</div>' : '';
+      })()
+    : '';
   const eligible = !isJob && Array.isArray(item.eligible_countries) && item.eligible_countries.length
     ? '<h2>الدول والجنسيات المؤهلة</h2><div class="copy">' + escapeHtml(item.eligible_countries.join('، ')) + '</div>' : '';
   const content = isJob
@@ -655,12 +661,12 @@ function renderPage(kind, item, allRows = []) {
     '<meta name="description" content="' + escapeHtml(summary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<meta property="og:type" content="article"><meta property="og:site_name" content="TeachGrant">',
-    '<meta property="og:title" content="' + escapeHtml(seoTitle + ' | TeachGrant') + '">',
+    '<meta property="og:title" content="' + escapeHtml(seoTitle + ' | تيتش جرانت') + '">',
     '<meta property="og:description" content="' + escapeHtml(summary) + '"><meta property="og:url" content="' + canonical + '">',
     '<meta property="og:image" content="' + SITE + '/teachgrant-banner.png?v=2">',
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
     '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
-    '<title>' + escapeHtml(seoTitle + ' | TeachGrant') + '</title>',
+    '<title>' + escapeHtml(seoTitle + ' | تيتش جرانت') + '</title>',
     '<style>' + CSS + (expired ? CLOSED_CSS : '') + '</style>' + jsonLd + '</head><body>',
     '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + backPath + '">' + (isJob ? 'جميع الوظائف' : 'جميع المنح') + '</a><a href="' + enPath + '" lang="en" hreflang="en">English</a></nav></header>',
     '<main><div class="crumb"><a href="/">الرئيسية</a><span>‹</span><a href="' + backPath + '">' + (isJob ? 'الوظائف' : 'المنح') + '</a><span>‹</span><span>التفاصيل</span></div>',
@@ -676,7 +682,7 @@ function renderPage(kind, item, allRows = []) {
       '<button type="button" onclick="copyLink(this)">نسخ الرابط</button>' +
       (expired ? '' : remindersHtml(W, title, item.deadline, canonical)) +
       '<button type="button" onclick="window.print()">طباعة</button></div>',
-    '<div class="facts">' + factsHtml + '</div>' + overviewHtml + content + extra,
+    '<div class="facts">' + factsHtml + '</div>' + hubLinksHtml + overviewHtml + content + extra,
     (source ? '<a class="source" href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">' + (isJob ? 'عرض المصدر الأصلي للإعلان' : 'عرض المصدر الرسمي للتحقق') + ' ↗</a>' : ''),
     adMarkup(),
     (expired ? '' : apply ? '<a class="apply" href="' + escapeHtml(apply) + '" target="_blank" rel="noopener noreferrer">' + (W ? W.applyLabel : 'التقديم عبر الموقع الرسمي ↗') + '</a>' : '<p>لم يتم إضافة رابط التقديم بعد.</p>'),
@@ -713,6 +719,85 @@ async function writeGenerated(kind, rows) {
   }
 }
 
+// ---- Arabic hub pages: the live count in the title and H1, and the Arabic brand phrase.
+function countPhrase(n) {
+  if (n === 0) return 'لا وظائف مفتوحة الآن';
+  if (n === 1) return 'وظيفة واحدة';
+  if (n === 2) return 'وظيفتان';
+  if (n >= 3 && n <= 10) return n + ' وظائف';
+  return n + ' وظيفة';
+}
+const HUB_COUNTRY = { QA: { slug: 'qatar', label: 'قطر' }, AE: { slug: 'uae', label: 'الإمارات' }, SA: { slug: 'saudi-arabia', label: 'السعودية' } };
+// Subject hubs, matched against the listing's own specialty text. A value that reads as a
+// qualification rather than a subject is skipped instead of being forced into a bucket.
+const HUB_SUBJECTS = [
+  { slug: 'leadership', label: 'القيادة المدرسية والتنسيق', title: 'وظائف القيادة المدرسية والتنسيق', re: /قياد|إدارة مدرسية|مدير مدرسة|وكيل مدرسة/ },
+  { slug: 'early-years', label: 'الطفولة المبكرة ورياض الأطفال', title: 'وظائف الطفولة المبكرة ورياض الأطفال', re: /طفولة|رياض الأطفال|رياض اطفال|روضة/ },
+  { slug: 'primary', label: 'المرحلة الابتدائية', title: 'وظائف المرحلة الابتدائية', re: /ابتدائي/ },
+  { slug: 'arabic', label: 'اللغة العربية', title: 'وظائف اللغة العربية', re: /اللغة العربية|لغة عربية/ },
+  { slug: 'english', label: 'اللغة الإنجليزية', title: 'وظائف اللغة الإنجليزية', re: /الإنجليزية|الانجليزية|لغة إنجليزية|لغة انجليزية/ },
+  { slug: 'math', label: 'الرياضيات', title: 'وظائف الرياضيات', re: /رياضيات/ },
+  { slug: 'science', label: 'العلوم', title: 'وظائف العلوم', re: /علوم|فيزياء|كيمياء|أحياء|احياء/ },
+  { slug: 'special-needs', label: 'التربية الخاصة والدمج', title: 'وظائف التربية الخاصة والدمج', re: /الاحتياجات الخاصة|التربية الخاصة|دعم التعلم|الدمج/ },
+];
+const QUALIFICATION_RE = /^(بكالوريوس|بكالاريوس|درجة|ماجستير|دبلوم)/;
+function subjectHubs(specialty) {
+  const text = String(specialty || '').trim();
+  if (!text || QUALIFICATION_RE.test(text)) return [];
+  return HUB_SUBJECTS.filter((hub) => hub.re.test(text)).slice(0, 2);
+}
+function hubLinksFor(item, meta) {
+  const links = [];
+  const country = HUB_COUNTRY[isoCountry(item.location)];
+  if (country) links.push({ href: '/jobs/' + country.slug + '/', label: 'كل وظائف معلمين في ' + country.label });
+  for (const hub of subjectHubs(meta.specialty)) links.push({ href: '/jobs/subject/' + hub.slug + '/', label: 'وظائف ' + hub.label });
+  return links;
+}
+// The count printed in a hub's H1 has to be the number of listings that hub itself lists,
+// so the matcher is read from the page's own filter (keyword list or country aliases).
+function pageMatcher(html) {
+  const kw = html.match(/var KW=\[([\s\S]*?)\]/);
+  if (kw) {
+    const list = [...kw[1].matchAll(/"([^"]*)"/g)].map((m) => m[1].toLowerCase()).filter(Boolean);
+    if (list.length) return (row) => {
+      const meta = jobMeta(row.description);
+      const text = [row.title, meta.specialty, meta.stage, row.location, meta.city].join(' ').toLowerCase();
+      return list.some((word) => text.includes(word));
+    };
+  }
+  const aliases = html.match(/const aliases=\[([\s\S]*?)\]/);
+  if (aliases) {
+    const list = [...aliases[1].matchAll(/"([^"]*)"/g)].map((m) => m[1].toLowerCase()).filter(Boolean);
+    if (list.length) return (row) => {
+      const location = String(row.location || '').trim().toLowerCase();
+      return list.some((alias) => location.includes(alias));
+    };
+  }
+  return () => true;
+}
+async function updateHubPages(rows) {
+  const open = rows.filter((row) => !isExpired(row));
+  const pages = [
+    { file: 'jobs/index.html', heading: 'وظائف تعليمية للمعلمين', countAll: true },
+    ...Object.values(HUB_COUNTRY).map((country) => ({ file: 'jobs/' + country.slug + '/index.html', heading: 'وظائف معلمين في ' + country.label })),
+    { file: 'jobs/subject/index.html', heading: 'وظائف المعلمين حسب التخصص', noCount: true },
+    ...HUB_SUBJECTS.map((hub) => ({ file: 'jobs/subject/' + hub.slug + '/index.html', heading: hub.title })),
+  ];
+  let updated = 0;
+  for (const page of pages) {
+    const file = path.join(ROOT, page.file);
+    let html;
+    try { html = await readFile(file, 'utf8'); } catch { continue; }
+    const count = page.noCount ? null : open.filter(pageMatcher(html)).length;
+    const heading = count === null ? page.heading : page.heading + ': ' + countPhrase(count);
+    const next = html
+      .replace(/<title>[^<]*<\/title>/, '<title>' + escapeHtml(heading + ' | تيتش جرانت') + '</title>')
+      .replace(/<h1([^>]*)>[^<]*<\/h1>/, (match, attrs) => '<h1' + attrs.replace(/\s*data-hub-label="[^"]*"/g, '') + ' data-hub-label="' + escapeHtml(page.heading) + '">' + escapeHtml(heading) + '</h1>');
+    if (next !== html) { await writeFile(file, next, 'utf8'); updated += 1; }
+  }
+  console.log('Hub pages updated with live counts: ' + updated + ' of ' + pages.length + '.');
+}
+
 const [jobs, scholarships] = await Promise.all([fetchAll('jobs'), fetchAll('scholarships')]);
 const publicScholarships = scholarships.filter(isPublicScholarship);
 if (jobs.length < 10 || publicScholarships.length < 5) {
@@ -722,4 +807,5 @@ const schools = buildSchools(jobs);
 await writeGenerated('job', jobs);
 await writeGenerated('scholarship', publicScholarships);
 await writeSchools(schools);
+await updateHubPages(jobs);
 console.log('Static pages generated: ' + jobs.length + ' jobs, ' + publicScholarships.length + ' public scholarships and ' + schools.length + ' schools.');
