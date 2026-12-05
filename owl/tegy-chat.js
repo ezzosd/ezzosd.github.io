@@ -8,6 +8,32 @@
 
   var API_URL = "https://tegy-chat.ezzoabdo17.workers.dev/api/chat";
 
+  // the page language decides the widget's own text
+  var EN = /^en/i.test(document.documentElement.lang || "");
+  var T = EN ? {
+    ariaPanel: "Tegy chat",
+    name: "Tegy",
+    sub: "Ask me about jobs and scholarships on the site",
+    close: "Close",
+    typing: "Tegy is typing\u2026",
+    placeholder: "Type your question here\u2026",
+    send: "Send",
+    greet: "Hi! I'm Tegy. Tell me what you're looking for: a subject, a country, or a stage of study, and I'll suggest jobs and scholarships from the site.",
+    error: "Something went wrong. Please try again.",
+    offline: "Could not connect. Please try again in a moment."
+  } : {
+    ariaPanel: "\u0645\u062d\u0627\u062f\u062b\u0629 \u062a\u064a\u062c\u064a",
+    name: "\u062a\u064a\u062c\u064a",
+    sub: "\u0627\u0633\u0623\u0644\u0646\u064a \u0639\u0646 \u0627\u0644\u0648\u0638\u0627\u0626\u0641 \u0648\u0627\u0644\u0645\u0646\u062d \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639",
+    close: "\u0625\u063a\u0644\u0627\u0642",
+    typing: "\u062a\u064a\u062c\u064a \u064a\u0643\u062a\u0628\u2026",
+    placeholder: "\u0627\u0643\u062a\u0628 \u0633\u0624\u0627\u0644\u0643 \u0647\u0646\u0627\u2026",
+    send: "\u0623\u0631\u0633\u0644",
+    greet: "\u0623\u0647\u0644\u064b\u0627! \u0623\u0646\u0627 \u062a\u064a\u062c\u064a. \u0623\u062e\u0628\u0631\u0646\u064a \u0639\u0645\u0651\u0627 \u062a\u0628\u062d\u062b: \u062a\u062e\u0635\u0635\u060c \u062f\u0648\u0644\u0629\u060c \u0623\u0648 \u0645\u0631\u062d\u0644\u0629 \u062f\u0631\u0627\u0633\u064a\u0629\u060c \u0648\u0633\u0623\u0631\u0634\u0651\u062d \u0644\u0643 \u0645\u0646 \u0627\u0644\u0648\u0638\u0627\u0626\u0641 \u0648\u0627\u0644\u0645\u0646\u062d \u0627\u0644\u0645\u062a\u0627\u062d\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639.",
+    error: "\u062d\u062f\u062b \u062e\u0637\u0623 \u063a\u064a\u0631 \u0645\u062a\u0648\u0642\u0639.",
+    offline: "\u062a\u0639\u0630\u0651\u0631 \u0627\u0644\u0627\u062a\u0635\u0627\u0644. \u062d\u0627\u0648\u0644 \u0645\u062c\u062f\u062f\u064b\u0627 \u0628\u0639\u062f \u0642\u0644\u064a\u0644."
+  };
+
   var css = `
   .tg-chat-panel{position:fixed;left:10px;bottom:150px;z-index:9999;width:min(380px,calc(100vw - 24px));height:min(520px,calc(100vh - 170px));background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 12px 40px rgba(15,23,42,.22);display:none;flex-direction:column;overflow:hidden;font-family:inherit}
   @media(min-width:769px){.tg-chat-panel{left:18px}}
@@ -36,17 +62,17 @@
 
   var wrap = document.createElement("div");
   wrap.innerHTML =
-    '<div class="tg-chat-panel" role="dialog" aria-label="محادثة تيجي">' +
+    '<div class="tg-chat-panel" role="dialog" aria-label="' + T.ariaPanel + '">' +
       '<div class="tg-chat-head">' +
         '<img src="/owl/tegy-face.webp" alt="">' +
-        '<div><div class="n">تيجي</div><div class="s">اسألني عن الوظائف والمنح على الموقع</div></div>' +
-        '<button class="tg-chat-close" aria-label="إغلاق">×</button>' +
+        '<div><div class="n">' + T.name + '</div><div class="s">' + T.sub + '</div></div>' +
+        '<button class="tg-chat-close" aria-label="' + T.close + '">×</button>' +
       '</div>' +
       '<div class="tg-chat-msgs"></div>' +
-      '<div class="tg-chat-typing">تيجي يكتب…</div>' +
+      '<div class="tg-chat-typing">' + T.typing + '</div>' +
       '<div class="tg-chat-composer">' +
-        '<input maxlength="500" placeholder="اكتب سؤالك هنا…" autocomplete="off">' +
-        '<button type="button">أرسل</button>' +
+        '<input maxlength="500" placeholder="' + T.placeholder + '" autocomplete="off">' +
+        '<button type="button">' + T.send + '</button>' +
       '</div>' +
     '</div>';
   document.body.appendChild(wrap);
@@ -80,7 +106,7 @@
     panel.classList.add("open");
     if (!greeted) {
       greeted = true;
-      add("tegy", "أهلًا! أنا تيجي. أخبرني عمّا تبحث: تخصص، دولة، أو مرحلة دراسية، وسأرشّح لك من الوظائف والمنح المتاحة على الموقع.");
+      add("tegy", T.greet);
     }
     input.focus();
   }
@@ -96,11 +122,11 @@
     fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: q }),
+      body: JSON.stringify({ message: q, lang: EN ? "en" : "ar" }),
     })
       .then(function (r) { return r.json(); })
-      .then(function (data) { add("tegy", data.reply || "حدث خطأ غير متوقع."); })
-      .catch(function () { add("tegy", "تعذّر الاتصال. حاول مجددًا بعد قليل."); })
+      .then(function (data) { add("tegy", data.reply || T.error); })
+      .catch(function () { add("tegy", T.offline); })
       .finally(function () {
         typing.style.display = "none";
         sendBtn.disabled = false;
