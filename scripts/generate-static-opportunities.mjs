@@ -311,16 +311,8 @@ const TYPE_EN = [['دوام كامل', 'Full time'], ['دوام جزئي', 'Part
 const FEATURED_BADGE = '<span class="tg-feat" style="display:inline-block;background:#d9a441;color:#172b43;font-weight:800;font-size:12px;line-height:1;padding:5px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle">إعلان مميز</span>';
 const isFeatured = (row) => { const v = jobMeta(row.description).featured; return v === true || v === 'true'; };
 const featuredFirst = (list) => list.filter(isFeatured).concat(list.filter((row) => !isFeatured(row)));
-// Paid scholarships: settings row featured_scholarships (comma-separated ids or a JSON array). Off unless set.
-let featuredScholarshipIds = new Set();
-try {
-  const r = await fetch(SUPABASE_URL + '/rest/v1/settings?select=key,value&key=eq.featured_scholarships', { headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY } });
-  const rows = r.ok ? await r.json() : [];
-  const v = Array.isArray(rows) && rows[0] ? rows[0].value : '';
-  let ids = [];
-  if (v) { try { const j = JSON.parse(v); if (Array.isArray(j)) ids = j.map(String); else ids = String(v).split(/[\s,]+/); } catch { ids = String(v).split(/[\s,]+/); } }
-  featuredScholarshipIds = new Set(ids.filter(Boolean));
-} catch { /* no flag, no badge */ }
+// Paid scholarships: data/featured.json {"scholarships":["7","12"]} (ids). Off unless an id is listed.
+const featuredScholarshipIds = new Set((JSON.parse(await readFile(path.join(ROOT, 'data', 'featured.json'), 'utf8').catch(() => '{}')).scholarships || []).map(String));
 const isFeaturedItem = (row, isJob) => (isJob ? isFeatured(row) : featuredScholarshipIds.has(String(row.id)));
 function schoolRoleMeta(job, ar) {
   const bits = [];

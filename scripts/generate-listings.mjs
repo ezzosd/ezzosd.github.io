@@ -44,8 +44,8 @@ const mergedScholarships = merged('scholarships');
 const jobs = (await fetchAll('jobs')).filter(open).filter((row) => !mergedJobs.has(String(row.id)));
 const scholarships = (await fetchAll('scholarships')).filter(open).filter((row) => !mergedScholarships.has(String(row.id)));
 const settings = await fetchAll('settings', '');
-// Paid scholarship listings: settings row featured_scholarships = comma-separated ids (or a JSON array). Off unless set.
-const featuredScholarshipIds = new Set((() => { const v = (settings.find((r) => r.key === 'featured_scholarships') || {}).value; if (!v) return []; try { const j = JSON.parse(v); if (Array.isArray(j)) return j.map(String); } catch { /* comma list */ } return String(v).split(/[\s,]+/).filter(Boolean); })());
+// Paid scholarship listings: data/featured.json {"scholarships":["7","12"]} (ids). Off unless an id is listed.
+const featuredScholarshipIds = new Set((JSON.parse(await readFile(path.join(ROOT, 'data', 'featured.json'), 'utf8').catch(() => '{}')).scholarships || []).map(String));
 for (const row of scholarships) if (featuredScholarshipIds.has(String(row.id))) row.featured = true;
 if (!jobs.length || !scholarships.length) fail('Refusing to publish an empty snapshot (jobs ' + jobs.length + ', scholarships ' + scholarships.length + ').');
 
