@@ -6684,6 +6684,16 @@
    "description_en": "The Ernst Mach Grant for studying at an Austrian University of Applied Sciences (Fachhochschule) supports exchange and visiting students from non-European universities for a stay of up to 10 months in the 2027/28 academic year, starting no earlier than September 2027. The application deadline is 1 February 2027 at 23:59 CET, and results are expected in July 2027.",
    "requirements_en": "Be enrolled in a bachelor's programme at a university in one of the defined countries of origin (with at least four semesters completed) or in a master's programme, be accepted as an exchange or visiting student by an Austrian university of applied sciences, and provide two recent letters of recommendation.",
    "eligible_countries_en": []
+  },
+  "168": {
+   "title_en": "Merit Scholarship Program for High Technology (MSP) PhD - Islamic Development Bank 2027/2028",
+   "summary_en": "A fully funded PhD scholarship covering tuition fees, a monthly stipend, medical insurance, thesis and conference allowances, a return air ticket and an installation allowance.",
+   "country_en": "Saudi Arabia",
+   "location_en": "Universities in IsDB member countries",
+   "type_en": "PhD",
+   "description_en": "The IsDB Merit Scholarship Program for High Technology supports three-year PhD study in ten technology fields including computer science, AI, data science and cybersecurity, energy, health and medical sciences and technologies, agriculture and food security, water resources, and advanced engineering. Applications for the 2027/2028 academic year are open through the IsDB scholarship portal, and paper or email applications are not accepted.",
+   "requirements_en": "Be a national of an IsDB member country (Egypt included) and attached to an educational, scientific or research institution in your home country, be no older than 35 for PhD study, hold a master's degree with above-average (Very Good) performance, have prior admission or an invitation from a university, at least two years of work or research experience and a publication record, and be nominated by your institution.",
+   "eligible_countries_en": []
   }
  },
  "labels": {
