@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+
+
+
+    <meta charset="UTF-8"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#102B46"><script>(function(){if(!("serviceWorker" in navigator))return;if(location.protocol!=="https:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")return;window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){});});})();</script><script src="/tg-ads.js"></script><link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><style id="tg-font">@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script>
+/* The Telegram WebApp SDK is only useful inside Telegram. Loading it for everyone cost about two
+   seconds on a phone connection, so it is fetched only when the page really is running inside the
+   Telegram mini-app (the hash Telegram adds, or the bridge object it injects). */
+(function () {
+  var inTelegram = /tgWebApp(Data|Platform|Version)=/.test(location.hash) ||
+    typeof window.TelegramWebviewProxy !== 'undefined' ||
+    typeof window.TelegramWebviewProxyProto !== 'undefined';
+  if (!inTelegram) return;
+  var s = document.createElement('script');
+  s.src = 'https://telegram.org/js/telegram-web-app.js';
+  s.onload = function () { if (window.__tgInitWebApp) window.__tgInitWebApp(); };
+  document.head.appendChild(s);
+})();
+</script></script>
+    <meta name="google-site-verification" content="6J_JWN9bIs5f9eDtOn371bBYhVLjU8qiuOJk9-7I0r0" />
+
+    <meta name="description" content="TeachGrant is an education and career platform connecting teachers and students with teaching jobs, scholarships and development resources.">
+    <meta name="keywords" content="teaching jobs, teacher jobs, international schools, scholarships, masters scholarships, education careers, TeachGrant">
+    <meta name="author" content="TeachGrant">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://teachgrant.tech/en/">
+    <link rel="alternate" hreflang="ar" href="https://teachgrant.tech/">
+    <link rel="alternate" hreflang="en" href="https://teachgrant.tech/en/">
+    <link rel="alternate" hreflang="x-default" href="https://teachgrant.tech/">
+
+    <link rel="icon" type="image/png" sizes="48x48" href="/owl/favicon-48.png?v=1"><link rel="icon" type="image/png" sizes="192x192" href="/owl/favicon-192.png?v=1">
+    <link rel="apple-touch-icon" href="/owl/favicon-192.png?v=1">
+    <link rel="shortcut icon" href="/teachgrant-icon-192.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="TeachGrant">
+    <meta property="og:title" content="TeachGrant | Education & Career Platform">
+    <meta property="og:description" content="Discover teaching jobs, scholarships and professional development resources for teachers and students.">
+    <meta property="og:url" content="https://teachgrant.tech/en/">
+    <meta property="og:image" content="https://teachgrant.tech/owl/og.png?v=1">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TeachGrant | Education & Career Platform">
+    <meta name="twitter:description" content="Discover teaching jobs, scholarships and professional development resources for teachers and students.">
+    <meta name="twitter:image" content="https://teachgrant.tech/teachgrant-banner.png?v=2">
+
+    <title>TeachGrant | Education & Career Platform</title>
+
+    
+    <link rel="preload" as="image" href="/teachgrant-banner-160.webp" fetchpriority="high">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <noscript></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript></noscript>
+
+    <style>
+        :root {
+            --primary-dark: #0A2540;
+            --primary-light: #0070F3;
+            --bg-color: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --danger: #EF4444;
+            --success: #10B981;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Cairo', system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        .container { width: min(1200px, 92%); margin-inline: auto; }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow);
+        }
+        .header-content { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .logo img { height: 60px; width: auto; object-fit: contain; }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a { font-weight: 600; color: var(--text-main); transition: color 0.3s; }
+        nav a:hover, nav a.active { color: var(--primary-light); }
+        .btn-post-job {
+            background-color: var(--primary-light); color: white; padding: 10px 24px; border-radius: 50px;
+            font-weight: 700; border: none; cursor: pointer; transition: background 0.3s, transform 0.2s;
+            display: inline-block; text-decoration: none;
+        }
+        .btn-post-job:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
+
+        .hero { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%); color: white; padding: 80px 0; text-align: center; }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 15px; font-weight: 900; }
+        .hero p { font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9; }
+        .search-box {
+            background: white; padding: 10px; border-radius: 50px; display: flex; max-width: 800px;
+            margin: 0 auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); flex-wrap: wrap; gap: 10px;
+        }
+        .search-box input { flex: 1; padding: 15px 20px; border: none; outline: none; font-size: 1rem; border-radius: 50px; min-width: 200px; font-family: inherit; }
+        .search-box button { background-color: var(--primary-light); color: white; border: none; padding: 15px 40px; border-radius: 50px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: background 0.3s; font-family: inherit;}
+        .search-box button:hover { background-color: var(--primary-dark); }
+
+        #offersFloatBtn {
+            display: flex;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        #offersFloatBtn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5); }
+        .social-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .social-list li a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            color: #CBD5E1;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .social-list li a:hover {
+            background: rgba(255, 255, 255, 0.18);
+            color: white;
+            transform: translateY(-2px);
+        }
+        .social-list li a i { font-size: 1rem; }
+        .social-list li a .fa-facebook { color: #1877F2; }
+        .social-list li a .fa-whatsapp { color: #25D366; }
+        .social-list li a .fa-telegram { color: #0088cc; }
+        .social-list li a .fa-instagram { color: #E4405F; }
+        .social-list li a .fa-robot { color: #10B981; }
+
+        .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
+      .hero-actions a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 20px; border:1px solid rgba(255,255,255,.45); border-radius:12px; color:#fff; font-weight:700; transition:background .2s,transform .2s; }
+      .hero-actions a:first-child { background:#d9a441; border-color:#d9a441; color:#172b43; }
+      .hero-actions a:hover { background:rgba(255,255,255,.14); transform:translateY(-2px); }
+      .listing-toolbar input { min-width:150px; min-height:40px; padding:8px 11px; border:1px solid var(--border-color); border-radius:10px; font:inherit; color:var(--text-main); background:#fff; }
+      .section-title { text-align: center; font-size: 2rem; font-weight: 800; margin-bottom: 40px; color: var(--primary-dark); position: relative; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background-color: var(--primary-light); margin: 10px auto 0; border-radius: 2px; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; margin-bottom: 60px; }
+        .card {
+            background: var(--card-bg); border-radius: var(--radius); padding: 25px; box-shadow: var(--shadow);
+            border: 1px solid var(--border-color); transition: transform 0.3s, box-shadow 0.3s; position: relative; display: flex; flex-direction: column;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--primary-light); }
+        .card-type { position: absolute; top: 20px; left: 20px; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
+        .type-job { background-color: #E0F2FE; color: #0284C7; }
+        .type-scholarship { background-color: #DCFCE7; color: #16A34A; }
+        .card h3 { font-size: 1.3rem; margin: 20px 0 10px; color: var(--primary-dark); }
+        .card-company { color: var(--text-muted); font-weight: 600; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .card-details { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; font-size: 0.9rem; color: var(--text-muted); margin-top: auto; }
+        .card-details span { display: flex; align-items: center; gap: 5px; }
+        .btn-apply { display: block; text-align: center; background-color: var(--primary-dark); color: white; padding: 12px; border-radius: 8px; font-weight: 700; transition: background 0.3s; }
+        .btn-apply:hover { background-color: var(--primary-light); }
+
+        #extra-offers .btn-apply { padding: 18px; font-size: 1.05rem; }
+
+        footer { background-color: var(--primary-dark); color: white; padding: 60px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { font-size: 1.2rem; margin-bottom: 20px; color: var(--primary-light); }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul a { color: #CBD5E1; transition: color 0.3s; }
+        .footer-col ul a:hover { color: white; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); color: #94A3B8; font-size: 0.9rem; }
+
+        
+        
+        
+        
+
+        
+        
+        
+        
+
+        .loading-text { text-align: center; color: var(--text-muted); padding: 20px; }
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        @media (max-width: 900px) {
+            
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        
+
+        
+        .admin-submenu.open { display: block; }
+        
+        
+        .admin-submenu li a:hover::before, 
+
+        
+        
+        
+        
+        
+
+        .form-row { display: flex; margin-bottom: 20px; border-bottom: 1px solid #f0f0f0; padding-bottom: 20px; }
+        .form-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .form-label { width: 180px; flex-shrink: 0; padding-top: 10px; font-weight: 600; color: #5e6278; font-size: 0.9rem; }
+        .form-input { flex: 1; }
+        .form-input input[type="text"], .form-input input[type="url"], .form-input input[type="date"], .form-input select { width: 100%; padding: 10px 15px; border: 1px solid #e4e6ef; border-radius: 4px; font-family: inherit; font-size: 0.9rem; background: #fff; transition: 0.2s; }
+        .form-input input:focus, .form-input select:focus { border-color: #009ef7; outline: none; }
+        .form-input textarea { width: 100%; padding: 10px 15px; border: 1px solid #e4e6ef; border-radius: 4px; font-family: inherit; min-height: 150px; resize: vertical; }
+
+        .form-actions { display: flex; gap: 10px; margin-top: 20px; padding-right: 180px; }
+        .btn-primary-cls { background: #009ef7; color: #fff; border: none; padding: 10px 25px; border-radius: 4px; cursor: pointer; font-family: inherit; font-weight: 700; }
+        .btn-primary-cls:hover { background: #0085d1; }
+        .btn-secondary-cls { background: #f5f8fa; color: #5e6278; border: 1px solid #e4e6ef; padding: 10px 25px; border-radius: 4px; cursor: pointer; font-family: inherit; font-weight: 700; }
+        .btn-secondary-cls:hover { background: #e4e6ef; }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; height: auto; padding: 15px 0; gap: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .hero h1 { font-size: 2rem; }
+            .search-box { flex-direction: column; border-radius: 20px; }
+            .search-box input, .search-box button { width: 100%; border-radius: 10px; }
+            #offersFloatBtn { bottom: 20px; right: 15px; padding: 10px 16px; font-size: 0.85rem; }
+        }
+    
+        .tg-opportunity-card{padding:24px;min-height:100%;gap:0;border-radius:18px;overflow:hidden}
+        .tg-opportunity-card h3{font-size:1.18rem;line-height:1.65;margin:15px 0 8px;min-height:3.3em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .tg-card-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+        .tg-opportunity-card .card-type{position:static;display:inline-flex;align-items:center;padding:5px 12px;white-space:nowrap}
+        .tg-status-pill{display:inline-flex;align-items:center;border-radius:30px;padding:4px 11px;font-size:.76rem;font-weight:800;background:#e8f5ee;color:#16734d}
+        .tg-status-upcoming{background:#fff5df;color:#946200}.tg-status-closed{background:#fff0f0;color:#b42318}
+        .tg-opportunity-card .card-company{min-height:28px;margin-bottom:8px}
+        .tg-card-summary{color:var(--text-muted);font-size:.9rem;line-height:1.8;margin:8px 0 14px;min-height:3.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .tg-opportunity-card .card-details{gap:9px 14px;margin:0 0 18px;padding-top:12px;border-top:1px solid var(--border-color);font-size:.84rem}
+        .tg-opportunity-card .card-details span{align-items:flex-start}
+        .tg-card-footer{margin-top:auto;padding-top:14px;border-top:1px solid var(--border-color);display:flex;flex-direction:column;gap:12px}
+        .tg-card-deadline{font-size:.83rem;font-weight:700;color:var(--text-muted);display:flex;gap:7px;align-items:center}
+        .tg-card-deadline i{color:var(--primary-light)}.tg-no-deadline{font-weight:500}
+        .tg-opportunity-card .btn-apply{width:100%;padding:13px 16px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px}
+        .tg-opportunity-card .btn-apply span{font-size:1.1rem;transition:transform .2s}.tg-opportunity-card .btn-apply:hover span{transform:translateX(-3px)}
+        @media(max-width:600px){.grid-container{grid-template-columns:1fr;gap:16px}.tg-opportunity-card{padding:20px}.tg-opportunity-card h3{min-height:0}}
+</style>
+
+    <!-- TeachGrant visual refresh: additive overrides; existing layout and scripts are preserved. -->
+    <style id="teachgrant-design-refresh">
+      :root {
+        --primary-dark: #102b46;
+        --primary-light: #2563eb;
+        --bg-color: #f3f6fb;
+        --card-bg: #ffffff;
+        --text-main: #172b43;
+        --text-muted: #64748b;
+        --border-color: #e3eaf3;
+        --radius: 20px;
+        --shadow: 0 12px 34px rgba(16, 43, 70, .07);
+        --shadow-hover: 0 18px 42px rgba(16, 43, 70, .13);
+        --success: #0f9f75;
+      }
+      html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+      body {
+        background:
+          radial-gradient(ellipse at 90% 0%, rgba(37,99,235,.07), transparent 32rem),
+          var(--bg-color);
+        color: var(--text-main);
+        line-height: 1.8;
+      }
+      header {
+        background: rgba(255,255,255,.94);
+        border-bottom: 1px solid rgba(226,234,244,.9);
+        box-shadow: 0 5px 24px rgba(16,43,70,.055);
+        backdrop-filter: blur(14px);
+      }
+      .header-content { min-height: 82px; height: auto; gap: 24px; }
+      .logo img { max-height: 62px; transition: transform .25s ease; }
+      .logo:hover img { transform: translateY(-2px); }
+      nav ul { gap: clamp(14px, 2.2vw, 30px); }
+      nav a { position: relative; padding: 10px 2px; font-size: .98rem; }
+      nav a::after {
+        content: ""; position: absolute; right: 0; bottom: 2px; width: 0; height: 3px;
+        border-radius: 9px; background: #d9a441; transition: width .25s ease;
+      }
+      nav a:hover::after, nav a.active::after { width: 100%; }
+      .btn-post-job {
+        background: linear-gradient(135deg,#d9a441,#bd8425);
+        color: #172b43; padding: 11px 23px; border-radius: 13px;
+        box-shadow: 0 7px 18px rgba(189,132,37,.2);
+      }
+      .btn-post-job:hover { background: linear-gradient(135deg,#edbd62,#d9a441); color:#172b43; }
+      .hero {
+        position: relative; isolation: isolate; overflow: hidden;
+        padding: clamp(66px,8vw,104px) 0;
+        background: linear-gradient(118deg,#102b46 0%,#174b78 55%,#2563a6 100%);
+        text-align: right;
+      }
+      .hero::before, .hero::after {
+        content:""; position:absolute; z-index:-1; border:1px solid rgba(255,255,255,.12);
+        border-radius:50%; pointer-events:none;
+      }
+      .hero::before { width:420px;height:420px;left:-130px;top:-230px;box-shadow:0 0 0 38px rgba(255,255,255,.025),0 0 0 78px rgba(255,255,255,.02); }
+      .hero::after { width:240px;height:240px;right:-120px;bottom:-150px; }
+      .hero h1 { max-width:820px; font-size:clamp(2rem,4.2vw,3.25rem); line-height:1.35; margin-bottom:18px; }
+      .hero p { max-width:760px; font-size:clamp(1rem,1.6vw,1.18rem); line-height:2; margin:0 0 30px; opacity:.92; }
+      .search-box {
+        max-width:850px; margin:0; padding:9px; gap:8px;
+        border:1px solid rgba(255,255,255,.35); border-radius:18px;
+        box-shadow:0 18px 45px rgba(0,0,0,.2);
+      }
+      .search-box input { min-height:54px; border-radius:12px; color:#172b43; }
+      .search-box button { min-width:132px; border-radius:12px; background:#d9a441; color:#172b43; }
+      .search-box button:hover { background:#edbd62; }
+      .section-title { margin-bottom:32px; font-size:clamp(1.55rem,2.6vw,2.1rem); }
+      .section-title::after { width:72px;height:4px;background:#d9a441;margin-top:12px; }
+      .grid-container { grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:22px; margin-bottom:54px; }
+      .card {
+        border:1px solid #e5ebf3; border-radius:20px; padding:25px;
+        box-shadow:0 8px 26px rgba(16,43,70,.055);
+        transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+      }
+      .card:hover { transform:translateY(-6px); border-color:rgba(37,99,235,.35); box-shadow:var(--shadow-hover); }
+      .card-type { top:18px;left:18px;border-radius:9px;padding:5px 12px; }
+      .type-job { background:#eaf2ff;color:#1d5cc2; }
+      .type-scholarship { background:#e8f7f0;color:#13845f; }
+      .card h3 { font-size:1.2rem;line-height:1.65;margin:18px 0 9px; }
+      .card-company { font-size:.94rem; }
+      .card-details { gap:10px 16px; }
+      .btn-apply { border-radius:12px;background:linear-gradient(135deg,#173d62,#2563a6);padding:12px 16px; }
+      .btn-apply:hover { background:linear-gradient(135deg,#d9a441,#edbd62);color:#172b43; }
+      footer { background:linear-gradient(135deg,#102b46,#0b2035);padding:54px 0 20px; }
+      .footer-col h4 { color:#e4b34e; }
+      .footer-bottom { border-color:rgba(255,255,255,.14); }
+      
+      
+      
+      
+      
+      
+      
+      .form-input input[type="text"], .form-input input[type="url"], .form-input input[type="date"], .form-input select,
+      .form-input textarea { border-radius:10px; }
+      button, a { -webkit-tap-highlight-color:transparent; }
+      :focus-visible { outline:3px solid rgba(37,99,235,.35);outline-offset:3px; }
+      @media (max-width:768px) {
+        .header-content { flex-direction:row;flex-wrap:wrap;justify-content:center;padding:12px 0;gap:12px; }
+        .logo { margin-inline:auto; }
+        .logo img { height:54px; }
+        nav { width:100%; }
+        nav ul { justify-content:center;gap:18px; }
+        .hero { text-align:center;padding:58px 0 64px; }
+        .hero h1,.hero p { margin-inline:auto; }
+        .search-box { margin-inline:auto; }
+        .search-box button { min-height:50px; }
+        .grid-container { grid-template-columns:1fr;gap:16px; }
+        .card { padding:21px; }
+        .footer-grid { gap:28px; }
+      }
+      @media (prefers-reduced-motion:reduce) {
+        html { scroll-behavior:auto; }
+        *,*::before,*::after { transition-duration:.01ms !important;animation-duration:.01ms !important; }
+      }
+    
+      /* Clearer social links and a dedicated floating WhatsApp contact button */
+      #socialLinksFooter { gap: 12px; }
+      #socialLinksFooter li { margin: 0; }
+      #socialLinksFooter li a {
+        display: flex; align-items: center; gap: 11px; width: 100%;
+        min-height: 46px; padding: 10px 15px; border: 1px solid rgba(255,255,255,.2);
+        border-radius: 12px; background: rgba(255,255,255,.1); color: #fff;
+        font-size: 1rem; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,.08);
+      }
+      #socialLinksFooter li a i { width: 22px; text-align: center; font-size: 1.25rem; }
+      #socialLinksFooter li a:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.45); transform: translateY(-2px); }
+      #tg-whatsapp-float {
+        position: fixed; right: 20px; bottom: 20px; z-index: 840;
+        display: none; align-items: center; justify-content: center; gap: 10px;
+        min-height: 54px; padding: 12px 20px; border-radius: 999px;
+        background: #20bd5a; color: #fff; font: 800 1rem 'Cairo',sans-serif;
+        text-decoration: none; box-shadow: 0 7px 22px rgba(32,189,90,.38);
+        border: 2px solid rgba(255,255,255,.9); transition: transform .2s, box-shadow .2s;
+      }
+      #tg-whatsapp-float i { font-size: 1.55rem; }
+      #tg-whatsapp-float:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(32,189,90,.48); }
+      @media (max-width: 600px) {
+        #socialLinksFooter li a { min-height: 48px; }
+        #tg-whatsapp-float { right: 14px; bottom: 14px; min-height: 52px; padding: 10px 17px; }
+      }
+</style>
+
+    <style id="teachgrant-listing-filters">
+      .listing-toolbar {
+        display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px;
+        margin:-12px auto 24px; padding:14px; max-width:100%;
+        background:#fff; border:1px solid var(--border-color); border-radius:16px;
+        box-shadow:0 6px 20px rgba(16,43,70,.045);
+      }
+      .listing-count { color:var(--primary-dark); margin-inline-end:auto; font-size:.95rem; }
+      .listing-toolbar select {
+        min-width:150px; max-width:100%; padding:10px 12px; border:1px solid var(--border-color);
+        border-radius:10px; background:#fff; color:var(--text-main); font:inherit; font-size:.88rem;
+      }
+      .listing-toolbar button {
+        border:0; border-radius:10px; padding:10px 14px; background:#eef3f9;
+        color:var(--primary-dark); font:inherit; font-weight:700; cursor:pointer;
+      }
+      .listing-toolbar button:hover { background:#e2ebf5; }
+      .card-deadline { color:#9a6513; font-weight:700; }
+      @media(max-width:700px) {
+        .listing-toolbar { justify-content:stretch; }
+        .listing-count { width:100%; margin:0 0 4px; text-align:center; }
+        .listing-toolbar select,.listing-toolbar button { flex:1 1 100%; width:100%; }
+      }
+    </style>
+
+    <!-- TeachGrant mobile optimization -->
+    <style id="teachgrant-mobile-optimization">
+      @media (max-width: 768px) {
+        html, body { width:100%; max-width:100%; overflow-x:clip; }
+        .container { width:min(100% - 28px, 620px); }
+        header { position:sticky; top:0; }
+        .header-content {
+          display:grid; grid-template-columns:minmax(0,1fr) auto;
+          align-items:center; gap:8px 12px; padding:10px 0;
+        }
+        .logo { justify-self:start; margin:0; min-width:0; }
+        .logo img { height:46px !important; max-width: min(46vw,190px); }
+        .btn-post-job { justify-self:end; padding:9px 13px; font-size:.82rem; white-space:nowrap; border-radius:11px; }
+        nav { grid-column:1 / -1; width:100%; min-width:0; }
+        nav ul {
+          display:flex; flex-wrap:nowrap; justify-content:flex-start; gap:8px;
+          overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:none;
+          padding:2px 0 5px; -webkit-overflow-scrolling:touch;
+        }
+        nav ul::-webkit-scrollbar { display:none; }
+        nav ul li { flex:0 0 auto; }
+        nav a { display:block; padding:8px 13px; border-radius:10px; background:#f1f5f9; font-size:.88rem; white-space:nowrap; }
+        nav a::after { display:none; }
+        nav a.active { background:#e8effa; color:#174b78; }
+        .hero { padding:42px 0 46px; text-align:center; }
+        .hero h1 { font-size:clamp(1.55rem,6vw,2rem); line-height:1.5; margin:0 auto 12px; }
+        .hero p { font-size:.94rem; line-height:1.9; margin:0 auto 22px; }
+        .search-box { width:100%; display:flex; flex-direction:column; padding:8px; gap:8px; border-radius:16px; }
+        .search-box input { width:100%; min-width:0; min-height:48px; padding:12px 14px; font-size:16px; border:1px solid #e5eaf1; }
+        .search-box button { width:100%; min-height:48px; padding:10px 16px; font-size:1rem; }
+        #jobs, #scholarships { padding:30px 0 !important; scroll-margin-top:150px; }
+        .section-title { font-size:1.45rem; margin-bottom:23px; }
+        .listing-toolbar {
+          display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+          gap:9px; margin:0 0 18px; padding:12px; border-radius:14px;
+        }
+        .listing-count { grid-column:1 / -1; width:100%; margin:0; text-align:center; font-size:.9rem; }
+        .listing-toolbar select, .listing-toolbar button {
+          width:100%; min-width:0; min-height:44px; padding:8px 10px;
+          font-size:.82rem; border-radius:10px;
+        }
+        .listing-toolbar button { grid-column:1 / -1; }
+        .grid-container { grid-template-columns:minmax(0,1fr); gap:13px; margin-bottom:30px; }
+        .card { min-width:0; padding:18px; border-radius:16px; }
+        .card h3 { font-size:1.08rem; line-height:1.65; padding-inline-end:0; overflow-wrap:anywhere; }
+        .card-company { font-size:.88rem; overflow-wrap:anywhere; }
+        .card-details { gap:8px 12px; font-size:.82rem; }
+        .btn-apply { min-height:46px; display:flex; align-items:center; justify-content:center; }
+        #extra-offers { padding:10px 0 35px !important; }
+        #extra-offers > div { grid-template-columns:1fr !important; gap:10px !important; }
+        footer { padding:36px 0 18px; }
+        .footer-grid { grid-template-columns:1fr; gap:22px; margin-bottom:25px; }
+        .footer-col h4 { margin-bottom:9px; }
+        .social-list { gap:8px; }
+        .social-list li a { padding:8px 11px; }
+        #offersFloatBtn { bottom:14px; right:12px; z-index:90; min-height:42px; }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        .form-row { display:flex; flex-direction:column; gap:7px; margin-bottom:15px; padding-bottom:15px; }
+        .form-label { width:100%; padding:0; margin:0; }
+        .form-input { width:100%; min-width:0; }
+        .form-input input, .form-input select, .form-input textarea { width:100%; max-width:100%; font-size:16px; }
+        .form-input textarea { min-height:120px; }
+        .form-actions { display:grid; grid-template-columns:1fr; gap:9px; padding:0; }
+        .form-actions button, .btn-primary-cls, .btn-secondary-cls { width:100%; min-height:44px; }
+        .admin-card table, 
+        input, select, textarea, button { max-width:100%; }
+      }
+      @media (max-width: 420px) {
+        .container { width:calc(100% - 22px); }
+        .header-content { grid-template-columns:minmax(0,1fr) auto; gap:7px; }
+        .logo img { height:40px !important; }
+        .btn-post-job { padding:8px 10px; font-size:.76rem; }
+        .listing-toolbar { grid-template-columns:1fr; }
+        .listing-count, .listing-toolbar button { grid-column:1; }
+        .hero { padding:34px 0 38px; }
+        .card { padding:16px; }
+      }
+
+        .teachgrant-ad-slot {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 6px; width: 100%; max-width: 100%; min-height: 90px;
+            margin: 18px auto 24px; padding: 10px; box-sizing: border-box;
+            overflow: hidden; text-align: center;
+        }
+        .teachgrant-ad-slot .ad-label {
+            display: block; color: #888; font-size: 10px; line-height: 1.2;
+        }
+        .teachgrant-ad-banner { min-height: 270px; max-width: 320px; }
+        .teachgrant-ad-slot iframe { max-width: 100%; }
+        @media (max-width: 600px) {
+            .teachgrant-ad-slot { margin: 14px auto 20px; padding: 6px; }
+        }
+        
+
+        /* Stop all ad units inside the admin session only */
+        
+        .teachgrant-desktop-ad .ad-label {
+            display: block; color: #888; font-size: 9px; line-height: 1.1;
+        }
+        .teachgrant-desktop-ad iframe {
+            display: block; border: 0; flex: 0 0 auto;
+            max-width: 100%; margin: 0 auto;
+        }
+        #tg-ad-top { min-height: 96px; }
+        #tg-ad-middle { min-height: 66px; }
+        #tg-ad-bottom { min-height: 56px; margin-top: 14px; margin-bottom: 8px; }
+        .teachgrant-side-ad {
+            position: fixed; top: 150px; z-index: 80; width: 160px;
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+            box-sizing: border-box; overflow: visible; text-align: center;
+        }
+        .teachgrant-side-ad .ad-label { color: #888; font-size: 9px; line-height: 1.1; }
+        .teachgrant-side-ad iframe { display: block; border: 0; max-width: 100%; }
+        #tg-ad-side-tall { left: 12px; min-height: 600px; }
+        #tg-ad-side-short { right: 12px; min-height: 300px; }
+        @media (min-width: 1440px) {
+            #publicSite .container { width: min(1080px, calc(100% - 360px)); }
+        }
+        @media (max-width: 1439px) {
+            .teachgrant-side-ad { display: none !important; }
+        }
+        
+        /* Visitor-controlled compact Adsterra widget */
+        #tg-visitor-ad{position:fixed;left:18px;bottom:18px;z-index:850;direction:rtl;font-family:inherit}
+        #tg-visitor-ad .tg-ad-toggle{display:flex;align-items:center;gap:8px;border:1px solid var(--border-color,#ddd);border-radius:24px;padding:9px 14px;background:var(--card-bg,#fff);color:var(--text-color,#222);box-shadow:0 3px 14px rgba(0,0,0,.12);cursor:pointer;font:inherit;font-size:13px}
+        #tg-visitor-ad .tg-ad-panel{display:none;position:absolute;left:0;bottom:48px;width:min(320px,calc(100vw - 36px));padding:10px;box-sizing:border-box;background:var(--card-bg,#fff);border:1px solid var(--border-color,#ddd);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+        #tg-visitor-ad.is-open .tg-ad-panel{display:block}
+        #tg-visitor-ad .tg-ad-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#888;font-size:11px}
+        #tg-visitor-ad .tg-ad-close{width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;font-size:20px;line-height:1}
+        #tg-visitor-ad .tg-ad-content{min-height:250px;width:300px;max-width:100%;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden}
+        #tg-visitor-ad .tg-ad-content iframe{max-width:100%;border:0}
+        
+        @media(max-width:480px){#tg-visitor-ad{left:10px;bottom:10px}#tg-visitor-ad .tg-ad-panel{bottom:46px}}
+        
+        @media (max-width: 767px) {
+            .teachgrant-desktop-ad { display: none !important; }
+            /* Keep only the compact 320x50 banner available on phones. */
+            #tg-ad-bottom {
+                display: flex !important;
+                min-height: 56px;
+                margin: 12px auto 8px;
+            }
+        }
+    </style>
+
+
+<style id="teachgrant-platform-v1">
+:root{--tg-navy:#102B46;--tg-blue:#2563EB;--tg-gold:#D9A441;--tg-bg:#F3F6FB;--tg-ink:#172B43;--tg-muted:#64748B}
+body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:0;z-index:120;background:rgba(255,255,255,.96);backdrop-filter:blur(16px)}
+.tg-header .header-content{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:82px}.tg-header nav{flex:1;min-width:0}.tg-header nav ul{display:flex;justify-content:center;align-items:center;gap:clamp(8px,1.2vw,18px);flex-wrap:wrap}.tg-header nav a{font-size:.84rem;white-space:nowrap;color:var(--tg-navy)}
+.tg-language-toggle{border:1px solid #dbe4ef;background:#fff;color:var(--tg-navy);border-radius:999px;padding:9px 16px;font:800 .88rem Cairo,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.tg-hero{padding:clamp(54px,7vw,88px) 0;background:linear-gradient(118deg,#102b46 0%,#174b78 57%,#2563a6 100%);text-align:start}.tg-hero-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);align-items:center;gap:clamp(28px,5vw,76px)}
+.tg-hero-copy{max-width:760px}.tg-eyebrow{display:inline-flex;padding:7px 13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.09);color:#f5d48b;font-weight:800;font-size:.88rem;margin-bottom:17px}
+.tg-hero h1{font-size:clamp(2.1rem,4.4vw,3.55rem);line-height:1.3;margin:0 0 17px;color:#fff;max-width:780px}.tg-hero p{color:#e5edf7;font-size:1.06rem;max-width:690px;line-height:2;margin:0 0 27px}
+.tg-search-box{max-width:720px;margin:0;padding:8px;background:#fff;border:1px solid rgba(255,255,255,.5);border-radius:16px;display:flex;gap:8px;box-shadow:0 18px 45px rgba(0,0,0,.18)}.tg-search-box input{flex:1;min-width:0;border:0!important;box-shadow:none!important;padding:13px 15px!important;font-size:1rem!important;min-height:52px}.tg-search-box button{min-width:135px;border-radius:11px;background:var(--tg-gold);color:#172b43;font-weight:900}
+.tg-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.tg-hero-actions a{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border:1px solid rgba(255,255,255,.45);border-radius:11px;color:#fff;font-weight:800}.tg-hero-actions a:first-child{background:#fff;color:var(--tg-navy);border-color:#fff}
+.tg-hero-visual{min-height:310px;position:relative;display:grid;place-items:center}.tg-visual-orbit{position:absolute;width:280px;height:280px;border-radius:50%;border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.tg-visual-main{position:relative;z-index:2;width:220px;height:205px;padding:7px;box-sizing:border-box;border:1px solid rgba(255,255,255,.9);border-radius:27px;background:#fff;box-shadow:0 22px 55px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;overflow:hidden}.tg-visual-logo{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;border-radius:20px;background:#fff}
+.tg-visual-icon{width:70px;height:70px;border-radius:22px;background:var(--tg-gold);display:grid;place-items:center;color:var(--tg-navy);font-size:2rem}.tg-visual-card{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:12px 16px;background:#fff;border-radius:14px;color:var(--tg-navy);font-weight:800;box-shadow:0 14px 32px rgba(0,0,0,.18)}.tg-visual-card i{color:var(--tg-blue)}.tg-visual-card-one{top:26px;inset-inline-start:0}.tg-visual-card-two{bottom:28px;inset-inline-end:0}
+.tg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative;margin-top:-24px;z-index:4}.tg-stat{background:#fff;border:1px solid #e5ebf3;border-radius:16px;padding:19px 16px;text-align:center;box-shadow:0 10px 28px rgba(16,43,70,.07);display:flex;flex-direction:column;gap:3px}.tg-stat strong{font-size:1.7rem;color:var(--tg-navy);line-height:1.35}.tg-stat span{font-size:.88rem;color:var(--tg-muted);font-weight:700}
+.tg-platform-section{padding-top:72px;padding-bottom:12px}.tg-section-heading{text-align:center;max-width:760px;margin:0 auto 28px}.tg-eyebrow-light{display:inline-block;color:#b07d22;font-size:.85rem;font-weight:900;margin-bottom:7px}.tg-section-heading h2{font-size:clamp(1.55rem,2.7vw,2.2rem);line-height:1.45;color:var(--tg-navy);margin:0 0 9px}.tg-section-heading p{color:var(--tg-muted);margin:0;line-height:1.9}
+.tg-audience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.tg-audience-card{display:flex;align-items:center;gap:18px;padding:24px;background:#fff;border:1px solid #e3eaf3;border-radius:19px;box-shadow:0 9px 26px rgba(16,43,70,.045);transition:.2s ease}.tg-audience-card:hover{transform:translateY(-4px);border-color:#b7ccef;box-shadow:0 16px 34px rgba(16,43,70,.09)}
+.tg-audience-icon{width:62px;height:62px;flex:0 0 62px;border-radius:18px;background:#eaf2ff;color:var(--tg-blue);display:grid;place-items:center;font-size:1.55rem}.tg-student-icon{background:#fff5df;color:#b07d22}.tg-audience-content{display:flex;flex-direction:column;gap:4px}.tg-audience-content strong{font-size:1.15rem;color:var(--tg-navy)}.tg-audience-content small{font-size:.88rem;line-height:1.75;color:var(--tg-muted)}.tg-audience-content b{font-size:.84rem;color:var(--tg-blue);margin-top:4px}
+.tg-services-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.tg-service-card{display:block;color:inherit;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}.tg-service-card:hover{transform:translateY(-4px);border-color:#a9c5e8;box-shadow:0 12px 28px rgba(16,43,70,.1)}.tg-service-card{background:#fff;border:1px solid #e3eaf3;border-radius:17px;padding:21px;min-height:205px;box-shadow:0 8px 22px rgba(16,43,70,.045)}.tg-service-card>span{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#edf4ff;color:var(--tg-blue);font-size:1.25rem}.tg-service-card h3{font-size:1rem;color:var(--tg-navy);margin:15px 0 7px}.tg-service-card p{font-size:.85rem;line-height:1.8;color:var(--tg-muted);margin:0 0 13px}.tg-service-card em{display:inline-block;font-size:.72rem;font-style:normal;font-weight:900;color:#9b6b15;background:#fff5df;padding:4px 9px;border-radius:999px}
+.tg-development{margin-top:68px;margin-bottom:24px;padding:clamp(25px,4vw,42px);border-radius:24px;background:linear-gradient(115deg,#102b46,#1c5688);display:grid;grid-template-columns:1fr 210px;align-items:center;gap:25px;overflow:hidden;color:#fff}.tg-development h2{font-size:clamp(1.45rem,2.8vw,2.15rem);line-height:1.5;margin:0 0 10px;color:#fff}.tg-development p{color:#dce8f5;line-height:1.9;margin:0 0 17px;max-width:760px}.tg-coming-label{display:inline-flex;padding:7px 13px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#f5d48b;font-size:.82rem;font-weight:800}
+.tg-development-art{width:170px;height:170px;border-radius:38px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;position:relative;font-size:4rem;color:#f5d48b;transform:rotate(-7deg);justify-self:center}.tg-development-art span,.tg-development-art b{position:absolute;width:34px;height:34px;border-radius:10px;background:var(--tg-blue);right:-12px;top:18px}.tg-development-art b{width:22px;height:22px;background:var(--tg-gold);right:auto;left:-9px;top:auto;bottom:16px}
+.tg-community{margin-top:44px;margin-bottom:30px;padding:23px 27px;border:1px solid #dfe8f3;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px}.tg-community strong{display:block;color:var(--tg-navy);font-size:1.12rem}.tg-community p{margin:3px 0 0;color:var(--tg-muted);font-size:.9rem}.tg-community>a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:var(--tg-blue);color:#fff;padding:11px 18px;border-radius:11px;font-weight:800}
+.tg-listing-note{font-size:.82rem;color:var(--tg-muted);margin:-19px 0 19px}.listing-toolbar{background:#fff;border:1px solid #e3eaf3;border-radius:15px;padding:13px;box-shadow:0 5px 18px rgba(16,43,70,.035)}
+@media(max-width:1050px){.tg-header .header-content{flex-wrap:wrap;padding:10px 0}.tg-header nav{order:3;flex-basis:100%}.tg-header nav ul{justify-content:flex-start}.tg-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){.tg-header .header-content{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.tg-header .logo{justify-self:start;margin:0}.tg-header .logo img{height:48px!important;max-width:48vw}.tg-header .header-actions{justify-self:end}.tg-header nav{grid-column:1/-1;order:initial;width:100%}.tg-header nav ul{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:7px}.tg-header nav a{display:block;padding:8px 11px;background:#f1f5f9;border-radius:9px;font-size:.82rem}.tg-hero{padding:42px 0 48px;text-align:center}.tg-hero-layout{grid-template-columns:1fr;gap:30px}.tg-hero-copy{margin:auto}.tg-hero h1,.tg-hero p{margin-inline:auto}.tg-search-box{flex-direction:column;margin:0 auto;width:100%}.tg-search-box button{width:100%;min-height:48px}.tg-hero-actions{justify-content:center}.tg-hero-visual{min-height:235px}.tg-visual-orbit{width:210px;height:210px}.tg-visual-main{width:175px;height:165px}.tg-visual-logo{width:148px;height:148px}.tg-visual-card{font-size:.78rem;padding:9px 11px}.tg-visual-card-one{top:8px}.tg-visual-card-two{bottom:9px}.tg-stats{gap:8px;margin-top:-15px}.tg-stat{padding:13px 7px}.tg-stat strong{font-size:1.35rem}.tg-stat span{font-size:.72rem}.tg-platform-section{padding-top:52px}.tg-audience-grid{grid-template-columns:1fr}.tg-audience-card{padding:18px;gap:13px}.tg-services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tg-service-card{padding:15px;min-height:195px}.tg-development{grid-template-columns:1fr;margin-top:48px;text-align:center}.tg-development-art{width:125px;height:125px;font-size:3rem;grid-row:1}.tg-community{flex-direction:column;text-align:center;padding:21px}.tg-community>a{width:100%}.tg-listing-note{margin:-13px 0 15px}}
+@media(max-width:420px){.tg-services-grid{grid-template-columns:1fr}.tg-stat span{font-size:.67rem}.tg-stat strong{font-size:1.2rem}.tg-hero-actions a{flex:1}.tg-visual-card{font-size:.7rem}}
+</style>
+<style id="tg-home-ux">
+.tg-hero-filter{max-width:720px;margin-top:16px}.tg-hero-tabs{display:inline-flex;background:rgba(255,255,255,.14);border-radius:12px;padding:4px;gap:4px;margin-bottom:10px}.tg-hero-tabs button{border:0;background:transparent;color:#fff;font:inherit;font-weight:800;padding:9px 22px;border-radius:9px;cursor:pointer}.tg-hero-tabs button.active{background:#fff;color:var(--tg-navy)}
+.tg-hero-selects{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}.tg-hero-selects select{min-width:0;width:100%;padding:12px 10px;border-radius:11px;border:1px solid rgba(255,255,255,.5);background:#fff;color:#172b43;font:inherit;font-weight:700;min-height:48px}.tg-hero-selects button{border:0;border-radius:11px;background:var(--tg-gold);color:#172b43;font:inherit;font-weight:900;padding:0 20px;min-height:48px;cursor:pointer}
+.tg-latest{padding-top:34px}.tg-latest-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 0 12px}.tg-latest-head h2{font-size:1.35rem;margin:0;color:var(--tg-navy)}.tg-latest-head a{font-weight:800;font-size:.92rem;color:var(--tg-navy);white-space:nowrap}
+.tg-rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}.tg-rail>.card{flex:0 0 min(84vw,340px);scroll-snap-align:start;margin:0}
+@media(max-width:768px){.tg-hero-visual{display:none!important}.tg-hero{padding-bottom:44px!important}.tg-stats{margin-top:-22px!important}.tg-hero-filter{margin-inline:auto;text-align:center}.tg-hero-selects{grid-template-columns:1fr 1fr}.tg-hero-selects button{grid-column:1/-1}}
+</style>
+<style>.tg-more{text-decoration:none;text-align:center;width:max-content;max-width:100%;box-sizing:border-box;display:block;margin:20px auto 0;padding:12px 32px;border:0;border-radius:12px;background:var(--tg-gold,#d9a441);color:#172b43;font:inherit;font-weight:800;cursor:pointer}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://teachgrant.tech/#org","name":"TeachGrant","url":"https://teachgrant.tech/","logo":"https://teachgrant.tech/teachgrant-banner.png","sameAs":["https://t.me/TeachGrant"]},{"@type":"WebSite","name":"TeachGrant","url":"https://teachgrant.tech/","publisher":{"@id":"https://teachgrant.tech/#org"},"inLanguage":["ar","en"]}]}</script>
+<style id="tg-owl-css">.tg-hero-owl{position:absolute;left:-26px;bottom:-14px;width:150px;height:auto;z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28));pointer-events:none}@media(prefers-reduced-motion:no-preference){.tg-hero-owl{animation:tgHeroOwl 4s ease-in-out infinite}}@keyframes tgHeroOwl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.tg-owl-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#64748b;padding:18px 8px;width:100%;grid-column:1/-1}.tg-owl-empty img{width:110px;height:auto}</style>
+<style id="tg-home-v3">
+#tg-visitor-ad,#tg-whatsapp-float{opacity:0;pointer-events:none;transition:opacity .25s}
+body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;pointer-events:auto}
+.tg-burger{display:none;width:44px;height:44px;border:1px solid #dbe4ee;border-radius:12px;background:#fff;cursor:pointer;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.tg-burger span{display:block;width:20px;height:2px;background:#102b46;border-radius:2px}
+@media(max-width:768px){
+.tg-header .header-content{display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;min-height:68px!important;padding:6px 0!important;gap:10px}
+.tg-header .logo img{height:66px!important;max-width:62vw}
+.tg-header .header-actions{display:flex;gap:8px;align-items:center}
+.tg-burger{display:flex}
+.tg-header nav{display:none!important;position:absolute;top:100%;inset-inline:0;background:#fff;border-bottom:1px solid #e5ebf3;box-shadow:0 14px 24px rgba(16,43,70,.12);padding:10px 14px 14px;z-index:130}
+.tg-header.nav-open nav{display:block!important}
+.tg-header nav ul{flex-direction:column!important;overflow:visible!important;gap:6px!important}
+.tg-header nav a{padding:12px 14px!important;font-size:.95rem!important}
+.tg-hero{padding:22px 0 30px!important}
+.tg-hero .tg-eyebrow,.tg-hero-copy>p,.tg-hero-filter{display:none!important}
+.tg-hero h1{font-size:1.55rem!important;margin:0 0 14px!important}
+.tg-stats{display:none!important}
+#tg-whatsapp-float{right:12px;bottom:12px;min-height:52px;width:52px;padding:0;border-radius:50%}
+#tg-whatsapp-float span{display:none}
+}
+
+/* conversion + trust blocks */
+.tg-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;font-weight:800;font-size:.95rem;text-decoration:none;transition:.18s ease;line-height:1.2}
+.tg-btn-primary{background:var(--tg-navy);color:#fff!important;box-shadow:0 10px 24px rgba(16,43,70,.18)}
+.tg-btn-primary:hover{background:#0b2038;transform:translateY(-1px)}
+.tg-btn-ghost{background:#fff;color:var(--tg-navy)!important;border:1px solid #d7e2f0}
+.tg-btn-ghost:hover{border-color:var(--tg-gold);color:#8a5f10!important}
+.tg-hero-actions a.tg-btn-primary{background:var(--tg-gold)!important;color:#1b1205!important;border-color:var(--tg-gold)!important;box-shadow:0 10px 24px rgba(0,0,0,.16)}
+.tg-hero-actions a.tg-btn-primary:hover{background:#e6b45c!important}
+.tg-hero-actions a.tg-btn-ghost{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.42)!important}
+.tg-hero-actions a.tg-btn-ghost:hover{background:rgba(255,255,255,.18)!important;border-color:var(--tg-gold)!important}
+.tg-why{padding-top:56px}
+.tg-why-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tg-why-card{background:#fff;border:1px solid #e3eaf3;border-radius:16px;padding:18px 20px;box-shadow:0 9px 24px rgba(16,43,70,.04)}
+.tg-why-card i{color:var(--tg-gold);font-size:1.15rem}
+.tg-why-card strong{display:block;margin:8px 0 5px;color:var(--tg-navy);font-size:1.02rem}
+.tg-why-card p{margin:0;color:var(--tg-muted);font-size:.9rem;line-height:1.8}
+.tg-stories{padding-top:56px}
+.tg-stories.tg-stories-empty{padding-top:24px}
+.tg-stories-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.tg-story{background:#fff;border:1px solid #e3eaf3;border-inline-start:4px solid var(--tg-gold);border-radius:14px;padding:16px 18px}
+.tg-story p{margin:0 0 10px;color:var(--tg-ink);font-size:.95rem;line-height:1.9}
+.tg-story-who strong{display:block;color:var(--tg-navy)}
+.tg-story-who span{display:block;color:var(--tg-muted);font-size:.85rem}
+.tg-story-who a{display:inline-block;margin-top:6px;color:var(--tg-blue);font-size:.85rem;font-weight:700}
+.tg-story-cta{margin-top:22px;background:linear-gradient(135deg,#102B46,#17395c);color:#fff;border-radius:18px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tg-story-cta strong{display:block;font-size:1.05rem}
+.tg-story-cta p{margin:5px 0 0;color:#c9d7e8;font-size:.9rem;line-height:1.8;max-width:52ch}
+.tg-story-cta .tg-btn-primary{background:var(--tg-gold);color:#1b1205!important;box-shadow:none}
+.tg-story-cta .tg-btn-primary:hover{background:#e6b45c}
+.tg-story-alt{display:block;margin-top:8px;color:#c9d7e8;font-size:.85rem;text-decoration:underline}
+.tg-community-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.tg-community-tg{display:inline-block;background:#229ed9;color:#fff!important;border-radius:12px;padding:10px 18px;font-weight:900}
+.tg-community-wa{display:inline-block;background:#25d366;color:#fff!important;border-radius:12px;padding:10px 18px;font-weight:900}
+.tg-community-tools{font-weight:800;color:var(--tg-navy)!important;text-decoration:underline;font-size:.9rem}
+@media(max-width:760px){.tg-why-grid,.tg-stories-grid{grid-template-columns:1fr}.tg-hero-actions .tg-btn{flex:1 1 100%}.tg-story-cta{padding:18px 18px 22px}.tg-story-cta .tg-btn{width:100%}.tg-community-actions{width:100%;justify-content:center}.tg-community-actions a{flex:1 1 auto;text-align:center}}
+</style>
+<link rel="preload" href="/data/jobs.json" as="fetch" crossorigin><link rel="preload" href="/data/scholarships.json" as="fetch" crossorigin><link rel="preload" href="/data/settings.json" as="fetch" crossorigin><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9728671533248107" crossorigin="anonymous"></script></head>
+<body>
+
+    <div id="publicSite">
+        <div class="teachgrant-side-ad" id="tg-ad-side-tall" aria-label="Side ad">
+            <span class="ad-label">Ad</span>
+        </div>
+        <div class="teachgrant-side-ad" id="tg-ad-side-short" aria-label="Side ad">
+            <span class="ad-label">Ad</span>
+        </div>
+
+        <header class="tg-header"><div class="container header-content">
+<a href="/" class="logo" id="siteLogo" aria-label="TeachGrant home"><img src="/teachgrant-banner-160.webp" alt="TeachGrant" width="240" height="60" fetchpriority="high" decoding="async" style="height:60px;width:auto;object-fit:contain;"></a>
+<nav aria-label="Main navigation"><ul><li><a href="/" class="active" data-i18n="navHome">الرئيسية</a></li><li><a href="#jobs" data-i18n="navJobs">Teaching jobs</a></li><li><a href="#scholarships" data-i18n="navScholarships">Scholarships</a></li><li><a href="#platform-services" data-i18n="navServices">مركز الخدمات</a></li><li><a href="#professional-development" data-i18n="navDevelopment">التطوير المهني</a></li><li><a href="/en/about/" data-i18n="navAbout">عن المنصة</a></li></ul></nav>
+<div class="header-actions"><button type="button" id="tgBurger" class="tg-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><button type="button" id="languageToggle" class="tg-language-toggle" onclick="toggleLanguage()" aria-label="Switch language">English</button></div>
+</div></header>
+
+        <main id="main-content">
+        <section class="hero tg-hero"><div class="container tg-hero-layout"><div class="tg-hero-copy">
+<span class="tg-eyebrow" data-i18n="heroEyebrow">منصة تعليمية ومهنية متكاملة</span><h1 data-i18n="heroTitle">فرصتك القادمة تصنع مستقبلك</h1>
+<p data-i18n="heroDescription">اكتشف Teaching jobs وScholarships، واستفد من الأدوات والموارد التي تساعدك على التقدم أكاديميًا ومهنيًا.</p>
+<div class="search-box tg-search-box"><input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search for a job, scholarship, subject or country..." aria-label="Search jobs and scholarships"><button type="button" onclick="searchData()" data-i18n="searchButton">ابحث الآن</button></div>
+<div class="tg-hero-filter" id="heroFilter"><div class="tg-hero-tabs" role="tablist"><button type="button" class="active" id="heroTabJobs" role="tab" aria-selected="true" onclick="heroSetTab('jobs')" data-i18n="heroTabJobs">وظائف</button><button type="button" id="heroTabSch" role="tab" aria-selected="false" onclick="heroSetTab('scholarships')" data-i18n="heroTabSch">منح دراسية</button></div><div class="tg-hero-selects"><select id="heroCountry" aria-label="Country"><option value="" data-i18n="heroAllCountries">كل الدول</option></select><select id="heroType" aria-label="Type"><option value="" data-i18n="heroAllTypes">كل الأنواع</option></select><button type="button" onclick="heroGo()" data-i18n="heroGo">عرض النتائج</button></div></div><div class="tg-hero-actions"><a class="tg-btn tg-btn-primary" href="#jobs" data-i18n="heroBrowseJobs">تصفح الوظائف</a><a class="tg-btn tg-btn-ghost" href="#scholarships" data-i18n="heroBrowseSch">تصفح Scholarships</a></div></div>
+<div class="tg-hero-visual" aria-hidden="true"><img class="tg-hero-owl" src="/owl/t4.webp" alt="" width="150" height="163" loading="eager" decoding="async"><div class="tg-visual-orbit"></div><div class="tg-visual-main"><img class="tg-visual-logo" src="/teachgrant-logo.webp?v=1" alt="TeachGrant" width="186" height="186" decoding="async"></div><div class="tg-visual-card tg-visual-card-one"><i class="fas fa-briefcase"></i><span data-i18n="visualJobs">فرص مهنية</span></div><div class="tg-visual-card tg-visual-card-two"><i class="fas fa-award"></i><span data-i18n="visualScholarships">منح أكاديمية</span></div></div></div></section>
+<section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs">—</strong><span data-i18n="statJobs">وظيفة تعليمية</span></div><div class="tg-stat"><strong id="tgStatScholarships">—</strong><span data-i18n="statScholarships">منحة دراسية</span></div><div class="tg-stat"><strong id="tgStatCountries">—</strong><span data-i18n="statCountries">دولة / وجهة</span></div></section>
+<section class="container tg-latest" id="latest"><div class="tg-latest-head"><h2 data-i18n="latestJobsHome">أحدث الوظائف</h2><a href="/jobs/" data-i18n="viewAllJobs">عرض كل الوظائف ←</a></div><div class="tg-rail" id="latestJobsRail"><p class="loading-text" data-i18n="loadingShort"></p></div><div class="tg-latest-head"><h2 data-i18n="latestSchHome">أحدث Scholarships</h2><a href="/scholarships/" data-i18n="viewAllSch">عرض كل المنح ←</a></div><div class="tg-rail" id="latestScholarshipsRail"><p class="loading-text" data-i18n="loadingShort"></p></div></section>
+<div class="container">
+            <section id="jobs" style="padding: 40px 0;">
+                <h2 class="section-title" data-i18n="latestJobs">أحدث Teaching jobs</h2>
+                <div class="listing-toolbar" aria-label="Filter jobs">
+                    <strong id="jobsCount" class="listing-count">Loading jobs...</strong>
+                    <select id="jobsCountryFilter" aria-label="Filter jobs by country" onchange="renderPublicData()"><option value="">كل الدول</option></select>
+                    <select id="jobsTypeFilter" aria-label="Filter jobs by type" onchange="renderPublicData()"><option value="">كل أنواع الوظائف</option></select>
+                    <select id="jobsCityFilter" aria-label="Filter jobs by city" onchange="renderPublicData()"><option value="">كل المدن</option></select>
+                    <select id="jobsSpecialtyFilter" aria-label="Filter jobs by subject" onchange="renderPublicData()"><option value="">كل التخصصات</option></select>
+                    <select id="jobsDeadlineFilter" aria-label="Filter jobs by deadline" onchange="renderPublicData()">
+                        <option value="">كل مواعيد التقديم</option><option value="active">مواعيد سارية</option><option value="expired">مواعيد منتهية</option>
+                    </select>
+                    <select id="jobsPublishedFilter" aria-label="Filter jobs by publication date" onchange="renderPublicData()">
+                        <option value="">كل تواريخ النشر</option><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يومًا</option><option value="90">آخر 3 أشهر</option>
+                    </select>
+                    <button type="button" onclick="resetListingFilters('jobs')">إعادة ضبط</button>
+                </div>
+                <div class="grid-container" id="jobsGrid"><p class="loading-text">Loading...</p></div>
+            </section>
+
+            <div class="teachgrant-ad-slot teachgrant-ad-banner" id="tg-300x250-slot" aria-label="Ad space">
+                <span class="ad-label">Ad</span>
+            </div>
+            <div class="teachgrant-desktop-ad" id="tg-ad-middle" aria-label="Ad">
+                <span class="ad-label">Ad</span>
+                
+            </div>
+            <section id="scholarships" style="padding: 40px 0;">
+                <h2 class="section-title" data-i18n="latestScholarships">أحدث Scholarships</h2>
+                <div class="listing-toolbar" aria-label="Filter scholarships">
+                    <strong id="scholarshipsCount" class="listing-count">Loading scholarships...</strong>
+                    <select id="scholarshipsCountryFilter" aria-label="Filter scholarships by country" onchange="renderPublicData()"><option value="">كل الدول</option></select>
+                    <select id="scholarshipsTypeFilter" aria-label="Filter scholarships by program type" onchange="renderPublicData()"><option value="">كل أنواع البرامج</option></select>
+                    <select id="scholarshipsLevelFilter" aria-label="Filter scholarships by study level" onchange="renderPublicData()"><option value="">كل المراحل الدراسية</option><option value="high_school">الثانوية العامة</option><option value="vocational">التعليم المهني</option><option value="bachelor">بكالوريوس</option><option value="masters">ماجستير</option><option value="phd">دكتوراه</option><option value="other">زمالة / أخرى</option></select>
+                    <select id="scholarshipsFundingFilter" aria-label="Filter scholarships by funding" onchange="renderPublicData()"><option value="">كل أنواع التمويل</option><option value="fully_funded">ممولة بالكامل</option><option value="partially_funded">ممولة جزئيًا</option><option value="tuition_only">تغطية الرسوم الدراسية</option><option value="unfunded">بدون تمويل</option><option value="unknown">التمويل غير محدد</option></select>
+                    <select id="scholarshipsStatusFilter" aria-label="Filter scholarships by application status" onchange="renderPublicData()"><option value="">كل الحالات</option><option value="open">مفتوحة الآن</option><option value="upcoming">قريبًا</option><option value="closed">مغلقة</option></select>
+                    <input type="search" id="scholarshipsEligibilityFilter" placeholder="Eligible countries or nationalities..." aria-label="Search by nationality eligibility" oninput="renderPublicData()">
+                    <input type="search" id="scholarshipsSpecialtyFilter" placeholder="Field of study or subject..." aria-label="Search scholarships by field of study" oninput="renderPublicData()">
+                    <select id="scholarshipsDeadlineFilter" aria-label="Filter scholarships by deadline" onchange="renderPublicData()">
+                        <option value="">كل مواعيد التقديم</option><option value="active">مواعيد سارية</option><option value="expired">مواعيد منتهية</option>
+                    </select>
+                    <select id="scholarshipsPublishedFilter" aria-label="Filter scholarships by publication date" onchange="renderPublicData()">
+                        <option value="">كل تواريخ النشر</option><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يومًا</option><option value="90">آخر 3 أشهر</option>
+                    </select>
+                    <button type="button" onclick="resetListingFilters('scholarships')">إعادة ضبط</button>
+                </div>
+                <div class="grid-container" id="scholarshipsGrid"><p class="loading-text">Loading...</p></div>
+            </section>
+
+        </div>
+
+        <section class="container tg-why" id="why"><div class="tg-section-heading"><span class="tg-eyebrow-light" data-i18n="whyEyebrow">ما يميزنا</span><h2 data-i18n="whyTitle">لماذا TeachGrant؟</h2><p data-i18n="whyDescription">أربعة أسباب تجعل البحث عن فرصتك هنا أسرع وأدق.</p></div><div class="tg-why-grid"><div class="tg-why-card"><i class="fas fa-language" aria-hidden="true"></i><strong data-i18n="why1Title">عربي وإنجليزي في كل صفحة</strong><p data-i18n="why1Text">كل وظيفة وكل منحة لها صفحة بالعربية وأخرى بالإنجليزية، من العنوان إلى المتطلبات.</p></div><div class="tg-why-card"><i class="fas fa-circle-check" aria-hidden="true"></i><strong data-i18n="why2Title">كل وظيفة مراجعة على Ad الجهة</strong><p data-i18n="why2Text">ننشر ما ورد في Ad المدرسة نفسه فقط: المتطلبات، وموعد الإغلاق، ورابط التقديم المباشر.</p></div><div class="tg-why-card"><i class="fas fa-graduation-cap" aria-hidden="true"></i><strong data-i18n="why3Title">منح بمواعيدها وشروطها الحقيقية</strong><p data-i18n="why3Text">الموعد مأخوذ من صفحة الجهة المانحة، مع شروط الأهلية والمستندات المطلوبة.</p></div><div class="tg-why-card"><i class="fas fa-tools" aria-hidden="true"></i><strong data-i18n="why4Title">أدوات مجانية للمعلمين</strong><p data-i18n="why4Text">منشئ سيرة ذاتية، وخطابات تقديم، ومولّد أوراق عمل، والاستعداد للمقابلات، بدون حساب وبدون رسوم.</p></div></div></section>
+<section class="container tg-platform-section" id="audience"><div class="tg-section-heading"><span class="tg-eyebrow-light" data-i18n="audienceEyebrow">مصممة لتناسب طموحك</span><h2 data-i18n="audienceTitle">مساران، ومستقبل واحد مليء بالفرص</h2><p data-i18n="audienceDescription">سواء كنت معلمًا تبحث عن خطوتك المهنية التالية أو طالبًا تسعى إلى فرصة تعليمية، ستجد نقطة البداية هنا.</p></div>
+<div class="tg-audience-grid"><a class="tg-audience-card" href="#jobs"><span class="tg-audience-icon"><i class="fas fa-chalkboard-teacher"></i></span><span class="tg-audience-content"><strong data-i18n="teachersTitle">للمعلمين</strong><small data-i18n="teachersDescription">وظائف تعليمية، فرص في المدارس الدولية، وموارد للتطوير المهني.</small><b data-i18n="teachersCta">استكشف فرص المعلمين ←</b></span></a>
+<a class="tg-audience-card" href="#scholarships"><span class="tg-audience-icon tg-student-icon"><i class="fas fa-user-graduate"></i></span><span class="tg-audience-content"><strong data-i18n="studentsTitle">للطلاب</strong><small data-i18n="studentsDescription">منح دراسية، فرص جامعية، ومعلومات تساعدك على التقديم.</small><b data-i18n="studentsCta">اكتشف Scholarships ←</b></span></a></div></section>
+<section class="container tg-platform-section" id="platform-services"><div class="tg-section-heading"><span class="tg-eyebrow-light" data-i18n="servicesEyebrow">أكثر من مجرد دليل فرص</span><h2 data-i18n="servicesTitle">أدوات تساعدك على الوصول إلى هدفك</h2><p data-i18n="servicesDescription">نعمل على بناء خدمات عملية تجعل رحلة البحث والتقديم والتطوير أسهل.</p></div>
+<div class="tg-services-grid"><a class="tg-service-card" href="/en/services/cv/"><span><i class="fas fa-file-alt"></i></span><h3 data-i18n="serviceCv">منشئ السيرة الذاتية</h3><p data-i18n="serviceCvDesc">إعداد سيرة ذاتية احترافية للمعلمين والطلاب.</p><em data-i18n="serviceOpen">ابدأ الآن ←</em></a>
+<a class="tg-service-card" href="/en/services/cover-letter/"><span><i class="fas fa-pen-nib"></i></span><h3 data-i18n="serviceLetter">خطابات التقديم</h3><p data-i18n="serviceLetterDesc">إنشاء خطابات تقديم ورسائل دافع منظمة.</p><em data-i18n="serviceOpen">ابدأ الآن ←</em></a>
+<a class="tg-service-card" href="/en/services/scholarship-finder/"><span><i class="fas fa-search"></i></span><h3 data-i18n="serviceFinder">مساعد البحث عن المنح</h3><p data-i18n="serviceFinderDesc">اكتشاف الفرص وفق المرحلة والتخصص وشروط الأهلية.</p><em data-i18n="serviceOpen">ابدأ الآن ←</em></a>
+<a class="tg-service-card" href="/en/services/interview-prep/"><span><i class="fas fa-comments"></i></span><h3 data-i18n="serviceInterview">الاستعداد للمقابلات</h3><p data-i18n="serviceInterviewDesc">التدرب على مقابلات Teaching jobs.</p><em data-i18n="serviceOpen">ابدأ الآن ←</em></a></div></section>
+<section class="container tg-stories" id="stories"><div id="tgStoriesWrap" hidden><div class="tg-section-heading"><span class="tg-eyebrow-light" data-i18n="storiesEyebrow">قصص نجاح</span><h2 data-i18n="storiesTitle">تجارب حقيقية</h2><p data-i18n="storiesDescription">ننشر فقط ما يرسله أصحابه بأسمائهم، ولا نكتب اقتباسات نيابة عن أحد.</p></div><div class="tg-stories-grid" id="tgStoriesGrid"></div></div><div class="tg-story-cta"><div><strong data-i18n="storiesCtaTitle">شاركنا تجربتك</strong><p data-i18n="storiesCtaText">حصلت على وظيفة أو منحة من خلال TeachGrant؟ أرسل تجربتك، وسننشرها باسمك إن أردت.</p><a class="tg-story-alt" href="https://chat.whatsapp.com/HWUy3e9omDr44DoD3vJWfL" target="_blank" rel="noopener noreferrer" data-i18n="storiesCtaAlt">أو شاركها في مجموعة واتساب</a></div><div><a class="tg-btn tg-btn-primary" href="mailto:info@teachgrant.tech?subject=%D8%AA%D8%AC%D8%B1%D8%A8%D8%AA%D9%8A%20%D9%85%D8%B9%20TeachGrant" data-i18n="storiesCta">أرسل تجربتك بالبريد</a></div></div></section>
+<section class="container tg-development" id="professional-development"><div class="tg-development-copy"><span class="tg-eyebrow" data-i18n="developmentEyebrow">تعلم مستمر • نمو مهني</span><h2 data-i18n="developmentTitle">استثمر في مهاراتك، وكن مستعدًا للفرصة القادمة</h2><p data-i18n="developmentDescription">يجمع مركز التطوير المهني أدلة عملية ومقالات وموارد تعليمية تساعد المعلمين والطلاب على اتخاذ خطوات أكثر ثقة.</p></div><div class="tg-development-art" aria-hidden="true"><i class="fas fa-book-open"></i><span></span><b></b></div></section>
+<section class="container tg-community" id="community"><div><strong data-i18n="communityTitle">كن جزءًا من مجتمع TeachGrant</strong><p data-i18n="communityDescription">تابع الفرص الجديدة والتحديثات عبر قنواتنا الرسمية.</p></div><div class="tg-community-actions"><a class="tg-community-tg" href="https://t.me/TeachGrant" target="_blank" rel="noopener noreferrer" data-i18n="communityTg">قناة تيليجرام</a><a class="tg-community-wa" href="https://chat.whatsapp.com/HWUy3e9omDr44DoD3vJWfL" target="_blank" rel="noopener noreferrer" data-i18n="communityWa">مجموعة واتساب</a><a class="tg-community-tools" href="#platform-services" data-i18n="communityTools">جرّب الأدوات المجانية ←</a></div></section>
+<div class="teachgrant-desktop-ad" id="tg-ad-bottom" aria-label="Ad">
+            <span class="ad-label">Ad</span>
+            
+        </div>
+
+        <div class="teachgrant-ad-slot" id="tg-native-ad-slot" aria-label="Ad space">
+                <span class="ad-label">Ad</span>
+                <div id="container-080728f5ddcd0f54c7a204aebfbfd7b3"></div>
+            </div>
+            <div class="teachgrant-desktop-ad" id="tg-ad-top" aria-label="Ad">
+                <span class="ad-label">Ad</span>
+                
+            </div>
+            <div id="tg-visitor-ad" aria-label="Optional ad">
+            <div class="tg-ad-panel" id="tg-visitor-ad-panel" aria-hidden="true">
+                <div class="tg-ad-panel-head"><span>Ad</span><button type="button" class="tg-ad-close" id="tg-visitor-ad-close" aria-label="Close ad">×</button></div>
+                <div class="tg-ad-content" id="tg-visitor-ad-content"></div>
+            </div>
+            <button type="button" class="tg-ad-toggle" id="tg-visitor-ad-toggle" aria-expanded="false" aria-controls="tg-visitor-ad-panel"><span>Ad</span><span aria-hidden="true">＋</span></button>
+        </div>
+
+        </main>
+
+        <a id="tg-whatsapp-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i><span data-i18n="whatsappLabel">Contact us on WhatsApp</span>
+        </a>
+
+
+        <footer>
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h4>TeachGrant — تيتش جرانت</h4>
+                        <p style="color: #CBD5E1; line-height: 1.8;" data-i18n="footerIntro">جسرك نحو مستقبل تعليمي أفضل. نجمع لك أفضل الفرص والمنح من جميع أنحاء العالم في مكان واحد.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h4 data-i18n="footerQuickLinks">Quick links</h4>
+                        <ul>
+                            <li><a href="#jobs">Teaching jobs</a></li>
+                            <li><a href="/en/schools/">School directory</a></li>
+                            <li><a href="#scholarships">Scholarships</a></li>
+                            <li><a href="/scholarships/">All scholarships guide</a></li>
+                            <li><a href="/scholarships/bachelor/">Bachelor's scholarships</a></li>
+                            <li><a href="/scholarships/high-school/">High school scholarships</a></li>
+                            <li><a href="/scholarships/vocational/">Vocational and technical scholarships</a></li>
+                            <li><a href="/scholarships/masters/">Master's scholarships</a></li>
+                            <li><a href="/scholarships/fully-funded/">Fully funded scholarships</a></li>
+                            <li><a href="/jobs/saudi-arabia/">Teaching jobs in Saudi Arabia</a></li>
+                            <li><a href="/jobs/uae/">Teaching jobs in the UAE</a></li>
+                            <li><a href="/jobs/qatar/">Teaching jobs in Qatar</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4 data-i18n="footerContact">Contact us</h4>
+                        <ul id="socialLinksFooter" class="social-list">
+                            <li><a href="mailto:info@teachgrant.tech" aria-label="Email TeachGrant"><i class="fas fa-envelope"></i> <span dir="ltr">info@teachgrant.tech</span></a></li>
+                            <li><a id="link-fb" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> <span data-i18n="facebook">فيسبوك</span></a></li>
+                            <li><a id="link-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> <span data-i18n="whatsapp">واتساب</span></a></li>
+                            <li><a id="link-tg" target="_blank" rel="noopener"><i class="fab fa-telegram"></i> <span data-i18n="telegram">تيليجرام</span></a></li>
+                            <li><a id="link-bot" target="_blank" rel="noopener"><i class="fas fa-robot"></i> <span data-i18n="bot">البوت</span></a></li>
+                            <li><a id="link-ig" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> <span data-i18n="instagram">إنستجرام</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin-bottom:12px;">
+                        <a href="/en/about/" style="color:#CBD5E1;">About</a>
+                        <a href="/en/contact/" style="color:#CBD5E1;">Contact</a>
+                        <a href="/en/privacy-policy/" style="color:#CBD5E1;" data-i18n="privacy">Privacy policy</a>
+                        <a href="/en/terms/" style="color:#CBD5E1;" data-i18n="terms">Terms and conditions</a>
+                    </div>
+                    <p style="max-width:820px;margin:0 auto 12px;font-size:.85rem;line-height:1.8;opacity:.85">TeachGrant is not an employer and does not represent any school, university or funder. To apply, use the official page of the school or organisation that posted the listing. Never pay money to get a job or scholarship.</p>&copy; <span id="year"></span> TeachGrant. All rights reserved.
+                </div>
+            </div>
+        <p class="tg-tm" style="margin:10px 0 64px;font-size:12px;line-height:1.7;opacity:.72;text-align:center">Tegy™ is a trademark of TeachGrant.</p></footer>
+
+    </div>
+
+    <div id="detailsModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:999; padding:20px; align-items:center; justify-content:center;">
+        <div style="background:#fff; border-radius:16px; max-width:600px; width:100%; max-height:90vh; overflow-y:auto; padding:30px; position:relative;">
+            <button onclick="closeModal()" style="position:absolute; top:15px; left:15px; background:#EF4444; color:#fff; border:none; width:35px; height:35px; border-radius:50%; cursor:pointer; font-size:18px;">✕</button>
+            <span id="modalBadge" style="display:inline-block; padding:5px 15px; border-radius:20px; font-size:0.8rem; font-weight:700; margin-bottom:15px;"></span>
+            <h2 id="modalTitle" style="color:#0A2540; margin-bottom:15px;"></h2>
+            <div id="modalCompany" style="color:#64748B; font-weight:600; margin-bottom:15px;"></div>
+            <div id="modalMeta" style="display:flex; flex-wrap:wrap; gap:15px; margin-bottom:20px; color:#64748B; font-size:0.9rem;"></div>
+            <div id="modalDesc" style="line-height:1.9; color:#1E293B; margin-bottom:20px;"></div>
+            <div id="modalRequirements" style="background:#F8FAFC; padding:15px; border-radius:8px; margin-bottom:20px; display:none;"></div>
+            <div id="modalSource" style="margin:0 0 18px;display:none;"></div>
+            <a id="modalApplyBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-apply" style="background:#10B981; display:block; text-align:center;">رابط التقديم ↗</a>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>window.TGX={jobs:{},scholarships:{},labels:{},get:function(k,id){var m=this[k]||{};return m[String(id)]||null;}};window.TGX.en=function(v){var n=String(v==null?'':v).replace(/[\u2013\u2014]/g,'-').replace(/\s+/g,' ').trim();if(!n)return '';if(!/[\u0600-\u06FF]/.test(n))return n;return (this.labels&&this.labels[n])||'';};window.TGX.enParts=function(v){var s=this;return String(v==null?'':v).split(/[\u060c,]/).map(function(x){return s.en(x)}).filter(Boolean).join(', ');};(function(){fetch('/data/translations.json').then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;window.TGX.jobs=d.jobs||{};window.TGX.scholarships=d.scholarships||{};window.TGX.labels=d.labels||{};try{if(typeof renderPublicData==='function')renderPublicData();}catch(e){}try{if(typeof renderLatestRails==='function')renderLatestRails();}catch(e){}}).catch(function(){});})();</script><script src="/tg-filters.js"></script><script src="/tg-stories.js"></script><script src="/tg-windows.js"></script>
+    <script src="/js/home-en.js"></script>
+
+
+
+    <script>
+    (function(){
+var w=document.getElementById('tg-visitor-ad'),t=document.getElementById('tg-visitor-ad-toggle'),x=document.getElementById('tg-visitor-ad-close'),p=document.getElementById('tg-visitor-ad-panel'),c=document.getElementById('tg-visitor-ad-content');
+      if(!w||!t||!x||!p||!c)return;
+      try{if(sessionStorage.getItem('tg_visitor_ad_closed')==='1'){w.style.display='none';return;}}catch(e){}
+      var loaded=false;
+      function openAd(){w.classList.add('is-open');t.setAttribute('aria-expanded','true');p.setAttribute('aria-hidden','false');if(loaded)return;loaded=true;window.atOptions={key:'78266c4832fe41249a5bd02e3f9ee8cd',format:'iframe',height:250,width:300,params:{}};var a=document.createElement('script');a.setAttribute('data-cfasync','false');a.src='https://bauval.org/22/78266c4832fe41249a5bd02e3f9ee8cd';c.appendChild(a);}
+      t.addEventListener('click',function(){if(w.classList.contains('is-open')){w.classList.remove('is-open');t.setAttribute('aria-expanded','false');p.setAttribute('aria-hidden','true');}else{openAd();}});
+      x.addEventListener('click',function(){w.style.display='none';try{sessionStorage.setItem('tg_visitor_ad_closed','1');}catch(e){}});
+    })();
+    </script>
+
+    <script>
+    (function () {
+// Adsterra Social Bar (Ad Unit 32436476)
+        var socialBarScript = document.createElement('script');
+        socialBarScript.async = true;
+        socialBarScript.src = 'https://abscloud.org/1/a593aae175c04c80dda17e94bc56f745';
+        document.head.appendChild(socialBarScript);
+
+        // Load the three desktop banner units one at a time so each script
+        // reads its own atOptions before the next unit replaces the global.
+        var desktopAds = [
+            { id: 'tg-ad-top', key: '84072b8f7fcb8babdc4eafc32d11ee83', width: 728, height: 90, src: 'https://bauval.org/22/84072b8f7fcb8babdc4eafc32d11ee83' },
+            { id: 'tg-ad-middle', key: '76d1317c7ba136f5c70dd4fa335e2beb', width: 468, height: 60, src: 'https://bauval.org/22/76d1317c7ba136f5c70dd4fa335e2beb' },
+            { id: 'tg-ad-bottom', key: '46faab192c449aa12daeec954acec581', width: 320, height: 50, src: 'https://bauval.org/22/46faab192c449aa12daeec954acec581' },
+            { id: 'tg-ad-side-tall', key: 'b132299f94ef9a508c7201e514ae00c6', width: 160, height: 600, src: 'https://bauval.org/22/b132299f94ef9a508c7201e514ae00c6' },
+            { id: 'tg-ad-side-short', key: 'dddd64204e927f142f0f71ce24880aa2', width: 160, height: 300, src: 'https://bauval.org/22/dddd64204e927f142f0f71ce24880aa2' }
+        ];
+        var desktopIndex = 0;
+        function loadNextDesktopAd() {
+            if (desktopIndex >= desktopAds.length) return;
+            var ad = desktopAds[desktopIndex++];
+            var slot = document.getElementById(ad.id);
+            var isMobile = window.innerWidth <= 767;
+            var isWideDesktop = window.innerWidth >= 1440;
+            var isSideAd = ad.id.indexOf('tg-ad-side-') === 0;
+            // Phones get only the compact 320x50 unit; side units load only
+            // when their fixed-position containers are actually visible.
+            var shouldLoad = isMobile
+                ? ad.id === 'tg-ad-bottom'
+                : (!isSideAd || isWideDesktop);
+            if (!slot || !shouldLoad) {
+                loadNextDesktopAd();
+                return;
+            }
+            window.atOptions = {
+                key: ad.key,
+                format: 'iframe',
+                height: ad.height,
+                width: ad.width,
+                params: {}
+            };
+            var script = document.createElement('script');
+            script.setAttribute('data-cfasync', 'false');
+            script.src = ad.src;
+            script.onload = loadNextDesktopAd;
+            script.onerror = loadNextDesktopAd;
+            slot.appendChild(script);
+        }
+        loadNextDesktopAd();
+
+        // Adsterra Native Banner (Ad Unit 32436478)
+        var nativeSlot = document.getElementById('tg-native-ad-slot');
+        if (nativeSlot) {
+            var nativeScript = document.createElement('script');
+            nativeScript.async = true;
+            nativeScript.setAttribute('data-cfasync', 'false');
+            nativeScript.src = 'https://bauval.org/21/080728f5ddcd0f54c7a204aebfbfd7b3';
+            nativeSlot.appendChild(nativeScript);
+        }
+
+        // Adsterra 300x250 Banner (Ad Unit 32436480)
+        var bannerSlot = document.getElementById('tg-300x250-slot');
+        if (bannerSlot) {
+            window.atOptions = {
+                key: '78266c4832fe41249a5bd02e3f9ee8cd',
+                format: 'iframe',
+                height: 250,
+                width: 300,
+                params: {}
+            };
+            var bannerScript = document.createElement('script');
+            bannerScript.setAttribute('data-cfasync', 'false');
+            bannerScript.src = 'https://bauval.org/22/78266c4832fe41249a5bd02e3f9ee8cd';
+            bannerSlot.appendChild(bannerScript);
+        }
+    })();
+    </script>
+
+
+
+<script src="/owl/owl.js" defer></script><script src="/owl/tegy-chat.js" defer></script>
+<script>(function(){var h=document.querySelector('.tg-header'),b=document.getElementById('tgBurger');if(b&&h){b.addEventListener('click',function(){var o=h.classList.toggle('nav-open');b.setAttribute('aria-expanded',o?'true':'false')});h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('nav-open');b.setAttribute('aria-expanded','false')})})}
+function s(){document.body.classList.toggle('tg-scrolled',window.scrollY>Math.max(500,window.innerHeight*.8))}addEventListener('scroll',s,{passive:true});s()})();</script>
+</body>
+</html>

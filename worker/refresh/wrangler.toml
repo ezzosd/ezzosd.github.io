@@ -1,0 +1,20 @@
+name = "tg-refresh"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Every 15 minutes: cheap enough to run constantly, quick enough that a new
+# listing is on the crawler-facing pages within a quarter of an hour.
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+GH_OWNER = "ezzosd"
+GH_REPO = "ezzosd.github.io"
+GH_WORKFLOW = "update-sitemap.yml"
+GH_REF = "main"
+# The publishable Supabase key, the same one the site ships in its own HTML.
+SUPABASE_KEY = "sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk"
+
+# Secrets, set with `wrangler secret put`, never in this file:
+#   GH_TOKEN   fine-grained GitHub token, Actions: read and write on ezzosd/ezzosd.github.io
+#   MANUAL_KEY optional, lets you test by opening the Worker URL with ?key=
