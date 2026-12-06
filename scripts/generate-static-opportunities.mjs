@@ -240,10 +240,17 @@ const SCHOOL_NAME_EN = {
   'isp-middle-east': 'ISP Middle East',
   'british-international-school-riyadh-bisr': 'British International School Riyadh (BISR)',
 };
+// English names for collective employers that are stored with an Arabic name.
+const SCHOOL_NAME_BY_AR = {
+  'مدارس GEMS في الإمارات (أبوظبي)': 'GEMS schools in the UAE (Abu Dhabi)',
+  'مدارس دولية': 'International schools',
+  'مدارس ومؤسسات تعليمية': 'Schools and educational institutions',
+};
+const schoolNameEn = (school) => SCHOOL_NAME_EN[school.slug] || SCHOOL_NAME_BY_AR[school.name] || school.name;
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const COUNTRY_EN = { QA:'Qatar', SA:'Saudi Arabia', AE:'United Arab Emirates', KW:'Kuwait', BH:'Bahrain', OM:'Oman', EG:'Egypt', JO:'Jordan', IQ:'Iraq', MA:'Morocco', DZ:'Algeria', SD:'Sudan', TN:'Tunisia', LY:'Libya', YE:'Yemen', LB:'Lebanon', TR:'Turkey', GB:'United Kingdom', US:'United States', CA:'Canada', AU:'Australia', DE:'Germany', FR:'France', MY:'Malaysia', SG:'Singapore', CN:'China', JP:'Japan', KR:'Korea', IN:'India', PK:'Pakistan', NG:'Nigeria', KE:'Kenya' };
 // English spellings for the cities our listings use. Anything unmapped keeps the stored Arabic name.
-const CITY_EN = { 'دبي':'Dubai', 'الدوحة':'Doha', 'مسقط':'Muscat', 'القاهرة':'Cairo', 'الشارقة':'Sharjah', 'عجمان':'Ajman', 'أبوظبي':'Abu Dhabi', 'حولي':'Hawalli', 'الخبر':'Khobar', 'مدينة الكويت':'Kuwait City', 'مسيعيد':'Mesaieed', 'دخان':'Dukhan', 'العين':'Al Ain', 'المنامة':'Manama', 'الظهران':'Dhahran', 'السلماباد':'Salmabad', 'الوكرة':'Al Wakrah', 'بركاء':'Barka', 'الخور':'Al Khor', 'الرياض':'Riyadh', 'دلمونيا':'Dilmunia', 'حمالة':'Hamala' };
+const CITY_EN = { 'دبي':'Dubai', 'الدوحة':'Doha', 'مسقط':'Muscat', 'القاهرة':'Cairo', 'الشارقة':'Sharjah', 'عجمان':'Ajman', 'أبوظبي':'Abu Dhabi', 'حولي':'Hawalli', 'الخبر':'Khobar', 'مدينة الكويت':'Kuwait City', 'مسيعيد':'Mesaieed', 'دخان':'Dukhan', 'العين':'Al Ain', 'المنامة':'Manama', 'الظهران':'Dhahran', 'السلماباد':'Salmabad', 'الوكرة':'Al Wakrah', 'بركاء':'Barka', 'الخور':'Al Khor', 'الرياض':'Riyadh', 'دلمونيا':'Dilmunia', 'حمالة':'Hamala', 'ابوظبي':'Abu Dhabi', 'اللؤلؤة':'The Pearl', 'لوسيل':'Lusail' };
 // Arabic country labels for the school directory headings.
 const COUNTRY_AR = { QA:'قطر', SA:'السعودية', AE:'الإمارات', KW:'الكويت', BH:'البحرين', OM:'عُمان', EG:'مصر', JO:'الأردن', IQ:'العراق', MA:'المغرب', DZ:'الجزائر', SD:'السودان', TN:'تونس', LY:'ليبيا', YE:'اليمن', LB:'لبنان', TR:'تركيا', GB:'المملكة المتحدة', US:'الولايات المتحدة', CA:'كندا', AU:'أستراليا', DE:'ألمانيا', FR:'فرنسا', MY:'ماليزيا', SG:'سنغافورة', CN:'الصين', JP:'اليابان', KR:'كوريا', IN:'الهند', PK:'باكستان', NG:'نيجيريا', KE:'كينيا' };
 const SCHOOL_CSS = '.school-roles{margin:18px 0 0}.school-role{display:block;padding:14px 16px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc;margin:0 0 10px}.school-role strong{display:block;color:#102b46;line-height:1.6}.school-role span{display:block;color:#64748b;font-size:.88rem;margin-top:4px}.school-role:hover{border-color:#b8ccec;background:#fff}.school-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.school-card{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.school-card strong{display:block;color:#102b46;line-height:1.6}.school-card span{display:block;color:#64748b;font-size:.85rem;margin-top:3px}.school-card:hover{border-color:#b8ccec;background:#fff}';
@@ -305,7 +312,7 @@ function curriculumAr(value) {
   if (!raw) return '';
   return CURRICULUM_AR[raw.toLowerCase()] || raw;
 }
-const TYPE_EN = [['دوام كامل', 'Full time'], ['دوام جزئي', 'Part time'], ['عقد', 'Fixed-term contract'], ['تدريس', 'Teaching'], ['إداري', 'Administrative']];
+const TYPE_EN = [['دوام كامل', 'Full-time'], ['دوام جزئي', 'Part-time'], ['عقد', 'Fixed-term contract'], ['تدريس', 'Teaching'], ['إداري', 'Administrative']];
 function schoolRoleMeta(job, ar) {
   const bits = [];
   if (job.type) {
@@ -339,7 +346,7 @@ function renderSchool(school, lang) {
   const cityEn = school.cityName ? (CITY_EN[school.cityName] || school.cityName) : '';
   const place = ar ? [school.cityName, school.countryName].filter(Boolean).join('، ') : [cityEn, countryEn].filter(Boolean).join(', ');
   const roleWord = ar ? (count === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة') : (count === 1 ? 'open role' : 'open roles');
-  const displayName = ar ? school.name : (SCHOOL_NAME_EN[school.slug] || school.name);
+  const displayName = ar ? school.name : schoolNameEn(school);
   const titleCore = displayName + ' – ' + count + ' ' + roleWord;
   const titleTag = ar ? titleCore + ' | تيتش جرانت' : (titleCore + ' | TeachGrant').length > 60 ? titleCore : titleCore + ' | TeachGrant';
   const summary = ar
@@ -360,23 +367,23 @@ function renderSchool(school, lang) {
   const countryPage = SCHOOL_COUNTRY_PAGE[school.isoCode];
   const moreLinks = [
     ar && countryPage ? '<a href="/jobs/' + countryPage + '/">تصفح كل وظائف ' + escapeHtml(school.countryName || countryEn) + '</a>' : '',
-    '<a href="' + (ar ? '/#jobs' : '/#jobs') + '">' + (ar ? 'كل الوظائف على TeachGrant' : 'All jobs on TeachGrant') + '</a>',
+    '<a href="' + (ar ? '/#jobs' : '/en/#jobs') + '">' + (ar ? 'كل الوظائف على TeachGrant' : 'All jobs on TeachGrant') + '</a>',
   ].filter(Boolean).join(' · ');
   const emptyNote = count ? '' : '<p>' + (ar ? 'لا توجد وظائف مفتوحة في هذه المدرسة الآن. تُضاف الوظائف الجديدة أولًا بأول.' : 'No roles are open at this school right now. New listings appear here first.') + '</p>';
   const orgSchema = {
-    '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: school.name, url: canonical,
+    '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: displayName, url: canonical,
     ...(place ? {
       address: {
         '@type': 'PostalAddress',
-        ...(school.cityName ? { addressLocality: school.cityName } : {}),
-        ...(school.countryName ? { addressRegion: school.countryName } : {}),
+        ...(school.cityName ? { addressLocality: ar ? school.cityName : cityEn } : {}),
+        ...(school.countryName ? { addressRegion: ar ? school.countryName : countryEn } : {}),
         ...(school.isoCode ? { addressCountry: school.isoCode } : {}),
       },
     } : {}),
   };
   const listSchema = {
     '@context': 'https://schema.org', '@type': 'ItemList',
-    name: (ar ? 'وظائف مفتوحة في ' : 'Open roles at ') + school.name,
+    name: (ar ? 'وظائف مفتوحة في ' : 'Open roles at ') + displayName,
     numberOfItems: count,
     itemListElement: open.map((job, index) => ({
       '@type': 'ListItem', position: index + 1, name: roleTitle(job),
@@ -388,7 +395,7 @@ function renderSchool(school, lang) {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'TeachGrant', item: SITE + '/' },
       { '@type': 'ListItem', position: 2, name: ar ? 'المدارس' : 'Schools', item: SITE + (ar ? '/schools/' : '/en/schools/') },
-      { '@type': 'ListItem', position: 3, name: school.name, item: canonical },
+      { '@type': 'ListItem', position: 3, name: displayName, item: canonical },
     ],
   };
   const jsonLd = schemaScript(orgSchema) + schemaScript(listSchema) + schemaScript(crumbSchema);
@@ -409,8 +416,8 @@ function renderSchool(school, lang) {
     '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
     '<title>' + escapeHtml(titleTag) + '</title>',
     '<style>' + CSS + SCHOOL_CSS + '</style>' + jsonLd + '</head><body>',
-    '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + (ar ? '/schools/' : '/en/schools/') + '">' + (ar ? 'المدارس' : 'Schools') + '</a><a href="' + altPath + '" lang="' + (ar ? 'en' : 'ar') + '" hreflang="' + (ar ? 'en' : 'ar') + '">' + (ar ? 'English' : 'العربية') + '</a></nav></header>',
-    '<main><div class="crumb"><a href="/">' + (ar ? 'الرئيسية' : 'Home') + '</a><span>‹</span><a href="' + (ar ? '/schools/' : '/en/schools/') + '">' + (ar ? 'المدارس' : 'Schools') + '</a><span>‹</span><span>' + escapeHtml(school.name) + '</span></div>',
+    '<header class="top"><a class="brand" href="' + (ar ? '/' : '/en/') + '">TeachGrant</a><nav><a href="' + (ar ? '/schools/' : '/en/schools/') + '">' + (ar ? 'المدارس' : 'Schools') + '</a><a href="' + altPath + '" lang="' + (ar ? 'en' : 'ar') + '" hreflang="' + (ar ? 'en' : 'ar') + '">' + (ar ? 'English' : 'العربية') + '</a></nav></header>',
+    '<main><div class="crumb"><a href="' + (ar ? '/' : '/en/') + '">' + (ar ? 'الرئيسية' : 'Home') + '</a><span>‹</span><a href="' + (ar ? '/schools/' : '/en/schools/') + '">' + (ar ? 'المدارس' : 'Schools') + '</a><span>‹</span><span>' + escapeHtml(displayName) + '</span></div>',
     '<article><span class="tag">' + (ar ? 'مدرسة' : 'School') + '</span>',
     '<h1>' + escapeHtml(displayName) + '</h1><div class="org">' + escapeHtml(place) + '</div>',
     '<div class="facts">' + facts + '</div>',
@@ -441,7 +448,7 @@ function renderSchoolIndex(schools, lang) {
       const open = school.jobs.filter((job) => !isExpired(job)).length;
       const cityShown = ar ? school.cityName : (school.cityName ? (CITY_EN[school.cityName] || school.cityName) : '');
       const bits = [cityShown, open + (ar ? (open === 1 ? ' وظيفة' : ' وظائف') : (open === 1 ? ' role' : ' roles'))].filter(Boolean).join(' · ');
-      return '<a class="school-card" href="' + (ar ? '/school/' : '/en/school/') + school.slug + '/"><strong>' + escapeHtml(school.name) + '</strong><span>' + escapeHtml(bits) + '</span></a>';
+      return '<a class="school-card" href="' + (ar ? '/school/' : '/en/school/') + school.slug + '/"><strong>' + escapeHtml(ar ? school.name : schoolNameEn(school)) + '</strong><span>' + escapeHtml(bits) + '</span></a>';
     }).join('');
     return '<h2>' + escapeHtml(label) + ' (' + list.length + ')</h2><div class="school-grid">' + cards + '</div>';
   }).join('');
@@ -463,8 +470,8 @@ function renderSchoolIndex(schools, lang) {
     '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
     '<title>' + escapeHtml(titleTag) + '</title>',
     '<style>' + CSS + SCHOOL_CSS + '</style></head><body>',
-    '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + (ar ? '/#jobs' : '/#jobs') + '">' + (ar ? 'الوظائف' : 'Jobs') + '</a><a href="' + altPath + '" lang="' + (ar ? 'en' : 'ar') + '" hreflang="' + (ar ? 'en' : 'ar') + '">' + (ar ? 'English' : 'العربية') + '</a></nav></header>',
-    '<main><div class="crumb"><a href="/">' + (ar ? 'الرئيسية' : 'Home') + '</a><span>‹</span><span>' + (ar ? 'المدارس' : 'Schools') + '</span></div>',
+    '<header class="top"><a class="brand" href="' + (ar ? '/' : '/en/') + '">TeachGrant</a><nav><a href="' + (ar ? '/#jobs' : '/en/#jobs') + '">' + (ar ? 'الوظائف' : 'Teaching jobs') + '</a><a href="' + altPath + '" lang="' + (ar ? 'en' : 'ar') + '" hreflang="' + (ar ? 'en' : 'ar') + '">' + (ar ? 'English' : 'العربية') + '</a></nav></header>',
+    '<main><div class="crumb"><a href="' + (ar ? '/' : '/en/') + '">' + (ar ? 'الرئيسية' : 'Home') + '</a><span>‹</span><span>' + (ar ? 'المدارس' : 'Schools') + '</span></div>',
     '<article><span class="tag">' + (ar ? 'دليل المدارس' : 'School directory') + '</span>',
     '<h1>' + (ar ? 'المدارس والجهات المعلنة' : 'Schools hiring on TeachGrant') + '</h1>',
     '<p>' + escapeHtml(summary) + '</p>' + sections + '</article></main>',
