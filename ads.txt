@@ -1,0 +1,5 @@
+# TeachGrant ads.txt
+# AdSense is not approved yet, so the publisher ID below is a placeholder.
+# After approval, replace pub-0000000000000000 with the real publisher ID from AdSense
+# (AdSense > Account > Account information > Publisher ID).
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
