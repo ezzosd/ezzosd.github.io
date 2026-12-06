@@ -17,6 +17,9 @@ const FONT_CSS = '<style id="tg-font">' +
   '@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}' +
   '</style>';
 const FONT_PRELOAD = '<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>';
+// AdSense site-verification tag. Only proves domain ownership; it renders nothing.
+const ADSENSE_CLIENT = 'ca-pub-9728671533248107';
+const ADSENSE_TAG = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT + '" crossorigin="anonymous"></script>';
 
 async function* walk(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
@@ -54,6 +57,10 @@ function transform(html) {
   if (!s.includes('/tg-ads.js') && !/<meta http-equiv="refresh"/i.test(s)) {
     const m = /<meta charset[^>]*>/i.exec(s) || /<head[^>]*>/i.exec(s);
     if (m) s = s.slice(0, m.index + m[0].length) + '<script src="/tg-ads.js"></script>' + s.slice(m.index + m[0].length);
+  }
+  // 5. AdSense site verification (the account is not approved yet, so no ad units and no reserved space)
+  if (!s.includes(ADSENSE_CLIENT) && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {
+    s = s.replace('</head>', ADSENSE_TAG + '</head>');
   }
   return s;
 }
