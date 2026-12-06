@@ -76,7 +76,7 @@
           document.querySelectorAll(".listing-toolbar button").forEach(function(button) { button.textContent = tgLanguage === "en" ? "Reset filters" : "إعادة ضبط"; });
           const button = document.getElementById("languageToggle");
           if (button) { button.textContent = tgLanguage === "ar" ? "English" : "العربية"; button.setAttribute("aria-label", tgLanguage === "ar" ? "Switch to English" : "التبديل إلى العربية"); }
-          document.title = tgLanguage === "ar" ? "TeachGrant | تيتش جرانت — وظائف ومنح للمعلمين حول العالم" : "TeachGrant | Education & Career Platform";
+          document.title = tgLanguage === "ar" ? "TeachGrant | تيتش جرانت — وظائف المعلمين في الخليج ومنح دراسية" : "TeachGrant | Education & Career Platform";
           const description = document.querySelector('meta[name="description"]');
           if (description) description.content = tgLanguage === "ar" ? "TeachGrant: وظائف تعليمية ومنح دراسية للمعلمين والطلاب حول العالم، مع تفاصيل التقديم ومواعيد الإغلاق وروابط رسمية للتقديم." : "TeachGrant is an education and career platform for teachers and students.";
           if (save) { try { localStorage.setItem("teachgrant-language", tgLanguage); } catch (e) {} const u = new URL(location.href); if (tgLanguage === "en") u.searchParams.set("lang","en"); else u.searchParams.delete("lang"); history.replaceState({}, "", u.pathname + u.search + u.hash); }
