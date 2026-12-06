@@ -36,8 +36,13 @@ const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).for
 const open = (x) => { const d = String(x.deadline || '').slice(0, 10); return !d || d >= today; };
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-const jobs = (await fetchAll('jobs')).filter(open);
-const scholarships = (await fetchAll('scholarships')).filter(open);
+// Ids merged into another listing are skipped here too, so they never appear as a card or a count.
+const REDIRECTS = JSON.parse(await readFile(path.join(ROOT, 'data', 'redirects.json'), 'utf8').catch(() => '{}'));
+const merged = (kind) => new Set(Object.keys((REDIRECTS && REDIRECTS[kind]) || {}).map(String));
+const mergedJobs = merged('jobs');
+const mergedScholarships = merged('scholarships');
+const jobs = (await fetchAll('jobs')).filter(open).filter((row) => !mergedJobs.has(String(row.id)));
+const scholarships = (await fetchAll('scholarships')).filter(open).filter((row) => !mergedScholarships.has(String(row.id)));
 const settings = await fetchAll('settings', '');
 if (!jobs.length || !scholarships.length) fail('Refusing to publish an empty snapshot (jobs ' + jobs.length + ', scholarships ' + scholarships.length + ').');
 
@@ -75,10 +80,16 @@ await inject('scholarships/index.html', 'grid', scholarships.map((s) => '<li><a 
 await inject('scholarships/index.html', 'count', 'الفرص المتاحة ضمن هذا التصنيف: ' + scholarships.length);
 
 // ---- Homepage: reuse the page's own createCard so the markup is identical ----
+// The homepage script now lives in js/home.js, so look there as well as in index.html.
 const home = await readFile(path.join(ROOT, 'index.html'), 'utf8');
-const a = home.indexOf('const JOB_META_MARKER'), b = home.indexOf('function bindCardEvents');
-if (a < 0 || b < a) fail('createCard source not found in index.html');
-const createCard = new Function('tgLanguage', 'window', 'tgWin', home.slice(a, b) + '; return createCard;')('ar', { tgWin }, tgWin);
+const homeScript = await readFile(path.join(ROOT, 'js', 'home.js'), 'utf8').catch(() => '');
+const cardSource = (source) => {
+  const a = source.indexOf('const JOB_META_MARKER'), b = source.indexOf('function bindCardEvents');
+  return a >= 0 && b > a ? source.slice(a, b) : null;
+};
+const createCardSrc = cardSource(home) || cardSource(homeScript);
+if (!createCardSrc) fail('createCard source not found in index.html or js/home.js');
+const createCard = new Function('tgLanguage', 'window', 'tgWin', createCardSrc + '; return createCard;')('ar', { tgWin }, tgWin);
 const verified = scholarships.filter((s) => s.is_verified === true && s.eligibility_confirmed === true && s.status === 'open');
 const latest = (rows) => rows.slice().sort((x, y) => String(y.created_at || '').localeCompare(String(x.created_at || ''))).slice(0, 6);
 const cards = (rows, isJob) => latest(rows).map((r) => createCard(r, isJob)).join('');
