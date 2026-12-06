@@ -731,7 +731,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
 <div class="search-box tg-search-box"><input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن وظيفة أو منحة أو تخصص أو دولة..." aria-label="Search jobs and scholarships"><button type="button" onclick="searchData()" data-i18n="searchButton">ابحث الآن</button></div>
 <div class="tg-hero-filter" id="heroFilter"><div class="tg-hero-tabs" role="tablist"><button type="button" class="active" id="heroTabJobs" role="tab" aria-selected="true" onclick="heroSetTab('jobs')" data-i18n="heroTabJobs">وظائف</button><button type="button" id="heroTabSch" role="tab" aria-selected="false" onclick="heroSetTab('scholarships')" data-i18n="heroTabSch">منح دراسية</button></div><div class="tg-hero-selects"><select id="heroCountry" aria-label="Country"><option value="" data-i18n="heroAllCountries">كل الدول</option></select><select id="heroType" aria-label="Type"><option value="" data-i18n="heroAllTypes">كل الأنواع</option></select><button type="button" onclick="heroGo()" data-i18n="heroGo">عرض النتائج</button></div></div><div class="tg-hero-actions"><a class="tg-btn tg-btn-primary" href="#jobs" data-i18n="heroBrowseJobs">تصفح الوظائف</a><a class="tg-btn tg-btn-ghost" href="#scholarships" data-i18n="heroBrowseSch">تصفح المنح الدراسية</a></div></div>
 <div class="tg-hero-visual" aria-hidden="true"><img class="tg-hero-owl" src="/owl/t4.webp" alt="" width="150" height="163" loading="eager" decoding="async"><div class="tg-visual-orbit"></div><div class="tg-visual-main"><img class="tg-visual-logo" src="/teachgrant-logo.webp?v=1" alt="TeachGrant" width="186" height="186" decoding="async"></div><div class="tg-visual-card tg-visual-card-one"><i class="fas fa-briefcase"></i><span data-i18n="visualJobs">فرص مهنية</span></div><div class="tg-visual-card tg-visual-card-two"><i class="fas fa-award"></i><span data-i18n="visualScholarships">منح أكاديمية</span></div></div></div></section>
-<section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs"><!--TG_SSR:tgStatJobs-->1,006<!--/TG_SSR:tgStatJobs--></strong><span data-i18n="statJobs">وظيفة تعليمية</span></div><div class="tg-stat"><strong id="tgStatScholarships"><!--TG_SSR:tgStatScholarships-->119<!--/TG_SSR:tgStatScholarships--></strong><span data-i18n="statScholarships">منحة دراسية</span></div><div class="tg-stat"><strong id="tgStatCountries"><!--TG_SSR:tgStatCountries-->51<!--/TG_SSR:tgStatCountries--></strong><span data-i18n="statCountries">دولة / وجهة</span></div></section>
+<section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs"><!--TG_SSR:tgStatJobs-->1,006<!--/TG_SSR:tgStatJobs--></strong><span data-i18n="statJobs">وظيفة تعليمية</span></div><div class="tg-stat"><strong id="tgStatScholarships"><!--TG_SSR:tgStatScholarships-->126<!--/TG_SSR:tgStatScholarships--></strong><span data-i18n="statScholarships">منحة دراسية</span></div><div class="tg-stat"><strong id="tgStatCountries"><!--TG_SSR:tgStatCountries-->52<!--/TG_SSR:tgStatCountries--></strong><span data-i18n="statCountries">دولة / وجهة</span></div></section>
 <section class="container tg-soon" id="closingSoon" hidden><h2 id="closingSoonTitle">تغلق قريبًا</h2><div class="tg-soon-list" id="closingSoonList"></div></section><section class="container tg-latest" id="latest"><div class="tg-latest-head"><h2 data-i18n="latestJobsHome">أحدث الوظائف</h2><a href="/jobs/" data-i18n="viewAllJobs">عرض كل الوظائف ←</a></div><div class="tg-rail" id="latestJobsRail"><!--TG_SSR:latestJobsRail--><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
     <h3>معلم مرحلة الطفولة المبكرة (EYFS) – نورد أنجليا الدولية دبي</h3>
@@ -836,28 +836,62 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
     </div>
   </article><!--/TG_SSR:latestJobsRail--></div><div class="tg-latest-head"><h2 data-i18n="latestSchHome">أحدث المنح الدراسية</h2><a href="/scholarships/" data-i18n="viewAllSch">عرض كل المنح ←</a></div><div class="tg-rail" id="latestScholarshipsRail"><!--TG_SSR:latestScholarshipsRail--><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
-    <h3>منحة جامعة آلتو (إعفاء من الرسوم الدراسية) لماجستير 2027</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Aalto University</div>
-    <p class="tg-card-summary">عدد محدود من المنح التنافسية للطلاب من خارج الاتحاد الأوروبي والمنطقة الاقتصادية الأوروبية وسويسرا. فترة التقديم لقبول خريف 2027 من 7 ديسمبر 2026 حتى 5 يناير 2027 ال…</p>
+    <h3>برنامج دبلوم التمريض بالرعاية الكاملة – مؤسسة حمد الطبية</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Hamad Medical Corporation</div>
+    <p class="tg-card-summary">برنامج دبلوم التمريض في مؤسسة حمد الطبية مع رعاية كاملة للدراسة، ويشمل أيضًا مسار بكالوريوس التمريض. يُشترط نقل الكفالة إلى المؤسسة وتوقيع تعهد بالعمل بعد التخرج.</p>
     <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> إسبو، فنلندا</span>
+      <span><i class="fas fa-globe" aria-hidden="true"></i> الدوحة، قطر</span>
       
       
-      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
-      <span><i class="fas fa-coins" aria-hidden="true"></i> تغطية الرسوم الدراسية</span>
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> زمالة / أخرى</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة بالكامل</span>
       
-      <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير</span>
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دبلوم تمريض</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٥ يناير ٢٠٢٧</span>
-      <a href="/scholarship/154/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline tg-no-deadline">راجع الإعلان الرسمي للمواعيد</span>
+      <a href="/scholarship/161/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
     </div>
   </article><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
-    <h3>منحة ماستريخت NL للعدالة الاجتماعية (ماجستير العولمة والقانون)</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Maastricht University</div>
-    <p class="tg-card-summary">للمقبولين في ماجستير العولمة والقانون من خارج الاتحاد الأوروبي. التقديم حتى 1 فبراير 2027 بحسب جدول المنح في الجامعة. وتذكر الجامعة أن ملف القبول يجب أن يكتمل قبل 10…</p>
+    <h3>ابتعاث التمريض – برنامج خادم الحرمين الشريفين للابتعاث الخارجي</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> وزارة التعليم السعودية</div>
+    <p class="tg-card-summary">مسار التخصصات الصحية (التمريض) ضمن برنامج خادم الحرمين الشريفين للابتعاث الخارجي، للبكالوريوس والماجستير في جامعات موصى بها داخل الدول المحددة. التقديم إلكتروني عبر …</p>
     <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> ماستريخت، هولندا</span>
+      <span><i class="fas fa-globe" aria-hidden="true"></i> الابتعاث إلى أمريكا وكندا وبريطانيا وإيرلندا ونيوزيلندا وأستراليا وفرنسا</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة بالكامل</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> بكالوريوس وماجستير</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline tg-no-deadline">راجع الإعلان الرسمي للمواعيد</span>
+      <a href="/scholarship/160/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>منحة السنة الأولى الدولية لبكالوريوس التمريض 2027 – جامعة إديث كوان</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Edith Cowan University</div>
+    <p class="tg-card-summary">منحة للطلاب الدوليين الذين يبدأون السنة الأولى في بكالوريوس علوم التمريض (C33) بجامعة إديث كوان في 2027. التقديم مفتوح من 1 يوليو 2026 حتى 31 ديسمبر 2027.</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> بيرث، أستراليا</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> بكالوريوس</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> بكالوريوس</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٣١ ديسمبر ٢٠٢٧</span>
+      <a href="/scholarship/159/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>منحة بورديت للتمريض – جامعة كارديف (ماجستير الممارسة الصحية المتقدمة)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Cardiff University</div>
+    <p class="tg-card-summary">منحتان من مؤسسة Burdett Trust for Nursing لدراسة MSc Advanced Healthcare Practice بدوام كامل، مفتوحة للممرضين المسجلين المحليين والدوليين، وتُمنح بعد تقييم الأداء ال…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> كارديف، المملكة المتحدة</span>
       
       
       <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
@@ -865,16 +899,33 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
       
       <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٠ ديسمبر ٢٠٢٦</span>
-      <a href="/scholarship/153/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٤ مايو ٢٠٢٧</span>
+      <a href="/scholarship/158/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
     </div>
   </article><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
-    <h3>منحة ماستريخت NL Brightlands Talent</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Maastricht University</div>
-    <p class="tg-card-summary">للمتفوقين من خارج الاتحاد الأوروبي في برامج مشاركة. التقديم مفتوح من 1 أكتوبر 2026 حتى 1 فبراير 2027 الساعة 23:59. وتذكر الجامعة أن ملف القبول في البرنامج يجب أن يكت…</p>
+    <h3>منحة جاردنر للدكتوراه في دراسات التمريض – جامعة إدنبرة</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> The University of Edinburgh</div>
+    <p class="tg-card-summary">منحة ممولة من وصية Gardner لمدة ثلاث سنوات لدراسة الدكتوراه في دراسات التمريض بجامعة إدنبرة بدءًا من سبتمبر 2027، ومفتوحة للخريجين المحليين والدوليين.</p>
     <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> ماستريخت، هولندا</span>
+      <span><i class="fas fa-globe" aria-hidden="true"></i> إدنبرة، المملكة المتحدة</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> دكتوراه</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة بالكامل</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دكتوراه</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٩ أبريل ٢٠٢٧</span>
+      <a href="/scholarship/157/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>منحة بورديت للتمريض – جامعة إدنبرة (ماجستير بالبحث في التمريض)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> The University of Edinburgh</div>
+    <p class="tg-card-summary">تمويل من مؤسسة Burdett Trust for Nursing لدراسة ماجستير بالبحث في التمريض (MSc by Research – Nursing) بدءًا من سبتمبر 2027. للمرشحين موعدان للتقديم: 9 نوفمبر 2026 (ا…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> إدنبرة، المملكة المتحدة</span>
       
       
       <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
@@ -882,59 +933,8 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
       
       <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٠ ديسمبر ٢٠٢٦</span>
-      <a href="/scholarship/152/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
-    </div>
-  </article><article class="card tg-opportunity-card">
-    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
-    <h3>منحة كيباجي في جامعة تفينتي (إضافية لمنحة UTS)</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> University of Twente</div>
-    <p class="tg-card-summary">منحة إضافية لا يحصل عليها إلا من نال منحة جامعة تفينتي (UTS). آخر موعد 1 أبريل 2027.</p>
-    <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> إنشخيده، هولندا</span>
-      
-      
-      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
-      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
-      
-      <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير</span>
-    </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١ أبريل ٢٠٢٧</span>
-      <a href="/scholarship/151/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
-    </div>
-  </article><article class="card tg-opportunity-card">
-    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
-    <h3>منحة NL في الجامعة الحرة بأمستردام (VU) للماجستير</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Vrije Universiteit Amsterdam</div>
-    <p class="tg-card-summary">آخر موعد للتقديم 1 فبراير 2027 الساعة 23:59 بتوقيت وسط أوروبا. تنصح الجامعة بتقديم طلب القبول قبل 1 ديسمبر 2026.</p>
-    <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> أمستردام، هولندا</span>
-      
-      
-      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
-      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
-      
-      <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير</span>
-    </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١ فبراير ٢٠٢٧</span>
-      <a href="/scholarship/150/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
-    </div>
-  </article><article class="card tg-opportunity-card">
-    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
-    <h3>منحة NL في جامعة غرونينغن للماجستير</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> University of Groningen</div>
-    <p class="tg-card-summary">آخر موعد للعام الدراسي 2027-2028 هو 1 فبراير 2027 الساعة 23:59 بتوقيت وسط أوروبا.</p>
-    <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> غرونينغن، هولندا</span>
-      
-      
-      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
-      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
-      
-      <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير</span>
-    </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١ فبراير ٢٠٢٧</span>
-      <a href="/scholarship/149/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٩ أبريل ٢٠٢٧</span>
+      <a href="/scholarship/156/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
     </div>
   </article><!--/TG_SSR:latestScholarshipsRail--></div></section>
 <div class="container">
@@ -1091,28 +1091,62 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
                 </div>
                 <div class="grid-container" id="scholarshipsGrid"><!--TG_SSR:scholarshipsGrid--><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
-    <h3>منحة جامعة آلتو (إعفاء من الرسوم الدراسية) لماجستير 2027</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Aalto University</div>
-    <p class="tg-card-summary">عدد محدود من المنح التنافسية للطلاب من خارج الاتحاد الأوروبي والمنطقة الاقتصادية الأوروبية وسويسرا. فترة التقديم لقبول خريف 2027 من 7 ديسمبر 2026 حتى 5 يناير 2027 ال…</p>
+    <h3>برنامج دبلوم التمريض بالرعاية الكاملة – مؤسسة حمد الطبية</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Hamad Medical Corporation</div>
+    <p class="tg-card-summary">برنامج دبلوم التمريض في مؤسسة حمد الطبية مع رعاية كاملة للدراسة، ويشمل أيضًا مسار بكالوريوس التمريض. يُشترط نقل الكفالة إلى المؤسسة وتوقيع تعهد بالعمل بعد التخرج.</p>
     <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> إسبو، فنلندا</span>
+      <span><i class="fas fa-globe" aria-hidden="true"></i> الدوحة، قطر</span>
       
       
-      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
-      <span><i class="fas fa-coins" aria-hidden="true"></i> تغطية الرسوم الدراسية</span>
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> زمالة / أخرى</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة بالكامل</span>
       
-      <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير</span>
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دبلوم تمريض</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٥ يناير ٢٠٢٧</span>
-      <a href="/scholarship/154/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline tg-no-deadline">راجع الإعلان الرسمي للمواعيد</span>
+      <a href="/scholarship/161/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
     </div>
   </article><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
-    <h3>منحة ماستريخت NL للعدالة الاجتماعية (ماجستير العولمة والقانون)</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Maastricht University</div>
-    <p class="tg-card-summary">للمقبولين في ماجستير العولمة والقانون من خارج الاتحاد الأوروبي. التقديم حتى 1 فبراير 2027 بحسب جدول المنح في الجامعة. وتذكر الجامعة أن ملف القبول يجب أن يكتمل قبل 10…</p>
+    <h3>ابتعاث التمريض – برنامج خادم الحرمين الشريفين للابتعاث الخارجي</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> وزارة التعليم السعودية</div>
+    <p class="tg-card-summary">مسار التخصصات الصحية (التمريض) ضمن برنامج خادم الحرمين الشريفين للابتعاث الخارجي، للبكالوريوس والماجستير في جامعات موصى بها داخل الدول المحددة. التقديم إلكتروني عبر …</p>
     <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> ماستريخت، هولندا</span>
+      <span><i class="fas fa-globe" aria-hidden="true"></i> الابتعاث إلى أمريكا وكندا وبريطانيا وإيرلندا ونيوزيلندا وأستراليا وفرنسا</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة بالكامل</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> بكالوريوس وماجستير</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline tg-no-deadline">راجع الإعلان الرسمي للمواعيد</span>
+      <a href="/scholarship/160/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>منحة السنة الأولى الدولية لبكالوريوس التمريض 2027 – جامعة إديث كوان</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Edith Cowan University</div>
+    <p class="tg-card-summary">منحة للطلاب الدوليين الذين يبدأون السنة الأولى في بكالوريوس علوم التمريض (C33) بجامعة إديث كوان في 2027. التقديم مفتوح من 1 يوليو 2026 حتى 31 ديسمبر 2027.</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> بيرث، أستراليا</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> بكالوريوس</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> بكالوريوس</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٣١ ديسمبر ٢٠٢٧</span>
+      <a href="/scholarship/159/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>منحة بورديت للتمريض – جامعة كارديف (ماجستير الممارسة الصحية المتقدمة)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Cardiff University</div>
+    <p class="tg-card-summary">منحتان من مؤسسة Burdett Trust for Nursing لدراسة MSc Advanced Healthcare Practice بدوام كامل، مفتوحة للممرضين المسجلين المحليين والدوليين، وتُمنح بعد تقييم الأداء ال…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> كارديف، المملكة المتحدة</span>
       
       
       <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
@@ -1120,16 +1154,33 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
       
       <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٠ ديسمبر ٢٠٢٦</span>
-      <a href="/scholarship/153/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٤ مايو ٢٠٢٧</span>
+      <a href="/scholarship/158/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
     </div>
   </article><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
-    <h3>منحة ماستريخت NL Brightlands Talent</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Maastricht University</div>
-    <p class="tg-card-summary">للمتفوقين من خارج الاتحاد الأوروبي في برامج مشاركة. التقديم مفتوح من 1 أكتوبر 2026 حتى 1 فبراير 2027 الساعة 23:59. وتذكر الجامعة أن ملف القبول في البرنامج يجب أن يكت…</p>
+    <h3>منحة جاردنر للدكتوراه في دراسات التمريض – جامعة إدنبرة</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> The University of Edinburgh</div>
+    <p class="tg-card-summary">منحة ممولة من وصية Gardner لمدة ثلاث سنوات لدراسة الدكتوراه في دراسات التمريض بجامعة إدنبرة بدءًا من سبتمبر 2027، ومفتوحة للخريجين المحليين والدوليين.</p>
     <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> ماستريخت، هولندا</span>
+      <span><i class="fas fa-globe" aria-hidden="true"></i> إدنبرة، المملكة المتحدة</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> دكتوراه</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة بالكامل</span>
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دكتوراه</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٩ أبريل ٢٠٢٧</span>
+      <a href="/scholarship/157/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>منحة بورديت للتمريض – جامعة إدنبرة (ماجستير بالبحث في التمريض)</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> The University of Edinburgh</div>
+    <p class="tg-card-summary">تمويل من مؤسسة Burdett Trust for Nursing لدراسة ماجستير بالبحث في التمريض (MSc by Research – Nursing) بدءًا من سبتمبر 2027. للمرشحين موعدان للتقديم: 9 نوفمبر 2026 (ا…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> إدنبرة، المملكة المتحدة</span>
       
       
       <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
@@ -1137,59 +1188,8 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
       
       <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٠ ديسمبر ٢٠٢٦</span>
-      <a href="/scholarship/152/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
-    </div>
-  </article><article class="card tg-opportunity-card">
-    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
-    <h3>منحة كيباجي في جامعة تفينتي (إضافية لمنحة UTS)</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> University of Twente</div>
-    <p class="tg-card-summary">منحة إضافية لا يحصل عليها إلا من نال منحة جامعة تفينتي (UTS). آخر موعد 1 أبريل 2027.</p>
-    <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> إنشخيده، هولندا</span>
-      
-      
-      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
-      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
-      
-      <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير</span>
-    </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١ أبريل ٢٠٢٧</span>
-      <a href="/scholarship/151/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
-    </div>
-  </article><article class="card tg-opportunity-card">
-    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
-    <h3>منحة NL في الجامعة الحرة بأمستردام (VU) للماجستير</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Vrije Universiteit Amsterdam</div>
-    <p class="tg-card-summary">آخر موعد للتقديم 1 فبراير 2027 الساعة 23:59 بتوقيت وسط أوروبا. تنصح الجامعة بتقديم طلب القبول قبل 1 ديسمبر 2026.</p>
-    <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> أمستردام، هولندا</span>
-      
-      
-      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
-      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
-      
-      <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير</span>
-    </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١ فبراير ٢٠٢٧</span>
-      <a href="/scholarship/150/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
-    </div>
-  </article><article class="card tg-opportunity-card">
-    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
-    <h3>منحة NL في جامعة غرونينغن للماجستير</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> University of Groningen</div>
-    <p class="tg-card-summary">آخر موعد للعام الدراسي 2027-2028 هو 1 فبراير 2027 الساعة 23:59 بتوقيت وسط أوروبا.</p>
-    <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> غرونينغن، هولندا</span>
-      
-      
-      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ماجستير</span>
-      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
-      
-      <span><i class="fas fa-clock" aria-hidden="true"></i> ماجستير</span>
-    </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١ فبراير ٢٠٢٧</span>
-      <a href="/scholarship/149/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٩ أبريل ٢٠٢٧</span>
+      <a href="/scholarship/156/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
     </div>
   </article><!--/TG_SSR:scholarshipsGrid--></div>
             </section>
