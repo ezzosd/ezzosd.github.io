@@ -9,7 +9,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SKIP = new Set(['.git', 'node_modules', 'admin', 'scripts', 'data', 'fonts']);
+// offline.html is the service-worker fallback: it must stay self-contained, with no ads script
+// and no network requests of its own.
+const SKIP = new Set(['.git', 'node_modules', 'admin', 'scripts', 'data', 'fonts', 'offline.html']);
 
 const FONT_CSS = '<style id="tg-font">' +
   '@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}' +
@@ -20,6 +22,12 @@ const FONT_PRELOAD = '<link rel="preload" href="/fonts/cairo-arabic.woff2" as="f
 // AdSense site-verification tag. Only proves domain ownership; it renders nothing.
 const ADSENSE_CLIENT = 'ca-pub-9728671533248107';
 const ADSENSE_TAG = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT + '" crossorigin="anonymous"></script>';
+// PWA tags: the manifest makes the site installable; the worker serves the offline page.
+const PWA_TAG = '<link rel="manifest" href="/manifest.json">' +
+  '<meta name="theme-color" content="#102B46">' +
+  '<script>(function(){if(!("serviceWorker" in navigator))return;' +
+  'if(location.protocol!=="https:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")return;' +
+  'window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){});});})();</script>';
 
 async function* walk(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
@@ -61,6 +69,13 @@ function transform(html) {
   // 5. AdSense site verification (the account is not approved yet, so no ad units and no reserved space)
   if (!s.includes(ADSENSE_CLIENT) && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {
     s = s.replace('</head>', ADSENSE_TAG + '</head>');
+  }
+  // 6. Installable web app: manifest link, theme colour, and service worker registration
+  //    (/manifest.json and /sw.js). Registration is skipped on plain http and on the
+  //    meta-refresh redirect stubs; localhost stays allowed so the worker can be tested.
+  if (!s.includes('rel="manifest"') && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {
+    const m = /<meta charset[^>]*>/i.exec(s) || /<head[^>]*>/i.exec(s);
+    if (m) s = s.slice(0, m.index + m[0].length) + PWA_TAG + s.slice(m.index + m[0].length);
   }
   return s;
 }

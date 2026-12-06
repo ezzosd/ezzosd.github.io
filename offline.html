@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>لا يوجد اتصال بالإنترنت — تيتش جرانت</title>
+<meta name="theme-color" content="#102B46">
+<link rel="manifest" href="/manifest.json">
+<style>
+  :root { --tg-navy:#102B46; --tg-gold:#D9A441; --tg-bg:#F3F6FB; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: var(--tg-bg); color: var(--tg-navy);
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Arial", sans-serif;
+    line-height: 1.7;
+  }
+  .card {
+    width: 100%; max-width: 420px; background: #fff; border-radius: 18px;
+    padding: 32px 24px 28px; text-align: center;
+    box-shadow: 0 12px 32px rgba(16, 43, 70, .12); border-top: 4px solid var(--tg-gold);
+  }
+  .card img { width: 96px; height: 96px; border-radius: 22px; display: block; margin: 0 auto 18px; }
+  h1 { font-size: 1.35rem; margin: 0 0 10px; }
+  p { margin: 0 0 8px; color: #40566e; font-size: .98rem; }
+  .hint { font-size: .88rem; color: #6b7f95; margin-bottom: 22px; }
+  .actions { display: flex; flex-direction: column; gap: 10px; }
+  button, a.btn {
+    font: inherit; font-weight: 700; border-radius: 12px; padding: 13px 18px;
+    border: 0; cursor: pointer; text-decoration: none; display: block;
+  }
+  button { background: var(--tg-navy); color: #fff; }
+  a.btn { background: transparent; color: var(--tg-navy); border: 2px solid var(--tg-navy); }
+  button:active, a.btn:active { transform: translateY(1px); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <img src="/icons/icon-192.png" alt="تيتش جرانت" width="96" height="96">
+    <h1>لا يوجد اتصال بالإنترنت</h1>
+    <p>الصفحة اللي بتدوّر عليها محتاجة إنترنت، والاتصال قطع دلوقتي.</p>
+    <p class="hint">اتأكد من الواي فاي أو بيانات الموبايل، وبعدين جرّب تاني.</p>
+    <div class="actions">
+      <button type="button" onclick="location.reload()">حاول تاني</button>
+      <a class="btn" href="/">الصفحة الرئيسية</a>
+    </div>
+  </main>
+</body>
+</html>
