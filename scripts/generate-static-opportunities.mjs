@@ -918,9 +918,18 @@ const publicScholarships = scholarships.filter(isPublicScholarship);
 if (jobs.length < 10 || publicScholarships.length < 5) {
   fail('Supabase returned suspiciously little public content (jobs: ' + jobs.length + ', scholarships: ' + publicScholarships.length + '); no generated files were changed.');
 }
-const schools = buildSchools(jobs);
-await writeGenerated('job', jobs);
-await writeGenerated('scholarship', publicScholarships);
+// A merged id is never rendered as a listing of its own, even while its source row still exists:
+// it gets the forwarding page from data/redirects.json instead, so it cannot show up as a
+// duplicate listing, in hub cards, in related links or in the sitemap.
+const jobRedirects = redirectsFor('job');
+const scholarshipRedirects = redirectsFor('scholarship');
+const liveJobs = jobs.filter((row) => !jobRedirects[String(row.id)]);
+const liveScholarships = publicScholarships.filter((row) => !scholarshipRedirects[String(row.id)]);
+const merged = (jobs.length - liveJobs.length) + (publicScholarships.length - liveScholarships.length);
+if (merged) console.log('Skipping ' + merged + ' merged id(s) that have a forwarding page.');
+const schools = buildSchools(liveJobs);
+await writeGenerated('job', liveJobs);
+await writeGenerated('scholarship', liveScholarships);
 await writeSchools(schools);
-await updateHubPages(jobs);
-console.log('Static pages generated: ' + jobs.length + ' jobs, ' + publicScholarships.length + ' public scholarships and ' + schools.length + ' schools.');
+await updateHubPages(liveJobs);
+console.log('Static pages generated: ' + liveJobs.length + ' jobs, ' + liveScholarships.length + ' public scholarships and ' + schools.length + ' schools.');

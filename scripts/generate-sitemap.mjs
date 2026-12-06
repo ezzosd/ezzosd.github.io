@@ -108,9 +108,13 @@ const staticBlocks = urlBlocks.filter((b) => !ID_ENTRY.test(b) && !TEMPLATE_ENTR
 const oldIdCount = urlBlocks.length - staticBlocks.length;
 
 const { jobs, scholarships } = await loadData();
-const publicScholarships = scholarships.filter(isPublicScholarship);
+const mergedIds = (kind) => new Set(Object.keys(REDIRECTS[kind] || {}).map((id) => String(id)));
+const mergedJobIds = mergedIds('jobs');
+const mergedScholarshipIds = mergedIds('scholarships');
+const publicScholarships = scholarships.filter(isPublicScholarship).filter((s) => !mergedScholarshipIds.has(String(s.id)));
 // Closed jobs (deadline before today) keep their page but leave the sitemap. No deadline means open.
-const openJobs = jobs.filter((j) => !j.deadline || String(j.deadline).slice(0, 10) >= todayLocal());
+// Merged ids forward to their survivor, so they never get their own sitemap entry.
+const openJobs = jobs.filter((j) => !mergedJobIds.has(String(j.id))).filter((j) => !j.deadline || String(j.deadline).slice(0, 10) >= todayLocal());
 
 // School pages come from the folders the page generator just wrote, so the sitemap can never
 // list a school page that does not exist.
