@@ -311,6 +311,17 @@ const TYPE_EN = [['دوام كامل', 'Full time'], ['دوام جزئي', 'Part
 const FEATURED_BADGE = '<span class="tg-feat" style="display:inline-block;background:#d9a441;color:#172b43;font-weight:800;font-size:12px;line-height:1;padding:5px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle">إعلان مميز</span>';
 const isFeatured = (row) => { const v = jobMeta(row.description).featured; return v === true || v === 'true'; };
 const featuredFirst = (list) => list.filter(isFeatured).concat(list.filter((row) => !isFeatured(row)));
+// Paid scholarships: settings row featured_scholarships (comma-separated ids or a JSON array). Off unless set.
+let featuredScholarshipIds = new Set();
+try {
+  const r = await fetch(SUPABASE_URL + '/rest/v1/settings?select=key,value&key=eq.featured_scholarships', { headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY } });
+  const rows = r.ok ? await r.json() : [];
+  const v = Array.isArray(rows) && rows[0] ? rows[0].value : '';
+  let ids = [];
+  if (v) { try { const j = JSON.parse(v); if (Array.isArray(j)) ids = j.map(String); else ids = String(v).split(/[\s,]+/); } catch { ids = String(v).split(/[\s,]+/); } }
+  featuredScholarshipIds = new Set(ids.filter(Boolean));
+} catch { /* no flag, no badge */ }
+const isFeaturedItem = (row, isJob) => (isJob ? isFeatured(row) : featuredScholarshipIds.has(String(row.id)));
 function schoolRoleMeta(job, ar) {
   const bits = [];
   if (job.type) {
@@ -724,7 +735,7 @@ function renderPage(kind, item, allRows = []) {
     '<style>' + CSS + (expired ? CLOSED_CSS : '') + '</style>' + jsonLd + '</head><body>',
     '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + backPath + '">' + (isJob ? 'جميع الوظائف' : 'جميع المنح') + '</a><a href="' + enPath + '" lang="en" hreflang="en">English</a></nav></header>',
     '<main><div class="crumb"><a href="/">الرئيسية</a><span>‹</span><a href="' + backPath + '">' + (isJob ? 'الوظائف' : 'المنح') + '</a><span>‹</span><span>التفاصيل</span></div>',
-    '<article id="content"' + (guard ? ' data-deadline="' + dl + '"' : '') + '><span class="tag">' + (isJob ? 'وظيفة تعليمية' : 'منحة دراسية') + '</span>' + (isJob && isFeatured(item) ? FEATURED_BADGE : ''),
+    '<article id="content"' + (guard ? ' data-deadline="' + dl + '"' : '') + '><span class="tag">' + (isJob ? 'وظيفة تعليمية' : 'منحة دراسية') + '</span>' + (isFeaturedItem(item, isJob) ? FEATURED_BADGE : ''),
     '<h1>' + escapeHtml(title) + '</h1><div class="org">' + (isJob && schoolSlugFor(company)
       ? '<a href="/school/' + schoolSlugFor(company) + '/" style="color:#2563eb;text-decoration:underline">' + escapeHtml(company) + '</a>'
       : escapeHtml(company)) + '</div>',
