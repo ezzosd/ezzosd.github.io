@@ -294,6 +294,7 @@ function buildSchools(rows) {
     school.countryName = topKey(school.countries);
     school.isoCode = topKey(school.isos);
     school.jobs.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    school.jobs = featuredFirst(school.jobs);
   }
   return list;
 }
@@ -306,6 +307,10 @@ function curriculumAr(value) {
   return CURRICULUM_AR[raw.toLowerCase()] || raw;
 }
 const TYPE_EN = [['دوام كامل', 'Full time'], ['دوام جزئي', 'Part time'], ['عقد', 'Fixed-term contract'], ['تدريس', 'Teaching'], ['إداري', 'Administrative']];
+// Paid listings: meta.featured (off unless set). Badge text and sorting only; nothing else changes.
+const FEATURED_BADGE = '<span class="tg-feat" style="display:inline-block;background:#d9a441;color:#172b43;font-weight:800;font-size:12px;line-height:1;padding:5px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle">إعلان مميز</span>';
+const isFeatured = (row) => { const v = jobMeta(row.description).featured; return v === true || v === 'true'; };
+const featuredFirst = (list) => list.filter(isFeatured).concat(list.filter((row) => !isFeatured(row)));
 function schoolRoleMeta(job, ar) {
   const bits = [];
   if (job.type) {
@@ -355,7 +360,7 @@ function renderSchool(school, lang) {
     const bits = schoolRoleMeta(job, ar);
     const href = ar ? '/job/' + encodeURIComponent(String(job.id)) + '/' : '/en/job.html?id=' + encodeURIComponent(String(job.id));
     return '<a class="school-role" href="' + href + '"><strong>' +
-      escapeHtml(roleTitle(job)) + '</strong>' + (bits ? '<span>' + escapeHtml(bits) + '</span>' : '') + '</a>';
+      escapeHtml(roleTitle(job)) + '</strong>' + (isFeatured(job) ? FEATURED_BADGE : '') + (bits ? '<span>' + escapeHtml(bits) + '</span>' : '') + '</a>';
   }).join('');
   const countryPage = SCHOOL_COUNTRY_PAGE[school.isoCode];
   const moreLinks = [
@@ -719,7 +724,7 @@ function renderPage(kind, item, allRows = []) {
     '<style>' + CSS + (expired ? CLOSED_CSS : '') + '</style>' + jsonLd + '</head><body>',
     '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + backPath + '">' + (isJob ? 'جميع الوظائف' : 'جميع المنح') + '</a><a href="' + enPath + '" lang="en" hreflang="en">English</a></nav></header>',
     '<main><div class="crumb"><a href="/">الرئيسية</a><span>‹</span><a href="' + backPath + '">' + (isJob ? 'الوظائف' : 'المنح') + '</a><span>‹</span><span>التفاصيل</span></div>',
-    '<article id="content"' + (guard ? ' data-deadline="' + dl + '"' : '') + '><span class="tag">' + (isJob ? 'وظيفة تعليمية' : 'منحة دراسية') + '</span>',
+    '<article id="content"' + (guard ? ' data-deadline="' + dl + '"' : '') + '><span class="tag">' + (isJob ? 'وظيفة تعليمية' : 'منحة دراسية') + '</span>' + (isJob && isFeatured(item) ? FEATURED_BADGE : ''),
     '<h1>' + escapeHtml(title) + '</h1><div class="org">' + (isJob && schoolSlugFor(company)
       ? '<a href="/school/' + schoolSlugFor(company) + '/" style="color:#2563eb;text-decoration:underline">' + escapeHtml(company) + '</a>'
       : escapeHtml(company)) + '</div>',
@@ -866,7 +871,7 @@ function pageMatcher(html) {
 function hubJobCard(row) {
   const meta = jobMeta(row.description);
   return '<article class="job"><h3><a href="/job/' + encodeURIComponent(String(row.id)) + '/">' + escapeHtml(row.title || '') +
-    '</a></h3><p>' + escapeHtml(row.company || '') + '</p><p>' + escapeHtml(row.location || '') +
+    '</a>' + (isFeatured(row) ? FEATURED_BADGE : '') + '</h3><p>' + escapeHtml(row.company || '') + '</p><p>' + escapeHtml(row.location || '') +
     (meta.city ? ' - ' + escapeHtml(meta.city) : '') + '</p></article>';
 }
 // Writes the listing into <!--TG_SSR:jobs--> and the id signature the page compares against before
@@ -897,7 +902,7 @@ async function updateHubPages(rows) {
     const file = path.join(ROOT, page.file);
     let html;
     try { html = await readFile(file, 'utf8'); } catch { continue; }
-    const matches = page.noCount ? [] : open.filter(pageMatcher(html));
+    const matches = page.noCount ? [] : featuredFirst(open.filter(pageMatcher(html)));
     const count = page.noCount ? null : matches.length;
     const heading = count === null ? page.heading : page.heading + ': ' + countPhrase(count);
     let next = html

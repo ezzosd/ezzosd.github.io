@@ -41,14 +41,14 @@ var KW=["إنجليزي", "انجليزي", "english", "ESL", "EAL"],MAX=999,box
 var client=supabase.createClient("https://dutpuwqybdzhjbiwrvcc.supabase.co","sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk");
 function meta(d){var m=String(d||"").match(/<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/);if(!m)return{};try{return JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){return{}}}
 function clean(s){return String(s||"").replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g,"").replace(/<[^>]*>/g," ").trim()}
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var FB='<span class="tg-feat" style="display:inline-block;background:#d9a441;color:#172b43;font-weight:800;font-size:12px;line-height:1;padding:5px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle">إعلان مميز</span>';function isF(m){return m&&(m.featured===true||m.featured==="true")}function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function norm(s){return String(s||"").toLowerCase()}
 client.from("jobs").select("*").or("deadline.is.null,deadline.gte."+new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"})).order("created_at",{ascending:false}).then(function(r){
  if(r.error)throw r.error;
  var rows=(r.data||[]).filter(function(j){var m=meta(j.description);var t=norm([j.title,m.specialty,m.stage,j.location,m.city].join(" "));if(!KW.length)return true;return KW.some(function(k){return t.indexOf(norm(k))>-1})});
- var total=rows.length;rows=rows.slice(0,MAX);if(window.tgSetHubCount)window.tgSetHubCount(total);var ids=rows.map(function(j){return String(j.id)}).join(",");if(box.getAttribute("data-tg-ids")===ids)return;box.setAttribute("data-tg-ids",ids);
+ rows=rows.filter(function(j){return isF(meta(j.description))}).concat(rows.filter(function(j){return !isF(meta(j.description))}));var total=rows.length;rows=rows.slice(0,MAX);if(window.tgSetHubCount)window.tgSetHubCount(total);var ids=rows.map(function(j){return String(j.id)}).join(",");if(box.getAttribute("data-tg-ids")===ids)return;box.setAttribute("data-tg-ids",ids);
  if(!rows.length){box.innerHTML='<p class="muted">لا توجد حاليًا وظائف منشورة مطابقة. تابع الصفحة لاحقًا أو تصفح كل الوظائف.</p>';return}
- box.innerHTML='<p class="muted">'+total+' وظيفة مطابقة حاليًا</p>'+rows.map(function(j){var m=meta(j.description);return '<article class="job"><h3><a href="/job/'+encodeURIComponent(j.id)+'/">'+esc(j.title||"")+'</a></h3><p>'+esc(j.company||"")+'</p><p>'+esc(j.location||"")+(m.city?" - "+esc(m.city):"")+'</p></article>'}).join("")+'<a class="btn" href="/jobs/">عرض كل الوظائف</a>';
+ box.innerHTML='<p class="muted">'+total+' وظيفة مطابقة حاليًا</p>'+rows.map(function(j){var m=meta(j.description);return '<article class="job"><h3><a href="/job/'+encodeURIComponent(j.id)+'/">'+esc(j.title||"")+'</a>'+(isF(m)?FB:'')+'</h3><p>'+esc(j.company||"")+'</p><p>'+esc(j.location||"")+(m.city?" - "+esc(m.city):"")+'</p></article>'}).join("")+'<a class="btn" href="/jobs/">عرض كل الوظائف</a>';
 }).catch(function(e){console.error(e);box.innerHTML='<p class="muted">تعذر تحميل الوظائف الآن.</p><a class="btn" href="/jobs/">تصفح الوظائف</a>'});
 })();
 </script>
