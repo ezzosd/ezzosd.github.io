@@ -1,7 +1,12 @@
 /* Display-only application windows for opportunities whose official calendar has several rounds.
    Keyed by scholarship id. Dates are ISO (YYYY-MM-DD). Does not change database rows. */
 (function (g) {
-  var WINDOWS = { 57: [['2027-01-18', '2027-02-26'], ['2027-03-29', '2027-05-21']] };
+  var WINDOWS = { 57: [['2027-01-18', '2027-02-26'], ['2027-03-29', '2027-05-21']],
+                  75: [['2027-01-10', '2027-02-20']] };
+  var NOTES = { 75: {
+    ar: 'طريقة التقديم: التقديم مجاني ويتم إلكترونيًا عبر بوابة Türkiye Bursları عند فتح النافذة، وتُقبل الطلبات في دورة واحدة سنويًا. راجع التقويم الرسمي للبرنامج للتأكد من مواعيد الدورة القادمة.',
+    en: 'How to apply: applications are free and are submitted online through the Türkiye Bursları portal once the window opens, with one application round per year. Check the programme official calendar to confirm the dates of the next round.'
+  } };
   var AR_M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   var EN_M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var AR_N = ['الأولى', 'الثانية', 'الثالثة'], EN_N = ['first', 'second', 'third'];
@@ -38,9 +43,10 @@
     var list = W.map(function (w, k) { return (en ? 'Window ' + (k + 1) + ': ' : 'النافذة ' + AR_N[k] + ': ') + range(w, en); });
     var windowsText = list.join(en ? ' | ' : ' · ');
     var cardDeadline = state === 'upcoming' ? (en ? 'Opens: ' : 'تبدأ: ') + fmt(W[next][0], en) : state === 'open' ? (en ? 'Closes: ' : 'تنتهي: ') + fmt(W[cur][1], en) : '';
-    var note = en
+    var custom = NOTES[Number(id)];
+    var note = custom ? (en ? custom.en : custom.ar) : (en
       ? 'How to apply: start with the university. The application form link is only sent to candidates who are admitted unconditionally (except for funding) to a participating master\'s program and shortlisted by that university. Contact the university offering your target program first, then apply in its window. Check the official World Bank page for the current list of programs per window.'
-      : 'طريقة التقديم: ابدأ بالجامعة. لا يُنشر رابط استمارة المنحة للعامة، وإنما تُرسله الجامعة فقط للمرشحين المقبولين قبولًا غير مشروط (باستثناء التمويل) في أحد برامج الماجستير المشاركة والذين تدرجهم ضمن المؤهلين. تواصل أولًا مع الجامعة التي تقدم البرنامج الذي تستهدفه، ثم قدّم في نافذته. راجع صفحة البنك الدولي الرسمية لقائمة البرامج الحالية لكل نافذة.';
+      : 'طريقة التقديم: ابدأ بالجامعة. لا يُنشر رابط استمارة المنحة للعامة، وإنما تُرسله الجامعة فقط للمرشحين المقبولين قبولًا غير مشروط (باستثناء التمويل) في أحد برامج الماجستير المشاركة والذين تدرجهم ضمن المؤهلين. تواصل أولًا مع الجامعة التي تقدم البرنامج الذي تستهدفه، ثم قدّم في نافذته. راجع صفحة البنك الدولي الرسمية لقائمة البرامج الحالية لكل نافذة.');
     return { state: state, status: status, windowsText: windowsText, cardDeadline: cardDeadline, note: note, applyLabel: en ? 'Official program page ↗' : 'الصفحة الرسمية للبرنامج ↗', windows: W };
   }
   g.tgWin = tgWin;
