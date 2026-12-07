@@ -1624,6 +1624,12 @@
   <url><loc>https://teachgrant.tech/en/school/uptown-international-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/vision-international-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/yasmina-british-academy/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://teachgrant.tech/en/scholarship/100/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://teachgrant.tech/en/scholarship/101/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://teachgrant.tech/en/scholarship/102/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://teachgrant.tech/en/scholarship/103/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://teachgrant.tech/en/scholarship/104/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://teachgrant.tech/en/scholarship/105/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teachgrant.tech/en/scholarship/14/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teachgrant.tech/en/scholarship/15/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teachgrant.tech/en/scholarship/155/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -1698,4 +1704,8 @@
   <url><loc>https://teachgrant.tech/en/scholarship/93/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teachgrant.tech/en/scholarship/94/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teachgrant.tech/en/scholarship/95/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://teachgrant.tech/en/scholarship/96/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://teachgrant.tech/en/scholarship/97/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://teachgrant.tech/en/scholarship/98/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://teachgrant.tech/en/scholarship/99/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
