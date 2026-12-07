@@ -270,13 +270,16 @@ for (const name of await readdir(base, { withFileTypes: true })) {
 for (const entry of ready) {
   const id = String(entry.row.id);
   if (!/^\d+$/.test(id)) fail('Invalid scholarship id encountered; refusing to generate a path.');
-  // Same study level first, then same country: the Arabic page's own related rule, in English.
+  // Same study level first, then same country. A row whose level is "other" is not a level
+  // signal, or every mixed-level programme would be listed next to every other one.
+  const levelOf = (row) => (row.study_level && row.study_level !== 'other' ? row.study_level : '');
+  const countryOf = (en) => en.country || en.location || '';
   const related = ready
     .filter((candidate) => String(candidate.row.id) !== id)
     .map((candidate) => ({
       ...candidate,
-      score: (candidate.row.study_level && candidate.row.study_level === entry.row.study_level ? 2 : 0) +
-        ((candidate.en.country || candidate.en.location) && (candidate.en.country || candidate.en.location) === (entry.en.country || entry.en.location) ? 1 : 0),
+      score: (levelOf(candidate.row) && levelOf(candidate.row) === levelOf(entry.row) ? 2 : 0) +
+        (countryOf(candidate.en) && countryOf(candidate.en) === countryOf(entry.en) ? 1 : 0),
     }))
     .filter((candidate) => candidate.score > 0)
     .sort((a, b) => b.score - a.score)
