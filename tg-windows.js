@@ -22,7 +22,7 @@
   function fmtShort(iso, en) { var a = iso.split('-').map(Number); return en ? EN_M[a[1] - 1] + ' ' + a[2] : a[2] + ' ' + AR_M[a[1] - 1]; }
   function range(w, en) {
     var y = w[1].slice(0, 4);
-    return fmtShort(w[0], en) + (en ? ' to ' : ' – ') + fmtShort(w[1], en) + ' ' + y;
+    return fmtShort(w[0], en) + (en ? ' to ' : ' – ') + fmtShort(w[1], en) + (en ? ', ' : ' ') + y;
   }
   function tgWin(id, lang, today) {
     var W = WINDOWS[Number(id)]; if (!W) return null;

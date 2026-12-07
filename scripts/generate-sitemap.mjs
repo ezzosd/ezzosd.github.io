@@ -128,6 +128,9 @@ async function listSchools(base) {
 }
 const arSchools = await listSchools(path.join(ROOT, 'school'));
 const enSchools = await listSchools(path.join(ROOT, 'en', 'school'));
+// English scholarship pages come from the folders scripts/generate-english-scholarships.mjs wrote,
+// so the sitemap can only list pages that actually exist.
+const enScholarships = await listSchools(path.join(ROOT, 'en', 'scholarship'));
 const schoolUrls = [
   '  <url><loc>' + SITE + '/schools/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>',
   ...arSchools.map((slug) => '  <url><loc>' + SITE + '/school/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>'),
@@ -135,7 +138,7 @@ const schoolUrls = [
   ...enSchools.map((slug) => '  <url><loc>' + SITE + '/en/school/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>'),
 ];
 
-const newIdCount = openJobs.length + publicScholarships.length;
+const newIdCount = openJobs.length + publicScholarships.length + enScholarships.length;
 if (newIdCount === 0) fail('Supabase returned no jobs and no scholarships; leaving sitemap.xml untouched.');
 if (oldIdCount >= 20 && newIdCount < oldIdCount * 0.5) {
   fail(`Only ${newIdCount} detail URLs came back (sitemap had ${oldIdCount}); refusing to shrink by more than half.`);
@@ -150,6 +153,7 @@ const output =
     ...openJobs.map((j) => entry('job', j, '0.8')),
     ...publicScholarships.map((s) => entry('scholarship', s, '0.8')),
     ...schoolUrls,
+    ...enScholarships.map((id) => '  <url><loc>' + SITE + '/en/scholarship/' + id + '/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>'),
   ].join('\n') +
   '\n</urlset>\n';
 
@@ -158,6 +162,6 @@ if (output === xml) {
 } else {
   await writeFile(SITEMAP, output, 'utf8');
   console.log(
-    `sitemap.xml updated: ${staticBlocks.length} static, ${openJobs.length} jobs, ${publicScholarships.length} scholarships, ${arSchools.length} schools (was ${oldIdCount} detail URLs).`,
+    `sitemap.xml updated: ${staticBlocks.length} static, ${openJobs.length} jobs, ${publicScholarships.length} scholarships, ${arSchools.length} schools, ${enScholarships.length} English scholarship pages (was ${oldIdCount} detail URLs).`,
   );
 }

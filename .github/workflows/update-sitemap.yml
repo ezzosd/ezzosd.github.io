@@ -35,6 +35,9 @@ jobs:
       - name: Generate static opportunity pages
         run: node scripts/generate-static-opportunities.mjs
 
+      - name: Generate English scholarship pages
+        run: node scripts/generate-english-scholarships.mjs
+
       - name: Generate sitemap.xml
         run: node scripts/generate-sitemap.mjs
 
@@ -68,6 +71,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             node scripts/generate-static-opportunities.mjs
+            node scripts/generate-english-scholarships.mjs
             node scripts/generate-sitemap.mjs
             node scripts/generate-listings.mjs
             node scripts/optimize-head.mjs

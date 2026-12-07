@@ -7,6 +7,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const { tgWin } = createRequire(import.meta.url)('../tg-windows.js');
+import { englishScholarship } from './lib/english-scholarship.mjs';
+
+// Filled in below from the same rows: a scholarship that has an English page at
+// /en/scholarship/<id>/ gets the reciprocal hreflang and an English nav link that points at it.
+let EN_SCHOLARSHIP_IDS = new Set();
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://teachgrant.tech';
@@ -704,7 +709,8 @@ function renderPage(kind, item, allRows = []) {
     : '';
   const crumbs = {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'TeachGrant','item':SITE + '/'},{'@type':'ListItem','position':2,'name':isJob ? 'الوظائف' : 'المنح الدراسية','item':SITE + (isJob ? '/jobs/' : '/scholarships/')},{'@type':'ListItem','position':3,'name':title,'item':canonical}]};
   const jsonLd = schemaScript(schema) + schemaScript(crumbs);
-  const enPath = isJob ? '/en/job.html?id=' + id : '/en/scholarship.html?id=' + id;
+  const enStaticPage = !isJob && EN_SCHOLARSHIP_IDS.has(String(item.id));
+  const enPath = enStaticPage ? '/en/scholarship/' + id + '/' : (isJob ? '/en/job.html?id=' + id : '/en/scholarship.html?id=' + id);
   const backPath = isJob ? '/#jobs' : '/#scholarships';
   const dl = String(item.deadline || '').slice(0, 10);
   // Date guard: if the page is opened after its deadline (before the next daily rebuild), close it in the browser.
@@ -717,6 +723,11 @@ function renderPage(kind, item, allRows = []) {
     expired ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">',
     '<meta name="description" content="' + escapeHtml(summary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
+    ...(enStaticPage ? [
+      '<link rel="alternate" hreflang="ar" href="' + canonical + '">',
+      '<link rel="alternate" hreflang="en" href="' + SITE + enPath + '">',
+      '<link rel="alternate" hreflang="x-default" href="' + canonical + '">',
+    ] : []),
     '<meta property="og:type" content="article"><meta property="og:site_name" content="TeachGrant">',
     '<meta property="og:title" content="' + escapeHtml(seoTitle + ' | تيتش جرانت') + '">',
     '<meta property="og:description" content="' + escapeHtml(summary) + '"><meta property="og:url" content="' + canonical + '">',
@@ -933,6 +944,8 @@ const jobRedirects = redirectsFor('job');
 const scholarshipRedirects = redirectsFor('scholarship');
 const liveJobs = jobs.filter((row) => !jobRedirects[String(row.id)]);
 const liveScholarships = publicScholarships.filter((row) => !scholarshipRedirects[String(row.id)]);
+EN_SCHOLARSHIP_IDS = new Set(liveScholarships.filter((row) => englishScholarship(row, TRANSLATIONS)).map((row) => String(row.id)));
+if (EN_SCHOLARSHIP_IDS.size) console.log('Scholarships with an English page: ' + EN_SCHOLARSHIP_IDS.size + '.');
 const merged = (jobs.length - liveJobs.length) + (publicScholarships.length - liveScholarships.length);
 if (merged) console.log('Skipping ' + merged + ' merged id(s) that have a forwarding page.');
 const schools = buildSchools(liveJobs);
