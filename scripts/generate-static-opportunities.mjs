@@ -307,6 +307,8 @@ function buildSchools(rows) {
     school.isoCode = topKey(school.isos);
     school.jobs.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
     school.jobs = featuredFirst(school.jobs);
+    // Curricula the school's own listings state; never inferred.
+    school.curricula = [...new Set(school.jobs.map((job) => String(jobMeta(job.description).curriculum || '').trim().toLowerCase()).filter(Boolean))].sort();
   }
   return list;
 }
@@ -456,12 +458,21 @@ function renderSchoolIndex(schools, lang) {
     if (!groups.has(key)) groups.set(key, { label, list: [] });
     groups.get(key).list.push(school);
   }
+  const CUR_EN = { british: 'British', american: 'American', ib: 'IB', indian: 'Indian', national: 'National' };
+  const curCount = new Map();
+  for (const school of schools) for (const c of school.curricula || []) curCount.set(c, (curCount.get(c) || 0) + 1);
+  const curChips = curCount.size
+    ? '<div class="cur-bar" id="curbar" role="group" aria-label="' + (ar ? 'المنهج' : 'Curriculum') + '"><button type="button" class="cur-chip on" data-c="">' + (ar ? 'كل المناهج' : 'All curricula') + '</button>' +
+      [...curCount.entries()].sort((a, b) => b[1] - a[1]).map(([c, n]) => '<button type="button" class="cur-chip" data-c="' + escapeHtml(c) + '">' + escapeHtml((ar ? CURRICULUM_AR[c] : CUR_EN[c]) || c) + ' (' + n + ')</button>').join('') + '</div>' +
+      '<style>.cur-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.cur-chip{border:1px solid #dbe4ef;background:#fff;color:#18324b;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}.cur-chip.on{background:#102b46;color:#fff;border-color:#102b46}</style>' +
+      '<script>(function(){var b=document.getElementById("curbar");if(!b)return;b.addEventListener("click",function(e){var t=e.target.closest(".cur-chip");if(!t)return;var c=t.getAttribute("data-c");[].forEach.call(b.children,function(x){x.className="cur-chip"+(x===t?" on":"")});[].forEach.call(document.querySelectorAll(".school-card"),function(a){var v=(a.getAttribute("data-curr")||"").split(" ");a.style.display=!c||v.indexOf(c)>-1?"":"none"});[].forEach.call(document.querySelectorAll(".school-grid"),function(g){var any=[].some.call(g.children,function(a){return a.style.display!=="none"});var n=[].filter.call(g.children,function(a){return a.style.display!=="none"}).length;g.style.display=any?"":"none";var h=g.previousElementSibling;if(h){h.style.display=any?"":"none";if(!h.getAttribute("data-t"))h.setAttribute("data-t",h.textContent.split(" (")[0]);h.textContent=h.getAttribute("data-t")+" ("+n+")"}})})})();</script>'
+    : '';
   const sections = [...groups.values()].sort((a, b) => b.list.length - a.list.length || a.label.localeCompare(b.label)).map(({ label, list }) => {
     const cards = list.map((school) => {
       const open = school.jobs.filter((job) => !isExpired(job)).length;
       const cityShown = ar ? school.cityName : (school.cityName ? (CITY_EN[school.cityName] || school.cityName) : '');
       const bits = [cityShown, open + (ar ? (open === 1 ? ' وظيفة' : ' وظائف') : (open === 1 ? ' role' : ' roles'))].filter(Boolean).join(' · ');
-      return '<a class="school-card" href="' + (ar ? '/school/' : '/en/school/') + school.slug + '/"><strong>' + escapeHtml(ar ? school.name : schoolNameEn(school)) + '</strong><span>' + escapeHtml(bits) + '</span></a>';
+      return '<a class="school-card"' + (school.curricula && school.curricula.length ? ' data-curr="' + school.curricula.join(' ') + '"' : '') + ' href="' + (ar ? '/school/' : '/en/school/') + school.slug + '/"><strong>' + escapeHtml(ar ? school.name : schoolNameEn(school)) + '</strong><span>' + escapeHtml(bits) + '</span></a>';
     }).join('');
     return '<h2>' + escapeHtml(label) + ' (' + list.length + ')</h2><div class="school-grid">' + cards + '</div>';
   }).join('');
@@ -487,7 +498,7 @@ function renderSchoolIndex(schools, lang) {
     '<main><div class="crumb"><a href="' + (ar ? '/' : '/en/') + '">' + (ar ? 'الرئيسية' : 'Home') + '</a><span>‹</span><span>' + (ar ? 'المدارس' : 'Schools') + '</span></div>',
     '<article><span class="tag">' + (ar ? 'دليل المدارس' : 'School directory') + '</span>',
     '<h1>' + (ar ? 'المدارس والجهات المعلنة' : 'Schools hiring on TeachGrant') + '</h1>',
-    '<p>' + escapeHtml(summary) + '</p>' + sections + '</article></main>',
+    '<p>' + escapeHtml(summary) + '</p>' + curChips + sections + '</article></main>',
     '<footer>TeachGrant</footer></body></html>',
   ].join('\n');
 }
