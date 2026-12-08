@@ -26,6 +26,14 @@ const TRANSLATIONS = await readFile(path.join(ROOT, 'data', 'translations.json')
 // noindex and are never added to the sitemap.
 const REDIRECTS = await readFile(path.join(ROOT, 'data', 'redirects.json'), 'utf8')
   .then((raw) => JSON.parse(raw)).catch(() => ({}));
+// Listings closed because the advert itself disappeared (its apply page no longer exists). The
+// stored deadline on those rows is a housekeeping date, not one the advert stated, so their closed
+// page must never print it.
+const CLOSED_NEUTRAL = new Set(
+  await readFile(path.join(ROOT, 'data', 'closed-neutral.json'), 'utf8')
+    .then((raw) => (JSON.parse(raw).jobs || []).map((id) => String(id).trim()))
+    .catch(() => []),
+);
 function redirectsFor(kind) {
   const map = (REDIRECTS && (REDIRECTS[kind] || REDIRECTS[kind + 's'])) || {};
   const out = {};
@@ -633,11 +641,12 @@ function renderPage(kind, item, allRows = []) {
   const source = isJob ? safeUrl(meta.source) : safeUrl(item.verification_url);
   const W = isJob ? null : tgWin(item.id, 'ar', todayCairo());
   const expired = isExpired(item);
+  const neutralClosed = CLOSED_NEUTRAL.has(String(item.id));
   const facts = isJob
     ? [
         ['الدولة', location], ['المدينة', meta.city || 'غير محددة'], ['التخصص', meta.specialty || 'غير محدد'],
         ['المنهج', curriculumAr(meta.curriculum)],
-        ['نوع الوظيفة', item.type || 'غير محدد'], ['آخر موعد للتقديم', deadlineLabel(item.deadline, DEADLINE_UNKNOWN)],
+        ['نوع الوظيفة', item.type || 'غير محدد'], ['آخر موعد للتقديم', neutralClosed ? DEADLINE_UNKNOWN : deadlineLabel(item.deadline, DEADLINE_UNKNOWN)],
         ...(salaryLabel(meta) ? [['الراتب المعلن', salaryLabel(meta)]] : []),
       ]
     : [
@@ -677,7 +686,7 @@ function renderPage(kind, item, allRows = []) {
   if (isJob) {
     ov.push('تعلن ' + company + ' عن وظيفة «' + title + '»' + (location !== 'غير محددة' ? ' في ' + location : '') + (item.type ? ' بنظام ' + item.type : '') + '.');
     if (meta.specialty) ov.push('التخصص المطلوب حسب الإعلان: ' + meta.specialty + '.');
-    if (expired) ov.push('انتهى موعد التقديم لهذه الوظيفة في ' + String(item.deadline).slice(0, 10) + '.');
+    if (expired) ov.push(neutralClosed ? 'أُزيل هذا الإعلان من موقع جهة العمل، ولم يعد التقديم عليه متاحًا.' : 'انتهى موعد التقديم لهذه الوظيفة في ' + String(item.deadline).slice(0, 10) + '.');
     else if (left) ov.push('آخر موعد للتقديم هو ' + left + '، ويُفضل التقديم مبكرًا لأن بعض الجهات تغلق باب التقديم عند اكتمال العدد.');
     else ov.push('لم يُعلن الإعلان آخر موعد للتقديم، فراجع الصفحة الرسمية للجهة قبل التقديم للتأكد من الموعد.');
     if (plainText(requirements)) ov.push('أبرز ما ورد في المتطلبات: ' + short(requirements, 140) + '.');
@@ -764,7 +773,22 @@ function renderPage(kind, item, allRows = []) {
   const dl = String(item.deadline || '').slice(0, 10);
   // Date guard: if the page is opened after its deadline (before the next daily rebuild), close it in the browser.
   const guard = !expired && /^\d{4}-\d{2}-\d{2}$/.test(dl);
-  const closedNotice = '<div class="closed" role="status"><strong>انتهى التقديم</strong><span>انتهى الموعد النهائي لهذا الإعلان في <bdi dir="ltr" style="white-space:nowrap">' + escapeHtml(String(item.deadline).slice(0, 10)) + '</bdi>، ولم يعد التقديم متاحًا. <a href="' + backPath + '">تصفح الفرص المتاحة</a></span></div>';
+  // A listing we closed ourselves must not print a date the advert never gave; point at the school
+  // and the country page instead.
+  const neutralLinks = (() => {
+    if (!neutralClosed) return '';
+    const out = [];
+    const slug = isJob ? schoolSlugFor(company) : '';
+    if (slug) out.push('<a href="/school/' + slug + '/">صفحة المدرسة</a>');
+    const iso = isoCountry(item.location);
+    const page = iso ? SCHOOL_COUNTRY_PAGE[iso] : '';
+    const name = iso ? (COUNTRY_AR[iso] || COUNTRY_EN[iso] || '') : '';
+    if (page && name) out.push('<a href="/jobs/' + page + '/">وظائف ' + escapeHtml(name) + '</a>');
+    return out.length ? ' ' + out.join(' · ') : '';
+  })();
+  const closedNotice = neutralClosed
+    ? '<div class="closed" role="status"><strong>انتهى التقديم</strong><span>لم يعد هذا الإعلان متاحًا على موقع جهة العمل، ولم يعد التقديم عليه متاحًا.' + neutralLinks + '</span></div>'
+    : '<div class="closed" role="status"><strong>انتهى التقديم</strong><span>انتهى الموعد النهائي لهذا الإعلان في <bdi dir="ltr" style="white-space:nowrap">' + escapeHtml(String(item.deadline).slice(0, 10)) + '</bdi>، ولم يعد التقديم متاحًا. <a href="' + backPath + '">تصفح الفرص المتاحة</a></span></div>';
   return [
     GENERATED_MARKER,
     '<!doctype html><html lang="ar" dir="rtl"><head>',
