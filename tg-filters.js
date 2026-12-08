@@ -19,7 +19,17 @@
     'أوكرانيا': 'أوكرانيا', 'اليونان': 'اليونان', 'البرتغال': 'البرتغال', 'قبرص': 'قبرص', 'مالطا': 'مالطا',
     'تايلاند': 'تايلاند', 'فيتنام': 'فيتنام', 'إندونيسيا': 'إندونيسيا', 'الفلبين': 'الفلبين',
     'الإكوادور': 'الإكوادور', 'البرازيل': 'البرازيل', 'المكسيك': 'المكسيك', 'الأرجنتين': 'الأرجنتين',
-    'تشيلي': 'تشيلي', 'كوستاريكا': 'كوستاريكا'
+    'تشيلي': 'تشيلي', 'كوستاريكا': 'كوستاريكا',
+    // Cities, regions and host universities our own locations name, so a location like
+    // "كوبنهاغن وهايدلبرغ" resolves to a country instead of counting as a country of its own.
+    'جنيف': 'سويسرا', 'اسكتلندا': 'المملكة المتحدة', 'سانت أندروز': 'المملكة المتحدة',
+    'شيفيلد': 'المملكة المتحدة', 'أستراليا الغربية': 'أستراليا', 'بيرث': 'أستراليا',
+    'رواندا': 'رواندا', 'rwanda': 'رواندا', 'برشلونة': 'إسبانيا', 'غرناطة': 'إسبانيا',
+    'سانتياغو دي كومبوستيلا': 'إسبانيا', 'روما': 'إيطاليا', 'ميلانو': 'إيطاليا',
+    'نيميخن': 'هولندا', 'ليوبليانا': 'سلوفينيا', 'بلغراد': 'صربيا', 'نوفي ساد': 'صربيا',
+    'بوخارست': 'رومانيا', 'بودابست': 'المجر', 'تارتو': 'إستونيا', 'سالزبورغ': 'النمسا',
+    'أولوموتس': 'التشيك', 'كوبنهاغن': 'الدنمارك', 'هايدلبرغ': 'ألمانيا', 'وارسو': 'بولندا',
+    'دبلن': 'أيرلندا', 'لييج': 'بلجيكا', 'بريتاني': 'فرنسا', 'إسبو': 'فنلندا'
   };
   var CITIES = {
     'دبي': 'دبي', 'دبي (أبراج بحيرات جميرا)': 'دبي', 'أبوظبي': 'أبوظبي', 'ابوظبي': 'أبوظبي',
@@ -139,7 +149,60 @@
   function subjectOf(specialty) { return matchList(SUBJECTS, specialty); }
 
   function en(value) { return EN[clean(value)] || ''; }
-  var api = { clean: clean, countryOf: countryOf, cityOf: cityOf, jobTypeOf: jobTypeOf, subjectOf: subjectOf, en: en };
+
+  // Search folding. The listing text and what the visitor types go through the same pass, so
+  // "معلمة", "معلمات" and "معلم" reach the same listings, "KG1", "KG 1" and "KG-1" behave alike,
+  // and the hamza / ta-marbuta spellings people actually type still match.
+  var AR_MARKS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+  function searchNorm(value) {
+    return String(value == null ? '' : value).toLowerCase().normalize('NFKC')
+      .replace(AR_MARKS, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/[ىئ]/g, 'ي')
+      .replace(/ؤ/g, 'و')
+      .replace(/ة/g, 'ه')
+      .replace(/(^|[^a-z])kg\s*[-\u2013]?\s*/g, '$1kg')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  // Endings Arabic adds for feminine and plural forms. Dropping them lets a stem match, but never
+  // below three letters: a two-letter stem matches almost anything.
+  var AR_ENDINGS = ['ات', 'ين', 'ون', 'ان', 'ها', 'ه', 'ا', 'ي'];
+  function searchStems(word) {
+    var out = [word];
+    for (var i = 0; i < AR_ENDINGS.length; i++) {
+      var suffix = AR_ENDINGS[i];
+      if (word.length - suffix.length >= 3 && word.slice(-suffix.length) === suffix) out.push(word.slice(0, -suffix.length));
+    }
+    return out;
+  }
+  // A few terms mean the same thing to the people who type them. "KG1" finds the kindergarten
+  // roles whether the listing wrote KG, KG 1 or رياض الأطفال.
+  var SYNONYMS = {
+    kg: ['kg', 'رياض الأطفال'], kg1: ['kg', 'رياض الأطفال'], kg2: ['kg', 'رياض الأطفال'],
+    kindergarten: ['kg', 'رياض الأطفال'], 'رياض': ['رياض']
+  };
+  // Every word the visitor typed must land somewhere in the listing, in any order.
+  function searchMatch(haystack, query) {
+    var q = searchNorm(query);
+    if (!q) return true;
+    var h = searchNorm(haystack);
+    if (h.indexOf(q) >= 0) return true;
+    var words = q.split(' ');
+    for (var i = 0; i < words.length; i++) {
+      var word = words[i];
+      if (word.length < 3) { if (h.indexOf(word) < 0) return false; continue; }
+      var stems = searchStems(word);
+      var hit = false;
+      for (var j = 0; j < stems.length; j++) if (h.indexOf(stems[j]) >= 0) { hit = true; break; }
+      var synonyms = SYNONYMS[word] || SYNONYMS[word.replace(/[0-9]+$/, '')];
+      if (!hit && synonyms) for (var k = 0; k < synonyms.length; k++) if (h.indexOf(searchNorm(synonyms[k])) >= 0) { hit = true; break; }
+      if (!hit) return false;
+    }
+    return true;
+  }
+
+  var api = { clean: clean, countryOf: countryOf, cityOf: cityOf, jobTypeOf: jobTypeOf, subjectOf: subjectOf, en: en, searchNorm: searchNorm, searchMatch: searchMatch };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.TGFilters = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

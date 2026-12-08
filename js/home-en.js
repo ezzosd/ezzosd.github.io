@@ -138,6 +138,8 @@
             fill('latestJobsRail', jobsData, true);
             fill('latestScholarshipsRail', scholarshipsData, false);
         }
+        // Arabic counted noun: 3-10 takes the plural, everything else the singular.
+        function tgArUnit(n, one, few) { const k = Number(n) || 0; return (k >= 3 && k <= 10) ? few : one; }
         function updatePlatformStats() {
             try { renderLatestRails(); heroFillSelects(); } catch (e) { console.error(e); }
             const jobsEl = document.getElementById('tgStatJobs');
@@ -146,7 +148,7 @@
             const locale = tgLanguage === 'en' ? 'en' : 'ar';
             if (jobsEl) jobsEl.textContent = jobsData.length.toLocaleString(locale);
             if (scholarshipsEl) scholarshipsEl.textContent = scholarshipsData.length.toLocaleString(locale);
-            if (countriesEl) { const F = tgFiltersApi(); const keys = new Set(); jobsData.concat(scholarshipsData).forEach(x => { const key = tgListingCountry(x, F); if (key) keys.add(key); }); countriesEl.textContent = keys.size.toLocaleString(locale); }
+            if (countriesEl) { const F = tgFiltersApi(); const keys = new Set(); jobsData.concat(scholarshipsData).forEach(x => { const key = F.countryOf(x && x.location); if (key) keys.add(key); }); countriesEl.textContent = keys.size.toLocaleString(locale); }
         }
         function toggleLanguage() { const target = tgLanguage === "ar" ? "/en/" : "/"; window.location.href = target + window.location.hash; }
         (function() { let lang = location.pathname.indexOf("/en/") === 0 ? "en" : ""; if (!lang) { try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("teachgrant-language") || ""; } catch (e) {} } applyTeachGrantLanguage(lang === "en" ? "en" : "ar", false); })();
@@ -188,8 +190,23 @@ const TG_SNAP = {};
             socialsData.fb = "https://www.facebook.com/teachgrant.tech";
             socialsData.li = map.li || "#"; socialsData.wa = map.wa || "#"; socialsData.tg = map.tg || "#"; socialsData.bot = map.bot || "#"; socialsData.ig = map.ig || "#";
         }
+// PostgREST answers with at most 1000 rows per request, so every listing read is paged.
+        async function tgAllRows(table, orFilter) {
+            const size = 1000;
+            let rows = [];
+            for (let from = 0; ; from += size) {
+                let q = supabaseClient.from(table).select('*').order('created_at', { ascending: false }).range(from, from + size - 1);
+                if (orFilter) q = q.or(orFilter);
+                const { data, error } = await q;
+                if (error) return { data: null, error };
+                const page = Array.isArray(data) ? data : [];
+                rows = rows.concat(page);
+                if (page.length < size) break;
+            }
+            return { data: rows, error: null };
+        }
 async function loadJobsLive() {
-            const { data, error } = await supabaseClient.from('jobs').select('*').or('deadline.is.null,deadline.gte.'+new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})).order('created_at', { ascending: false });
+            const { data, error } = await tgAllRows('jobs', 'deadline.is.null,deadline.gte.'+new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'}));
             if (error) {
                 console.error('خطأ في تحميل الوظائف:', error);
                 throw new Error('تعذر تحميل الوظائف. تحقق من الاتصال وحاول مرة أخرى.');
@@ -198,7 +215,7 @@ async function loadJobsLive() {
         }
 
         async function loadScholarshipsLive() {
-            const { data, error } = await supabaseClient.from('scholarships').select('*').order('created_at', { ascending: false });
+            const { data, error } = await tgAllRows('scholarships');
             if (error) {
                 console.error('خطأ في تحميل المنح:', error);
                 throw new Error('تعذر تحميل المنح. تحقق من الاتصال وحاول مرة أخرى.');
@@ -513,9 +530,9 @@ async function loadJobsLive() {
             return items.filter(item => {
                 const jobMeta = getJobMeta(item.description);
                 const searchable = [item.title,item.company,item.location,item.type,item.description,item.requirements,jobMeta.city,jobMeta.specialty]
-                    .map(v => String(v || '').toLocaleLowerCase('ar')).join(' ');
-                if (query && !searchable.includes(query)) return false;
+                    .map(v => String(v || '').replace(/<!--TG_JOB_META:[\s\S]*?-->/g, ' ')).join(' ');
                 const F = tgFiltersApi();
+                if (query && !F.searchMatch(searchable, query)) return false;
                 if (country && tgListingCountry(item, F) !== country) return false;
                 if (type && tgListingType(item, prefix, F) !== type) return false;
                 if (prefix === 'scholarships') {
@@ -525,11 +542,11 @@ async function loadJobsLive() {
                     const effectiveStatus = tgWf ? tgWf.state : (item.status === 'closed' || (item.deadline && new Date(String(item.deadline).slice(0,10) + 'T00:00:00') < today) ? 'closed' : (item.status || 'open'));
                     if (scholarshipStatus && effectiveStatus !== scholarshipStatus) return false;
                     const eligible = Array.isArray(item.eligible_countries) ? item.eligible_countries.join(' ').toLocaleLowerCase('ar') : '';
-                    if (scholarshipEligibility && !eligible.includes(scholarshipEligibility)) return false;
+                    if (scholarshipEligibility && !F.searchMatch(eligible, scholarshipEligibility)) return false;
                 }
                 if (city && tgListingCity(jobMeta.city, F) !== city) return false;
                 if (specialty && tgListingSubject(jobMeta.specialty, F) !== specialty) return false;
-                if (scholarshipSpecialty && !searchable.includes(scholarshipSpecialty)) return false;
+                if (scholarshipSpecialty && !F.searchMatch(searchable, scholarshipSpecialty)) return false;
                 if (publishedAfter) {
                     const publishedAt = item.created_at ? new Date(item.created_at) : null;
                     if (!publishedAt || Number.isNaN(publishedAt.getTime()) || publishedAt < publishedAfter) return false;
@@ -633,7 +650,7 @@ async function loadJobsLive() {
                         if (!jobsGrid.children.length) {
                             jobsGrid.innerHTML = "<div class='tg-owl-empty'><img src='/owl/t3.webp' alt='' width='110' height='165' loading='lazy'><p>لا توجد وظائف تطابق عوامل البحث والتصفية.</p></div>";
                         }
-                        tgMore(jobsGrid, fJobs.length, 'jobs'); document.getElementById('jobsCount').textContent = tgLanguage === 'en' ? 'Showing ' + jobsGrid.querySelectorAll('.card').length + ' of ' + jobsData.length + ' jobs' : 'عرض ' + jobsGrid.querySelectorAll('.card').length + ' من أصل ' + jobsData.length + ' وظيفة';
+                        tgMore(jobsGrid, fJobs.length, 'jobs'); document.getElementById('jobsCount').textContent = tgLanguage === 'en' ? 'Showing ' + jobsGrid.querySelectorAll('.card').length + ' of ' + jobsData.length + ' jobs' : 'عرض ' + jobsGrid.querySelectorAll('.card').length + ' من أصل ' + jobsData.length + ' ' + tgArUnit(jobsData.length, 'وظيفة', 'وظائف');
                     } catch (jobsRenderError) {
                         console.error('TeachGrant jobs rendering error:', jobsRenderError);
                         jobsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض الوظائف. يرجى تحديث الصفحة.</p>';
@@ -656,7 +673,7 @@ async function loadJobsLive() {
                         if (!scholarshipsGrid.children.length) {
                             scholarshipsGrid.innerHTML = "<div class='tg-owl-empty'><img src='/owl/t3.webp' alt='' width='110' height='165' loading='lazy'><p>لا توجد منح تطابق عوامل البحث والتصفية.</p></div>";
                         }
-                        tgMore(scholarshipsGrid, fScholarships.length, 'scholarships'); document.getElementById('scholarshipsCount').textContent = tgLanguage === 'en' ? 'Showing ' + scholarshipsGrid.querySelectorAll('.card').length + ' of ' + scholarshipsData.length + ' scholarships' : 'عرض ' + scholarshipsGrid.querySelectorAll('.card').length + ' من أصل ' + scholarshipsData.length + ' منحة';
+                        tgMore(scholarshipsGrid, fScholarships.length, 'scholarships'); document.getElementById('scholarshipsCount').textContent = tgLanguage === 'en' ? 'Showing ' + scholarshipsGrid.querySelectorAll('.card').length + ' of ' + scholarshipsData.length + ' scholarships' : 'عرض ' + scholarshipsGrid.querySelectorAll('.card').length + ' من أصل ' + scholarshipsData.length + ' ' + tgArUnit(scholarshipsData.length, 'منحة', 'منح');
                     } catch (scholarshipsRenderError) {
                         console.error('TeachGrant scholarships rendering error:', scholarshipsRenderError);
                         scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض المنح. يرجى تحديث الصفحة.</p>';

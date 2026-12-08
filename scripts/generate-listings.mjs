@@ -20,7 +20,7 @@ function fail(m) { console.error('ERROR: ' + m); process.exit(1); }
 async function fetchAll(table, order = '&order=created_at.desc') {
   const rows = [];
   for (let from = 0; ; from += 500) {
-    const r = await fetch(SUPABASE_URL + '/rest/v1/' + table + '?select=*' + order, {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/' + table + '?select=*' + order + (order ? ',id.desc' : ''), {
       headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, Range: from + '-' + (from + 499), 'Range-Unit': 'items' },
     });
     if (!r.ok) fail('Supabase "' + table + '" failed with HTTP ' + r.status);
@@ -121,5 +121,7 @@ await inject('index.html', 'jobsGrid', cards(jobs, true));
 await inject('index.html', 'scholarshipsGrid', cards(verified, false));
 await inject('index.html', 'tgStatJobs', num(jobs.length));
 await inject('index.html', 'tgStatScholarships', num(verified.length));
-await inject('index.html', 'tgStatCountries', num(new Set(jobs.concat(verified).map((x) => TGFilters.countryOf(x.location) || TGFilters.clean(x.location)).filter(Boolean)).size));
+// Countries, not location labels: only a location that resolves to a known country counts, so a
+// scholarship whose location reads "جامعات شريكة" can never inflate the number.
+await inject('index.html', 'tgStatCountries', num(new Set(jobs.concat(verified).map((x) => TGFilters.countryOf(x.location)).filter(Boolean)).size));
 console.log('Listing snapshot: ' + jobs.length + ' jobs, ' + scholarships.length + ' scholarships (' + verified.length + ' verified).');

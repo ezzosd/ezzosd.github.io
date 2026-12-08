@@ -55,6 +55,7 @@
     '#tg-owl .o-act a.o-jl{display:block;text-align:start;padding:8px 10px;border-radius:10px;background:#f4f8fd;border:1px solid #e1ecf8;color:#0a2864;text-decoration:none;font-weight:700;font-size:.82rem;line-height:1.5}#tg-owl .o-act a.o-jl:hover{background:#e6f0fb}#tg-owl .o-act a.o-jl small{display:block;color:#5b6f8f;font-weight:600;font-size:.74rem}#tg-owl .o-lnk{background:none;border:0;color:#1e6fd0;font:700 .8rem Cairo,Arial,sans-serif;cursor:pointer;padding:4px 2px;margin-top:2px}' +
     '@keyframes tgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}' +
     '@keyframes tgPop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}' +
+    '@media(max-width:600px){#tg-owl{width:44px;left:6px;bottom:64px}#tg-owl .o-bubble{width:210px}}' +
     '@media(min-width:769px){#tg-owl{width:82px;left:18px;bottom:78px}#tg-owl .o-bubble{width:260px}}' +
     '@media print{#tg-owl{display:none}}' +
     '@media(prefers-reduced-motion:reduce){#tg-owl.idle .o-rig{animation:none}#tg-owl .o-btn:hover .o-rig{transform:none}}' +

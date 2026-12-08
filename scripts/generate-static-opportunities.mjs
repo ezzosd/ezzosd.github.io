@@ -51,7 +51,7 @@ async function fetchAll(table) {
   const rows = [];
   const pageSize = 500;
   for (let from = 0; ; from += pageSize) {
-    const url = SUPABASE_URL + '/rest/v1/' + table + '?select=*&order=created_at.desc';
+    const url = SUPABASE_URL + '/rest/v1/' + table + '?select=*&order=created_at.desc,id.desc';
     const response = await fetch(url, {
       headers: {
         apikey: SUPABASE_KEY,
@@ -90,6 +90,25 @@ function isPublicScholarship(item) {
 }
 
 function short(v, n) { const t = plainText(v); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t.replace(/[.،。]+$/, ''); }
+// Cuts only between words: a half word plus an ellipsis reads as a broken title.
+function trimWords(v, max) {
+  const t = String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const space = cut.lastIndexOf(' ');
+  const head = (space > max * 0.55 ? cut.slice(0, space) : cut).replace(/[\s،,:;.\-–—]+$/, '');
+  return head ? head + '…' : t.slice(0, max) + '…';
+}
+// Arabic counted noun for roles: 1 وظيفة واحدة, 2 وظيفتان, 3-10 وظائف, 11+ وظيفة.
+function arJobsWord(n) {
+  const k = Number(n) || 0;
+  if (k === 0) return 'لا وظائف مفتوحة';
+  if (k === 1) return 'وظيفة واحدة';
+  if (k === 2) return 'وظيفتان';
+  if (k <= 10) return k + ' وظائف';
+  return k.toLocaleString('en-US') + ' وظيفة';
+}
+const DEADLINE_UNKNOWN = 'لم يُعلن في الإعلان';
 
 const MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
@@ -265,6 +284,13 @@ const SCHOOL_SLUGS = new Map();
 const schoolKey = (name) => String(name || '').trim().replace(/\s*\([^)]*\)\s*$/, '')
   .replace(/[^a-z0-9\u0600-\u06FF]+/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 const schoolSlugFor = (name) => SCHOOL_SLUGS.get(schoolKey(name)) || '';
+// Collective labels stored as an employer name are not a school. They used to get their own
+// directory page ("/school/school-2/", titled "مدارس ومؤسسات تعليمية"), which is a placeholder,
+// so their listings stay on the job pages without a school page behind them.
+const GENERIC_EMPLOYERS = new Set([
+  'مدارس ومؤسسات تعليمية', 'مدارس ومؤسسات تعليميه', 'مدارس دولية', 'مدارس دوليه', 'مدارس',
+  'مدرسة دولية', 'مؤسسة تعليمية', 'جهة العمل غير محددة', 'غير محدد', 'مدارس ومؤسسات',
+].map((name) => schoolKey(name)));
 function slugifySchool(name) {
   return String(name || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '').slice(0, 72).replace(/-+$/, '');
@@ -280,6 +306,7 @@ function buildSchools(rows) {
     const name = String(job.company || '').trim().replace(/\s+/g, ' ');
     if (!name) continue;
     const key = schoolKey(name);
+    if (GENERIC_EMPLOYERS.has(key)) continue;
     let school = map.get(key);
     if (!school) { school = { key, name, names: new Map(), jobs: [], cities: new Map(), countries: new Map(), isos: new Map() }; map.set(key, school); }
     school.names.set(name, (school.names.get(name) || 0) + 1);
@@ -360,13 +387,14 @@ function renderSchool(school, lang) {
   const countryEn = COUNTRY_EN[school.isoCode] || '';
   const cityEn = school.cityName ? (CITY_EN[school.cityName] || school.cityName) : '';
   const place = ar ? [school.cityName, school.countryName].filter(Boolean).join('، ') : [cityEn, countryEn].filter(Boolean).join(', ');
-  const roleWord = ar ? (count === 1 ? 'وظيفة مفتوحة' : 'وظائف مفتوحة') : (count === 1 ? 'open role' : 'open roles');
+  const roleWord = ar ? arJobsWord(count) : (count + (count === 1 ? ' open role' : ' open roles'));
+  const countText = roleWord;
   const displayName = ar ? school.name : schoolNameEn(school);
-  const titleCore = displayName + ' – ' + count + ' ' + roleWord;
+  const titleCore = displayName + ' – ' + countText;
   const titleTag = ar ? titleCore + ' | تيتش جرانت' : (titleCore + ' | TeachGrant').length > 60 ? titleCore : titleCore + ' | TeachGrant';
   const summary = ar
-    ? 'الوظائف التعليمية المفتوحة في ' + school.name + (place ? ' (' + place + ')' : '') + ' على TeachGrant: ' + count + ' ' + roleWord + ' مع روابط التفاصيل.'
-    : count + ' open teaching role' + (count === 1 ? '' : 's') + ' at ' + displayName + (place ? ' (' + place + ')' : '') + ' on TeachGrant.';
+    ? 'الوظائف التعليمية المفتوحة في ' + school.name + (place ? ' (' + place + ')' : '') + ' على TeachGrant: ' + countText + ' مع روابط التفاصيل.'
+    : roleWord + ' at ' + displayName + (place ? ' (' + place + ')' : '') + ' on TeachGrant.';
   const facts = (ar
     ? [['الدولة', school.countryName], ['المدينة', school.cityName], ['الوظائف المفتوحة', String(count)]]
     : [['Country', countryEn], ['City', cityEn], ['Open roles', String(count)]])
@@ -471,7 +499,7 @@ function renderSchoolIndex(schools, lang) {
     const cards = list.map((school) => {
       const open = school.jobs.filter((job) => !isExpired(job)).length;
       const cityShown = ar ? school.cityName : (school.cityName ? (CITY_EN[school.cityName] || school.cityName) : '');
-      const bits = [cityShown, open + (ar ? (open === 1 ? ' وظيفة' : ' وظائف') : (open === 1 ? ' role' : ' roles'))].filter(Boolean).join(' · ');
+      const bits = [cityShown, ar ? arJobsWord(open) : (open === 1 ? '1 role' : open + ' roles')].filter(Boolean).join(' · ');
       return '<a class="school-card"' + (school.curricula && school.curricula.length ? ' data-curr="' + school.curricula.join(' ') + '"' : '') + ' href="' + (ar ? '/school/' : '/en/school/') + school.slug + '/"><strong>' + escapeHtml(ar ? school.name : schoolNameEn(school)) + '</strong><span>' + escapeHtml(bits) + '</span></a>';
     }).join('');
     return '<h2>' + escapeHtml(label) + ' (' + list.length + ')</h2><div class="school-grid">' + cards + '</div>';
@@ -590,19 +618,15 @@ function renderPage(kind, item, allRows = []) {
   if (!summary) summary = isJob
     ? 'تفاصيل الوظيفة التعليمية وشروط التقديم عبر TeachGrant.'
     : 'تفاصيل المنحة الدراسية وشروط التقديم عبر TeachGrant.';
-  // Keep the brand suffix inside a concise title length for search results.
-  const baseTitle = title.length > 40 ? title.slice(0, 39).trimEnd() + '…' : title;
-  // The employer belongs in the title: it keeps each listing's title unique and matches how
-  // teachers search ("English teacher <school>"). Everything stays inside a sensible length.
+  // Titles are never cut mid-word. The heading and the share preview carry the whole title; the
+  // document title shortens only at a word boundary, and drops the employer before it would have
+  // to cut the job title itself, because half an employer name reads worse than none.
   const employer = isJob ? String(item.company || '').replace(/\s+/g, ' ').trim() : '';
   const seoTitle = (() => {
-    if (!employer) return baseTitle;
-    const emp = employer.length > 34 ? employer.slice(0, 33).trimEnd() + '…' : employer;
-    const suffix = ' في ' + emp;
-    const room = 58 - suffix.length;
-    if (baseTitle.length <= room) return baseTitle + suffix;
-    if (room < 18) return baseTitle;
-    return baseTitle.slice(0, room - 1).trimEnd() + '…' + suffix;
+    const full = employer ? title + ' في ' + employer : title;
+    if (full.length <= 62) return full;
+    if (title.length <= 62) return title;
+    return trimWords(title, 62);
   })();
   const meta = isJob ? jobMeta(item.description) : {};
   const apply = safeUrl(item.apply_link || item.link);
@@ -613,18 +637,21 @@ function renderPage(kind, item, allRows = []) {
     ? [
         ['الدولة', location], ['المدينة', meta.city || 'غير محددة'], ['التخصص', meta.specialty || 'غير محدد'],
         ['المنهج', curriculumAr(meta.curriculum)],
-        ['نوع الوظيفة', item.type || 'غير محدد'], ['آخر موعد للتقديم', deadlineLabel(item.deadline, 'راجع جهة العمل')],
+        ['نوع الوظيفة', item.type || 'غير محدد'], ['آخر موعد للتقديم', deadlineLabel(item.deadline, DEADLINE_UNKNOWN)],
         ...(salaryLabel(meta) ? [['الراتب المعلن', salaryLabel(meta)]] : []),
       ]
     : [
         ['الدولة', location],
         ['المرحلة الدراسية', ({high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'بكالوريوس',masters:'ماجستير',phd:'دكتوراه',other:'زمالة / أخرى'})[item.study_level] || item.type || 'غير محددة'],
         ['نوع التمويل', ({fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'تفاصيل التمويل وفق الإعلان'})[item.funding_type] || item.funding || 'راجع التفاصيل'],
-        ['حالة التقديم', expired ? 'انتهى التقديم' : (W ? W.status : 'مفتوحة الآن')], [W ? 'نوافذ التقديم' : 'آخر موعد للتقديم', W ? W.windowsText : deadlineLabel(item.deadline, 'راجع الموقع الرسمي')],
+        ['حالة التقديم', expired ? 'انتهى التقديم' : (W ? W.status : 'مفتوحة الآن')], [W ? 'نوافذ التقديم' : 'آخر موعد للتقديم', W ? W.windowsText : deadlineLabel(item.deadline, DEADLINE_UNKNOWN)],
       ];
   const TG_PLACEHOLDERS = new Set(['غير محددة', 'غير محدد', 'راجع جهة العمل', 'راجع التفاصيل', 'راجع الموقع الرسمي', '']);
+  // The deadline row always shows: a listing with no stated closing date says so instead of
+  // silently dropping the row, which left the page ambiguous.
+  const ALWAYS_SHOWN_FACTS = new Set(['آخر موعد للتقديم', 'نوافذ التقديم']);
   const factsHtml = facts
-    .filter((fact) => !TG_PLACEHOLDERS.has(String(fact[1] == null ? '' : fact[1]).trim()))
+    .filter((fact) => ALWAYS_SHOWN_FACTS.has(fact[0]) || !TG_PLACEHOLDERS.has(String(fact[1] == null ? '' : fact[1]).trim()))
     .map((fact) => '<div class="fact"><b>' + escapeHtml(fact[0]) + '</b><span>' + escapeHtml(fact[1]) + '</span></div>').join('');
   const hubLinksHtml = isJob
     ? (() => {
@@ -652,6 +679,7 @@ function renderPage(kind, item, allRows = []) {
     if (meta.specialty) ov.push('التخصص المطلوب حسب الإعلان: ' + meta.specialty + '.');
     if (expired) ov.push('انتهى موعد التقديم لهذه الوظيفة في ' + String(item.deadline).slice(0, 10) + '.');
     else if (left) ov.push('آخر موعد للتقديم هو ' + left + '، ويُفضل التقديم مبكرًا لأن بعض الجهات تغلق باب التقديم عند اكتمال العدد.');
+    else ov.push('لم يُعلن الإعلان آخر موعد للتقديم، فراجع الصفحة الرسمية للجهة قبل التقديم للتأكد من الموعد.');
     if (plainText(requirements)) ov.push('أبرز ما ورد في المتطلبات: ' + short(requirements, 140) + '.');
     else ov.push('لم يذكر الإعلان المتطلبات تفصيلًا، فراجع الصفحة الرسمية للجهة قبل التقديم.');
     ov.push('الراتب والمزايا والجنسيات المقبولة تختلف بين الجهات، ولم يُدرج هنا إلا ما ورد في الإعلان الأصلي، فتأكد منها من الرابط الرسمي.');
@@ -662,6 +690,7 @@ function renderPage(kind, item, allRows = []) {
     else if (fundingText) ov.push('التمويل: ' + short(fundingText, 150) + '.');
     if (expired) ov.push('انتهى موعد التقديم لهذه المنحة في ' + String(item.deadline).slice(0, 10) + '.');
     else if (W) ov.push(W.windowsText + '.'); else if (left) ov.push('آخر موعد للتقديم هو ' + left + '.');
+    else ov.push('لم يُعلن الإعلان آخر موعد للتقديم، فراجع الموقع الرسمي للجهة المانحة للتأكد من الموعد.');
     ov.push(Array.isArray(item.eligible_countries) && item.eligible_countries.length ? 'الدول المؤهلة مذكورة أدناه.' : 'لم تُحدَّد الدول المؤهلة هنا، فتحقق من شرط الجنسية في الموقع الرسمي قبل التقديم.');
     ov.push('تتغير مواعيد المنح وشروطها بين دورة وأخرى، فاعتمد دائمًا على الموقع الرسمي للتأكد.');
   }
@@ -728,7 +757,9 @@ function renderPage(kind, item, allRows = []) {
   const crumbs = {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'TeachGrant','item':SITE + '/'},{'@type':'ListItem','position':2,'name':isJob ? 'الوظائف' : 'المنح الدراسية','item':SITE + (isJob ? '/jobs/' : '/scholarships/')},{'@type':'ListItem','position':3,'name':title,'item':canonical}]};
   const jsonLd = schemaScript(schema) + schemaScript(crumbs);
   const enStaticPage = !isJob && EN_SCHOLARSHIP_IDS.has(String(item.id));
-  const enPath = enStaticPage ? '/en/scholarship/' + id + '/' : (isJob ? '/en/job.html?id=' + id : '/en/scholarship.html?id=' + id);
+  // A job with English text gets a real page at /en/job/<id>/ from generate-english-jobs.mjs.
+  const enJobPage = isJob && Boolean(englishTitle(item));
+  const enPath = enStaticPage ? '/en/scholarship/' + id + '/' : enJobPage ? '/en/job/' + id + '/' : (isJob ? '/en/job.html?id=' + id : '/en/scholarship.html?id=' + id);
   const backPath = isJob ? '/#jobs' : '/#scholarships';
   const dl = String(item.deadline || '').slice(0, 10);
   // Date guard: if the page is opened after its deadline (before the next daily rebuild), close it in the browser.
@@ -741,13 +772,13 @@ function renderPage(kind, item, allRows = []) {
     expired ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">',
     '<meta name="description" content="' + escapeHtml(summary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
-    ...(enStaticPage ? [
+    ...(enStaticPage || enJobPage ? [
       '<link rel="alternate" hreflang="ar" href="' + canonical + '">',
       '<link rel="alternate" hreflang="en" href="' + SITE + enPath + '">',
       '<link rel="alternate" hreflang="x-default" href="' + canonical + '">',
     ] : []),
     '<meta property="og:type" content="article"><meta property="og:site_name" content="TeachGrant">',
-    '<meta property="og:title" content="' + escapeHtml(seoTitle + ' | تيتش جرانت') + '">',
+    '<meta property="og:title" content="' + escapeHtml(title + ' | تيتش جرانت') + '">',
     '<meta property="og:description" content="' + escapeHtml(summary) + '"><meta property="og:url" content="' + canonical + '">',
     '<meta property="og:image" content="' + SITE + '/teachgrant-banner.png?v=2">',
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
@@ -844,11 +875,8 @@ async function writeGenerated(kind, rows) {
 
 // ---- Arabic hub pages: the live count in the title and H1, and the Arabic brand phrase.
 function countPhrase(n) {
-  if (n === 0) return 'لا وظائف مفتوحة الآن';
-  if (n === 1) return 'وظيفة واحدة';
-  if (n === 2) return 'وظيفتان';
-  if (n >= 3 && n <= 10) return n + ' وظائف';
-  return n + ' وظيفة';
+  // Non-breaking space: the count and its noun wrap as one unit instead of splitting a heading.
+  return arJobsWord(n).replace(' ', '\u00A0').replace('لا\u00A0وظائف مفتوحة', 'لا وظائف مفتوحة');
 }
 const HUB_COUNTRY = { QA: { slug: 'qatar', label: 'قطر' }, AE: { slug: 'uae', label: 'الإمارات' }, SA: { slug: 'saudi-arabia', label: 'السعودية' } };
 // Subject hubs, matched against the listing's own specialty text. A value that reads as a

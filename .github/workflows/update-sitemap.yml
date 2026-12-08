@@ -38,6 +38,12 @@ jobs:
       - name: Generate English scholarship pages
         run: node scripts/generate-english-scholarships.mjs
 
+      - name: Generate English job pages
+        run: node scripts/generate-english-jobs.mjs
+
+      - name: Write the English UI text into /en/
+        run: node scripts/localize-english-home.mjs
+
       - name: Generate sitemap.xml
         run: node scripts/generate-sitemap.mjs
 
@@ -72,6 +78,8 @@ jobs:
             git reset --hard origin/main
             node scripts/generate-static-opportunities.mjs
             node scripts/generate-english-scholarships.mjs
+            node scripts/generate-english-jobs.mjs
+            node scripts/localize-english-home.mjs
             node scripts/generate-sitemap.mjs
             node scripts/generate-listings.mjs
             node scripts/optimize-head.mjs

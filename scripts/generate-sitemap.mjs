@@ -34,7 +34,7 @@ async function fetchAll(table, columns) {
   const rows = [];
   const pageSize = 1000;
   for (let from = 0; ; from += pageSize) {
-    const url = `${SUPABASE_URL}/rest/v1/${table}?select=${columns}&order=created_at.desc`;
+    const url = `${SUPABASE_URL}/rest/v1/${table}?select=${columns}&order=created_at.desc,id.desc`;
     const res = await fetch(url, {
       headers: {
         apikey: SUPABASE_KEY,
@@ -82,11 +82,24 @@ function isPublicScholarship(s) {
   return !s.deadline || String(s.deadline).slice(0, 10) >= todayLocal();
 }
 
-function entry(kind, row, priority) {
+// hreflang alternates live in the sitemap as well as on the page, so a search engine that only
+// reads the sitemap still learns that the Arabic and English pages are the same opportunity.
+function alternates(arUrl, enUrl) {
+  return `<xhtml:link rel="alternate" hreflang="ar" href="${arUrl}"/><xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/><xhtml:link rel="alternate" hreflang="x-default" href="${arUrl}"/>`;
+}
+
+function entry(kind, row, priority, enUrl) {
   const id = encodeURIComponent(String(row.id));
   const date = row.created_at ? String(row.created_at).slice(0, 10) : '';
   const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `<lastmod>${date}</lastmod>` : '';
-  return `  <url><loc>${SITE}/${kind}/${id}/</loc>${lastmod}<changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
+  const loc = `${SITE}/${kind}/${id}/`;
+  const links = enUrl ? alternates(loc, enUrl) : '';
+  return `  <url><loc>${loc}</loc>${links}${lastmod}<changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
+}
+
+// The English page for the same listing, listed on its own line with the same alternates.
+function englishEntry(kind, id, enUrl, priority) {
+  return `  <url><loc>${enUrl}</loc>${alternates(`${SITE}/${kind}/${id}/`, enUrl)}<changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
 }
 
 const xml = await readFile(SITEMAP, 'utf8');
@@ -126,11 +139,19 @@ async function listSchools(base) {
     return [];
   }
 }
+// Detail pages are listed only when the page generator actually wrote them, so the sitemap can
+// never point at a /job/<id>/ that does not exist (job 590 was listed while its page was missing).
+const jobPages = await listSchools(path.join(ROOT, 'job'));
+const scholarshipPages = await listSchools(path.join(ROOT, 'scholarship'));
+const hasPage = (dirs) => (dirs.length ? (id) => dirs.includes(String(id)) : () => true);
 const arSchools = await listSchools(path.join(ROOT, 'school'));
 const enSchools = await listSchools(path.join(ROOT, 'en', 'school'));
 // English scholarship pages come from the folders scripts/generate-english-scholarships.mjs wrote,
 // so the sitemap can only list pages that actually exist.
 const enScholarships = await listSchools(path.join(ROOT, 'en', 'scholarship'));
+const enJobs = await listSchools(path.join(ROOT, 'en', 'job'));
+const enScholarshipSet = new Set(enScholarships);
+const enJobSet = new Set(enJobs);
 const schoolUrls = [
   '  <url><loc>' + SITE + '/schools/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>',
   ...arSchools.map((slug) => '  <url><loc>' + SITE + '/school/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>'),
@@ -138,22 +159,28 @@ const schoolUrls = [
   ...enSchools.map((slug) => '  <url><loc>' + SITE + '/en/school/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>'),
 ];
 
-const newIdCount = openJobs.length + publicScholarships.length + enScholarships.length;
+const listedJobs = openJobs.filter((j) => hasPage(jobPages)(j.id));
+const listedScholarships = publicScholarships.filter((s) => hasPage(scholarshipPages)(s.id));
+const newIdCount = listedJobs.length + listedScholarships.length + enScholarships.length + enJobs.length;
 if (newIdCount === 0) fail('Supabase returned no jobs and no scholarships; leaving sitemap.xml untouched.');
 if (oldIdCount >= 20 && newIdCount < oldIdCount * 0.5) {
   fail(`Only ${newIdCount} detail URLs came back (sitemap had ${oldIdCount}); refusing to shrink by more than half.`);
 }
 
-const header = xml.slice(0, xml.indexOf(urlBlocks[0])).replace(/\s+$/, '');
+// The hreflang alternates need the xhtml namespace on <urlset>.
+const header = xml.slice(0, xml.indexOf(urlBlocks[0])).replace(/\s+$/, '')
+  .replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">');
 const output =
   header +
   '\n' +
   [
     ...staticBlocks.map((b) => b.replace(/\s+$/, '')),
-    ...openJobs.map((j) => entry('job', j, '0.8')),
-    ...publicScholarships.map((s) => entry('scholarship', s, '0.8')),
+    ...listedJobs.map((j) => entry('job', j, '0.8', enJobSet.has(String(j.id)) ? SITE + '/en/job/' + String(j.id) + '/' : '')),
+    ...listedJobs.filter((j) => enJobSet.has(String(j.id))).map((j) => englishEntry('job', String(j.id), SITE + '/en/job/' + String(j.id) + '/', '0.7')),
+    ...listedScholarships.map((s) => entry('scholarship', s, '0.8', enScholarshipSet.has(String(s.id)) ? SITE + '/en/scholarship/' + String(s.id) + '/' : '')),
+    ...listedScholarships.filter((s) => enScholarshipSet.has(String(s.id))).map((s) => englishEntry('scholarship', String(s.id), SITE + '/en/scholarship/' + String(s.id) + '/', '0.7')),
     ...schoolUrls,
-    ...enScholarships.map((id) => '  <url><loc>' + SITE + '/en/scholarship/' + id + '/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>'),
   ].join('\n') +
   '\n</urlset>\n';
 
@@ -162,6 +189,6 @@ if (output === xml) {
 } else {
   await writeFile(SITEMAP, output, 'utf8');
   console.log(
-    `sitemap.xml updated: ${staticBlocks.length} static, ${openJobs.length} jobs, ${publicScholarships.length} scholarships, ${arSchools.length} schools, ${enScholarships.length} English scholarship pages (was ${oldIdCount} detail URLs).`,
+    `sitemap.xml updated: ${staticBlocks.length} static, ${listedJobs.length} jobs, ${listedScholarships.length} scholarships, ${arSchools.length} schools, ${enJobs.length} English job pages, ${enScholarships.length} English scholarship pages (was ${oldIdCount} detail URLs).`,
   );
 }
