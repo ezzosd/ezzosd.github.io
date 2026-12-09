@@ -118,16 +118,16 @@ def sources_html(srcs):
 # ---------- contact ----------
 def contact():
     body_ar = '''<section class="panel"><h2>راسلنا</h2><p>نقرأ كل رسالة. اكتب لنا إذا وجدت إعلانًا غير صحيح أو منتهيًا، أو أردت نشر فرصة تعليمية، أو عندك اقتراح لتحسين الموقع.</p>
-<ul><li>البريد الإلكتروني: <a href="mailto:info@teachgrant.tech" dir="ltr"><strong>info@teachgrant.tech</strong></a></li>
+<ul><li>البريد الإلكتروني: <a href="mailto:contact@teachgrant.tech" dir="ltr"><strong>contact@teachgrant.tech</strong></a></li>
 <li>تيليجرام (أحدث الفرص): <a href="https://t.me/TeachGrant" target="_blank" rel="noopener" dir="ltr">t.me/TeachGrant</a></li>
 <li>فيسبوك: <a href="https://www.facebook.com/teachgrant.tech" target="_blank" rel="noopener" dir="ltr">facebook.com/teachgrant.tech</a></li>
 <li>يوتيوب: <a href="https://www.youtube.com/@TeachGrantTech" target="_blank" rel="noopener" dir="ltr">@TeachGrantTech</a></li></ul>
 <p class="muted">لا نطلب منك أي مبلغ مالي في أي مرحلة. إذا طلب منك أحد مالًا باسم TeachGrant فلا تدفع وراسلنا على البريد أعلاه.</p></section>
 <section class="panel"><h2>من نحن وما دورنا</h2><p>TeachGrant موقع مستقل يجمع الوظائف التعليمية والمنح الدراسية في مكان واحد. <strong>نحن لسنا جهة توظيف</strong> ولا نمثل المدارس أو الجامعات أو الجهات المانحة. التقديم يتم لدى المدرسة أو الجهة المعلنة عبر صفحتها الرسمية، ونحن لا نستلم طلبات التقديم ولا نضمن القبول أو التوظيف.</p><a class="btn" href="/about/">اقرأ عن المنصة</a></section>
 <section class="panel"><h2>إبلاغ عن إعلان</h2><p>إذا كان إعلان منتهيًا أو مشبوهًا، أرسل لنا رابط صفحته على TeachGrant مع سبب البلاغ، وسنراجعه ونحذفه عند الحاجة.</p></section>'''
-    page('/contact/', 'تواصل معنا | TeachGrant', 'طرق التواصل مع TeachGrant: البريد الإلكتروني وتيليجرام وفيسبوك، وتوضيح أننا لسنا جهة توظيف.', 'تواصل معنا', 'نرد على الرسائل عبر البريد. ولسنا جهة توظيف: التقديم يكون لدى المدرسة أو الجهة المعلنة.', body_ar, 'ar', 'contact', jsonld={"@context": "https://schema.org", "@type": "ContactPage", "name": "تواصل معنا", "url": SITE + '/contact/', "mainEntity": {"@type": "Organization", "name": "TeachGrant", "url": SITE + '/', "email": "info@teachgrant.tech"}})
+    page('/contact/', 'تواصل معنا | TeachGrant', 'طرق التواصل مع TeachGrant: البريد الإلكتروني وتيليجرام وفيسبوك، وتوضيح أننا لسنا جهة توظيف.', 'تواصل معنا', 'نرد على الرسائل عبر البريد. ولسنا جهة توظيف: التقديم يكون لدى المدرسة أو الجهة المعلنة.', body_ar, 'ar', 'contact', jsonld={"@context": "https://schema.org", "@type": "ContactPage", "name": "تواصل معنا", "url": SITE + '/contact/', "mainEntity": {"@type": "Organization", "name": "TeachGrant", "url": SITE + '/', "email": "contact@teachgrant.tech"}})
     body_en = '''<section class="panel"><h2>Write to us</h2><p>We read every message. Write if you found a wrong or expired listing, want a teaching opportunity listed, or have a suggestion for the site.</p>
-<ul><li>Email: <a href="mailto:info@teachgrant.tech"><strong>info@teachgrant.tech</strong></a></li>
+<ul><li>Email: <a href="mailto:contact@teachgrant.tech"><strong>contact@teachgrant.tech</strong></a></li>
 <li>Telegram (latest opportunities): <a href="https://t.me/TeachGrant" target="_blank" rel="noopener">t.me/TeachGrant</a></li>
 <li>Facebook: <a href="https://www.facebook.com/teachgrant.tech" target="_blank" rel="noopener">facebook.com/teachgrant.tech</a></li>
 <li>YouTube: <a href="https://www.youtube.com/@TeachGrantTech" target="_blank" rel="noopener">@TeachGrantTech</a></li></ul>
