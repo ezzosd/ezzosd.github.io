@@ -21,7 +21,7 @@
             serviceCv:"منشئ السيرة الذاتية", serviceCvDesc:"إعداد سيرة ذاتية احترافية للمعلمين والطلاب.", serviceLetter:"خطابات التقديم", serviceLetterDesc:"إنشاء خطابات تقديم ورسائل دافع منظمة.",
             serviceFinder:"مساعد البحث عن المنح", serviceFinderDesc:"اكتشاف الفرص وفق المرحلة والتخصص وشروط الأهلية.", serviceInterview:"الاستعداد للمقابلات", serviceInterviewDesc:"التدرب على مقابلات الوظائف التعليمية.", serviceOpen:"ابدأ الآن ←", comingSoon:"قريبًا",
             developmentEyebrow:"تعلم مستمر • نمو مهني", developmentTitle:"استثمر في مهاراتك، وكن مستعدًا للفرصة القادمة", developmentDescription:"يجمع مركز التطوير المهني أدلة عملية ومقالات وموارد تعليمية تساعد المعلمين والطلاب على اتخاذ خطوات أكثر ثقة.", developmentCta:"تصفح الأدلة", alertsTitle:"نبّهني بالوظائف الجديدة", alertsLine:"أرسل لي على تيليجرام الوظائف الجديدة المطابقة للدولة ونوع الوظيفة المختارين، مرة واحدة يوميًا.", alertsButton:"شغّل التنبيهات على تيليجرام",
-            communityTitle:"كن جزءًا من مجتمع TeachGrant", communityDescription:"تابع الفرص الجديدة والتحديثات عبر قنواتنا الرسمية.", communityCta:"انضم إلى مجتمعنا", facebook:"فيسبوك", whatsapp:"واتساب", telegram:"تيليجرام", instagram:"إنستجرام",
+            communityTitle:"كن جزءًا من مجتمع TeachGrant", communityDescription:"تابع الفرص الجديدة والتحديثات عبر قنواتنا الرسمية.", communityCta:"انضم إلى مجتمعنا", facebook:"فيسبوك", whatsapp:"واتساب", telegram:"تيليجرام", instagram:"إنستجرام", linkedin:"لينكدإن",
             heroTabJobs:"وظائف", heroTabSch:"منح دراسية", heroAllCountries:"كل الدول", heroAllTypes:"كل الأنواع", heroAllLevels:"كل المراحل", heroGo:"عرض النتائج", latestJobsHome:"أحدث الوظائف", latestSchHome:"أحدث المنح الدراسية", viewAllJobs:"عرض كل الوظائف ←", viewAllSch:"عرض كل المنح ←", loadingShort:"جاري التحميل...", latestJobs:"أحدث الوظائف التعليمية", latestScholarships:"أحدث المنح الدراسية", contentLanguageNote:"تُعرض تفاصيل الفرص باللغة التي قدمتها الجهة الناشرة عند عدم توفر ترجمة معتمدة.",
             whatsappLabel:"تواصل معنا عبر واتساب", footerIntro:"جسرك نحو مستقبل تعليمي أفضل. نجمع لك أفضل الفرص والمنح من جميع أنحاء العالم في مكان واحد.", footerQuickLinks:"روابط سريعة", footerContact:"تواصل معنا", privacy:"سياسة الخصوصية", terms:"الشروط والأحكام"
           },
@@ -47,7 +47,7 @@
             serviceCv:"CV Builder", serviceCvDesc:"Create a professional CV for teachers and students.", serviceLetter:"Application Letters", serviceLetterDesc:"Prepare structured cover letters and motivation letters.",
             serviceFinder:"Scholarship Finder", serviceFinderDesc:"Discover opportunities by degree, subject and eligibility.", serviceInterview:"Interview Preparation", serviceInterviewDesc:"Practice for teaching job interviews.", comingSoon:"Coming soon",
             developmentEyebrow:"Continuous learning • Career growth", developmentTitle:"Invest in your skills and be ready for your next opportunity", developmentDescription:"The professional development center brings together practical guides, articles and learning resources that help teachers and students take their next steps with confidence.", developmentCta:"Browse the guides", alertsTitle:"Get new job alerts", alertsLine:"Send me new jobs matching the chosen country and job type on Telegram, once a day.", alertsButton:"Turn on Telegram alerts",
-            communityTitle:"Become part of the TeachGrant community", communityDescription:"Follow new opportunities and updates through our official channels.", communityCta:"Join our community", facebook:"Facebook", whatsapp:"WhatsApp", telegram:"Telegram", instagram:"Instagram",
+            communityTitle:"Become part of the TeachGrant community", communityDescription:"Follow new opportunities and updates through our official channels.", communityCta:"Join our community", facebook:"Facebook", whatsapp:"WhatsApp", telegram:"Telegram", instagram:"Instagram", linkedin:"LinkedIn",
             heroTabJobs:"Jobs", heroTabSch:"Scholarships", heroAllCountries:"All countries", heroAllTypes:"All types", heroAllLevels:"All levels", heroGo:"Show results", latestJobsHome:"Latest jobs", latestSchHome:"Latest scholarships", viewAllJobs:"View all jobs →", viewAllSch:"View all scholarships →", loadingShort:"Loading...", latestJobs:"Latest Teaching Jobs", latestScholarships:"Latest Scholarships", contentLanguageNote:"Opportunity details remain in the publisher's original language when a verified translation is not available.",
             whatsappLabel:"Contact us on WhatsApp", footerIntro:"Your bridge to a brighter educational future. Discover career and scholarship opportunities from around the world in one place.", footerQuickLinks:"Quick links", footerContact:"Contact us", privacy:"Privacy policy", terms:"Terms and conditions"
           }
@@ -728,6 +728,7 @@ const TG_SNAP = {};
 
                 updatePlatformStats();
                 setSocialLink('link-fb', socialsData.fb);
+                setSocialLink('link-li', socialsData.li);
                 setSocialLink('link-wa', socialsData.wa);
                 setSocialLink('link-tg', socialsData.tg);
                 setSocialLink('link-bot', socialsData.bot);
