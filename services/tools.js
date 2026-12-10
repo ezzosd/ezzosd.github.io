@@ -1300,6 +1300,736 @@ function initWorksheet() {
   });
 }
 
-var inits = { cv: initCV, letter: initLetter, finder: initFinder, interview: initInterview, sheet: initWorksheet };
+/* ====================================================== CV MATCHER */
+var MT_UI = {
+  ar: {
+    t: 'ارفع سيرتك أو الصق نصها', file: 'اختر ملف السيرة (PDF أو DOCX أو TXT)', or: 'أو الصق نص السيرة هنا',
+    ph: 'الصق هنا نص سيرتك الذاتية…', go: 'حلّل سيرتي وطابقها مع الوظائف', sample: 'تجربة بمثال', clear: 'مسح',
+    note: 'كل شيء يحدث داخل متصفحك: الملف لا يُرفع إلى أي خادم ولا يُخزَّن، ويُنسى بمجرد إغلاق الصفحة. المطابقة تُقارن نص سيرتك ببيانات الوظائف المنشورة على الموقع.',
+    read: 'جارٍ قراءة الملف…', parse: 'جارٍ تحليل السيرة…', jobs: 'جارٍ تحميل الوظائف المفتوحة…', scoring: 'جارٍ المطابقة…',
+    noFile: 'لم نتمكن من قراءة هذا الملف. جرّب ملف PDF نصي أو DOCX، أو الصق النص.',
+    scan: 'الملف يبدو صورة ممسوحة بلا نص قابل للقراءة. افتحه وانسخ نصه ثم الصقه هنا.',
+    empty: 'لم نجد نصًا كافيًا. الصق نص السيرة (لا يقل عن بضعة أسطر).',
+    wrongType: 'نقبل ملفات PDF أو DOCX أو TXT فقط. حوّل الملف أو الصق نص السيرة هنا.',
+    extract: 'ما فهمناه من سيرتك — صحّحه إن أخطأ', years: 'سنوات الخبرة', degree: 'المؤهل',
+    subj: 'المواد التي تدرّسها', cur: 'المناهج التي عملت بها', lvl: 'المراحل', extra: 'مؤشرات أخرى',
+    ielts: 'شهادة لغة (IELTS/TOEFL)', licence: 'ترخيص أو تصديق مهني', none: 'لم يُذكر',
+    res: 'أنسب الوظائف المفتوحة لسيرتك', resN: 'وظيفة مفتوحة على الموقع', noneRes: 'لم نجد وظيفة قريبة من ملفك الآن. جرّب إضافة مواد أخرى أو أزل فلتر البلد، أو تصفح كل الوظائف.',
+    gaps: 'أهم ما ينقصك في السيرة', gapNone: 'لا شيء واضحًا ينقصك مقارنة بالوظائف المطابقة.',
+    match: 'تطابق', why: 'لماذا', open: 'افتح الوظيفة ←', dl: 'آخر موعد', noDl: 'الموعد غير معلن', country: 'البلد',
+    all: 'كل البلدان', disc: 'نسبة التطابق مبنية على نص سيرتك وبيانات الإعلانات المنشورة، وهي مؤشر للإرشاد لا حكم على القبول. راجع شروط كل إعلان من مصدره الرسمي.',
+    degrees: [['', 'غير محدد'], ['2', 'بكالوريوس / دبلوم'], ['3', 'ماجستير'], ['4', 'دكتوراه']],
+    gapCur: 'وظائف من الأنسب لك تذكر منهجًا غير مذكور في سيرتك:',
+    gapExp: 'أعلى الوظائف المطابقة تطلب خبرة', gapExp2: 'سنوات ولديك', gapExp3: 'سنة.',
+    gapIelts: 'وظائف مطابقة تذكر شهادة لغة (IELTS/TOEFL) وسيرتك لا تذكرها.',
+    gapLicence: 'وظائف مطابقة تذكر ترخيصًا أو تصديقًا مهنيًا، ولم نجد ذلك في سيرتك.',
+    gapSubj: 'لم نتعرف على مادة تدريس واضحة في سيرتك، وهذا أهم عامل في المطابقة. اكتب المادة صراحة.',
+    noLicenceNote: 'الترخيص يُطلب في الخليج غالبًا، راجع شروط الإعلان.'
+  },
+  en: {
+    t: 'Upload your CV or paste its text', file: 'Choose your CV file (PDF, DOCX or TXT)', or: 'Or paste your CV text here',
+    ph: 'Paste your CV text here…', go: 'Analyse my CV and match it', sample: 'Try a sample', clear: 'Clear',
+    note: 'Everything happens in your browser: the file is never uploaded and never stored, and it is forgotten when you close the page. Matching compares your CV text with the listings published on the site.',
+    read: 'Reading the file…', parse: 'Reading your CV…', jobs: 'Loading open jobs…', scoring: 'Matching…',
+    noFile: 'We could not read this file. Try a text PDF or DOCX, or paste the text.',
+    scan: 'This file looks like a scan with no readable text. Open it, copy the text and paste it here.',
+    empty: 'No usable text found. Paste the CV text (a few lines at least).',
+    wrongType: 'We accept PDF, DOCX or TXT files only. Convert the file or paste the CV text here.',
+    extract: 'What we read from your CV — correct anything wrong', years: 'Years of experience', degree: 'Qualification',
+    subj: 'Subjects you teach', cur: 'Curricula you have worked with', lvl: 'Levels', extra: 'Other signals',
+    ielts: 'Language certificate (IELTS/TOEFL)', licence: 'Teaching licence or attestation', none: 'Not stated',
+    res: 'Open jobs that fit your CV best', resN: 'open jobs on the site', noneRes: 'No close match right now. Try adding another subject, removing the country filter, or browsing all jobs.',
+    gaps: 'What your CV is missing most', gapNone: 'Nothing obvious missing compared with the matched jobs.',
+    match: 'match', why: 'Why', open: 'Open the job →', dl: 'Deadline', noDl: 'No deadline stated', country: 'Country',
+    all: 'All countries', disc: 'The match percentage is based on your CV text and the published advert data. It is guidance, not a decision on your application. Check each advert on its official source.',
+    degrees: [['', 'Not stated'], ['2', "Bachelor's / diploma"], ['3', "Master's"], ['4', 'Doctorate']],
+    gapCur: 'Jobs that fit you mention a curriculum your CV does not:',
+    gapExp: 'The strongest matches ask for', gapExp2: 'years of experience and yours is', gapExp3: 'years.',
+    gapIelts: 'Matched jobs mention a language certificate (IELTS/TOEFL) and your CV does not.',
+    gapLicence: 'Matched jobs mention a teaching licence or attestation, which we did not find in your CV.',
+    gapSubj: 'We could not find a clear teaching subject in your CV, and that is the biggest factor in matching. State the subject explicitly.',
+    noLicenceNote: 'A licence is often required in the Gulf; check the advert terms.'
+  }
+};
+/* Arabic is matched on a normalised copy: hamza forms folded, ta-marbuta to ha, alef-maqsura to ya,
+   diacritics dropped. The patterns below are written in that normalised form. */
+function mtNorm(v) {
+  return String(v == null ? '' : v).toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+}
+/* canonical subjects: k = key, re = detector over job title + specialty + CV text */
+var MT_SUBJ = [
+  { k: 'math', re: /رياضيات|رياضه|حساب|mathemat|maths|\bmath\b/i },
+  { k: 'english', re: /اللغه الانجليزيه|انجليزي|انجليزيه|english|efl|esl|tesol/i },
+  { k: 'arabic', re: /اللغه العربيه|عربي|عربيه|arabic/i },
+  { k: 'science', re: /العلوم|علوم|science/i },
+  { k: 'physics', re: /فيزياء|physics/i },
+  { k: 'chemistry', re: /كيمياء|chemistry/i },
+  { k: 'biology', re: /احياء|أحياء|biology/i },
+  { k: 'social', re: /الدراسات الاجتماعيه|اجتماعيات|تاريخ|جغرافيا|social studies|history|geograph/i },
+  { k: 'ict', re: /الحاسب|حاسوب|تقنيه المعلومات|ict|computer|computing|information technology/i },
+  { k: 'art', re: /الفنون|فنون|التربيه الفنيه|\bart\b|design/i },
+  { k: 'music', re: /الموسيقي|موسيقي|music/i },
+  { k: 'pe', re: /التربيه البدنيه|بدنيه|physical education|\bpe\b/i },
+  { k: 'sen', re: /الاحتياجات الخاصه|دعم التعلم|التربيه الخاصه|special needs|\bsen\b|inclusion|learning support/i },
+  { k: 'leadership', re: /القياده|الاداره المدرسيه|مدير المدرسه|نائب المدير|headteacher|principal|vice principal|coordinator|leadership/i },
+  { k: 'kg', re: /رياض الاطفال|روضه|kindergarten|early years|nursery|eyfs/i },
+  { k: 'islamic', re: /التربيه الاسلاميه|اسلاميه|اسلامي|islamic/i },
+  { k: 'psych', re: /الارشاد|علم النفس|counsel|psycholog/i },
+  { k: 'french', re: /الفرنسيه|فرنسي|french/i },
+  { k: 'primary', re: /ابتدائي|primary|elementary/i },
+  { k: 'secondary', re: /ثانوي|secondary|high school|اعدادي|preparatory/i }
+];
+var MT_SUBJ_L = {
+  math: { ar: 'الرياضيات', en: 'Maths' }, english: { ar: 'اللغة الإنجليزية', en: 'English' }, arabic: { ar: 'اللغة العربية', en: 'Arabic' },
+  science: { ar: 'العلوم', en: 'Science' }, physics: { ar: 'الفيزياء', en: 'Physics' }, chemistry: { ar: 'الكيمياء', en: 'Chemistry' },
+  biology: { ar: 'الأحياء', en: 'Biology' }, social: { ar: 'الدراسات الاجتماعية', en: 'Social studies' }, ict: { ar: 'الحاسب', en: 'Computing' },
+  art: { ar: 'الفنون', en: 'Art' }, music: { ar: 'الموسيقى', en: 'Music' }, pe: { ar: 'التربية البدنية', en: 'PE' },
+  sen: { ar: 'دعم التعلم', en: 'Learning support' }, leadership: { ar: 'القيادة والإدارة', en: 'Leadership' }, kg: { ar: 'رياض الأطفال', en: 'Early years' },
+  islamic: { ar: 'التربية الإسلامية', en: 'Islamic studies' }, psych: { ar: 'الإرشاد', en: 'Counselling' }, french: { ar: 'الفرنسية', en: 'French' },
+  primary: { ar: 'المرحلة الابتدائية', en: 'Primary' }, secondary: { ar: 'المرحلة الثانوية', en: 'Secondary' }
+};
+var MT_CUR = [
+  { k: 'british', re: /بريطاني|بريطانيا|كامبريدج|igcse|gcse|a[- ]level|british|cambridge|national curriculum|ks[1-5]\b/i, ar: 'بريطاني', en: 'British' },
+  { k: 'american', re: /امريكي|american|common core|\bap\b|\bsat\b/i, ar: 'أمريكي', en: 'American' },
+  { k: 'ib', re: /\bib\b|baccalaureate|pyp|myp|\bdp\b|البكالوريا الدوليه/i, ar: 'IB', en: 'IB' },
+  { k: 'national', re: /المنهج الوطني|منهج وطني|وزاري|national curriculum of|قطري|مصري|سعودي/i, ar: 'وطني', en: 'National' }
+];
+function mtFind(list, text) { var s = mtNorm(text), out = []; list.forEach(function (x) { if (x.re.test(s)) out.push(x.k); }); return out; }
+function mtAr2En(s) { return String(s || '').replace(/[\u0660-\u0669]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 1584); }); }
+var MT_WORDS = { 'واحده': 1, 'سنتان': 2, 'سنتين': 2, 'اثنتان': 2, 'اثنين': 2, 'ثلاث': 3, 'ثلاثه': 3, 'اربع': 4, 'اربعه': 4, 'خمس': 5, 'خمسه': 5, 'ست': 6, 'سته': 6, 'سبع': 7, 'سبعه': 7, 'ثمان': 8, 'ثماني': 8, 'ثمانيه': 8, 'تسع': 9, 'تسعه': 9, 'عشر': 10, 'عشره': 10 };
+function mtYears(text) {
+  var t = mtAr2En(text), best = 0, m;
+  var words = mtNorm(t).split(/[^\p{L}]+/u);
+  var wi = words.indexOf('سنوات') > -1 ? words.indexOf('سنوات') : words.indexOf('سنين');
+  if (wi > 0 && MT_WORDS[words[wi - 1]]) best = MT_WORDS[words[wi - 1]];
+  var wj = words.indexOf('خبره');
+  if (wj > -1 && words[wj + 1] && MT_WORDS[words[wj + 1]] && MT_WORDS[words[wj + 1]] > best) best = MT_WORDS[words[wj + 1]];
+  var re1 = /(\d{1,2})\s*(?:\+)?\s*(?:سنوات|سنه|سنة|أعوام|اعوام|عام|years?|yrs?)/gi;
+  while ((m = re1.exec(t))) { var n = +m[1]; if (n > 0 && n < 45 && n > best) best = n; }
+  var total = 0;
+  var re2 = /(19\d{2}|20\d{2})\s*(?:-|–|—|to|حتى|الى|إلى)\s*(19\d{2}|20\d{2}|present|now|current|الآن|الان|حاليا|حاليًا|حتى الآن)/gi;
+  while ((m = re2.exec(t))) {
+    var a = +m[1], b = /^\d{4}$/.test(m[2]) ? +m[2] : new Date().getFullYear();
+    if (b >= a && b - a < 45) total += (b - a);
+  }
+  if (total > best && total < 45) best = total;
+  return best;
+}
+function parseCv(text) {
+  var t = mtNorm(String(text || '').replace(/\s+/g, ' '));
+  var deg = /دكتوراه|phd|doctorate|edd/i.test(t) ? '4' : /ماجستير|master|msc|\bma\b|mba/i.test(t) ? '3' : /بكالوريوس|بكالريوس|ليسانس|bachelor|bsc|\bba\b|bed|دبلوم|diploma/i.test(t) ? '2' : '';
+  var out = {
+    years: mtYears(t), degree: deg,
+    subj: mtFind(MT_SUBJ, t), cur: mtFind(MT_CUR, t),
+    lvl: mtFind(MT_SUBJ.filter(function (x) { return x.k === 'primary' || x.k === 'secondary' || x.k === 'kg'; }), t),
+    ielts: /ielts|toefl|شهاده اللغه|اختبار اللغه/i.test(t),
+    licence: /ترخيص|رخصه|تصديق|license|licence|attestation|qts|pgce|khda|adek/i.test(t)
+  };
+  return out;
+}
+function initMatch() {
+  var U = MT_UI[LANG];
+  var jobs = null, state = null, rows = [];
+  root.innerHTML = '<div class="panel active">' +
+    '<div class="panel-head"><h2>' + U.t + '</h2><p>' + U.note + '</p></div>' +
+    '<div class="cols"><div class="noprint">' +
+      '<div class="field"><label for="mtFile">' + U.file + '</label><input id="mtFile" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"></div>' +
+      '<p class="hint">' + U.or + '</p>' +
+      '<div class="field"><textarea id="mtText" placeholder="' + esc(U.ph) + '" style="min-height:190px"></textarea></div>' +
+      '<div class="actions"><button class="btn" id="mtGo" type="button">' + U.go + '</button><button class="btn secondary" id="mtSample" type="button">' + U.sample + '</button><button class="btn secondary" id="mtClear" type="button">' + U.clear + '</button></div>' +
+      '<p class="hint" id="mtMsg" role="status"></p>' +
+      '<div class="field"><label for="mtCountry">' + U.country + '</label><select id="mtCountry"><option value="">' + U.all + '</option><option value="uae">الإمارات / UAE</option><option value="qatar">قطر / Qatar</option><option value="saudi">السعودية / Saudi Arabia</option><option value="kuwait">الكويت / Kuwait</option><option value="oman">عمان / Oman</option><option value="bahrain">البحرين / Bahrain</option><option value="egypt">مصر / Egypt</option></select></div>' +
+    '</div><div><div id="mtExtract"></div><div id="mtOut"></div></div></div></div>';
+
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script'); s.src = src; s.onload = function () { res(); }; s.onerror = function () { rej(new Error(src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function readPdf(buf) {
+    /* Arabic PDFs printed from a browser store one glyph per item in visual order, which comes out
+       reversed and in presentation forms. Group items by line, read the line right-to-left when it is
+       made of those glyphs, and normalise the forms back to ordinary letters. */
+    var PRES = /[\uFB50-\uFDFF\uFE70-\uFEFF]/;
+    function itemsToText(items) {
+      var lines = {};
+      items.forEach(function (it) {
+        if (!it.str) return;
+        var y = Math.round(it.transform[5]);
+        (lines[y] = lines[y] || []).push(it);
+      });
+      return Object.keys(lines).sort(function (a, b) { return b - a; }).map(function (y) {
+        var arr = lines[y].slice().sort(function (a, b) { return a.transform[4] - b.transform[4]; });
+        var pres = arr.filter(function (i) { return PRES.test(i.str); }).length;
+        var seq = pres > arr.length / 2 ? arr.slice().reverse() : arr;
+        var out = '';
+        seq.forEach(function (it) {
+          var s = String(it.str);
+          if (PRES.test(s)) s = s.split('').reverse().join('').normalize('NFKC');
+          else s = s.normalize('NFKC');
+          out += s;
+        });
+        return out.replace(/\s+/g, ' ').trim();
+      }).join('\n');
+    }
+    if (window.pdfjsLib) return run();
+    return loadScript('/services/vendor/pdf.min.js').then(function () {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/services/vendor/pdf.worker.min.js';
+      return run();
+    });
+    function run() {
+      var task = window.pdfjsLib.getDocument({ data: new Uint8Array(buf) });
+      return task.promise.then(function (pdf) {
+        var out = [];
+        var chain = Promise.resolve();
+        for (var i = 1; i <= pdf.numPages && i <= 12; i++) {
+          (function (p) { chain = chain.then(function () { return pdf.getPage(p).then(function (pg) { return pg.getTextContent(); }).then(function (c) { out.push(itemsToText(c.items)); }); }); })(i);
+        }
+        return chain.then(function () { return out.join('\n'); });
+      });
+    }
+  }
+  function readDocx(buf) {
+    var ready = window.mammoth ? Promise.resolve() : loadScript('/services/vendor/mammoth.browser.min.js');
+    return ready.then(function () { return window.mammoth.extractRawText({ arrayBuffer: buf }); }).then(function (r) { return r.value || ''; });
+  }
+  function readFile(file) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onerror = function () { rej(fr.error); };
+      fr.onload = function () {
+        var buf = fr.result;
+        var name = (file.name || '').toLowerCase();
+        var p = /\.pdf$/.test(name) || file.type === 'application/pdf' ? readPdf(buf)
+          : /\.docx$/.test(name) || /officedocument/.test(file.type) ? readDocx(buf)
+            : Promise.resolve(typeof buf === 'string' ? buf : new TextDecoder().decode(buf));
+        p.then(res, rej);
+      };
+      if (/\.pdf$/.test((file.name || '').toLowerCase()) || /\.docx$/.test((file.name || '').toLowerCase()) || /officedocument/.test(file.type)) fr.readAsArrayBuffer(file);
+      else fr.readAsText(file);
+    });
+  }
+  function jobRows() {
+    if (rows.length) return Promise.resolve(rows);
+    return fetch('/data/jobs.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      var today = new Date(); today = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+      rows = ((d && d.rows) || []).filter(function (x) { var dl = String(x.deadline || '').slice(0, 10); return !dl || dl >= today; });
+      return rows;
+    });
+  }
+  function decodeMeta(desc) {
+    var m = String(desc || '').match(/<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/);
+    if (!m) return {};
+    try { return JSON.parse(decodeURIComponent(escape(atob(m[1])))); } catch (e) { try { return JSON.parse(atob(m[1])); } catch (e2) { return {}; } }
+  }
+  function classify(row) {
+    var meta = decodeMeta(row.description) || {};
+    var head = [row.title, meta.specialty].join(' ');
+    var body = [row.title, meta.specialty, row.requirements, row.description].join(' ');
+    var cur = '';
+    MT_CUR.forEach(function (c) { if (!cur && c.re.test(String(meta.curriculum || '') + ' ' + String(row.requirements || '') + ' ' + String(row.description || ''))) cur = c.k; });
+    var expm = String(row.requirements || ' ' + row.description || '').match(/(\d{1,2})\s*(?:\+)?\s*(?:سنوات|سنة|years?)/i);
+    return {
+      id: row.id, title: row.title || '', company: row.company || '', loc: row.location || '',
+      deadline: String(row.deadline || '').slice(0, 10),
+      subj: mtFind(MT_SUBJ, head), bodySubj: mtFind(MT_SUBJ, body),
+      lvl: mtFind(MT_SUBJ.filter(function (x) { return x.k === 'primary' || x.k === 'secondary' || x.k === 'kg'; }), head),
+      cur: cur, needYears: expm ? +expm[1] : 0,
+      needIelts: /ielts|toefl/i.test(body), needLicence: /ترخيص|رخصة|license|licence|qts|pgce/i.test(body)
+    };
+  }
+  function countryOf(loc) {
+    var s = String(loc || '');
+    if (/الإمارات|الامارات|uae|emirates|دبي|أبوظبي|ابوظبي|الشارقة|عجمان|رأس الخيمة/i.test(s)) return 'uae';
+    if (/قطر|qatar|الدوحة|الدوحه/i.test(s)) return 'qatar';
+    if (/السعودية|saudi|الرياض|جدة|جده|الدمام|مكة|المدينة/i.test(s)) return 'saudi';
+    if (/الكويت|kuwait/i.test(s)) return 'kuwait';
+    if (/عمان|عُمان|oman|مسقط/i.test(s)) return 'oman';
+    if (/البحرين|bahrain|المنامة/i.test(s)) return 'bahrain';
+    if (/مصر|egypt|القاهرة|القاهره|الجيزة/i.test(s)) return 'egypt';
+    return '';
+  }
+  function label(list, lang) { return list.map(function (k) { return MT_SUBJ_L[k] ? MT_SUBJ_L[k][lang] : k; }); }
+  function renderExtract() {
+    if (!state) { $('mtExtract').innerHTML = ''; return; }
+    var chips = function (kind, keys, all) {
+      return '<div class="chips">' + all.map(function (k) {
+        var on = keys.indexOf(k) > -1;
+        return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-mk="' + kind + '" data-mv="' + k + '">' + esc(MT_SUBJ_L[k][LANG]) + '</button>';
+      }).join('') + '</div>';
+    };
+    var curAll = MT_CUR.map(function (c) { return c.k; });
+    $('mtExtract').innerHTML = '<div class="seo" style="padding:16px;margin:0 0 14px">' +
+      '<strong>' + U.extract + '</strong>' +
+      '<div class="form-grid" style="margin-top:10px">' +
+        field('mtYears', U.years, { type: 'number' }) + field('mtDegree', U.degree, { type: 'select', options: U.degrees }) +
+      '</div>' +
+      '<h3 class="h3s">' + U.subj + '</h3>' + chips('subj', state.subj, MT_SUBJ.map(function (x) { return x.k; }).filter(function (k) { return k !== 'primary' && k !== 'secondary' && k !== 'kg'; })) +
+      '<h3 class="h3s">' + U.cur + '</h3><div class="chips">' + curAll.map(function (k) {
+        var c = MT_CUR.filter(function (x) { return x.k === k; })[0];
+        return '<button type="button" class="chip' + (state.cur.indexOf(k) > -1 ? ' on' : '') + '" data-mk="cur" data-mv="' + k + '">' + esc(c[LANG]) + '</button>';
+      }).join('') + '</div>' +
+      '<h3 class="h3s">' + U.lvl + '</h3>' + chips('lvl', state.lvl, ['primary', 'secondary', 'kg']) +
+      '<h3 class="h3s">' + U.extra + '</h3><div class="chips">' +
+        '<button type="button" class="chip' + (state.ielts ? ' on' : '') + '" data-mk="ielts">' + U.ielts + '</button>' +
+        '<button type="button" class="chip' + (state.licence ? ' on' : '') + '" data-mk="licence">' + U.licence + '</button>' +
+      '</div></div>';
+    $('mtYears').value = state.years || '';
+    $('mtDegree').value = state.degree || '';
+  }
+  function score(cv, j) {
+    /* weights always total 100; a field the advert does not state scores 0.5 (neutral) so that an
+       advert with only a subject cannot read as a perfect match */
+    var pts = 0, why = [];
+    var jsub = j.subj.filter(function (k) { return k !== 'primary' && k !== 'secondary' && k !== 'kg'; });
+    var csub = cv.subj.filter(function (k) { return k !== 'primary' && k !== 'secondary' && k !== 'kg'; });
+    var hit = jsub.filter(function (k) { return csub.indexOf(k) > -1; });
+    if (!hit.length && csub.indexOf('science') > -1 && jsub.some(function (k) { return k === 'physics' || k === 'chemistry' || k === 'biology'; })) hit = jsub.filter(function (k) { return k === 'physics' || k === 'chemistry' || k === 'biology'; });
+    if (!hit.length) return null;
+    pts += 45; why.push(label(hit.slice(0, 2), LANG).join(' · '));
+    var lhit = j.lvl.filter(function (k) { return cv.lvl.indexOf(k) > -1; });
+    if (!j.lvl.length || !cv.lvl.length) pts += 5;
+    else if (lhit.length) { pts += 10; why.push(label(lhit.slice(0, 1), LANG)[0]); }
+    if (!j.cur) pts += 7.5;
+    else if (cv.cur.indexOf(j.cur) > -1) { pts += 15; why.push(MT_CUR.filter(function (c) { return c.k === j.cur; })[0][LANG]); }
+    if (!j.needYears) pts += 10;
+    else if ((+cv.years || 0) >= j.needYears) { pts += 20; why.push((LANG === 'ar' ? 'خبرة ' : '') + j.needYears + (LANG === 'ar' ? ' سنوات+' : '+ years')); }
+    if (!j.needIelts) pts += 5;
+    else if (cv.ielts) { pts += 10; why.push('IELTS/TOEFL'); }
+    return { pct: Math.round(pts), why: why };
+  }
+  function runMatch() {
+    var U2 = MT_UI[LANG];
+    if (!state) return;
+    var ctry = $('mtCountry').value;
+    $('mtOut').innerHTML = '<div class="notice">' + U2.scoring + '</div>';
+    jobRows().then(function (all) {
+      jobs = all.map(classify);
+      var res = [];
+      jobs.forEach(function (j) {
+        if (ctry && countryOf(j.loc) !== ctry) return;
+        var s = score(state, j);
+        if (s && s.pct >= 35) res.push({ j: j, s: s });
+      });
+      res.sort(function (a, b) { return b.s.pct - a.s.pct || (a.j.deadline || '9999').localeCompare(b.j.deadline || '9999'); });
+      var top = res.slice(0, 5);
+      var out = '<h3 class="h3s">' + U2.res + '</h3>';
+      if (!top.length) out += '<div class="notice">' + U2.noneRes + '</div>';
+      else {
+        out += '<div class="results">' + top.map(function (x) {
+          var j = x.j;
+          return '<article class="result-card"><div class="mt-bar"><i style="width:' + x.s.pct + '%"></i></div>' +
+            '<h3>' + esc(j.title) + '</h3><div class="meta"><span class="badge">' + U2.match + ' ' + x.s.pct + '%</span>' +
+            (j.cur ? '<span class="badge gray">' + esc(MT_CUR.filter(function (c) { return c.k === j.cur; })[0][LANG]) + '</span>' : '') +
+            '<span class="badge gray">' + (j.deadline ? U2.dl + ': ' + esc(j.deadline) : U2.noDl) + '</span></div>' +
+            '<p>' + esc(j.company) + ' · ' + esc(j.loc) + '</p>' +
+            (x.s.why.length ? '<p class="hint">' + U2.why + ': ' + esc(x.s.why.join(' · ')) + '</p>' : '') +
+            '<a href="/job/' + encodeURIComponent(String(j.id)) + '/">' + U2.open + '</a></article>';
+        }).join('') + '</div>';
+        out += '<p class="hint">' + res.length + ' ' + U2.resN + '</p>';
+      }
+      /* gaps over the ten best matches */
+      var ten = res.slice(0, 10), gaps = [];
+      if (!state.subj.filter(function (k) { return k !== 'primary' && k !== 'secondary' && k !== 'kg'; }).length) gaps.push(U2.gapSubj);
+      var curMiss = {};
+      ten.forEach(function (x) { if (x.j.cur && state.cur.indexOf(x.j.cur) < 0) curMiss[x.j.cur] = (curMiss[x.j.cur] || 0) + 1; });
+      var curTop = Object.keys(curMiss).sort(function (a, b) { return curMiss[b] - curMiss[a]; })[0];
+      if (curTop && curMiss[curTop] >= 2) gaps.push(U2.gapCur + ' ' + MT_CUR.filter(function (c) { return c.k === curTop; })[0][LANG] + ' (' + curMiss[curTop] + ')');
+      var maxReq = 0;
+      ten.forEach(function (x) { if (x.j.needYears > maxReq) maxReq = x.j.needYears; });
+      if (maxReq && (+state.years || 0) < maxReq) gaps.push(U2.gapExp + ' ' + maxReq + ' ' + U2.gapExp2 + ' ' + (+state.years || 0) + ' ' + U2.gapExp3);
+      var ieltsN = ten.filter(function (x) { return x.j.needIelts && !state.ielts; }).length;
+      if (ieltsN >= 2) gaps.push(U2.gapIelts + ' (' + ieltsN + ')');
+      var licN = ten.filter(function (x) { return x.j.needLicence && !state.licence; }).length;
+      if (licN >= 2) gaps.push(U2.gapLicence + ' (' + licN + ')');
+      out += '<div class="seo" style="padding:16px;margin-top:16px"><h2 style="margin-top:0">' + U2.gaps + '</h2>' +
+        (gaps.length ? '<ul class="check">' + gaps.slice(0, 3).map(function (g) { return '<li class="no">○ ' + esc(g) + '</li>'; }).join('') + '</ul>' : '<p class="hint">' + U2.gapNone + '</p>') +
+        '<p class="hint">' + U2.disc + '</p></div>';
+      $('mtOut').innerHTML = out;
+    }).catch(function (e) { console.error('TeachGrant match', e); $('mtOut').innerHTML = '<div class="notice">' + MT_UI[LANG].noneRes + '</div>'; });
+  }
+  var SAMPLE = LANG === 'ar'
+    ? 'معلمة رياضيات – بكالوريوس تربية تخصص رياضيات (2016). خبرة 6 سنوات في تدريس الرياضيات للمرحلة الثانوية. عملت في مدرسة دولية بالمنهج البريطاني (IGCSE) من 2018 إلى 2024. مسؤولة عن تخطيط الدروس والتقييم التكويني وإدارة الصف. حاصلة على IELTS 7.0. مهارات: Google Classroom، تحليل نتائج الاختبارات، التواصل مع أولياء الأمور.'
+    : 'Maths teacher – BEd in Mathematics (2016). 6 years teaching secondary maths. Worked in an international school on the British curriculum (IGCSE) from 2018 to 2024. Responsible for lesson planning, formative assessment and classroom management. IELTS 7.0. Skills: Google Classroom, exam data analysis, parent communication.';
+  root.addEventListener('change', function (e) {
+    if (e.target.id === 'mtFile' && e.target.files && e.target.files[0]) {
+      var nm = (e.target.files[0].name || '').toLowerCase();
+      if (!/\.(pdf|docx|txt)$/.test(nm)) { $('mtMsg').textContent = U.wrongType; e.target.value = ''; return; }
+      $('mtMsg').textContent = U.read;
+      readFile(e.target.files[0]).then(function (text) {
+        text = String(text || '').trim();
+        if (text.replace(/\s/g, '').length < 40) { $('mtMsg').textContent = U.scan; return; }
+        $('mtText').value = text.slice(0, 60000);
+        $('mtMsg').textContent = '';
+        analyse();
+      }).catch(function (err) { console.error(err); $('mtMsg').textContent = U.noFile; });
+    }
+    if (e.target.id === 'mtCountry' && state) runMatch();
+  });
+  root.addEventListener('click', function (e) {
+    var mk = e.target.getAttribute && e.target.getAttribute('data-mk');
+    if (mk) {
+      var v = e.target.getAttribute('data-mv');
+      if (mk === 'ielts') state.ielts = !state.ielts;
+      else if (mk === 'licence') state.licence = !state.licence;
+      else {
+        var arr = state[mk], i = arr.indexOf(v);
+        if (i > -1) arr.splice(i, 1); else arr.push(v);
+      }
+      renderExtract(); runMatch();
+      return;
+    }
+    var id = e.target.id;
+    if (id === 'mtGo') analyse();
+    else if (id === 'mtSample') { $('mtText').value = SAMPLE; analyse(); }
+    else if (id === 'mtClear') { $('mtText').value = ''; state = null; $('mtExtract').innerHTML = ''; $('mtOut').innerHTML = ''; $('mtMsg').textContent = ''; if ($('mtFile')) $('mtFile').value = ''; }
+  });
+  root.addEventListener('input', function (e) {
+    if (!state) return;
+    if (e.target.id === 'mtYears') { state.years = e.target.value.replace(/\D/g, '').slice(0, 2); }
+    if (e.target.id === 'mtDegree') { state.degree = e.target.value; }
+  });
+  function analyse() {
+    var text = ($('mtText').value || '').trim();
+    if (text.replace(/\s/g, '').length < 40) { $('mtMsg').textContent = U.empty; return; }
+    $('mtMsg').textContent = U.parse;
+    state = parseCv(text);
+    renderExtract();
+    $('mtMsg').textContent = U.jobs;
+    jobRows().then(function () { $('mtMsg').textContent = ''; runMatch(); }).catch(function (e) { console.error(e); $('mtMsg').textContent = ''; runMatch(); });
+  }
+}
+
+/* ====================================================== APPLICATION TRACKER */
+var TR_UI = {
+  ar: {
+    t: 'طلباتي', add: 'سجّل طلبًا', title: 'الوظيفة *', titlePh: 'مثال: معلم رياضيات', company: 'المدرسة', country: 'المدينة/البلد',
+    date: 'تاريخ التقديم', method: 'طريقة التقديم', mEmail: 'بريد إلكتروني', mSite: 'موقع المدرسة', mOther: 'أخرى',
+    link: 'رابط الإعلان (اختياري)', notes: 'ملاحظة (اختياري)', save: 'أضف إلى المتابعة', cancel: 'إلغاء',
+    empty: 'لا طلبات مسجلة بعد. سجّل كل وظيفة تقدّم لها، وسنذكّرك بمتابعتها بعد أسبوع.',
+    total: 'إجمالي الطلبات', due: 'تحتاج متابعة', week: 'خلال هذا الأسبوع',
+    applied: 'قدّمت', daysAgo: 'قبل', day: 'يوم', follow: 'تابع في', dueToday: 'متابعة اليوم', late: 'متأخرة',
+    done: 'تمت المتابعة', del: 'حذف', cal: 'أضف للمتقويم', copy: 'نسخ الملخص', copied: 'تم النسخ',
+    note: 'كل شيء محفوظ على جهازك فقط (localStorage) بلا حساب وبلا بريد. حذف الطلب لا يمكن التراجع عنه.',
+    need: 'اكتب اسم الوظيفة أولًا.', next: 'المتابعة القادمة', export: 'تنزيل CSV', clearAll: 'مسح كل الطلبات',
+    cleared: 'تم مسح كل الطلبات.', added: 'تمت الإضافة ✓', filterAll: 'الكل', filterDue: 'تحتاج متابعة', filterDone: 'تمت متابعتها',
+    summ: 'ملخص طلباتي على TeachGrant', linkTxt: 'الإعلان'
+  },
+  en: {
+    t: 'My applications', add: 'Add an application', title: 'Job title *', titlePh: 'e.g. Maths teacher', company: 'School', country: 'City / country',
+    date: 'Date applied', method: 'How you applied', mEmail: 'Email', mSite: 'School website', mOther: 'Other',
+    link: 'Advert link (optional)', notes: 'Note (optional)', save: 'Add to my tracker', cancel: 'Cancel',
+    empty: 'No applications yet. Add every job you apply to and we will remind you to follow up after a week.',
+    total: 'Applications', due: 'Need follow-up', week: 'Due this week',
+    applied: 'Applied', daysAgo: 'days ago', day: 'day', follow: 'Follow up on', dueToday: 'Follow up today', late: 'Overdue',
+    done: 'Followed up', del: 'Delete', cal: 'Add to calendar', copy: 'Copy summary', copied: 'Copied',
+    note: 'Everything stays on your device (localStorage): no account, no email. Deleting an entry cannot be undone.',
+    need: 'Add the job title first.', next: 'Next follow-up', export: 'Download CSV', clearAll: 'Clear all applications',
+    cleared: 'All applications cleared.', added: 'Added ✓', filterAll: 'All', filterDue: 'Needs follow-up', filterDone: 'Followed up',
+    summ: 'My TeachGrant applications', linkTxt: 'Advert'
+  }
+};
+function trDate(s) { var d = new Date(String(s) + 'T00:00:00'); return isNaN(d) ? null : d; }
+function trISO(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function trAddDays(iso, n) { var d = trDate(iso) || new Date(); d.setDate(d.getDate() + n); return trISO(d); }
+function trDiff(iso) { var d = trDate(iso); if (!d) return 0; var n = new Date(); n.setHours(0, 0, 0, 0); return Math.round((n - d) / 86400000); }
+function initTracker() {
+  var U = TR_UI[LANG];
+  var list = store('track'); if (!Array.isArray(list)) list = [];
+  var filter = 'all', showForm = false;
+  function nextOf(x) { return trAddDays(x.followed || x.date || trISO(new Date()), 7); }
+  function dueOf(x) { return trDiff(nextOf(x)); }
+  function render() {
+    var due = list.filter(function (x) { return dueOf(x) >= 0 && !x.done; }).length;
+    var week = list.filter(function (x) { return dueOf(x) < 0 && dueOf(x) >= -7 && !x.done; }).length;
+    var shown = list.filter(function (x) {
+      if (filter === 'due') return dueOf(x) >= 0 && !x.done;
+      if (filter === 'done') return !!x.done;
+      return true;
+    }).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    var h = '<div class="panel active"><div class="panel-head"><h2>' + U.t + '</h2><p>' + U.note + '</p></div>' +
+      '<div class="tr-stats"><div><strong>' + list.length + '</strong><span>' + U.total + '</span></div><div><strong>' + due + '</strong><span>' + U.due + '</span></div><div><strong>' + week + '</strong><span>' + U.week + '</span></div></div>' +
+      '<div class="actions"><button class="btn" id="trNew" type="button">+ ' + U.add + '</button>' +
+        '<button class="btn secondary" id="trExport" type="button">' + U.export + '</button>' +
+        (list.length ? '<button class="btn secondary" id="trClear" type="button">' + U.clearAll + '</button>' : '') + '</div>' +
+      '<p class="hint" id="trMsg" role="status"></p>';
+    if (showForm) {
+      h += '<div class="seo" style="padding:16px;margin:12px 0"><div class="form-grid">' +
+        field('trTitle', U.title, { ph: U.titlePh }) + field('trCompany', U.company) +
+        field('trCountry', U.country) + field('trDate', U.date, { type: 'date' }) +
+        field('trMethod', U.method, { type: 'select', options: [['email', U.mEmail], ['site', U.mSite], ['other', U.mOther]] }) +
+        field('trLink', U.link, { type: 'url' }) + field('trNotes', U.notes, { full: true }) +
+        '</div><div class="actions"><button class="btn" id="trSave" type="button">' + U.save + '</button><button class="btn secondary" id="trCancel" type="button">' + U.cancel + '</button></div></div>';
+    }
+    h += '<div class="seg" style="margin:12px 0"><button type="button" class="' + (filter === 'all' ? 'on' : '') + '" data-trf="all">' + U.filterAll + '</button><button type="button" class="' + (filter === 'due' ? 'on' : '') + '" data-trf="due">' + U.filterDue + '</button><button type="button" class="' + (filter === 'done' ? 'on' : '') + '" data-trf="done">' + U.filterDone + '</button></div>';
+    if (!shown.length) h += '<div class="notice">' + U.empty + '</div>';
+    h += '<div class="tr-list">' + shown.map(function (x, i) {
+      var d = dueOf(x), ago = trDiff(x.date), nx = nextOf(x);
+      var badge = x.done ? '<span class="badge">' + U.done + '</span>' : d >= 0 ? '<span class="badge red">' + (d === 0 ? U.dueToday : U.late + ' ' + d + ' ' + U.day) + '</span>' : '<span class="badge warn">' + U.follow + ' ' + nx + '</span>';
+      return '<article class="tr-item"><div class="tr-h"><strong>' + esc(x.title || '') + '</strong>' + badge + '</div>' +
+        '<p>' + esc([x.company, x.country].filter(Boolean).join(' · ')) + '</p>' +
+        '<p class="hint">' + U.applied + ' ' + esc(x.date || '') + (ago > 0 ? ' · ' + U.daysAgo + ' ' + ago + ' ' + U.day : '') + (x.notes ? ' · ' + esc(x.notes) : '') + '</p>' +
+        '<div class="actions" style="margin-top:8px">' +
+          (x.link ? '<a class="btn secondary" href="' + esc(x.link) + '" target="_blank" rel="noopener">' + U.linkTxt + '</a>' : '') +
+          '<button type="button" class="btn secondary" data-trd="' + i + '">' + U.done + '</button>' +
+          '<a class="btn secondary" target="_blank" rel="noopener" href="' + trCal(x, nx) + '">' + U.cal + '</a>' +
+          '<button type="button" class="btn secondary" data-trc="' + i + '">' + U.copy + '</button>' +
+          '<button type="button" class="btn secondary" data-trx="' + i + '">' + U.del + '</button>' +
+        '</div></article>';
+    }).join('') + '</div></div>';
+    root.innerHTML = h;
+    if (showForm) { $('trDate').value = $('trDate').value || trISO(new Date()); }
+  }
+  function trCal(x, iso) {
+    var d = trDate(iso) || new Date();
+    var s = trISO(d).replace(/-/g, ''), e = trISO(new Date(d.getTime() + 86400000)).replace(/-/g, '');
+    var t = (LANG === 'ar' ? 'متابعة طلب: ' : 'Follow up on application: ') + (x.title || '');
+    var det = (x.company || '') + (x.link ? '\n' + x.link : '');
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(t) + '&dates=' + s + '/' + e + '&details=' + encodeURIComponent(det);
+  }
+  root.addEventListener('click', function (e) {
+    var id = e.target.id, t = e.target;
+    var trf = t.getAttribute && t.getAttribute('data-trf');
+    if (trf) { filter = trf; render(); return; }
+    if (id === 'trNew') { showForm = true; render(); var el = $('trTitle'); if (el) el.focus(); return; }
+    if (id === 'trCancel') { showForm = false; render(); return; }
+    if (id === 'trSave') {
+      var title = $('trTitle').value.trim();
+      if (!title) { $('trMsg').textContent = U.need; return; }
+      list.push({
+        id: 'a' + Date.now().toString(36), title: title, company: $('trCompany').value.trim(), country: $('trCountry').value.trim(),
+        date: $('trDate').value || trISO(new Date()), method: $('trMethod').value, link: $('trLink').value.trim(), notes: $('trNotes').value.trim(), done: false
+      });
+      store('track', list); showForm = false; render(); $('trMsg').textContent = U.added; return;
+    }
+    if (id === 'trExport') {
+      var rows = [['title', 'school', 'location', 'date', 'followUp', 'method', 'link', 'notes', 'followedUp']];
+      list.forEach(function (x) { rows.push([x.title, x.company, x.country, x.date, nextOf(x), x.method, x.link, x.notes, x.done ? 'yes' : '']); });
+      var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+      var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'teachgrant-applications.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+      return;
+    }
+    if (id === 'trClear') { if (confirm(U.clearAll + '?')) { list = []; store('track', list); render(); $('trMsg').textContent = U.cleared; } return; }
+    var d1 = t.getAttribute && t.getAttribute('data-trd'), x1 = t.getAttribute && t.getAttribute('data-trx'), c1 = t.getAttribute && t.getAttribute('data-trc');
+    if (d1 != null) { var it = list[+d1]; if (it) { it.done = true; it.followed = trISO(new Date()); store('track', list); render(); } return; }
+    if (x1 != null) { list.splice(+x1, 1); store('track', list); render(); return; }
+    if (c1 != null) {
+      var x = list[+c1]; if (!x) return;
+      var txt = U.summ + '\n- ' + x.title + ' — ' + (x.company || '') + ' (' + (x.date || '') + ')\n' + U.next + ': ' + nextOf(x) + (x.link ? '\n' + x.link : '');
+      try { navigator.clipboard.writeText(txt); t.textContent = U.copied; setTimeout(function () { render(); }, 1200); } catch (err) { window.prompt(U.copy, txt); }
+      return;
+    }
+  });
+  render();
+}
+
+/* ====================================================== INTERVIEW BANK */
+var BK_UI = {
+  ar: {
+    t: 'بنك أسئلة المقابلات', country: 'البلد', cur: 'المنهج', cat: 'نوع السؤال', q: 'ابحث في الأسئلة',
+    all: 'الكل', show: 'الإجابة النموذجية', hide: 'إخفاء الإجابة', showAll: 'أظهر كل الإجابات', hideAll: 'أخفِ كل الإجابات',
+    count: 'سؤال', none: 'لا أسئلة بهذه الفلاتر. جرّب «الكل».',
+    note: 'إجابات نموذجية قصيرة للفهم لا للحفظ: استخدم أمثلة من تجربتك، فالمحاور يفرّق بين الإجابة المحفوظة والصادقة.',
+    cats: { plan: 'التخطيط والتدريس', assess: 'التقييم', behav: 'إدارة الصف', incl: 'التنوع والاحتياجات', parents: 'أولياء الأمور', prof: 'المواقف المهنية', local: 'البلد والإقامة', cur: 'المنهج' },
+    countries: { all: 'كل البلدان', qatar: 'قطر', uae: 'الإمارات', saudi: 'السعودية' },
+    curs: { all: 'كل المناهج', british: 'بريطاني', american: 'أمريكي', ib: 'IB' },
+    tip: 'نصيحة: اربط كل إجابة بمثال واحد محدد من صفك، واذكر رقمًا إن أمكن.'
+  },
+  en: {
+    t: 'Interview question bank', country: 'Country', cur: 'Curriculum', cat: 'Question type', q: 'Search questions',
+    all: 'All', show: 'Model answer', hide: 'Hide answer', showAll: 'Show all answers', hideAll: 'Hide all answers',
+    count: 'questions', none: 'No questions with these filters. Try All.',
+    note: 'Short model answers to understand the shape of a good reply, not to memorise: use your own examples, because interviewers can tell a memorised answer.',
+    cats: { plan: 'Planning & teaching', assess: 'Assessment', behav: 'Classroom management', incl: 'Inclusion & needs', parents: 'Parents', prof: 'Professional situations', local: 'Country & relocation', cur: 'Curriculum' },
+    countries: { all: 'All countries', qatar: 'Qatar', uae: 'UAE', saudi: 'Saudi Arabia' },
+    curs: { all: 'All curricula', british: 'British', american: 'American', ib: 'IB' },
+    tip: 'Tip: attach every answer to one specific example from your classroom, and use a number where you can.'
+  }
+};
+function initBank() {
+  var U = BK_UI[LANG], BANK = window.TG_BANK || [];
+  var f = { country: 'all', cur: 'all', cat: 'all', q: '' }, open = {};
+  root.innerHTML = '<div class="panel active"><div class="panel-head"><h2>' + U.t + '</h2><p>' + U.note + '</p></div>' +
+    '<div class="form-grid">' +
+      field('bkCountry', U.country, { type: 'select', options: [['all', U.countries.all], ['qatar', U.countries.qatar], ['uae', U.countries.uae], ['saudi', U.countries.saudi]] }) +
+      field('bkCur', U.cur, { type: 'select', options: [['all', U.curs.all], ['british', U.curs.british], ['american', U.curs.american], ['ib', U.curs.ib]] }) +
+      field('bkQ', U.q, { ph: LANG === 'ar' ? 'مثال: تقييم، أولياء الأمور، IB' : 'e.g. assessment, parents, IB' }) +
+    '</div>' +
+    '<div class="chips" id="bkCats" style="margin-top:10px"></div>' +
+    '<div class="actions"><button class="btn secondary" id="bkShowAll" type="button">' + U.showAll + '</button><button class="btn secondary" id="bkHideAll" type="button">' + U.hideAll + '</button></div>' +
+    '<p class="hint">' + U.tip + '</p>' +
+    '<p id="bkCount" role="status" style="font-weight:800;color:var(--navy)"></p><div id="bkList"></div></div>';
+  function cats() {
+    var c = {}; BANK.forEach(function (b) { if (b.country === f.country || b.country === 'all') if (b.cur === f.cur || b.cur === 'all') c[b.cat] = 1; });
+    return Object.keys(c);
+  }
+  function renderCats() {
+    var ks = cats();
+    $('bkCats').innerHTML = '<button type="button" class="chip' + (f.cat === 'all' ? ' on' : '') + '" data-bkcat="all">' + U.all + '</button>' +
+      ks.map(function (k) { return '<button type="button" class="chip' + (f.cat === k ? ' on' : '') + '" data-bkcat="' + k + '">' + esc(U.cats[k] || k) + '</button>'; }).join('');
+  }
+  function render() {
+    var q = f.q.toLowerCase().trim();
+    var items = BANK.filter(function (b) {
+      if (f.country !== 'all' && b.country !== 'all' && b.country !== f.country) return false;
+      if (f.cur !== 'all' && b.cur !== 'all' && b.cur !== f.cur) return false;
+      if (f.cat !== 'all' && b.cat !== f.cat) return false;
+      if (q && (b.q[LANG] + ' ' + b.a[LANG]).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    $('bkCount').textContent = items.length + ' ' + U.count;
+    $('bkList').innerHTML = items.length ? items.map(function (b) {
+      var isOpen = !!open[b.id];
+      var tags = '<span class="badge gray">' + esc(U.cats[b.cat] || b.cat) + '</span>' +
+        (b.country !== 'all' ? '<span class="badge">' + esc(U.countries[b.country]) + '</span>' : '') +
+        (b.cur !== 'all' ? '<span class="badge warn">' + esc(U.curs[b.cur]) + '</span>' : '');
+      return '<div class="question-card"><div class="meta">' + tags + '</div><h3 dir="auto">' + esc(b.q[LANG]) + '</h3>' +
+        '<button type="button" class="btn secondary" data-bk="' + esc(b.id) + '">' + (isOpen ? U.hide : U.show) + '</button>' +
+        '<div class="answer' + (isOpen ? ' show' : '') + '"><p dir="auto">' + esc(b.a[LANG]) + '</p></div></div>';
+    }).join('') : '<div class="notice">' + U.none + '</div>';
+    renderCats();
+  }
+  root.addEventListener('change', function (e) {
+    if (e.target.id === 'bkCountry') { f.country = e.target.value; f.cat = 'all'; render(); }
+    if (e.target.id === 'bkCur') { f.cur = e.target.value; f.cat = 'all'; render(); }
+  });
+  root.addEventListener('input', function (e) { if (e.target.id === 'bkQ') { f.q = e.target.value; render(); } });
+  root.addEventListener('click', function (e) {
+    var c = e.target.getAttribute && e.target.getAttribute('data-bkcat');
+    if (c) { f.cat = c; render(); return; }
+    var id = e.target.getAttribute && e.target.getAttribute('data-bk');
+    if (id) { open[id] = !open[id]; render(); return; }
+    if (e.target.id === 'bkShowAll') { BANK.forEach(function (b) { open[b.id] = true; }); render(); }
+    if (e.target.id === 'bkHideAll') { open = {}; render(); }
+  });
+  render();
+}
+
+
+/* ====================================================== APPLY EMAIL PAGE */
+var AP_UI = {
+  ar: {
+    t: 'إيميل التقديم', find: 'ابحث عن الوظيفة التي تقدّمت لها أو ستتقدّم لها', ph: 'اسم الوظيفة أو المدرسة أو المدينة',
+    pick: 'اختر', chosen: 'الوظيفة المختارة', change: 'اختر وظيفة أخرى', open: 'افتح صفحة الوظيفة ←',
+    form: 'بياناتك (تُكتب مرة واحدة وتُحفظ على جهازك)', go: 'أنشئ الإيميل', copy: 'نسخ', copied: 'تم النسخ ✓',
+    out: 'الإيميل', note: 'كل شيء يعمل في متصفحك. لا نرسل الإيميل عنك ولا نحفظ بياناتك على أي خادم. راجع النص وأرسله إلى البريد المعلن في الإعلان الرسمي.',
+    none: 'لا نتائج. جرّب كلمة أقصر.', load: 'جارٍ تحميل الوظائف…', need: 'اكتب اسمك وبريدك أولًا.',
+    why: 'هذه الأداة تجهز الإيميل فقط؛ أنت من يرسله. ولو أردت تذكيرًا بالمتابعة بعد أسبوع، سجّل الطلب في متابعة الطلبات.',
+    tracker: 'متابعة الطلبات ←', tip: 'أقصر وأدق أفضل: خمسة أسطر تكفي، ورقم واحد في كل سطر خبرة يرفع فرصتك.'
+  },
+  en: {
+    t: 'Application email', find: 'Find the job you applied to or are about to apply for', ph: 'Job title, school or city',
+    pick: 'Choose', chosen: 'Selected job', change: 'Choose another job', open: 'Open the job page →',
+    form: 'Your details (typed once, kept on your device)', go: 'Write the email', copy: 'Copy', copied: 'Copied ✓',
+    out: 'The email', note: 'Everything runs in your browser. We do not send the email for you and we store nothing on a server. Read it once and send it to the address in the official advert.',
+    none: 'No results. Try a shorter word.', load: 'Loading jobs…', need: 'Add your name and email first.',
+    why: 'This tool only prepares the email; you send it. If you want a reminder to follow up after a week, add the application to the tracker.',
+    tracker: 'Application tracker →', tip: 'Short and specific wins: five lines are enough, and one number per achievement helps.'
+  }
+};
+function initApply() {
+  var U = AP_UI[LANG], rows = null, chosen = null;
+  var v = store('je_v') || {};
+  root.innerHTML = '<div class="panel active"><div class="panel-head"><h2>' + U.t + '</h2><p>' + U.note + '</p></div>' +
+    '<div id="apPick"><div class="field"><label for="apQ">' + U.find + '</label><input id="apQ" type="search" placeholder="' + esc(U.ph) + '"></div>' +
+    '<p class="hint" id="apMsg" role="status"></p><div class="results" id="apRes"></div></div>' +
+    '<div id="apBox" hidden></div>' +
+    '<div class="notice" style="margin-top:16px">' + U.why + ' <a href="' + (LANG === 'en' ? '/en/services/tracker/' : '/services/tracker/') + '" style="font-weight:800;color:var(--blue)">' + U.tracker + '</a></div></div>';
+
+  function load() {
+    if (rows) return Promise.resolve(rows);
+    $('apMsg').textContent = U.load;
+    return fetch('/data/jobs.json').then(function (r) { return r.json(); }).then(function (d) {
+      var today = new Date(); today = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+      rows = ((d && d.rows) || []).filter(function (x) { var dl = String(x.deadline || '').slice(0, 10); return !dl || dl >= today; });
+      $('apMsg').textContent = '';
+      return rows;
+    }).catch(function () { $('apMsg').textContent = U.none; return []; });
+  }
+  function facts(row) {
+    var loc = String(row.location || '');
+    var bits = loc.split(/،|,/).map(function (s) { return s.trim(); }).filter(Boolean);
+    return {
+      id: row.id, title: row.title || '', school: row.company || '',
+      city: bits[0] || '', country: bits.length > 1 ? bits[bits.length - 1] : '',
+      deadline: String(row.deadline || '').slice(0, 10), url: location.origin + '/job/' + encodeURIComponent(String(row.id)) + '/'
+    };
+  }
+  function search() {
+    var q = ($('apQ').value || '').toLowerCase().trim();
+    load().then(function (all) {
+      var res = all.filter(function (x) {
+        if (!q) return true;
+        return (String(x.title || '') + ' ' + String(x.company || '') + ' ' + String(x.location || '')).toLowerCase().indexOf(q) > -1;
+      }).slice(0, 12);
+      $('apRes').innerHTML = res.length ? res.map(function (x, i) {
+        return '<article class="result-card"><h3>' + esc(x.title || '') + '</h3><p>' + esc([x.company, x.location].filter(Boolean).join(' · ')) + '</p>' +
+          (x.deadline ? '<p class="hint">' + String(x.deadline).slice(0, 10) + '</p>' : '') +
+          '<button type="button" class="btn" data-ap="' + esc(String(x.id)) + '">' + U.pick + '</button></article>';
+      }).join('') : '<div class="notice" style="grid-column:1/-1">' + U.none + '</div>';
+    });
+  }
+  function pick(id) {
+    load().then(function (all) {
+      var row = all.filter(function (x) { return String(x.id) === String(id); })[0];
+      if (!row) return;
+      chosen = facts(row);
+      $('apPick').hidden = true;
+      $('apBox').hidden = false;
+      $('apBox').innerHTML = '<div class="seo" style="padding:14px;margin:0 0 14px"><strong>' + U.chosen + ':</strong> ' + esc(chosen.title) +
+        ' — ' + esc([chosen.school, chosen.city, chosen.country].filter(Boolean).join(' · ')) +
+        '<div class="actions" style="margin-top:8px"><a class="btn secondary" href="' + esc(chosen.url) + '">' + U.open + '</a><button type="button" class="btn secondary" id="apAgain">' + U.change + '</button></div></div>' +
+        '<div class="seo" style="padding:14px"><strong>' + U.form + '</strong><div class="form-grid" style="margin-top:8px">' +
+        field('apName', LANG === 'ar' ? 'اسمك الكامل' : 'Your full name') + field('apEmail', LANG === 'ar' ? 'بريدك الإلكتروني' : 'Your email', { type: 'email' }) +
+        field('apPhone', LANG === 'ar' ? 'رقم الهاتف (اختياري)' : 'Phone (optional)') + field('apYears', LANG === 'ar' ? 'سنوات الخبرة' : 'Years of experience', { type: 'number' }) +
+        field('apDegree', LANG === 'ar' ? 'مؤهلك وتخصصك' : 'Qualification and subject', { full: true }) +
+        field('apExtra', LANG === 'ar' ? 'سطر عن خبرتك (اختياري)' : 'One line about your experience (optional)', { full: true }) +
+        '</div><div class="actions"><button type="button" class="btn" id="apGo">' + U.go + '</button></div><p class="hint" id="apMsg2" role="status"></p>' +
+        '<div id="apOut"></div><p class="hint">' + U.tip + '</p></div>';
+      ['Name', 'Email', 'Phone', 'Years', 'Degree', 'Extra'].forEach(function (k) { var el = $('ap' + k); if (el && v[k.toLowerCase()] != null) el.value = v[k.toLowerCase()]; });
+      $('apGo').addEventListener('click', gen);
+    });
+  }
+  function vals() {
+    v = { name: $('apName').value.trim(), email: $('apEmail').value.trim(), phone: $('apPhone').value.trim(), years: $('apYears').value.trim(), degree: $('apDegree').value.trim(), extra: $('apExtra').value.trim() };
+    store('je_v', v);
+    return v;
+  }
+  function gen() {
+    var vv = vals();
+    if (!vv.name || !vv.email) { $('apMsg2').textContent = U.need; return; }
+    $('apMsg2').textContent = '';
+    if (!window.TGApplyEmail) { $('apMsg2').textContent = U.need; return; }
+    var mail = window.TGApplyEmail.build(chosen, vv);
+    $('apOut').innerHTML = '<div class="tgje-block"><div class="tgje-bh"><span>' + (LANG === 'ar' ? 'النسخة العربية' : 'Arabic version') + '</span><button type="button" class="tgje-copy" data-apc="apAr">' + U.copy + '</button></div><textarea id="apAr" readonly dir="rtl" style="width:100%;min-height:180px;border:1px solid #d6e0ec;border-radius:10px;padding:10px;font:inherit;line-height:1.8"></textarea></div>' +
+      '<div class="tgje-block"><div class="tgje-bh"><span>English version</span><button type="button" class="tgje-copy" data-apc="apEn">' + U.copy + '</button></div><textarea id="apEn" readonly dir="ltr" style="width:100%;min-height:180px;border:1px solid #d6e0ec;border-radius:10px;padding:10px;font:inherit;line-height:1.8"></textarea></div>' +
+      '<div class="actions"><a class="btn secondary" href="mailto:?subject=' + encodeURIComponent(mail.subjectEn) + '&body=' + encodeURIComponent(mail.en + '\n\n' + mail.ar) + '">' + (LANG === 'ar' ? 'افتح في بريدك' : 'Open in your mail app') + '</a>' +
+      '<a class="btn secondary" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&su=' + encodeURIComponent(mail.subjectEn) + '&body=' + encodeURIComponent(mail.en + '\n\n' + mail.ar) + '">Gmail</a></div>';
+    $('apAr').value = mail.subjectAr + '\n\n' + mail.ar;
+    $('apEn').value = mail.subjectEn + '\n\n' + mail.en;
+    $('apOut').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  root.addEventListener('input', function (e) { if (e.target.id === 'apQ') search(); });
+  root.addEventListener('click', function (e) {
+    var ap = e.target.getAttribute && e.target.getAttribute('data-ap');
+    if (ap) { pick(ap); return; }
+    if (e.target.id === 'apAgain') { $('apBox').hidden = true; $('apPick').hidden = false; $('apQ').focus(); return; }
+    var cp = e.target.getAttribute && e.target.getAttribute('data-apc');
+    if (cp) {
+      var ta = $(cp); ta.removeAttribute('readonly'); ta.select();
+      var done = function () { ta.setAttribute('readonly', ''); var o = e.target.textContent; e.target.textContent = U.copied; setTimeout(function () { e.target.textContent = o; }, 1500); };
+      try { if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(done, done); else { document.execCommand('copy'); done(); } } catch (x) { }
+      ta.setAttribute('readonly', '');
+    }
+  });
+  load().then(function () { search(); });
+}
+
+
+var inits = { cv: initCV, letter: initLetter, finder: initFinder, interview: initInterview, sheet: initWorksheet, match: initMatch, tracker: initTracker, bank: initBank, apply: initApply };
 if (inits[TOOL]) inits[TOOL]();
 })();

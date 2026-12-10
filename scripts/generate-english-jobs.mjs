@@ -294,6 +294,7 @@ function renderEnglish(row, en, related, schoolSlug) {
     relatedHtml,
     '</article></main><footer>TeachGrant — teaching jobs and scholarships worldwide<p style="margin:10px 0 0;font-size:12px;line-height:1.7;opacity:.72">© TeachGrant. All rights reserved.</p></footer>',
     '<script>function copyLink(b){var u=location.href;function ok(){var t=b.textContent;b.textContent="Copied ✓";setTimeout(function(){b.textContent=t},1800)}if(navigator.clipboard){navigator.clipboard.writeText(u).then(ok,function(){window.prompt("Copy this link:",u)})}else{window.prompt("Copy this link:",u)}}</script>',
+    '<script src="/services/job-email.js?v=9" defer></script>',
     '</body></html>',
   ].join('\n');
 }

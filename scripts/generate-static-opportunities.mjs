@@ -477,6 +477,7 @@ function renderSchool(school, lang) {
     '<p>' + moreLinks + '</p>',
     '<div class="tgjoin"><div><strong>' + (ar ? 'وظائف جديدة كل يوم على تيليجرام' : 'New roles every day on Telegram') + '</strong><span>' + (ar ? 'انضم إلى قناة TeachGrant لتصلك الفرص الجديدة فور نشرها.' : 'Join the TeachGrant channel to get new opportunities as they publish.') + '</span></div><div class="tgjoin-actions"><a href="https://t.me/TeachGrant" target="_blank" rel="noopener noreferrer">' + (ar ? 'انضم إلى القناة' : 'Join the channel') + '</a></div></div>',
     '</article></main><footer>TeachGrant — ' + (ar ? 'فرص تعليمية ومنح دراسية حول العالم' : 'teaching jobs and scholarships around the world') + '</footer>',
+    '<script src="/services/job-email.js?v=9" defer></script>',
     '</body></html>',
   ].join('\n');
 }

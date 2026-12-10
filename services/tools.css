@@ -98,3 +98,21 @@ ol.wsp-q>li{margin:0 0 14px;break-inside:avoid}
  ol.wsp-q>li{margin-bottom:10pt}
  .wsp-lines i{height:18pt}
 }
+
+/* ---- CV to job match ---- */
+.mt-bar{height:8px;background:#e7eef7;border-radius:8px;overflow:hidden;margin:0 0 10px}
+.mt-bar i{display:block;height:100%;background:linear-gradient(90deg,#d9a441,#0f9f75)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* ---- application tracker ---- */
+.tr-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.tr-stats>div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#f8fbff;text-align:center}
+.tr-stats strong{display:block;font-size:1.5rem;color:var(--navy);line-height:1.2}
+.tr-stats span{font-size:.82rem;color:var(--muted);font-weight:700}
+.tr-list{display:grid;gap:10px;margin-top:12px}
+.tr-item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.tr-item .tr-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.tr-item .tr-h strong{color:var(--navy);font-size:1.02rem}
+.tr-item p{margin:4px 0;color:#41566d;font-size:.92rem}
+.tr-item .actions{margin-top:8px}
+.tr-item .btn{padding:6px 12px;font-size:.84rem}
+@media(max-width:560px){.tr-stats{grid-template-columns:1fr 1fr}.tr-item{padding:12px}}
