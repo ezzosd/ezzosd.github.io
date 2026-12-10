@@ -6,6 +6,19 @@
                   180: [['2026-12-22', '2027-01-17'], ['2027-04-06', '2027-05-06']],
                   181: [['2026-12-15', '2027-02-15']],
                   182: [['2027-01-12', '2027-02-12']] };
+  /* Opportunities whose next application window has not been announced yet. They must not read
+     "open now": there is no date to show, so they read as upcoming with the embassy or provider
+     named as the place the date will be published. No dates are invented here. */
+  var PENDING = { 179: {
+    status_ar: 'قريبًا (لم يُعلن موعد فتح النافذة بعد)',
+    status_en: 'Upcoming (opening date not announced yet)',
+    windows_ar: 'لم يُعلن موعد فتح نافذة دورة 2027-2028 بعد، ويُعلن عبر السفارة الأمريكية أو لجنة فولبرايت في بلدك',
+    windows_en: 'The 2027-2028 window has not been announced yet; your local U.S. embassy or Fulbright commission publishes it',
+    card_ar: 'لم يُعلن الموعد',
+    card_en: 'Date not announced',
+    note_ar: 'طريقة التقديم: التقديم على برنامج فولبرايت TEA يتم عبر السفارة الأمريكية أو لجنة فولبرايت في بلد المتقدم، وليس عبر رابط موحد. مصر من الدول المشاركة في البرنامج، لكن موعد التقديم المصري لدورة 2027-2028 لم يُعلن بعد على صفحة السفارة، فتابع إعلانات السفارة في بلدك قبل تجهيز الأوراق.',
+    note_en: 'How to apply: applications for the Fulbright TEA program go through the U.S. embassy or Fulbright commission in your country, not through one central form. Egypt is a participating country, but the Egyptian deadline for the 2027-2028 cycle has not been published on the embassy page yet, so follow your embassy announcements before preparing documents.'
+  } };
   var NOTES = { 180: {
     ar: 'طريقة التقديم: قدّم أولًا على برنامج ماجستير تدريس العربية لغير الناطقين بها (TAFL) في الجامعة الأمريكية بالقاهرة قبل موعد الزمالة بأسبوعين على الأقل، ثم املأ طلب الزمالة الإلكتروني داخل نافذة التقديم. الدورة الثانية لخريف 2027 تفتح في 6 أبريل وتغلق في 6 مايو 2027.',
     en: 'How to apply: apply first to the MA in Teaching Arabic as a Foreign Language (TAFL) at the American University in Cairo at least two weeks before the fellowship deadline, then submit the online fellowship application inside the window. The second Fall 2027 cycle opens 6 April and closes 6 May 2027.'
@@ -37,7 +50,13 @@
     return fmtShort(w[0], en) + (en ? ' to ' : ' – ') + fmtShort(w[1], en) + (en ? ', ' : ' ') + y;
   }
   function tgWin(id, lang, today) {
-    var W = WINDOWS[Number(id)]; if (!W) return null;
+    var W = WINDOWS[Number(id)];
+    if (!W) {
+      var P = PENDING[Number(id)];
+      if (!P) return null;
+      var pe = lang === 'en';
+      return { state: 'upcoming', status: pe ? P.status_en : P.status_ar, windowsText: pe ? P.windows_en : P.windows_ar, cardDeadline: pe ? P.card_en : P.card_ar, note: pe ? P.note_en : P.note_ar, applyLabel: pe ? 'Official program page ↗' : 'الصفحة الرسمية للبرنامج ↗', windows: [] };
+    }
     var en = lang === 'en', t = today || todayIso(), i, cur = -1, next = -1;
     for (i = 0; i < W.length; i++) {
       if (t >= W[i][0] && t <= W[i][1]) { cur = i; break; }
