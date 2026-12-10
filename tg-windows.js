@@ -2,8 +2,20 @@
    Keyed by scholarship id. Dates are ISO (YYYY-MM-DD). Does not change database rows. */
 (function (g) {
   var WINDOWS = { 57: [['2027-01-18', '2027-02-26'], ['2027-03-29', '2027-05-21']],
-                  75: [['2027-01-10', '2027-02-20']] };
-  var NOTES = { 75: {
+                  75: [['2027-01-10', '2027-02-20']],
+                  180: [['2026-12-22', '2027-01-17'], ['2027-04-06', '2027-05-06']],
+                  181: [['2026-12-15', '2027-02-15']],
+                  182: [['2027-01-12', '2027-02-12']] };
+  var NOTES = { 180: {
+    ar: 'طريقة التقديم: قدّم أولًا على برنامج ماجستير تدريس العربية لغير الناطقين بها (TAFL) في الجامعة الأمريكية بالقاهرة قبل موعد الزمالة بأسبوعين على الأقل، ثم املأ طلب الزمالة الإلكتروني داخل نافذة التقديم. الدورة الثانية لخريف 2027 تفتح في 6 أبريل وتغلق في 6 مايو 2027.',
+    en: 'How to apply: apply first to the MA in Teaching Arabic as a Foreign Language (TAFL) at the American University in Cairo at least two weeks before the fellowship deadline, then submit the online fellowship application inside the window. The second Fall 2027 cycle opens 6 April and closes 6 May 2027.'
+  }, 181: {
+    ar: 'طريقة التقديم: التقديم إلكتروني عبر بوابة EDU_MIG الرسمية. نافذة المنح للعام 2027 تفتح في 15 ديسمبر 2026 وتغلق في 15 فبراير 2027، ثم تُفتح نافذة للطلاب غير الممولين من 1 أبريل إلى 31 مايو 2027.',
+    en: 'How to apply: applications are submitted online through the official EDU_MIG portal. The 2027 scholarship window opens 15 December 2026 and closes 15 February 2027, followed by a self-funded window from 1 April to 31 May 2027.'
+  }, 182: {
+    ar: 'طريقة التقديم: التقديم مجاني وإلكتروني عبر الموقع الرسمي لبرنامج GLOBED. مواعيد نافذة دورة 2027-2029 معلنة على الموقع بشكل تقريبي (منتصف يناير إلى منتصف فبراير 2027)، فراجع صفحة التقديم الرسمية للتأكد قبل الإرسال.',
+    en: 'How to apply: applications are free and submitted online through the official GLOBED website. The 2027-2029 window dates are announced as approximate (mid-January to mid-February 2027), so check the official admission page before submitting.'
+  }, 75: {
     ar: 'طريقة التقديم: التقديم مجاني ويتم إلكترونيًا عبر بوابة Türkiye Bursları عند فتح النافذة، وتُقبل الطلبات في دورة واحدة سنويًا. راجع التقويم الرسمي للبرنامج للتأكد من مواعيد الدورة القادمة.',
     en: 'How to apply: applications are free and are submitted online through the Türkiye Bursları portal once the window opens, with one application round per year. Check the programme official calendar to confirm the dates of the next round.'
   } };
