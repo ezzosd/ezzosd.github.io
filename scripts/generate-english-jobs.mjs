@@ -214,7 +214,7 @@ function renderEnglish(row, en, related, schoolSlug) {
     : '<h2>About this role</h2><div class="copy"><p>' + escapeHtml(en.summary) + '</p><p>The employer wrote this advert in Arabic, and the full text is on the Arabic page of this listing. <a href="' + arabicUrl + '">Read the full advert in Arabic</a>.</p></div>';
   const howtoHtml = expired ? '' : '<section class="howto"><h2>How to apply</h2>' + (W && W.note ? '<p>' + escapeHtml(W.note) + '</p>' : '') +
     '<ol>' + steps.map((step) => '<li>' + step + '</li>').join('') + '</ol>' +
-    '<p>Looking for more? <a href="/en/#jobs">Browse all teaching jobs</a></p></section>';
+    '<p>Looking for more? <a href="/en/jobs/">Browse all teaching jobs</a></p></section>';
 
   const summary = en.summary.slice(0, 158);
   const fullTitle = en.company ? en.title + ' at ' + en.company : en.title;
@@ -248,7 +248,7 @@ function renderEnglish(row, en, related, schoolSlug) {
   const crumbs = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'TeachGrant', item: SITE + '/en/' },
-      { '@type': 'ListItem', position: 2, name: 'Teaching jobs', item: SITE + '/en/#jobs' },
+      { '@type': 'ListItem', position: 2, name: 'Teaching jobs', item: SITE + '/en/jobs/' },
       { '@type': 'ListItem', position: 3, name: en.title, item: canonical },
     ],
   };
@@ -271,8 +271,8 @@ function renderEnglish(row, en, related, schoolSlug) {
     '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
     '<title>' + escapeHtml(seoTitle) + '</title>',
     '<style>' + CSS + '</style>' + schemaScript(schema) + schemaScript(crumbs) + '</head><body>',
-    '<header class="top"><a class="brand" href="/en/">TeachGrant</a><nav><a href="/en/#jobs">All teaching jobs</a><a href="/job/' + id + '/" lang="ar" hreflang="ar">العربية</a></nav></header>',
-    '<main><div class="crumb"><a href="/en/">Home</a><span>›</span><a href="/en/#jobs">Teaching jobs</a><span>›</span><span>Details</span></div>',
+    '<header class="top"><a class="brand" href="/en/">TeachGrant</a><nav><a href="/en/jobs/">All teaching jobs</a><a href="/job/' + id + '/" lang="ar" hreflang="ar">العربية</a></nav></header>',
+    '<main><div class="crumb"><a href="/en/">Home</a><span>›</span><a href="/en/jobs/">Teaching jobs</a><span>›</span><span>Details</span></div>',
     '<article><span class="tag">Teaching job</span>',
     '<h1>' + escapeHtml(en.title) + '</h1>',
     '<div class="org">' + (schoolSlug

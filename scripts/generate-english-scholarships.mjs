@@ -171,7 +171,7 @@ function renderEnglish(row, en, related) {
   ];
   const howtoHtml = expired ? '' : '<section class="howto"><h2>How to apply</h2>' + (W ? '<p>' + escapeHtml(W.note) + '</p>' : '') +
     '<ol>' + steps.map((step) => '<li>' + step + '</li>').join('') + '</ol>' +
-    '<p>Looking for more? <a href="/en/#scholarships">Browse all scholarships</a></p></section>';
+    '<p>Looking for more? <a href="/en/scholarships/">Browse all scholarships</a></p></section>';
 
   const summary = (en.summary || (en.description ? short(en.description, 155) : en.title)).slice(0, 158);
   const seoTitle = (en.title.length > 55 ? en.title.slice(0, 54).trimEnd() + '…' : en.title) + ' | TeachGrant';
@@ -188,7 +188,7 @@ function renderEnglish(row, en, related) {
   const crumbs = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'TeachGrant', item: SITE + '/en/' },
-      { '@type': 'ListItem', position: 2, name: 'Scholarships', item: SITE + '/en/#scholarships' },
+      { '@type': 'ListItem', position: 2, name: 'Scholarships', item: SITE + '/en/scholarships/' },
       { '@type': 'ListItem', position: 3, name: en.title, item: canonical },
     ],
   };
@@ -211,8 +211,8 @@ function renderEnglish(row, en, related) {
     '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
     '<title>' + escapeHtml(seoTitle) + '</title>',
     '<style>' + CSS + '</style>' + schemaScript(schema) + schemaScript(crumbs) + '</head><body>',
-    '<header class="top"><a class="brand" href="/en/">TeachGrant</a><nav><a href="/en/#scholarships">All scholarships</a><a href="/scholarship/' + id + '/" lang="ar" hreflang="ar">العربية</a></nav></header>',
-    '<main><div class="crumb"><a href="/en/">Home</a><span>›</span><a href="/en/#scholarships">Scholarships</a><span>›</span><span>Details</span></div>',
+    '<header class="top"><a class="brand" href="/en/">TeachGrant</a><nav><a href="/en/scholarships/">All scholarships</a><a href="/scholarship/' + id + '/" lang="ar" hreflang="ar">العربية</a></nav></header>',
+    '<main><div class="crumb"><a href="/en/">Home</a><span>›</span><a href="/en/scholarships/">Scholarships</a><span>›</span><span>Details</span></div>',
     '<article><span class="tag">Scholarship</span>',
     '<h1>' + escapeHtml(en.title) + '</h1>',
     '<div class="org">' + escapeHtml(en.company || country || 'Provider not listed') + '</div>',

@@ -418,7 +418,7 @@ function renderSchool(school, lang) {
   const countryPage = SCHOOL_COUNTRY_PAGE[school.isoCode];
   const moreLinks = [
     ar && countryPage ? '<a href="/jobs/' + countryPage + '/">تصفح كل وظائف ' + escapeHtml(school.countryName || countryEn) + '</a>' : '',
-    '<a href="' + (ar ? '/#jobs' : '/en/#jobs') + '">' + (ar ? 'كل الوظائف على TeachGrant' : 'All jobs on TeachGrant') + '</a>',
+    '<a href="' + (ar ? '/#jobs' : '/en/jobs/') + '">' + (ar ? 'كل الوظائف على TeachGrant' : 'All jobs on TeachGrant') + '</a>',
   ].filter(Boolean).join(' · ');
   const emptyNote = count ? '' : '<p>' + (ar ? 'لا توجد وظائف مفتوحة في هذه المدرسة الآن. تُضاف الوظائف الجديدة أولًا بأول.' : 'No roles are open at this school right now. New listings appear here first.') + '</p>';
   const orgSchema = {
@@ -530,7 +530,7 @@ function renderSchoolIndex(schools, lang) {
     '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
     '<title>' + escapeHtml(titleTag) + '</title>',
     '<style>' + CSS + SCHOOL_CSS + '</style></head><body>',
-    '<header class="top"><a class="brand" href="' + (ar ? '/' : '/en/') + '">TeachGrant</a><nav><a href="' + (ar ? '/#jobs' : '/en/#jobs') + '">' + (ar ? 'الوظائف' : 'Teaching jobs') + '</a><a href="' + altPath + '" lang="' + (ar ? 'en' : 'ar') + '" hreflang="' + (ar ? 'en' : 'ar') + '">' + (ar ? 'English' : 'العربية') + '</a></nav></header>',
+    '<header class="top"><a class="brand" href="' + (ar ? '/' : '/en/') + '">TeachGrant</a><nav><a href="' + (ar ? '/#jobs' : '/en/jobs/') + '">' + (ar ? 'الوظائف' : 'Teaching jobs') + '</a><a href="' + altPath + '" lang="' + (ar ? 'en' : 'ar') + '" hreflang="' + (ar ? 'en' : 'ar') + '">' + (ar ? 'English' : 'العربية') + '</a></nav></header>',
     '<main><div class="crumb"><a href="' + (ar ? '/' : '/en/') + '">' + (ar ? 'الرئيسية' : 'Home') + '</a><span>‹</span><span>' + (ar ? 'المدارس' : 'Schools') + '</span></div>',
     '<article><span class="tag">' + (ar ? 'دليل المدارس' : 'School directory') + '</span>',
     '<h1>' + (ar ? 'المدارس والجهات المعلنة' : 'Schools hiring on TeachGrant') + '</h1>',

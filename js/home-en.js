@@ -586,7 +586,7 @@ async function loadJobsLive() {
             const old = grid.parentNode.querySelector('.tg-more[data-k="' + key + '"]'); if (old) old.remove();
             if (total > tgHome[key]) {
                 const b = document.createElement('a'); b.className = 'tg-more'; b.dataset.k = key;
-                b.href = key === 'jobs' ? '/jobs/' : '/scholarships/';
+                b.href = key === 'jobs' ? '/en/jobs/' : '/en/scholarships/';
                 b.textContent = tgLanguage === 'en' ? (key === 'jobs' ? 'View all jobs' : 'View all scholarships') : (key === 'jobs' ? 'عرض كل الوظائف' : 'عرض كل المنح');
                 grid.insertAdjacentElement('afterend', b);
             }
