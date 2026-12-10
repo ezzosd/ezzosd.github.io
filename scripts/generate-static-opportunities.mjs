@@ -835,6 +835,7 @@ function renderPage(kind, item, allRows = []) {
     '<script>function copyLink(b){var u=location.href;function ok(){var t=b.textContent;b.textContent="تم النسخ ✓";setTimeout(function(){b.textContent=t},1800)}if(navigator.clipboard){navigator.clipboard.writeText(u).then(ok,function(){window.prompt("انسخ الرابط:",u)})}else{window.prompt("انسخ الرابط:",u)}}</script>',
     '<script>function sharePage(){var u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).catch(function(){window.prompt("انسخ الرابط:",u);});}else{window.prompt("انسخ الرابط:",u);}}</script>',
     ...(guard ? ['<script>' + GUARD_JS.replace('__NOTICE__', () => JSON.stringify(closedNotice).replace(/</g, '\\u003c')).replace('CLOSED_CSS_PLACE', () => JSON.stringify(CLOSED_CSS)) + '</script>'] : []),
+    (isJob ? '<script src="/services/job-email.js?v=9" defer></script>' : ''),
     '</body></html>',
   ].join('\n');
 }
