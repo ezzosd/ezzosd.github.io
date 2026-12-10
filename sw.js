@@ -15,7 +15,7 @@
  * Bump VERSION when the policy itself changes; the old caches are deleted on
  * activate, so nothing from an earlier worker survives.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const STATIC_CACHE = 'tg-static-' + VERSION;
 const PAGE_CACHE = 'tg-pages-' + VERSION;
 const OFFLINE_URL = '/offline.html';
