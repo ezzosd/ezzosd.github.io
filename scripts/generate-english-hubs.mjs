@@ -316,6 +316,7 @@ const jobHubs = [
     rel: 'en/jobs/uae',
     arUrl: SITE + '/jobs/uae/',
     country: 'United Arab Emirates',
+    countryProse: 'the UAE',
     crumb: [['Home', '/en/'], ['Teaching jobs', '/en/jobs/'], ['United Arab Emirates', null]],
     tag: 'Teaching jobs',
     title: null,
@@ -345,16 +346,16 @@ const jobHubs = [
 for (const hub of jobHubs) {
   const rows = hub.country ? jobs.filter((j) => j.country === hub.country) : jobs;
   const h1 = hub.country
-    ? 'Teaching jobs in ' + hub.country + ': ' + rows.length.toLocaleString('en-US') + ' open posts'
+    ? 'Teaching jobs in ' + (hub.countryProse || hub.country) + ': ' + rows.length.toLocaleString('en-US') + ' open posts'
     : hub.h1;
   const title = hub.country
-    ? 'Teaching jobs in ' + hub.country + ' – ' + rows.length.toLocaleString('en-US') + ' open posts | TeachGrant'
+    ? 'Teaching jobs in ' + (hub.countryProse || hub.country) + ' – ' + rows.length.toLocaleString('en-US') + ' open posts | TeachGrant'
     : hub.title;
   const desc = hub.country
-    ? 'Teaching and school leadership jobs in ' + hub.country + ': ' + rows.length.toLocaleString('en-US') + ' open posts, each taken from the school\'s own advertisement with the curriculum, deadline and official application link.'
+    ? 'Teaching and school leadership jobs in ' + (hub.countryProse || hub.country) + ': ' + rows.length.toLocaleString('en-US') + ' open posts, each taken from the school\'s own advertisement with the curriculum, deadline and official application link.'
     : hub.desc;
   const intro = hub.country
-    ? 'Every open teaching post on TeachGrant in ' + hub.country + ', taken from the school\'s own advertisement, with the curriculum, the deadline and a link to the school\'s application page.'
+    ? 'Every open teaching post on TeachGrant in ' + (hub.countryProse || hub.country) + ', taken from the school\'s own advertisement, with the curriculum, the deadline and a link to the school\'s application page.'
     : hub.intro;
   const canonical = SITE + '/' + hub.rel + '/';
   const html = [
