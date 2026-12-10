@@ -77,7 +77,7 @@
 <script>window.TG_SUBJECT_IDS=["1165","1156","1145","1136","1134","1122","1115","1109","1104","1102","1101","1100","1098","1094","1091","1081","1076","1071","1070","1067","1063","1062","1061","1050","1032","1029","1028","992","987","986","984","977","973","968","962","954","947","943","941","931","923","909","902","901","900","897","886","874","873","870","864","862","861","846","841","839","833","826","823","814","811","800","799","789","782","781","780","767","763","735","733","732","722","715","712","709","704","702","692","660","650","649","648","636","624","615","600","599","597","590","587","561","560","559","539","521","520","519","498","484","475","455","417","404","394","393","382","370","352","351","350","344","335","333","330","329","323","313","294","285","275","254","237","235","232","210","209","203","202","197","193","179","175","159","149","142","132","127","125","122","121","117","112","104","97","96","80","72","41","62","59","64","65"];</script>
 <script>
 (function(){
-  var DATA=null, shown=0, PAGE=24;
+  var DATA=null, shown=0, PAGE=24, PRESET=window.TG_PRESET||{};
   var q=document.getElementById('q'), c=document.getElementById('country'), cu=document.getElementById('curriculum');
   var grid=document.getElementById('grid'), count=document.getElementById('count'), more=document.getElementById('more');
   function norm(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();}
@@ -117,6 +117,7 @@
   }
   fetch('/data/jobs-en.json').then(function(r){return r.json();}).then(function(d){
     DATA=(d.rows||[]).filter(function(r){return window.TG_SUBJECT_IDS.indexOf(r.id)>-1;});fill();
+    if(PRESET.country && [].some.call(c.options,function(o){return o.value===PRESET.country;})) c.value=PRESET.country;
     var p=new URLSearchParams(location.search);
     if(p.get('q')) q.value=p.get('q');
     if(p.get('country')) c.value=p.get('country');

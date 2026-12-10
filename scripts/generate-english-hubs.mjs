@@ -236,7 +236,7 @@ function schCard(s) {
 
 const hubJs = (dataFile, kind) => `<script>
 (function(){
-  var DATA=null, shown=0, PAGE=24;
+  var DATA=null, shown=0, PAGE=24, PRESET=window.TG_PRESET||{};
   var q=document.getElementById('q'), c=document.getElementById('country'), cu=document.getElementById('curriculum');
   var grid=document.getElementById('grid'), count=document.getElementById('count'), more=document.getElementById('more');
   function norm(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/\\s+/g,' ').trim();}
@@ -276,6 +276,7 @@ const hubJs = (dataFile, kind) => `<script>
   }
   fetch('/data/${dataFile}').then(function(r){return r.json();}).then(function(d){
     DATA=d.rows||[];fill();
+    if(PRESET.country && [].some.call(c.options,function(o){return o.value===PRESET.country;})) c.value=PRESET.country;
     var p=new URLSearchParams(location.search);
     if(p.get('q')) q.value=p.get('q');
     if(p.get('country')) c.value=p.get('country');
@@ -384,6 +385,7 @@ for (const hub of jobHubs) {
     '</article>',
     '</main>',
     '<footer>TeachGrant</footer>',
+    (hub.country ? '<script>window.TG_PRESET={country:' + JSON.stringify(hub.country) + '};</script>' : ''),
     hubJs('jobs-en.json', 'job'),
     '</body></html>',
   ].join('\n');
@@ -462,6 +464,7 @@ const schHubs = [
   {
     rel: 'en/scholarships/bachelor', arUrl: SITE + '/scholarships/bachelor/',
     filter: (s) => s.levelKey === 'bachelor',
+    pred: "r.levelKey==='bachelor'",
     crumb: [['Home', '/en/'], ['Scholarships', '/en/scholarships/'], ["Bachelor's", null]],
     name: "Bachelor's scholarships",
     how: `<h2>Bachelor's funding</h2><div class="copy"><p>These awards are for students finishing secondary school or holding an equivalent certificate. Adverts usually name the minimum grade average, the age limit where one applies, and whether the award covers tuition only or living costs as well.</p></div>`,
@@ -469,6 +472,7 @@ const schHubs = [
   {
     rel: 'en/scholarships/masters', arUrl: SITE + '/scholarships/masters/',
     filter: (s) => s.levelKey === 'masters',
+    pred: "r.levelKey==='masters'",
     crumb: [['Home', '/en/'], ['Scholarships', '/en/scholarships/'], ["Master's", null]],
     name: "Master's scholarships",
     how: `<h2>Master's funding</h2><div class="copy"><p>Most of the calls here are for a one or two-year master's. Many require an admission offer from the university first, so the funder's deadline is often later than the university's; check both dates in the announcement.</p></div>`,
@@ -476,6 +480,7 @@ const schHubs = [
   {
     rel: 'en/scholarships/fully-funded', arUrl: SITE + '/scholarships/fully-funded/',
     filter: (s) => s.fundingKey === 'fully_funded',
+    pred: "r.fundingKey==='fully_funded'",
     crumb: [['Home', '/en/'], ['Scholarships', '/en/scholarships/'], ['Fully funded', null]],
     name: 'Fully funded scholarships',
     how: `<h2>What "fully funded" means here</h2><div class="copy"><p>A listing appears on this page only when the funder's own announcement says the award covers tuition and the main living costs, usually a stipend plus insurance and sometimes travel. Awards that pay tuition alone are listed as partial funding instead, and the card says so.</p><p>Even a fully funded award rarely covers everything: visa fees, attestation, books and the first month's costs are usually on the student. Read the announcement for the exclusions it states.</p></div>`,
@@ -520,7 +525,7 @@ for (const hub of schHubs) {
     '</main>',
     '<footer>TeachGrant</footer>',
     hub.filter
-      ? hubJs('scholarships-en.json', 'scholarship').replace('DATA=d.rows||[];', `DATA=(d.rows||[]).filter(function(r){return ${hub.filter.toString().replace('s.levelKey', 'r.levelKey').replace('s.fundingKey', 'r.fundingKey')};});`)
+      ? hubJs('scholarships-en.json', 'scholarship').replace('DATA=d.rows||[];', `DATA=(d.rows||[]).filter(function(r){return ${hub.pred};});`)
       : hubJs('scholarships-en.json', 'scholarship'),
     '</body></html>',
   ].join('\n');

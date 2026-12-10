@@ -76,7 +76,7 @@
 <footer>TeachGrant</footer>
 <script>
 (function(){
-  var DATA=null, shown=0, PAGE=24;
+  var DATA=null, shown=0, PAGE=24, PRESET=window.TG_PRESET||{};
   var q=document.getElementById('q'), c=document.getElementById('country'), cu=document.getElementById('curriculum');
   var grid=document.getElementById('grid'), count=document.getElementById('count'), more=document.getElementById('more');
   function norm(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();}
@@ -115,7 +115,8 @@
     if(!curs.length) cu.hidden=true;
   }
   fetch('/data/scholarships-en.json').then(function(r){return r.json();}).then(function(d){
-    DATA=(d.rows||[]).filter(function(r){return (s) => r.levelKey === 'bachelor';});fill();
+    DATA=(d.rows||[]).filter(function(r){return r.levelKey==='bachelor';});fill();
+    if(PRESET.country && [].some.call(c.options,function(o){return o.value===PRESET.country;})) c.value=PRESET.country;
     var p=new URLSearchParams(location.search);
     if(p.get('q')) q.value=p.get('q');
     if(p.get('country')) c.value=p.get('country');
