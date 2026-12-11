@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // offline.html is the service-worker fallback: it must stay self-contained, with no ads script
 // and no network requests of its own.
-const SKIP = new Set(['.git', 'node_modules', 'admin', 'scripts', 'data', 'fonts', 'offline.html']);
+const SKIP = new Set(['.git', 'node_modules', 'admin', 'scripts', 'data', 'fonts', 'offline.html', 'standard-scaffolding']);
 
 const FONT_CSS = '<style id="tg-font">' +
   '@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fonts/cairo-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}' +
