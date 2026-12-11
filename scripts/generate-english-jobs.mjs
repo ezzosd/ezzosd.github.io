@@ -141,6 +141,32 @@ function schemaScript(schema) {
   return '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>';
 }
 
+// The specialty is stored in Arabic. Translate it through the labels in data/translations.json
+// first, then the shared filter map; anything still untranslated is left out rather than printed
+// in Arabic on an English page.
+function englishSpecialty(raw, translations) {
+  const value = String(raw || '').trim();
+  if (!value) return '';
+  if (!/[\u0600-\u06FF]/.test(value)) return value;
+  const labels = (translations && translations.labels) || {};
+  return labels[value] || TGFilters.en(value) || TGFilters.en(TGFilters.subjectOf(value)) || '';
+}
+
+// Three employers are stored with an Arabic name. English pages carry their English name.
+const EMPLOYER_EN = {
+  'ASQ International (جهة توظيف لمدارس في قطر)': 'ASQ International',
+  'مدارس GEMS في الإمارات (أبوظبي)': 'GEMS schools in the UAE (Abu Dhabi)',
+  'ISP Middle East (شبكة مدارس في الإمارات)': 'ISP Middle East',
+};
+
+function employerEn(raw) {
+  const value = String(raw || '').trim();
+  if (!value || !/[\u0600-\u06FF]/.test(value)) return value;
+  if (EMPLOYER_EN[value]) return EMPLOYER_EN[value];
+  const stripped = value.replace(/\s*\([^)]*[\u0600-\u06FF][^)]*\)/g, '').trim();
+  return stripped && !/[\u0600-\u06FF]/.test(stripped) ? stripped : value;
+}
+
 function englishJob(row, translations) {
   const entry = (translations.jobs || {})[String(row.id)] || {};
   const title = String(entry.title_en || row.title_en || '').trim();
@@ -159,7 +185,7 @@ function englishJob(row, translations) {
   const summary = String(entry.summary_en || '').trim() || short(description, 155);
   return {
     title,
-    company: String(row.company || '').trim(),
+    company: employerEn(row.company),
     country,
     countryKey,
     city,
@@ -170,7 +196,7 @@ function englishJob(row, translations) {
     curriculum: CURRICULUM_EN[String(meta.curriculum || '').toLowerCase()] || '',
     jobType: (TYPE_EN.find(([needle]) => String(row.type || '').includes(needle)) || [])[1] || '',
     salary: salaryEn(meta),
-    specialty: String(meta.specialty || '').trim(),
+    specialty: englishSpecialty(meta.specialty, translations),
   };
 }
 
