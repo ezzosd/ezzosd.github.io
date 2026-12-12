@@ -960,6 +960,94 @@
    "sourceLabel": "الموقع الرسمي للمجموعة",
    "sourceLabelEn": "the EPG website",
    "checked": "2026-12-12"
+  },
+  "iscs-muweilah": {
+   "intro": "مدرسة العلوم الإبداعية الدولية – مويلي (ISCS Muwaileh) في الشارقة تتبع مجموعة بخاطر التعليمية، وتجمع بين المنهج الوطني البريطاني ومنهج وزارة التربية في العربية والتربية الإسلامية والدراسات الاجتماعية والتربية الأخلاقية، وتشتهر ببرنامج خاص لحفظ القرآن الكريم. يضم مجتمعها أكثر من 68 جنسية وأكثر من 4750 طالبًا.",
+   "introEn": "The International School of Creative Science – Muwaileh (ISCS Muwaileh) in Sharjah is part of Bukhatir Education Advancement & Management. It combines the UK National Curriculum with the UAE Ministry of Education curriculum in Arabic, Islamic Education, Social Studies and Moral Education, and is known for its Quran memorisation programme. Its community includes more than 68 nationalities and over 4,750 students.",
+   "source": "https://iscs.sch.ae/sharjah-muwaileh/our-school",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gems-united-indian-school": {
+   "intro": "بدأت مدرسة جيمس المتحدة الهندية في أبوظبي عام 1990 تحت اسم مدرسة Our Own English School، ثم أُعيد تنظيمها وافتُتح حرمها الجديد في نوفمبر 2015 باسمها الحالي. تقدم منهج المجلس المركزي للتعليم الثانوي الهندي (CBSE) المعتمد من وزارة التربية الإماراتية.",
+   "introEn": "GEMS United Indian School in Abu Dhabi began in September 1990 as Our Own English School. After a restructure and a new campus, it reopened under its current name in November 2015. It offers the Indian Central Board of Secondary Education (CBSE) curriculum, approved by the UAE Ministry of Education.",
+   "source": "https://www.gemsunitedindianschool-abudhabi.com/About-Us/Our-School",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "british-school-of-bahrain": {
+   "intro": "المدرسة البريطانية في البحرين بدأت عام 1994 وانطلق فصلها الدراسي الأول في يناير 1995، وتقع في منطقة هَمَلة على حرم واحد مبني لهذا الغرض، ومقسمة إلى مراحل الحضانة والابتدائي والثانوي. تتبع المنهج الوطني الإنجليزي وتقدم GCSE وIGCSE وBTEC ثم A Level، وهي عضو في مجموعة Inspired.",
+   "introEn": "The British School of Bahrain began in 1994, with its first term starting in January 1995. It sits on a single purpose-built campus in Hamala and is divided into Infant, Junior and Senior sections. It follows the National Curriculum for England, offering GCSE, IGCSE and BTEC then A Level, and is part of the Inspired group.",
+   "source": "https://www.britishschoolbahrain.com/our-school/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "the-american-international-school-muscat": {
+   "intro": "المدرسة الأمريكية الدولية في مسقط (TAISM) تأسست عام 1998، وتقدم برنامجًا أكاديميًا أمريكيًا وتوصف بأنها المدرسة الوحيدة في عُمان التي تقدم هذا البرنامج، ويضم مجتمعها طلابًا من أكثر من 45 جنسية.",
+   "introEn": "The American International School of Muscat (TAISM) was founded in 1998. It offers an American-based academic programme, described by the school as Oman's only one of its kind, and its community includes students from more than 45 countries.",
+   "source": "https://www.taism.com/community/welcome",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "nadeen-school": {
+   "intro": "مدرسة ندين في البحرين تأسست عام 1978، وتتبع المنهج الوطني الإنجليزي من الحضانة حتى المرحلة السادسة، وتقع في حرم مبني لهذا الغرض في منطقة دلمونيا، وتعتمد إطار High Performance Learning في تعليمها.",
+   "introEn": "Nadeen School in Bahrain was founded in 1978. It follows the National Curriculum for England from Nursery to Sixth Form, is based on a purpose-built campus in Dilmunia, and uses the High Performance Learning framework.",
+   "source": "https://nadeenschool.com/the-nadeen-way/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gems-al-barsha-national-school": {
+   "intro": "مدرسة جيمس البرشاء الوطنية في دبي تقدم تعليمًا قائمًا على المنهج الوطني الإنجليزي من مرحلة التأسيس حتى ما بعد الصف السادس عشر، مع تعليم ثنائي اللغة بالعربية والإنجليزية منذ سنوات التأسيس، وتقع في البرشاء الجنوبية 2. يتعلم الأولاد والبنات في صفوف مشتركة حتى الصف الرابع ثم ينفصلون من الصف الخامس.",
+   "introEn": "GEMS Al Barsha National School in Dubai offers an education founded on the National Curriculum for England from Foundation Stage to Post 16, with equal bilingual instruction in Arabic and English from the Foundation years, and is located in Al Barsha South 2. Boys and girls are taught in mixed classes up to Year 4 and separately from Year 5.",
+   "source": "https://www.gemsnationalschool-barsha.com/en/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gems-international-school-dubai-hills": {
+   "intro": "مدرسة جيمس الدولية – تلال دبي تقدم برنامج البكالوريا الدولية المتصل من رياض الأطفال حتى الصف الثاني عشر، ويضم مجتمعها أكثر من 100 جنسية، وتقع في تلال دبي بدبي.",
+   "introEn": "GEMS International School – Dubai Hills offers the IB Continuum from Kindergarten to Grade 12, and its community includes over 100 nationalities. It is located in Dubai Hills Estate, Dubai.",
+   "source": "https://gemsinternationalschool-dubaihills.com/vision-mission-values/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "oman-private-school": {
+   "intro": "مدرسة عمان الخاصة في مسقط تأسست عام 1977، وتقدم منهجًا دوليًا قائمًا على منهج كامبريدج في بيئة إسلامية، وتذكر المدرسة أن من سماتها صغر أحجام الصفوف.",
+   "introEn": "Oman Private School in Muscat was established in 1977. It offers an international, Cambridge-based curriculum in an Islamic environment, and the school highlights its small class sizes.",
+   "source": "https://omanprivateschool.com/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "vision-international-school": {
+   "intro": "مدرسة الرؤية الدولية (VIS) في الوكرة بقطر مملوكة ومدارة من مجموعة المفتاح، وافتُتحت في سبتمبر 2014 بـ225 طالبًا من ما قبل الروضة حتى الصف الثامن، وتضم اليوم أكثر من 1200 طالب حتى الصف الثاني عشر. تقدم منهجًا أمريكيًا دوليًا مع العربية والتاريخ القطري والتربية الإسلامية، وهي معتمدة من NEASC.",
+   "introEn": "Vision International School (VIS) in Al Wakra, Qatar, is owned and operated by Almuftah Group. It opened in September 2014 with 225 students from Pre-K to Grade 8 and now serves over 1,200 students from Pre-K to Grade 12. It offers an American international curriculum with Arabic, Qatari history and Islamic studies, and is NEASC-accredited.",
+   "source": "https://vis.sch.qa/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "al-ain-english-speaking-school": {
+   "intro": "مدرسة العين الإنجليزية (AAESS) في العين تأسست عام 1978، وكانت بدايتها عام 1976 باسم مدرسة بلفور في فيلا محلية لخدمة أبناء العاملين في شركة بلفور للاستشارات الهندسية، وتتبع المنهج البريطاني.",
+   "introEn": "Al Ain English Speaking School (AAESS) in Al Ain was established in 1978. It began in 1976 as The Balfour School in a local villa, set up for the children of Balfour Consulting Engineers' workforce, and follows the British curriculum.",
+   "source": "https://aaess.org/our-history-heritage/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "rugby-school-dubai": {
+   "intro": "مدرسة رغبي دبي في ند الشبا تستند إلى إرث مدرسة Rugby School الإنجليزية التي تأسست عام 1567، وتعمل بالشراكة مع مجموعة الدار التعليمية، وتجمع بين الصرامة الأكاديمية والرعاية والأنشطة ونظام البيوت.",
+   "introEn": "Rugby School Dubai in Nad Al Sheba carries forward the heritage of Rugby School in England, founded in 1567, and operates in partnership with Aldar Education, combining academic rigour with pastoral care, co-curricular breadth and House life.",
+   "source": "https://www.rugbyschooldubai.ae/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
   }
  },
  "noSource": {
@@ -1009,6 +1097,22 @@
   "gems-firstpoint-school-the-villa-dubai": "مكرر لنفس مدرسة GEMS FirstPoint – The Villa",
   "gems-metropole-school-al-waha": "الموقع تسويقي فقط بدون حقائق",
   "wesgreen-international-school-sharjah": "صفحة التعريف لا تُرجع محتوى",
-  "sek-international-school-qatar": "صفحة التعريف لا تُرجع محتوى"
+  "sek-international-school-qatar": "صفحة التعريف لا تُرجع محتوى",
+  "dubai-american-academy": "مكرر لنفس مدرسة GEMS Dubai American Academy المسجلة باسم gems-dubai-american-academy",
+  "delhi-private-school-dubai": "مكرر لنفس مدرسة دلهي الخاصة في دبي المسجلة باسم delhi-private-school",
+  "the-millennium-school-gems": "مكرر لنفس مدرسة الألفية في دبي المسجلة باسم the-millennium-school-dubai",
+  "gems-founders-school": "مكرر لنفس مدرسة جيمس فاوندرز – دبي المسجلة باسم gems-founders-school-dubai",
+  "jumeirah-college-dubai": "مكرر لنفس كلية جميرا المسجلة باسم jumeirah-college",
+  "durham-school-for-girls": "مكرر لنفس مدرسة دورهام للبنات في الدوحة المسجلة باسم durham-school-for-girls-doha",
+  "gems-wesgreen-international-school-sharjah": "مكرر لنفس مدرسة Wesgreen المسجلة باسم wesgreen-international-school-sharjah",
+  "the-british-school-of-bahrain": "مكرر لنفس المدرسة المسجلة باسم british-school-of-bahrain",
+  "international-school-of-creative-science-iscs-muweilah": "مكرر لنفس المدرسة المسجلة باسم iscs-muweilah",
+  "gems-education": "جهة إدارية (مجموعة تعليمية) وليست مدرسة، ولا صفحة تعريفية مناسبة",
+  "taaleem-holdings": "جهة إدارية (مجموعة تعليمية) وليست مدرسة، ولا صفحة تعريفية مناسبة",
+  "cognita-middle-east": "جهة إدارية (مجموعة تعليمية) وليست مدرسة، ولا صفحة تعريفية مناسبة",
+  "dubai-british-foundation": "مؤسسة تعليمية خيرية وليست مدرسة",
+  "asq-international": "جهة اعتماد وليست مدرسة",
+  "step-by-step-centre": "مركز تأهيل وليس مدرسة",
+  "autism-intervention-specialists": "مركز تدخل وليس مدرسة"
  }
 }
