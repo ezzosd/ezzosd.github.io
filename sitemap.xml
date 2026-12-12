@@ -2571,7 +2571,6 @@
   <url><loc>https://teachgrant.tech/school/al-rabeeh-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/al-rayaheen-charter-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/al-riyadh-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://teachgrant.tech/school/al-salam-community-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/al-salam-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/al-shohub-private-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/al-wafaa-kg/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -2619,7 +2618,6 @@
   <url><loc>https://teachgrant.tech/school/dubai-english-speaking-school-college/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/dubai-english-speaking-school-oud-metha/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/dubai-heights-academy/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://teachgrant.tech/school/dubai-international-academy-al-barsha/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/dubai-school-nad-al-sheba/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/dubai-schools-al-khawaneej/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/dukhan-english-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -2628,12 +2626,8 @@
   <url><loc>https://teachgrant.tech/school/epg-salwa-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/etqan-global-academy/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/etqan-global-academy-ega-doha/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://teachgrant.tech/school/gems/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/gems-al-barsha-national-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://teachgrant.tech/school/gems-american-academy-abu-dhabi/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/gems-american-academy-qatar/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://teachgrant.tech/school/gems-cambridge-international-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://teachgrant.tech/school/gems-cambridge-international-school-abu-dhabi/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/gems-dubai-american-academy/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/gems-education/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/gems-firstpoint-school-the-villa/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -2657,7 +2651,6 @@
   <url><loc>https://teachgrant.tech/school/gems-wellington-academy-silicon-oasis/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/gems-wellington-dubai-hills/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/gems-wellington-international-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://teachgrant.tech/school/gems-wellington-school-qatar/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/gems-wesgreen-international-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/gems-wesgreen-international-school-sharjah/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/gems-winchester-school-abu-dhabi/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -2689,7 +2682,6 @@
   <url><loc>https://teachgrant.tech/school/kids-first-group/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/king-s-college-doha/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/king-s-college-riyadh/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://teachgrant.tech/school/kings-school-dubai/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/kings-school-nad-al-sheba/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/knowledge-gate-international-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/kuwait-english-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -2803,7 +2795,6 @@
   <url><loc>https://teachgrant.tech/en/school/al-rabeeh-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/al-rayaheen-charter-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/al-riyadh-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/al-salam-community-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/al-salam-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/al-shohub-private-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/al-wafaa-kg/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
@@ -2851,7 +2842,6 @@
   <url><loc>https://teachgrant.tech/en/school/dubai-english-speaking-school-college/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/dubai-english-speaking-school-oud-metha/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/dubai-heights-academy/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/dubai-international-academy-al-barsha/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/dubai-school-nad-al-sheba/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/dubai-schools-al-khawaneej/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/dukhan-english-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
@@ -2860,12 +2850,8 @@
   <url><loc>https://teachgrant.tech/en/school/epg-salwa-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/etqan-global-academy/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/etqan-global-academy-ega-doha/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/gems/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/gems-al-barsha-national-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/gems-american-academy-abu-dhabi/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/gems-american-academy-qatar/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/gems-cambridge-international-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/gems-cambridge-international-school-abu-dhabi/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/gems-dubai-american-academy/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/gems-education/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/gems-firstpoint-school-the-villa/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
@@ -2889,7 +2875,6 @@
   <url><loc>https://teachgrant.tech/en/school/gems-wellington-academy-silicon-oasis/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/gems-wellington-dubai-hills/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/gems-wellington-international-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/gems-wellington-school-qatar/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/gems-wesgreen-international-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/gems-wesgreen-international-school-sharjah/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/gems-winchester-school-abu-dhabi/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
@@ -2921,7 +2906,6 @@
   <url><loc>https://teachgrant.tech/en/school/kids-first-group/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/king-s-college-doha/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/king-s-college-riyadh/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/kings-school-dubai/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/kings-school-nad-al-sheba/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/knowledge-gate-international-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/kuwait-english-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
