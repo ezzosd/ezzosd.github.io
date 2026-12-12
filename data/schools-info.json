@@ -1192,6 +1192,46 @@
    "sourceLabel": "الموقع الرسمي للمدرسة",
    "sourceLabelEn": "the school's website",
    "checked": "2026-12-12"
+  },
+  "al-walaa-kg": {
+   "intro": "روضة الولاء للشراكات التعليمية في أبوظبي تتبع مدارس الشراكة في أبوظبي بإشراف دائرة التعليم والمعرفة، وتقوم على تعليم ثنائي اللغة بالعربية والإنجليزية يوميًا، وتعلّم قائم على اللعب ومتمحور حول الطفل، مع عناية بالنمو الاجتماعي والعاطفي والجسدي وبالخيال والإبداع.",
+   "introEn": "Al Walaa Charter KG in Abu Dhabi is part of Abu Dhabi's charter schools under ADEK. It provides daily bilingual learning in Arabic and English, with play-based, child-centred learning that also emphasises social, emotional and physical development, creativity and imagination.",
+   "source": "https://charterschools.abudhabi/w/al-walaa-charter-kg",
+   "sourceLabel": "صفحة المدرسة على موقع مدارس الشراكة – دائرة التعليم والمعرفة (ADEK)",
+   "sourceLabelEn": "the school page on the ADEK charter schools website",
+   "checked": "2026-12-12"
+  },
+  "al-forsan-kg": {
+   "intro": "روضة الفرسان للشراكات التعليمية في أبوظبي افتُتحت رسميًا في أغسطس 2022، وتتبع مدارس الشراكة في أبوظبي، وتضع رفاه الطلاب في قلب عملها وتهدف إلى تنمية متعلمين أقوياء وواثقين وقادرين.",
+   "introEn": "Al Forsan Charter KG in Abu Dhabi had its grand opening in August 2022 and is part of Abu Dhabi's charter schools. It places student wellbeing at the heart of its work and aims to develop strong, confident and capable learners.",
+   "source": "https://charterschools.abudhabi/w/al-forsan-charter-kg-1",
+   "sourceLabel": "صفحة المدرسة على موقع مدارس الشراكة – دائرة التعليم والمعرفة (ADEK)",
+   "sourceLabelEn": "the school page on the ADEK charter schools website",
+   "checked": "2026-12-12"
+  },
+  "al-wafaa-kg": {
+   "intro": "روضة الوفاء للشراكات التعليمية في أبوظبي تتبع مدارس الشراكة في أبوظبي، وتصف نفسها بأنها مجتمع تربوي يجمع بين التميز الأكاديمي والرعاية، ويقوم على مبادئ المهنية والحيوية والريادة والرعاية، ويراعي احتياجات كل طفل واهتماماته.",
+   "introEn": "Al Wafaa Charter KG in Abu Dhabi is part of Abu Dhabi's charter schools. It describes itself as a caring community combining academic excellence with pastoral care, built on principles it lists as professional, spirited, pioneering and nurturing, and attentive to each child's needs and interests.",
+   "source": "https://charterschools.abudhabi/w/al-wafaa-charter-school",
+   "sourceLabel": "صفحة المدرسة على موقع مدارس الشراكة – دائرة التعليم والمعرفة (ADEK)",
+   "sourceLabelEn": "the school page on the ADEK charter schools website",
+   "checked": "2026-12-12"
+  },
+  "al-riyadh-school": {
+   "intro": "مدرسة الرياض للشراكات التعليمية في أبوظبي تتبع مدارس الشراكة في أبوظبي، وتذكر أن حرمها الكبير يهيئ طلابها لمستقبل عالمي مترابط، وأنها تتبع معايير صارمة في تعليم العربية والإنجليزية لإعداد أفراد ثنائيي اللغة.",
+   "introEn": "Al Riyadh Charter School in Abu Dhabi is part of Abu Dhabi's charter schools. It says its large campus prepares students for a connected global future, and that it applies rigorous standards in teaching both Arabic and English to build bilingual learners.",
+   "source": "https://charterschools.abudhabi/ar/w/al-riyadh-charter-school-1",
+   "sourceLabel": "صفحة المدرسة على موقع مدارس الشراكة – دائرة التعليم والمعرفة (ADEK)",
+   "sourceLabelEn": "the school page on the ADEK charter schools website",
+   "checked": "2026-12-12"
+  },
+  "al-majd-school": {
+   "intro": "مدرسة المجد للشراكات التعليمية في أبوظبي تتبع مدارس الشراكة في أبوظبي، وتقدم الإنجليزية والعلوم والرياضيات والدراسات الاجتماعية والعربية والتربية الإسلامية والتربية الأخلاقية والتربية البدنية والفنون وتقنية المعلومات، وتضع سعادة الطالب ورفاهه الاجتماعي والعاطفي في صميم عملها.",
+   "introEn": "Al Majd Charter School in Abu Dhabi is part of Abu Dhabi's charter schools. Its subjects include English language arts, science, maths, social studies, Arabic, Islamic studies and moral education, physical education, art and ICT, and it puts student happiness and social and emotional wellbeing at the core of its work.",
+   "source": "https://charterschools.abudhabi/w/al-majd-charter-school-1",
+   "sourceLabel": "صفحة المدرسة على موقع مدارس الشراكة – دائرة التعليم والمعرفة (ADEK)",
+   "sourceLabelEn": "the school page on the ADEK charter schools website",
+   "checked": "2026-12-12"
   }
  },
  "noSource": {
@@ -1261,6 +1301,9 @@
   "etqan-global-academy": "مكرر لنفس المدرسة المسجلة باسم etqan-global-academy-ega-doha",
   "our-own-english-high-school-dubai": "مكرر لنفس المدرسة المسجلة باسم gems-our-own-english-high-school-dubai",
   "our-own-english-high-school": "اسم غير محدد؛ المدرسة مسجلة باسم gems-our-own-english-high-school-dubai (دبي) وباسم our-own-english-high-school-sharjah (الشارقة)",
-  "amman-baccalaureate-school": "الموقع الرسمي تحت الصيانة عند الفحص ولم تُتح صفحة تعريفية"
+  "amman-baccalaureate-school": "الموقع الرسمي تحت الصيانة عند الفحص ولم تُتح صفحة تعريفية",
+  "gems-school-management-gems-adrak-global-school": "مدرسة جديدة قيد التأسيس في بركاء بعُمان، ولا توجد صفحة تعريفية رسمية لها عند الفحص",
+  "seer-bani-yas-charter-school": "لا توجد صفحة تعريفية رسمية على موقع هيئة التعليم أو الجهة المشغلة عند الفحص؛ المصادر المتاحة أدلة تجارية وإعلانات وظائف فقط",
+  "rabdan-charter-school": "لا توجد صفحة تعريفية رسمية على موقع هيئة التعليم أو الجهة المشغلة عند الفحص؛ المصادر المتاحة أدلة تجارية وإعلانات وظائف فقط"
  }
 }
