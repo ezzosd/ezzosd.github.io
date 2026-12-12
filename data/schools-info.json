@@ -728,6 +728,62 @@
    "sourceLabel": "الموقع الرسمي للمدرسة",
    "sourceLabelEn": "the school's website",
    "checked": "2026-12-12"
+  },
+  "capital-school-bahrain": {
+   "intro": "مدرسة العاصمة البحرين تأسست عام 2015، وتتبع المنهج الوطني البريطاني كاملًا من مرحلة التأسيس الأولى مع مراعاة متطلبات وزارة التربية البحرينية في تدريس العربية والتربية الإسلامية، وانتقلت في 2022 إلى حرم جديد في منطقة بوقوة.",
+   "introEn": "Capital School Bahrain was established in 2015. It teaches the full British National Curriculum from the Early Years Foundation Stage while meeting Bahrain Ministry of Education requirements for Arabic and Islamic studies, and moved to a new campus in Bu Quwah in 2022.",
+   "source": "https://www.capitalschoolbahrain.com/en/about-us/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "the-british-international-school-cairo": {
+   "intro": "المدرسة البريطانية الدولية في القاهرة مدرسة غير ربحية تقدم تعليمًا بريطانيًا في القاهرة منذ 1976، وتقع في منطقة بيفرلي هيلز بمدينة السادس من أكتوبر.",
+   "introEn": "The British International School, Cairo is a not-for-profit school offering a British education in Cairo since 1976, located in Beverly Hills, 6th October City.",
+   "source": "https://www.bisc.edu.eg/about.html",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "amman-academy": {
+   "intro": "أكاديمية عمّان مدرسة دولية مختلطة ثنائية اللغة في الأردن، وتقدم برامج البكالوريا الدولية، وتتبع مجموعة Nord Anglia Education.",
+   "introEn": "Amman Academy is a co-educational, bilingual international school in Jordan offering the International Baccalaureate, as part of Nord Anglia Education.",
+   "source": "https://www.nordangliaeducation.com/amman-academy/about-us",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "the-modern-montessori-school": {
+   "intro": "المدرسة الحديثة المونتيسوري في منطقة خلدا بعمّان، وتقوم فلسفتها على منهج ماريا مونتيسوري وتقدم برامج البكالوريا الدولية.",
+   "introEn": "The Modern Montessori School in Khalda, Amman builds its philosophy on the Montessori approach and offers International Baccalaureate programmes.",
+   "source": "https://www.mms.edu.jo/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "safa-community-school": {
+   "intro": "مدرسة صفا المجتمعية في دبي مدرسة بريطانية تشمل جميع المراحل، وافتُتحت في سبتمبر 2014 وحصلت على جائزة «أفضل مدرسة جديدة في الإمارات».",
+   "introEn": "Safa Community School in Dubai is an all-through British curriculum school that opened in September 2014 and won 'The Best New School in the UAE'.",
+   "source": "https://safacommunityschool.com/at-a-glance",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gems-firstpoint-school-the-villa": {
+   "intro": "مدرسة جيمس فيرست بوينت – ذا فيلا في دبي لاند تتبع المنهج الوطني الإنجليزي، وحصلت على تقييم «متميز» من هيئة المدارس البريطانية بالخارج (BSO) عام 2022.",
+   "introEn": "GEMS FirstPoint School – The Villa in Dubailand follows the National Curriculum for England and was rated Outstanding by British Schools Overseas (BSO) in 2022.",
+   "source": "https://www.gemsfirstpointschool-dubai.com/en/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "the-royal-grammar-school-guildford-qatar": {
+   "intro": "مدرسة Royal Grammar School Guildford قطر مدرسة بريطانية في الدوحة تحمل اسم مدرسة Royal Grammar School Guildford البريطانية.",
+   "introEn": "The Royal Grammar School Guildford Qatar is a British school in Doha carrying the name of the Royal Grammar School Guildford in the UK.",
+   "source": "https://www.rgsgq.com/our-school/about-us/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
   }
  },
  "noSource": {
@@ -760,6 +816,11 @@
   "al-danah-charter-school": "صفحة الدليل لا تُرجع محتوى",
   "gems-wesgreen-international-school": "صفحة التعريف لا تُرجع محتوى",
   "the-british-school-al-khubairat": "صفحة التعريف تعرض العنوان فقط",
-  "gems-american-academy-qatar": "صفحة التعريف لا تُرجع محتوى"
+  "gems-american-academy-qatar": "صفحة التعريف لا تُرجع محتوى",
+  "gems-wellington-international-school": "صفحة التعريف لا تُرجع محتوى",
+  "swiss-international-school": "لم يُعثر على الموقع الرسمي الصحيح",
+  "international-schools-partnership-limited": "جهة إدارية وليست مدرسة",
+  "international-community-school-al-danah-campus": "صفحة التعريف نص تجريبي (lorem ipsum)",
+  "star-international-school-al-twar": "صفحة التعريف لا تُرجع محتوى"
  }
 }
