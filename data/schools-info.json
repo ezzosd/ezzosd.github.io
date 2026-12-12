@@ -672,6 +672,62 @@
    "sourceLabel": "الموقع الرسمي لمدارس DESS",
    "sourceLabelEn": "the DESS website",
    "checked": "2026-12-12"
+  },
+  "british-international-school-al-khobar": {
+   "intro": "المدرسة البريطانية الدولية في الخبر مدرسة بريطانية قائمة منذ أكثر من 45 عامًا، وشعارها «Let there be peace on earth».",
+   "introEn": "The British International School Al Khobar is an established British curriculum school with more than 45 years of experience; its motto is 'Let there be peace on earth'.",
+   "source": "https://bisak.org/about-bisak/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "the-english-academy-kuwait": {
+   "intro": "الأكاديمية الإنجليزية في الكويت تعمل منذ 1993، وتستند في تقييم جودتها إلى معايير اعتماد هيئة المدارس البريطانية بالخارج (BSO) وغيرها من المعايير الدولية.",
+   "introEn": "The English Academy in Kuwait has been part of the community since 1993 and measures itself against BSO accreditation standards and other international education benchmarks.",
+   "source": "https://tea.edu.kw/about/",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "king-s-college-riyadh": {
+   "intro": "كلية كينغز الرياض جزء من عائلة كينغز التي تأسست في سومرست بإنجلترا عام 1880 على يد ناثانيال وودارد، ولها أكثر من 140 عامًا في التعليم البريطاني.",
+   "introEn": "King's College Riyadh belongs to the King's family of schools, founded in 1880 in Somerset, England by Nathaniel Woodard, with more than 140 years in British education.",
+   "source": "https://kingscollegeriyadh.com/our-history-heritage/",
+   "sourceLabel": "الموقع الرسمي للكلية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gems-founders-school-masdar-city": {
+   "intro": "مدرسة جيمس فاوندرز – مدينة مصدر في أبوظبي مدرسة مختلطة تتبع المنهج البريطاني الدولي، وهي جزء من مجموعة GEMS Education.",
+   "introEn": "GEMS Founders School, Masdar City in Abu Dhabi is a co-educational international UK curriculum school and part of GEMS Education.",
+   "source": "https://www.gemsfoundersschool-masdarcity.com/en/About-Us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gulf-british-academy": {
+   "intro": "أكاديمية الخليج البريطانية في الكويت افتُتحت في سبتمبر 2005، وتقدم تعليمًا بريطانيًا مختلطًا من مرحلة التأسيس حتى الصف 12.",
+   "introEn": "Gulf British Academy in Kuwait opened in September 2005 and teaches a British curriculum to boys and girls from Foundation to Year 12.",
+   "source": "https://www.gulfbritishacademy.com/our-school/",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "hartland-international-school": {
+   "intro": "مدرسة هارتلاند الدولية في دبي تتبع المنهج الوطني الإنجليزي مع عناصر من أفضل الممارسات الدولية.",
+   "introEn": "Hartland International School in Dubai follows the National Curriculum for England, modelled on the best of international practice.",
+   "source": "https://www.hartlandinternational.com/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "repton-school-abu-dhabi-fry-campus": {
+   "intro": "مدرسة ربتون أبوظبي – حرم فراي تقدم تعليمًا بريطانيًا للأعمار من 3 إلى 18 عامًا، ويضم حرمها طلابًا من أكثر من 85 جنسية.",
+   "introEn": "Repton Abu Dhabi – Fry Campus delivers a British education for children aged 3 to 18, with students from more than 85 nationalities.",
+   "source": "https://www.reptonabudhabi.org/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
   }
  },
  "noSource": {
@@ -699,6 +755,11 @@
   "sherborne-school-jeddah": "صفحات الموقع لا تُرجع محتوى تعريفيًا",
   "repton-al-barsha": "الموقع تسويقي فقط بدون حقائق تعريفية",
   "ranches-primary-school": "صفحة التعريف لا تُرجع محتوى",
-  "gems-founders-school-al-mizhar": "صفحة مكررة لنفس المدرسة المسجلة باسم GEMS Founders Mizhar"
+  "gems-founders-school-al-mizhar": "صفحة مكررة لنفس المدرسة المسجلة باسم GEMS Founders Mizhar",
+  "dubai-schools-al-khawaneej": "الموقع لا يُرجع محتوى تعريفيًا",
+  "al-danah-charter-school": "صفحة الدليل لا تُرجع محتوى",
+  "gems-wesgreen-international-school": "صفحة التعريف لا تُرجع محتوى",
+  "the-british-school-al-khubairat": "صفحة التعريف تعرض العنوان فقط",
+  "gems-american-academy-qatar": "صفحة التعريف لا تُرجع محتوى"
  }
 }
