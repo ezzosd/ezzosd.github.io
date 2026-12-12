@@ -784,6 +784,70 @@
    "sourceLabel": "الموقع الرسمي للمدرسة",
    "sourceLabelEn": "the school's website",
    "checked": "2026-12-12"
+  },
+  "doha-college": {
+   "intro": "كلية الدوحة مدرسة بريطانية في الدوحة بقطر، وتقدم تعليمًا إنجليزيًا للمراحل الابتدائية والثانوية والسادسة.",
+   "introEn": "Doha College is a British school in Doha, Qatar, offering an English education across primary, secondary and sixth form.",
+   "source": "https://www.dohacollege.com/",
+   "sourceLabel": "الموقع الرسمي للكلية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "universal-american-school": {
+   "intro": "المدرسة الأمريكية العالمية في دبي تأسست عام 2005، وهي مدرسة صغيرة غير ربحية في قلب مدينة فستيفال سيتي.",
+   "introEn": "Universal American School in Dubai was founded in 2005 and is a small, not-for-profit school in the heart of Festival City.",
+   "source": "https://www.uasdubai.ae/welcome/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "dubai-english-speaking-school-oud-metha": {
+   "intro": "مدرسة دبي الإنجليزية – العود ميثا أقدم مدرسة بريطانية في الإمارات، أسستها السفارة البريطانية عام 1963 على أرض منحها الشيخ راشد حاكم دبي، وتقدم تعليمًا بريطانيًا من مرحلة التأسيس حتى الصف السادس.",
+   "introEn": "DESS Oud Metha is the oldest British school in the UAE, established in 1963 by the British Embassy on a site gifted by Sheikh Rashid, former Ruler of Dubai, and teaches British primary education from Foundation Stage to Year 6.",
+   "source": "https://dess.sch.ae/dess-oud-metha",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "international-school-of-creative-science-iscs-nad-al-sheba": {
+   "intro": "مدرسة العلوم الإبداعية الدولية – ند الشبا في دبي تقدم المنهج الوطني الإنجليزي مع منهج وزارة التربية في اللغة العربية والتربية الإسلامية والدراسات الاجتماعية والتربية الأخلاقية، وتستقبل الطلاب من جميع الجنسيات.",
+   "introEn": "The International School of Creative Science, Nad Al Sheba in Dubai offers the National Curriculum of England with the UAE Ministry of Education curriculum in Arabic, Islamic education, social studies and moral education, and welcomes students of all nationalities.",
+   "source": "https://iscs.sch.ae/dubai-nad-al-sheba/our-school",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "india-international-school": {
+   "intro": "مدرسة الهند الدولية في الشارقة، وتقدم برنامجًا لمرحلة رياض الأطفال يركز على بناء أساس تعليمي مبكر للطلاب.",
+   "introEn": "India International School in Sharjah runs a kindergarten programme designed to build a broad early foundation for pupils.",
+   "source": "https://iiss.ae/about-us/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "al-salam-school": {
+   "intro": "مدرسة السلام للشروط في منطقة الفلاح بأبوظبي، وتقدم تعليمًا ابتدائيًا يركز على الطالب لدعم أهالي المنطقة.",
+   "introEn": "Al Salam Charter School serves the Al Falah community in Abu Dhabi with a student-centred elementary education.",
+   "source": "https://charterschools.abudhabi/w/al-salam",
+   "sourceLabel": "دليل مدارس الشروط الرسمي (ADEK)",
+   "sourceLabelEn": "the ADEK charter schools directory",
+   "checked": "2026-12-12"
+  },
+  "al-ghad-charter-school": {
+   "intro": "مدرسة الغد للشروط في أبوظبي تضع رفاهية المجتمع المدرسي في المقدمة، وترى أن التعلم من خلال الصحة والرفاهية يعزز الثقة والتفكير المستقل.",
+   "introEn": "Al Ghad Charter School in Abu Dhabi puts the wellbeing of its community first and believes learning through health and wellbeing builds confidence and independent thinking.",
+   "source": "https://charterschools.abudhabi/w/al-ghad-charter-school-1",
+   "sourceLabel": "دليل مدارس الشروط الرسمي (ADEK)",
+   "sourceLabelEn": "the ADEK charter schools directory",
+   "checked": "2026-12-12"
+  },
+  "al-rayaheen-charter-school": {
+   "intro": "مدرسة الرياحين للشروط في أبوظبي، وتصف حرمها بأنه حيوي ومجهز جيدًا ويقع في قلب المجتمع، وتعمل بالشراكة مع الأسر لدعم الطالب.",
+   "introEn": "Al Rayaheen Charter School in Abu Dhabi describes a vibrant, well-resourced campus in the heart of its community, working in partnership with families to support each child.",
+   "source": "https://charterschools.abudhabi/w/al-rayaheen-charter-school-1",
+   "sourceLabel": "دليل مدارس الشروط الرسمي (ADEK)",
+   "sourceLabelEn": "the ADEK charter schools directory",
+   "checked": "2026-12-12"
   }
  },
  "noSource": {
@@ -821,6 +885,10 @@
   "swiss-international-school": "لم يُعثر على الموقع الرسمي الصحيح",
   "international-schools-partnership-limited": "جهة إدارية وليست مدرسة",
   "international-community-school-al-danah-campus": "صفحة التعريف نص تجريبي (lorem ipsum)",
-  "star-international-school-al-twar": "صفحة التعريف لا تُرجع محتوى"
+  "star-international-school-al-twar": "صفحة التعريف لا تُرجع محتوى",
+  "dubai-school-nad-al-sheba": "لم يُعثر على صفحة تعريفية",
+  "lyc-e-libanais-francophone-priv-meydan": "صفحة التعريف لا تُرجع محتوى",
+  "mubarak-bin-mohammed-cycle-2-charter-school": "صفحة الدليل لا تُرجع محتوى",
+  "pace-british-school-sharjah": "مكرر لنفس مدرسة PACE المسجلة باسم آخر"
  }
 }
