@@ -552,6 +552,62 @@
    "sourceLabel": "الموقع الرسمي للمدرسة",
    "sourceLabelEn": "the school's website",
    "checked": "2026-12-12"
+  },
+  "gems-founders-school-dubai-south": {
+   "intro": "مدرسة جيمس فاوندرز – دبي الجنوب تتبع المنهج البريطاني الدولي، وهي جزء من مجموعة GEMS Education في دبي.",
+   "introEn": "GEMS Founders School Dubai South follows an international UK curriculum and is part of GEMS Education in Dubai.",
+   "source": "https://www.gemsfoundersschool-dubaisouth.com/en/About-Us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "oryx-international-school": {
+   "intro": "مدرسة أوريكس الدولية في الدوحة مدرسة مستقلة مخصصة لأبناء العاملين في الخطوط الجوية القطرية وشركاتها التابعة، وتقدم منهجًا بريطانيًا معززًا للبنين والبنات من 4 إلى 18 عامًا.",
+   "introEn": "Oryx International School in Doha is an independent school exclusively for the children of Qatar Airways employees and its approved subsidiaries, delivering an enhanced British curriculum for boys and girls aged 4 to 18.",
+   "source": "https://oryxschool.qa/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "king-s-college-doha": {
+   "intro": "كلية كينغز الدوحة مدرسة بريطانية في قطر تستلهم تراث كلية كينغز في المملكة المتحدة، وتجمع بين التعليم البريطاني والرعاية الطلابية.",
+   "introEn": "King's College Doha is a British school in Qatar inspired by the heritage of King's College in the UK, combining a British education with pastoral care.",
+   "source": "https://www.kingscollegedoha.com/welcome-to-kcd/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "dukhan-english-school": {
+   "intro": "مدرسة دخان الإنجليزية من أقدم المدارس الإنجليزية في قطر، ويرجع تاريخها إلى عام 1954 حين أسست شركة بريتش بتروليوم مدرسة في منطقة دخان غرب قطر.",
+   "introEn": "Dukhan English School is one of the oldest English-medium schools in Qatar. Its history goes back to 1954, when British Petroleum established a school in Dukhan on Qatar's west coast.",
+   "source": "https://www.des.com.qa/Pages/History.aspx",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gems-world-academy-dubai": {
+   "intro": "أكاديمية جيمس العالمية – دبي افتُتحت عام 2008، وتضم أكثر من 2100 طالب من أكثر من 100 جنسية، وتقدم تعليمًا يتجاوز منهجًا وطنيًا واحدًا.",
+   "introEn": "GEMS World Academy – Dubai opened in 2008 and has more than 2,100 students from over 100 nationalities, offering an education that goes beyond any single national curriculum.",
+   "source": "https://www.gemsworldacademy-dubai.com/en/about-us",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "kids-first-group": {
+   "intro": "مجموعة كيدز فيرست تدير حضانات في دبي وأبوظبي والدوحة، وتعتمد تعليمًا مبكرًا مخصصًا لكل طفل.",
+   "introEn": "Kids First Group runs nurseries in Dubai, Abu Dhabi and Doha, with personalised early learning for each child.",
+   "source": "https://kidsfirstgroup.com/about-us/",
+   "sourceLabel": "الموقع الرسمي للمجموعة",
+   "sourceLabelEn": "the group's website",
+   "checked": "2026-12-12"
+  },
+  "durham-school-for-girls-doha": {
+   "intro": "مدرسة دورهام للبنات في الدوحة تقدم المنهج البريطاني من مرحلة الطفولة المبكرة حتى A Level، متوافقًا مع منهج وزارة التربية القطرية، وتصف بيئتها بأنها قائمة على القيم الإسلامية والثقافة القطرية.",
+   "introEn": "Durham School for Girls Doha teaches the British curriculum from Early Years to A Level, aligned with the Qatari Ministry of Education curriculum, and describes an environment grounded in Islamic values and Qatari culture.",
+   "source": "https://www.durham.edu.qa/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
   }
  },
  "noSource": {
@@ -574,6 +630,9 @@
   "the-hamilton-international-school": "صفحة التعريف لا تُرجع محتوى",
   "dubai-heights-academy": "الموقع تسويقي فقط بدون حقائق",
   "mubarak-bin-mohammed-cycle-2-3-charter-school": "صفحة الدليل لا تُرجع محتوى",
-  "our-own-english-high-school-sharjah": "المصدر المتاح لمدرسة البنات وليس البنين — لا نستخدمه"
+  "our-own-english-high-school-sharjah": "المصدر المتاح لمدرسة البنات وليس البنين — لا نستخدمه",
+  "isp-middle-east": "جهة إدارية وليست مدرسة",
+  "sherborne-school-jeddah": "صفحات الموقع لا تُرجع محتوى تعريفيًا",
+  "repton-al-barsha": "الموقع تسويقي فقط بدون حقائق تعريفية"
  }
 }
