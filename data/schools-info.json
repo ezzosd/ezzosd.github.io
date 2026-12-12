@@ -848,6 +848,62 @@
    "sourceLabel": "دليل مدارس الشروط الرسمي (ADEK)",
    "sourceLabelEn": "the ADEK charter schools directory",
    "checked": "2026-12-12"
+  },
+  "hope-school-for-special-needs": {
+   "intro": "مدرسة الأمل للاحتياجات الخاصة في الكويت مدرسة خاصة ثنائية اللغة تأسست عام 2006، وتخدم الأطفال والشباب من 3 إلى 18 عامًا المصابين باضطرابات النمو العصبي مثل التوحد ومتلازمة داون وتأخر النمو العام.",
+   "introEn": "HOPE School for Special Needs in Kuwait is a private bilingual school that opened in 2006 for children and young adults aged 3 to 18 diagnosed with neuro-developmental disorders such as autism, Down syndrome and global developmental delay.",
+   "source": "https://www.hopeschool.edu.kw/page/AboutHopeSchool?culture=en",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gems-our-own-high-school-al-warqaa": {
+   "intro": "مدرسة جيمس أور أون – الورقاء في دبي تقدم منهج CBSE الهندي في بيئة تعليمية تشجع الطموح والتفكير النقدي.",
+   "introEn": "GEMS Our Own High School – Al Warqaa in Dubai teaches the CBSE curriculum in an environment that encourages ambition and critical thinking.",
+   "source": "https://www.gemsoo-alwarqa.com/About-Us/Our-School",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "mesaieed-international-school": {
+   "intro": "مدرسة مسيعيد الدولية في قطر تتبع المنهج البريطاني لأبناء العاملين في قطر للطاقة والشركات المشتركة العاملة في مسيعيد، ويضم ثلاث حرم مدرسي نحو 1100–1200 طالب من 3 إلى 19 عامًا من أكثر من 40 دولة.",
+   "introEn": "Mesaieed International School in Qatar follows the British curriculum for the children of QatarEnergy employees and the joint venture companies operating in Mesaieed. Across three campuses it has around 1,100 to 1,200 pupils aged 3 to 19 from more than 40 countries.",
+   "source": "https://mis.qp.qa/Pages/About%20MIS.aspx",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "misk-schools": {
+   "intro": "مدارس مسك في الرياض تأسست عام 2016 بمبادرة من الأمير محمد بن سلمان، وهي مدرسة سعودية دولية خاصة للبنين والبنات، وتقدم مؤهلات بريطانية وسعودية بالعربية والإنجليزية، وهي أول مدرسة في المملكة معتمدة في High Performance Learning.",
+   "introEn": "Misk Schools in Riyadh was founded in 2016 by HRH Prince Mohammed Bin Salman as a private Saudi international school for boys and girls, offering British and Saudi qualifications taught in English and Arabic. It is the Kingdom's first accredited High Performance Learning school.",
+   "source": "https://www.miskschools.edu.sa/about-us",
+   "sourceLabel": "الموقع الرسمي للمدارس",
+   "sourceLabelEn": "the schools' website",
+   "checked": "2026-12-12"
+  },
+  "gems-world-academy-abu-dhabi": {
+   "intro": "أكاديمية جيمس العالمية – أبوظبي تعمل منذ 2011، وانتقلت إلى حرمها الجديد في جزيرة الريم عام 2022، وتستقبل الطلاب من FS1 حتى الصف 11، مع مرحلة توسعة افتُتحت في أغسطس 2025.",
+   "introEn": "GEMS World Academy – Abu Dhabi has been running since 2011, moved to its purpose-built campus on Al Reem Island in 2022, and teaches students from FS1 to Year 11, with a Phase 2 expansion that opened in August 2025.",
+   "source": "https://www.gemsworldacademy-abudhabi.com/en/about-us",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "the-millennium-school-dubai": {
+   "intro": "مدرسة الألفية في دبي مدرسة تتبع منهجًا هنديًا، وتركز على أن يحقق كل طالب التميز في بيئة مشجعة.",
+   "introEn": "The Millennium School in Dubai follows an Indian curriculum and focuses on every student achieving excellence in an encouraging environment.",
+   "source": "https://www.themillenniumschool-dubai.com/About-Us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "the-cambridge-high-school-abu-dhabi": {
+   "intro": "مدرسة كامبريدج الثانوية في أبوظبي تأسست عام 1988، وهي مدرسة مختلطة تتبع المنهج الوطني الإنجليزي من FS2 حتى الصف 13.",
+   "introEn": "The Cambridge High School, Abu Dhabi was established in 1988 as a co-educational British curriculum school teaching the National Curriculum for England from FS2 to Year 13.",
+   "source": "https://www.gemscis-abudhabi.com/About-Us/Our-School",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
   }
  },
  "noSource": {
@@ -889,6 +945,11 @@
   "dubai-school-nad-al-sheba": "لم يُعثر على صفحة تعريفية",
   "lyc-e-libanais-francophone-priv-meydan": "صفحة التعريف لا تُرجع محتوى",
   "mubarak-bin-mohammed-cycle-2-charter-school": "صفحة الدليل لا تُرجع محتوى",
-  "pace-british-school-sharjah": "مكرر لنفس مدرسة PACE المسجلة باسم آخر"
+  "pace-british-school-sharjah": "مكرر لنفس مدرسة PACE المسجلة باسم آخر",
+  "oxford-english-school": "صفحة التعريف لا تُرجع محتوى",
+  "united-school-international": "مكرر لنفس مدرسة United School International – The Pearl",
+  "repton-bahrain": "لا يوجد موقع رسمي متاح",
+  "cambridge-international-school-dubai": "صفحة التعريف لا تُرجع محتوى",
+  "gems-firstpoint-school-the-villa-dubai": "مكرر لنفس مدرسة GEMS FirstPoint – The Villa"
  }
 }
