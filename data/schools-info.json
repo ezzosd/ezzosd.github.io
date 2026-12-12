@@ -400,6 +400,54 @@
    "sourceLabel": "الموقع الرسمي للمدرسة",
    "sourceLabelEn": "the school's website",
    "checked": "2026-12-12"
+  },
+  "pace-creative-british-school": {
+   "intro": "مدرسة بيس البريطانية في منطقة مويلح بالشارقة، وتقوم على المنهج البريطاني مع عناصر من التعليم الدولي.",
+   "introEn": "PACE British School is in the Muweilah school zone in Sharjah and is built on the British curriculum with elements of an international education.",
+   "source": "https://pacebritish.com/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "misr-american-college": {
+   "intro": "كلية مصر الأمريكية (M.A.C.) هي القسم الأمريكي في مدارس عروبة اللغات، تأسست عام 2001، وتقع في المعادي الجديدة بالقاهرة، ومعتمدة من Cognia. لغة التعليم الأساسية فيها هي الإنجليزية الأمريكية، مع تدريس اللغة العربية والدراسات الاجتماعية والدين وفق مناهج وزارة التربية والتعليم المصرية.",
+   "introEn": "Misr American College (M.A.C.) is the American division of Orouba Language Schools, established in 2001 and located in New Maadi, Cairo. It is fully accredited by Cognia and teaches mainly in American English, with Arabic, Arabic social studies and religion taught under the Egyptian Ministry of Education guidelines.",
+   "source": "https://mac-eg.org/about_mac-2/",
+   "sourceLabel": "الموقع الرسمي للكلية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "doha-english-speaking-school": {
+   "intro": "مدرسة الدوحة الإنجليزية (DESS) مدرسة أكاديمية انتقائية في الدوحة، تعتمد القبول الانتقائي وتصف نفسها بأنها مجتمع مدرسي مهتم بالطلاب.",
+   "introEn": "Doha English Speaking School (DESS) is a selective academic English-speaking school in Doha, with a selective admissions process and what it describes as a caring community environment.",
+   "source": "https://www.dess.org/about-dess",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "khalil-gibran-school": {
+   "intro": "مدرسة جبران خليل جبران في الرباط لها أكثر من 35 عامًا من العمل التعليمي، وتقدم منهجين: البرنامج المغربي، أو برنامج IGCSE وA Level المعتمد بريطانيًا.",
+   "introEn": "Khalil Gibran School in Rabat has more than 35 years of teaching and runs dual curricula: the Moroccan programme, or UK-certified IGCSE and A Level courses.",
+   "source": "https://www.kgs-rabat.ma/our-school/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "the-school-of-research-science-srs-dubai": {
+   "intro": "مدرسة البحث العلمي (SRS) في دبي تأسست عام 1998 لتعليم أبناء الأسر الإماراتية، ثم أصبحت مدرسة دولية يدرس بها أكثر من 4300 طالب، وتقع في حرمها بمنطقة الورقاء.",
+   "introEn": "The School of Research Science (SRS) in Dubai was founded in 1998 to educate the children of Emirati families, and has grown into an international school of more than 4,300 students on its Al-Warqa campus.",
+   "source": "https://srsdubai.ae/about-us/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "sunmarke-school": {
+   "intro": "مدرسة صنمارك في دبي مدرسة تقدم تعليمًا بريطانيًا، وتصف فلسفتها بأنها مبنية على القيم ومتجهة نحو المستقبل.",
+   "introEn": "Sunmarke School in Dubai offers a British education and describes its approach as guided by purpose and values and focused on the future.",
+   "source": "https://sunmarke.com/about/mission-vision-values/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
   }
  }
 }
