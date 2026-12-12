@@ -34,6 +34,13 @@ const CLOSED_NEUTRAL = new Set(
     .then((raw) => (JSON.parse(raw).jobs || []).map((id) => String(id).trim()))
     .catch(() => []),
 );
+// Hand-checked facts about individual schools, written only from what the school itself
+// publishes (its own site) and stored in data/schools-info.json. A school without an entry
+// still gets a page: its introduction is then built from what its own listings state
+// (city, country, subjects, stages, pay), never from guesswork.
+const SCHOOL_INFO = await readFile(path.join(ROOT, 'data', 'schools-info.json'), 'utf8')
+  .then((raw) => JSON.parse(raw)).catch(() => ({ schools: {} }));
+
 function redirectsFor(kind) {
   const map = (REDIRECTS && (REDIRECTS[kind] || REDIRECTS[kind + 's'])) || {};
   const out = {};
@@ -285,8 +292,10 @@ const COUNTRY_EN = { QA:'Qatar', SA:'Saudi Arabia', AE:'United Arab Emirates', K
 const CITY_EN = { 'دبي':'Dubai', 'الدوحة':'Doha', 'مسقط':'Muscat', 'القاهرة':'Cairo', 'الشارقة':'Sharjah', 'عجمان':'Ajman', 'أبوظبي':'Abu Dhabi', 'حولي':'Hawalli', 'الخبر':'Khobar', 'مدينة الكويت':'Kuwait City', 'مسيعيد':'Mesaieed', 'دخان':'Dukhan', 'العين':'Al Ain', 'المنامة':'Manama', 'الظهران':'Dhahran', 'السلماباد':'Salmabad', 'الوكرة':'Al Wakrah', 'بركاء':'Barka', 'الخور':'Al Khor', 'الرياض':'Riyadh', 'دلمونيا':'Dilmunia', 'حمالة':'Hamala', 'ابوظبي':'Abu Dhabi', 'اللؤلؤة':'The Pearl', 'لوسيل':'Lusail', 'عمان':'Amman', 'الرباط':'Rabat' };
 // Arabic country labels for the school directory headings.
 const COUNTRY_AR = { QA:'قطر', SA:'السعودية', AE:'الإمارات', KW:'الكويت', BH:'البحرين', OM:'عُمان', EG:'مصر', JO:'الأردن', IQ:'العراق', MA:'المغرب', DZ:'الجزائر', SD:'السودان', TN:'تونس', LY:'ليبيا', YE:'اليمن', LB:'لبنان', TR:'تركيا', GB:'المملكة المتحدة', US:'الولايات المتحدة', CA:'كندا', AU:'أستراليا', DE:'ألمانيا', FR:'فرنسا', MY:'ماليزيا', SG:'سنغافورة', CN:'الصين', JP:'اليابان', KR:'كوريا', IN:'الهند', PK:'باكستان', NG:'نيجيريا', KE:'كينيا' };
-const SCHOOL_CSS = '.school-roles{margin:18px 0 0}.school-role{display:block;padding:14px 16px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc;margin:0 0 10px}.school-role strong{display:block;color:#102b46;line-height:1.6}.school-role span{display:block;color:#64748b;font-size:.88rem;margin-top:4px}.school-role:hover{border-color:#b8ccec;background:#fff}.school-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.school-card{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.school-card strong{display:block;color:#102b46;line-height:1.6}.school-card span{display:block;color:#64748b;font-size:.85rem;margin-top:3px}.school-card:hover{border-color:#b8ccec;background:#fff}';
+const SCHOOL_CSS = '.school-roles{margin:18px 0 0}.school-role{display:block;padding:14px 16px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc;margin:0 0 10px}.school-role strong{display:block;color:#102b46;line-height:1.6}.school-role span{display:block;color:#64748b;font-size:.88rem;margin-top:4px}.school-role:hover{border-color:#b8ccec;background:#fff}.school-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.school-card{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.school-card strong{display:block;color:#102b46;line-height:1.6}.school-card span{display:block;color:#64748b;font-size:.85rem;margin-top:3px}.school-card:hover{border-color:#b8ccec;background:#fff}.s-about{margin:26px 0 0}.s-about p{margin:0 0 12px;color:#354a61;line-height:1.95}.s-about .src{font-size:.86rem;color:#64748b}.s-about .src a{color:#2563eb}.s-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.s-chip{display:inline-block;padding:7px 13px;border:1px solid #dbe4ef;border-radius:999px;background:#f7f9fc;color:#18324b;font-size:.9rem;font-weight:700}.s-chip b{color:#0f9f75;font-weight:800}.s-pay{margin:12px 0 0;padding-inline-start:20px}.s-pay li{margin:0 0 8px;color:#354a61;line-height:1.8}.s-note{color:#64748b;font-size:.9rem;margin:8px 0 0}.school-card2{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 22px;padding:14px 16px;border:1px solid #e2eaf3;border-radius:14px;background:#f7f9fc}.school-card2 a{color:#1d5cc2;font-weight:800;text-decoration:underline;text-underline-offset:3px}.school-card2 span{color:#64748b;font-size:.9rem}';
 const SCHOOL_SLUGS = new Map();
+// slug -> school, so a job page can show its employer's school page.
+const SCHOOL_BY_SLUG = new Map();
 // The same school arrives with small variants (a trailing acronym, an en dash instead of a hyphen),
 // so the key strips those before grouping; the display name is the variant used most often.
 const schoolKey = (name) => String(name || '').trim().replace(/\s*\([^)]*\)\s*$/, '')
@@ -355,6 +364,57 @@ function curriculumAr(value) {
   if (!raw) return '';
   return CURRICULUM_AR[raw.toLowerCase()] || raw;
 }
+// ── School introduction, subjects, pay and nearby schools ──────────────────
+const SCHOOL_INFO_MAP = (SCHOOL_INFO && SCHOOL_INFO.schools) || {};
+const schoolInfoFor = (school) => SCHOOL_INFO_MAP[school.slug] || null;
+// A value that names a qualification rather than a subject is not a subject the school teaches.
+const SCHOOL_QUALIFICATION_RE = /^(بكالوريوس|بكالاريوس|ماجستير|دبلوم|درجة|شهادة)/;
+function schoolSubjects(school) {
+  const counts = new Map();
+  for (const job of school.jobs) {
+    const specialty = String(jobMeta(job.description).specialty || '').trim();
+    if (!specialty || SCHOOL_QUALIFICATION_RE.test(specialty)) continue;
+    counts.set(specialty, (counts.get(specialty) || 0) + 1);
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 12)
+    .map(([label, count]) => ({ label, count }));
+}
+function schoolStages(school) {
+  const counts = new Map();
+  for (const job of school.jobs) {
+    const stage = String(jobMeta(job.description).stage || '').trim();
+    if (!stage) continue;
+    counts.set(stage, (counts.get(stage) || 0) + 1);
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([label]) => label).slice(0, 6);
+}
+// Only listings whose own advert states a salary appear here; nothing is estimated.
+function schoolPayLines(school) {
+  const out = [];
+  for (const job of school.jobs) {
+    const pay = salaryLabel(jobMeta(job.description));
+    if (pay) out.push({ id: String(job.id), title: String(job.title || ''), pay });
+  }
+  return out.slice(0, 4);
+}
+function nearbySchools(school, all) {
+  const others = all.filter((candidate) => candidate.slug !== school.slug);
+  const sameCity = school.cityName ? others.filter((candidate) => candidate.cityName === school.cityName) : [];
+  const sameCountry = others.filter((candidate) => school.isoCode && candidate.isoCode === school.isoCode);
+  const picked = [];
+  const seen = new Set();
+  for (const candidate of [...sameCity, ...sameCountry]) {
+    if (seen.has(candidate.slug)) continue;
+    seen.add(candidate.slug);
+    picked.push(candidate);
+    if (picked.length >= 6) break;
+  }
+  return picked;
+}
+
+const CUR_EN = { british: 'British', american: 'American', ib: 'IB', indian: 'Indian', national: 'National' };
 const TYPE_EN = [['دوام كامل', 'Full-time'], ['دوام جزئي', 'Part-time'], ['عقد', 'Fixed-term contract'], ['تدريس', 'Teaching'], ['إداري', 'Administrative']];
 // Paid listings: meta.featured (off unless set). Badge text and sorting only; nothing else changes.
 const FEATURED_BADGE = '<span class="tg-feat" style="display:inline-block;background:#d9a441;color:#172b43;font-weight:800;font-size:12px;line-height:1;padding:5px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle">إعلان مميز</span>';
@@ -385,7 +445,7 @@ function schoolRoleMeta(job, ar) {
   }
   return bits.filter(Boolean).join(' · ');
 }
-function renderSchool(school, lang) {
+function renderSchool(school, lang, all) {
   const ar = lang === 'ar';
   const open = school.jobs.filter((job) => !isExpired(job));
   const count = open.length;
@@ -421,6 +481,65 @@ function renderSchool(school, lang) {
     '<a href="' + (ar ? '/#jobs' : '/en/jobs/') + '">' + (ar ? 'كل الوظائف على TeachGrant' : 'All jobs on TeachGrant') + '</a>',
   ].filter(Boolean).join(' · ');
   const emptyNote = count ? '' : '<p>' + (ar ? 'لا توجد وظائف مفتوحة في هذه المدرسة الآن. تُضاف الوظائف الجديدة أولًا بأول.' : 'No roles are open at this school right now. New listings appear here first.') + '</p>';
+  // ── What this page says about the school itself ──────────────────────────
+  // Two sources, in this order: facts the school publishes about itself (data/schools-info.json,
+  // each with its source link), then a paragraph assembled strictly from what the school's own
+  // listings state. Nothing here is inferred.
+  const info = schoolInfoFor(school);
+  const subjects = schoolSubjects(school);
+  const stages = schoolStages(school);
+  const payLines = schoolPayLines(school);
+  const nearby = nearbySchools(school, all);
+  const curriculumNames = (school.curricula || []).map((value) => (ar ? curriculumAr(value) : (CUR_EN[value] || value))).filter(Boolean);
+  const aboutParas = [];
+  const writtenIntro = info ? (ar ? info.intro : (info.introEn || '')) : '';
+  if (writtenIntro) aboutParas.push(writtenIntro);
+  const subjectNames = subjects.slice(0, 5).map((entry) => entry.label);
+  if (ar) {
+    const latinName = /^[A-Za-z]/.test(school.name);
+    const first = (latinName ? 'مدرسة ' : '') + school.name + (place ? ' في ' + place : '') + '.';
+    const roles = count
+      ? 'تعلن المدرسة عن ' + arJobsWord(count) + ' على TeachGrant' + (subjectNames.length ? '، في مواد منها: ' + subjectNames.join('، ') : '') + '.'
+      : 'لا توجد وظائف مفتوحة لديها الآن على TeachGrant، وتُضاف إعلاناتها الجديدة إلى هذه الصفحة أولًا بأول.';
+    const parts = [first, roles];
+    if (curriculumNames.length) parts.push('وتذكر إعلاناتها المناهج التالية: ' + curriculumNames.join('، ') + '.');
+    if (stages.length) parts.push('وتشمل المراحل المذكورة في إعلاناتها: ' + stages.join('، ') + '.');
+    parts.push('تُنشر تفاصيل كل وظيفة مع تاريخ الإغلاق المعلن ورابط التقديم الرسمي لدى المدرسة.');
+    aboutParas.push(parts.join(' '));
+  } else {
+    const first = displayName + (place ? ' is a school in ' + place + '.' : '.');
+    const roles = count
+      ? 'It currently lists ' + countText + ' on TeachGrant.'
+      : 'It has no open roles on TeachGrant right now; new listings appear here first.';
+    const parts = [first, roles];
+    if (curriculumNames.length) parts.push('Its own listings name these curricula: ' + curriculumNames.join(', ') + '.');
+    if (stages.length) parts.push('Stages named in its listings: ' + stages.join(', ') + '.');
+    parts.push('Each role is shown with its stated closing date and the school\'s own application link.');
+    aboutParas.push(parts.join(' '));
+  }
+  const sourceLine = info && info.source
+    ? '<p class="src">' + (ar ? 'المصدر: ' : 'Source: ') + '<a href="' + escapeHtml(info.source) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml((ar ? info.sourceLabel : (info.sourceLabelEn || info.sourceLabel)) || (ar ? 'الموقع الرسمي للمدرسة' : 'the school\'s own website')) + '</a>' + (info.checked ? ' · ' + (ar ? 'تم التحقق ' : 'checked ') + escapeHtml(info.checked) : '') + '</p>'
+    : '';
+  const aboutHtml = '<section class="s-about"><h2>' + (ar ? 'عن المدرسة' : 'About the school') + '</h2>' + aboutParas.map((text) => '<p>' + escapeHtml(text) + '</p>').join('') + sourceLine + '</section>';
+  const chipsHtml = ar && (subjects.length || stages.length)
+    ? '<h2>' + (ar ? 'المواد والمراحل' : 'Subjects and stages') + '</h2><div class="s-chips">' +
+      subjects.map((entry) => '<span class="s-chip">' + escapeHtml(entry.label) + ' <b>' + entry.count + '</b></span>').join('') +
+      stages.map((stage) => '<span class="s-chip">' + escapeHtml(stage) + '</span>').join('') + '</div>'
+    : '';
+  const payHtml = payLines.length
+    ? '<h2>' + (ar ? 'الرواتب المعلنة' : 'Stated pay') + '</h2><ul class="s-pay">' +
+      payLines.map((line) => '<li><a href="' + (ar ? '/job/' : '/en/job/') + encodeURIComponent(line.id) + '/">' + escapeHtml(line.title) + '</a> — ' + escapeHtml(line.pay) + '</li>').join('') +
+      '</ul><p class="s-note">' + (ar ? 'الرواتب أعلاه كما وردت في الإعلانات نفسها، ولم تُقدَّر أو تُحوَّل.' : 'Pay figures are quoted from the adverts themselves; nothing is estimated or converted.') + '</p>'
+    : '';
+  const nearbyHtml = nearby.length
+    ? '<h2>' + (ar ? 'مدارس أخرى في نفس المدينة أو الدولة' : 'Other schools in the same city or country') + '</h2><div class="school-grid">' +
+      nearby.map((other) => {
+        const otherCount = other.jobs.filter((job) => !isExpired(job)).length;
+        const otherCity = ar ? other.cityName : (other.cityName ? (CITY_EN[other.cityName] || other.cityName) : '');
+        const bits = [otherCity, ar ? arJobsWord(otherCount) : (otherCount === 1 ? '1 role' : otherCount + ' roles')].filter(Boolean).join(' · ');
+        return '<a class="school-card" href="' + (ar ? '/school/' : '/en/school/') + other.slug + '/"><strong>' + escapeHtml(ar ? other.name : schoolNameEn(other)) + '</strong><span>' + escapeHtml(bits) + '</span></a>';
+      }).join('') + '</div>'
+    : '';
   const orgSchema = {
     '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: displayName, url: canonical,
     ...(place ? {
@@ -472,9 +591,13 @@ function renderSchool(school, lang) {
     '<article><span class="tag">' + (ar ? 'مدرسة' : 'School') + '</span>',
     '<h1>' + escapeHtml(displayName) + '</h1><div class="org">' + escapeHtml(place) + '</div>',
     '<div class="facts">' + facts + '</div>',
+    aboutHtml,
+    chipsHtml,
+    payHtml,
     '<h2>' + (ar ? 'الوظائف المفتوحة' : 'Open roles') + '</h2>' + emptyNote +
       (rolesHtml ? '<div class="school-roles">' + rolesHtml + '</div>' : ''),
     '<p>' + moreLinks + '</p>',
+    nearbyHtml,
     '<div class="tgjoin"><div><strong>' + (ar ? 'وظائف جديدة كل يوم على تيليجرام' : 'New roles every day on Telegram') + '</strong><span>' + (ar ? 'انضم إلى قناة TeachGrant لتصلك الفرص الجديدة فور نشرها.' : 'Join the TeachGrant channel to get new opportunities as they publish.') + '</span></div><div class="tgjoin-actions"><a href="https://t.me/TeachGrant" target="_blank" rel="noopener noreferrer">' + (ar ? 'انضم إلى القناة' : 'Join the channel') + '</a></div></div>',
     '</article></main><footer>TeachGrant — ' + (ar ? 'فرص تعليمية ومنح دراسية حول العالم' : 'teaching jobs and scholarships around the world') + '</footer>',
     '<script src="/services/job-email.js?v=9" defer></script>',
@@ -556,7 +679,7 @@ async function writeSchools(schools) {
     for (const school of schools) {
       const dir = path.join(base, school.slug);
       await mkdir(dir, { recursive: true });
-      await writeFile(path.join(dir, 'index.html'), renderSchool(school, lang), 'utf8');
+      await writeFile(path.join(dir, 'index.html'), renderSchool(school, lang, schools), 'utf8');
     }
   }
   await mkdir(path.join(ROOT, 'schools'), { recursive: true });
@@ -638,6 +761,14 @@ function renderPage(kind, item, allRows = []) {
     return trimWords(title, 62);
   })();
   const meta = isJob ? jobMeta(item.description) : {};
+  // A job page points at its employer's school page: one clear link, with how many roles
+  // that school has open right now.
+  const employerSlug = isJob ? schoolSlugFor(company) : '';
+  const employerSchool = employerSlug ? SCHOOL_BY_SLUG.get(employerSlug) : null;
+  const employerOpen = employerSchool ? employerSchool.jobs.filter((job) => !isExpired(job)).length : 0;
+  const employerCard = employerSchool
+    ? '<div class="school-card2"><span>' + (employerOpen ? 'المدرسة تنشر ' + arJobsWord(employerOpen) + ' على TeachGrant' : 'لا توجد وظائف مفتوحة لديها الآن') + '</span><a href="/school/' + employerSchool.slug + '/">صفحة المدرسة ←</a></div>'
+    : '';
   const apply = safeUrl(item.apply_link || item.link);
   const source = isJob ? safeUrl(meta.source) : safeUrl(item.verification_url);
   const W = isJob ? null : tgWin(item.id, 'ar', todayCairo());
@@ -828,6 +959,7 @@ function renderPage(kind, item, allRows = []) {
       ? '<a href="/school/' + schoolSlugFor(company) + '/" style="color:#2563eb;text-decoration:underline">' + escapeHtml(company) + '</a>'
       : escapeHtml(company)) + '</div>',
     ...(expired ? [closedNotice] : []),
+    employerCard,
     '<div class="actions"><button type="button" onclick="sharePage()">مشاركة</button>' +
       '<a class="act" href="https://wa.me/?text=' + encodeURIComponent(title + ' ' + canonical) + '" target="_blank" rel="noopener noreferrer">واتساب</a>' +
       '<a class="act" href="https://t.me/share/url?url=' + encodeURIComponent(canonical) + '&text=' + encodeURIComponent(title) + '" target="_blank" rel="noopener noreferrer">تيليجرام</a>' +
@@ -986,6 +1118,58 @@ function preRenderHubJobs(html, list, total) {
   if (k < 0 || m < k) return withIds;
   return withIds.slice(0, k + a.length) + inner + withIds.slice(m);
 }
+// ── School links on the pages crawlers already visit ──────────────────────
+// School pages carry the deepest content but sit far from the homepage, so the pages Google
+// crawls most often (home, country hubs) link the schools of that country directly.
+const SCHOOL_BLOCK_CSS = '<style>.tg-schools{padding:34px 0}.tg-schools .tg-school-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0}.tg-schools .tg-school-card{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.tg-schools .tg-school-card strong{display:block;color:#102b46;line-height:1.6}.tg-schools .tg-school-card span{display:block;color:#64748b;font-size:.85rem;margin-top:3px}.tg-schools .tg-school-card:hover{border-color:#b8ccec;background:#fff}.tg-schools .tg-school-more{display:inline-block;margin-top:6px;color:#1d5cc2;font-weight:800}.tg-schools h2{color:#102b46}</style>';
+function schoolCardLinks(list, lang, limit) {
+  const ar = lang === 'ar';
+  return list.slice(0, limit).map((school) => {
+    const open = school.jobs.filter((job) => !isExpired(job)).length;
+    const city = ar ? school.cityName : (school.cityName ? (CITY_EN[school.cityName] || school.cityName) : '');
+    const bits = [city, ar ? arJobsWord(open) : (open === 1 ? '1 role' : open + ' roles')].filter(Boolean).join(' · ');
+    return '<a class="tg-school-card" href="' + (ar ? '/school/' : '/en/school/') + school.slug + '/"><strong>' + escapeHtml(ar ? school.name : schoolNameEn(school)) + '</strong><span>' + escapeHtml(bits) + '</span></a>';
+  }).join('');
+}
+function replaceBlock(html, marker, inner) {
+  const open = '<!--' + marker + '-->', close = '<!--/' + marker + '-->';
+  const a = html.indexOf(open), b = html.indexOf(close);
+  if (a < 0 || b < a) return null;
+  return html.slice(0, a + open.length) + inner + html.slice(b);
+}
+async function updateSchoolLinks(schools) {
+  // Country hubs: the schools hiring in that country.
+  let updated = 0;
+  for (const [iso, country] of Object.entries(HUB_COUNTRY)) {
+    const file = path.join(ROOT, 'jobs', country.slug, 'index.html');
+    let html;
+    try { html = await readFile(file, 'utf8'); } catch { continue; }
+    const list = schools.filter((school) => school.isoCode === iso);
+    if (!list.length) continue;
+    const inner = SCHOOL_BLOCK_CSS + '<section class="tg-schools" id="schools-block"><h2>مدارس تعلن وظائف في ' + country.label + ' (' + list.length + ')</h2>' +
+      '<p>هذه المدارس والجهات التعليمية تنشر إعلاناتها على TeachGrant. اضغط على اسم المدرسة لعرض كل وظائفها المفتوحة وبياناتها.</p>' +
+      '<div class="tg-school-grid">' + schoolCardLinks(list, 'ar', 18) + '</div>' +
+      '<a class="tg-school-more" href="/schools/">كل المدارس على TeachGrant (' + schools.length + ') ←</a></section>';
+    const next = replaceBlock(html, 'TG_SCHOOLS:' + iso, inner);
+    if (next && next !== html) { await writeFile(file, next, 'utf8'); updated += 1; }
+  }
+  // Home page (Arabic and English): the schools with the most open roles right now.
+  const byRoles = [...schools].sort((a, b) => b.jobs.length - a.jobs.length || a.name.localeCompare(b.name));
+  for (const [file, lang] of [['index.html', 'ar'], ['en/index.html', 'en']]) {
+    const full = path.join(ROOT, file);
+    let html;
+    try { html = await readFile(full, 'utf8'); } catch { continue; }
+    const ar = lang === 'ar';
+    const inner = SCHOOL_BLOCK_CSS + '<section class="container tg-schools" id="schools"><div class="tg-section-heading"><h2>' + (ar ? 'مدارس تعلن الآن' : 'Schools hiring now') + '</h2>' +
+      '<p>' + (ar ? 'أكبر المدارس التي تنشر وظائفها على TeachGrant، ولكل مدرسة صفحة تجمع وظائفها وموادها وبياناتها.' : 'The schools listing the most roles on TeachGrant. Each one has a page with its jobs, subjects and details.') + '</p></div>' +
+      '<div class="tg-school-grid">' + schoolCardLinks(byRoles, lang, 8) + '</div>' +
+      '<a class="tg-school-more" href="' + (ar ? '/schools/' : '/en/schools/') + '">' + (ar ? 'كل المدارس (' + schools.length + ') ←' : 'All schools (' + schools.length + ') →') + '</a></section>';
+    const next = replaceBlock(html, 'TG_SCHOOLS_HOME', inner);
+    if (next && next !== html) { await writeFile(full, next, 'utf8'); updated += 1; }
+  }
+  console.log('School links written into ' + updated + ' page(s).');
+}
+
 async function updateHubPages(rows) {
   const open = rows.filter((row) => !isExpired(row));
   const pages = [
@@ -1032,8 +1216,10 @@ if (EN_SCHOLARSHIP_IDS.size) console.log('Scholarships with an English page: ' +
 const merged = (jobs.length - liveJobs.length) + (publicScholarships.length - liveScholarships.length);
 if (merged) console.log('Skipping ' + merged + ' merged id(s) that have a forwarding page.');
 const schools = buildSchools(liveJobs);
+for (const school of schools) SCHOOL_BY_SLUG.set(school.slug, school);
 await writeGenerated('job', liveJobs);
 await writeGenerated('scholarship', liveScholarships);
 await writeSchools(schools);
 await updateHubPages(liveJobs);
+await updateSchoolLinks(schools);
 console.log('Static pages generated: ' + liveJobs.length + ' jobs, ' + liveScholarships.length + ' public scholarships and ' + schools.length + ' schools.');
