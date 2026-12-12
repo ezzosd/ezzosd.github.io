@@ -1128,6 +1128,70 @@
    "sourceLabel": "الموقع الرسمي للمدرسة",
    "sourceLabelEn": "the school's website",
    "checked": "2026-12-12"
+  },
+  "repton-school-abu-dhabi-rose-campus": {
+   "intro": "مدرسة ربتون أبوظبي تأسست عام 2013 على نموذج مدرسة Repton البريطانية التي تأسست في ديربيشاير عام 1557، وتضم حرمين: حرم روز للمرحلة التأسيسية وحرم فراي للمرحلتين الابتدائية والثانوية، وتطبّق نظام البيوت.",
+   "introEn": "Repton School Abu Dhabi was founded in 2013 on the model of Repton School in Derbyshire, England, which was founded in 1557. It has two campuses: the Foundation School (Rose Campus) and the Junior and Senior School (Fry Campus), and it runs a House system.",
+   "source": "https://www.reptonabudhabi.org/our-history-heritage/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "newton-international-academy-barwa-city": {
+   "intro": "أكاديمية نيوتن الدولية – مدينة بروة في الدوحة تقدم المنهج البريطاني لمجتمع من أكثر من 60 جنسية، وهي معتمدة من CIS وBSO وCOBIS، ويحقق طلابها جوائز «الأفضل في العالم» و«الأفضل في الشرق الأوسط» في امتحانات Pearson Edexcel وCambridge International.",
+   "introEn": "Newton International Academy – Barwa City in Doha offers the UK curriculum to a community of students from more than 60 nationalities. It holds CIS, BSO and COBIS accreditation, and its students have won 'Best in the World' and 'Best in the Middle East' awards in Pearson Edexcel and Cambridge International examinations.",
+   "source": "https://newtonschools.sch.qa/campuses/newton-international-academy-barwa-city/about-us-nia-barwa-city/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "royal-grammar-school-guildford-dubai": {
+   "intro": "مدرسة رويال جرامر سكول جيلدفورد – دبي مدرسة شقيقة لمدرسة Royal Grammar School Guildford البريطانية التي تأسست عام 1509، وتستند إلى المعايير والقيم ذاتها، وتذكر أن أكثر من 350 من طلاب المدرسة الأم تلقوا عروضًا من جامعتي أكسفورد وكامبريدج خلال العقد الماضي.",
+   "introEn": "Royal Grammar School Guildford Dubai (RGSGD) is a sister school of the Royal Grammar School Guildford in the UK, founded in 1509, and reflects the same standards and ethos. The school notes that over 350 of its home school's pupils received offers from Oxford and Cambridge in the last decade.",
+   "source": "https://www.rgsgd.com/our-history-heritage/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "regent-international-school": {
+   "intro": "مدرسة ريجنت الدولية في دبي مدرسة بريطانية معتمدة من مكتب المدارس البريطانية (BSO)، ورسالتها إعداد الجيل القادم من صنّاع التغيير، وتضع في قيمها المسؤولية والخدمة والهدف والنزاهة والاحترام والتميّز.",
+   "introEn": "Regent International School in Dubai is a British school accredited by British Schools Overseas (BSO). Its mission is to nurture the next generation of changemakers, and its stated values are accountability, service, purpose, integrity, respect and excellence.",
+   "source": "https://risdubai.com/about/mission-vision-values/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "safa-british-school-dubai": {
+   "intro": "مدرسة صفا البريطانية في دبي مدرسة بريطانية لجميع المراحل، احتفلت بعشرين عامًا في التعليم عام 2025، وتضم نحو 1780 طالبًا من 83 جنسية، بنسبة طالب إلى معلّم 11:1 وبمعدل 24 طالبًا في الصف.",
+   "introEn": "Safa British School in Dubai is an all-through British curriculum school that celebrated 20 years in education in 2025. It has around 1,780 students from 83 nationalities, an 11:1 student-teacher ratio and 24 students per class.",
+   "source": "https://safabritishschool.com/at-a-glance",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "international-community-school-amman": {
+   "intro": "المدرسة المجتمعية الدولية في عمّان (ICS) مدرسة مستقلة خاصة غير ربحية مملوكة لجمعية المجتمع الدولي في الأردن، وتضم أكثر من 700 طالب من أكثر من 60 جنسية بين 3 و18 عامًا، وتتبع المنهج الوطني الإنجليزي بتكييف يناسب السياق المحلي والدولي، ويقدم طلابها IGCSE وA Level.",
+   "introEn": "The International Community School (ICS) in Amman is an independent, private, non-profit school owned by the Society for the International Community in Jordan. It has over 700 students of more than 60 nationalities aged 3 to 18, follows the English National Curriculum adapted to its local and international context, and its senior students take IGCSEs and A Levels.",
+   "source": "https://www.ics.edu.jo/about-us/why-ics-amman",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "hamdan-bin-zayed-school": {
+   "intro": "مدرسة حمدان بن زايد مدرسة ثانوية للصفوف من الخامس حتى الثاني عشر، وتقدم بيئة تعليمية ثلاثية اللغة، وتركز على التفكير النقدي وحل المشكلات ومهارات القرن الحادي والعشرين مع اعتزاز بالهوية والثقافة الإماراتية.",
+   "introEn": "Hamdan bin Zayed School is a secondary school for Grades 5 to 12. It offers a trilingual learning environment and focuses on critical thinking, problem solving and 21st-century skills, grounded in Emirati heritage and culture.",
+   "source": "https://hbzschool.ae/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "dubai-english-speaking-school-academic-city": {
+   "intro": "مدرسة دبي الإنجليزية – مدينة دبي الأكاديمية افتُتحت في سبتمبر 2025 كحرم جديد ضمن منظومة DESS التي تضم حرم أود ميثا (الذي احتفل بعامه الستين في 2023) وكلية DESS، وتتبع المنهج الوطني الإنجليزي، ومدارس DESS الثلاث تعلّم 3800 طالب.",
+   "introEn": "DESS Academic City opened in September 2025 as a new campus within the DESS family, alongside DESS Oud Metha (which marked its 60th birthday in 2023) and DESS College. It follows the English National Curriculum, and the three DESS schools together educate 3,800 students.",
+   "source": "https://dess.sch.ae/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
   }
  },
  "noSource": {
@@ -1196,6 +1260,7 @@
   "autism-intervention-specialists": "مركز تدخل وليس مدرسة",
   "etqan-global-academy": "مكرر لنفس المدرسة المسجلة باسم etqan-global-academy-ega-doha",
   "our-own-english-high-school-dubai": "مكرر لنفس المدرسة المسجلة باسم gems-our-own-english-high-school-dubai",
-  "our-own-english-high-school": "اسم غير محدد؛ المدرسة مسجلة باسم gems-our-own-english-high-school-dubai (دبي) وباسم our-own-english-high-school-sharjah (الشارقة)"
+  "our-own-english-high-school": "اسم غير محدد؛ المدرسة مسجلة باسم gems-our-own-english-high-school-dubai (دبي) وباسم our-own-english-high-school-sharjah (الشارقة)",
+  "amman-baccalaureate-school": "الموقع الرسمي تحت الصيانة عند الفحص ولم تُتح صفحة تعريفية"
  }
 }
