@@ -504,6 +504,54 @@
    "sourceLabel": "موقع مجموعة الدار للتعليم",
    "sourceLabelEn": "the Aldar Education website",
    "checked": "2026-12-12"
+  },
+  "raffles-international-school": {
+   "intro": "مدرسة رافلز الدولية في دبي جزء من مجموعة Innoventures Education التي تدير خمس مدارس وحضانات لأكثر من 9000 طالب، وتركز على التطوير الشامل والتميز الأكاديمي والتحضير لمرحلة A level.",
+   "introEn": "Raffles International School in Dubai is part of the Innoventures Education group, which runs five schools and nurseries for more than 9,000 learners, and focuses on holistic development, academic excellence and preparation for A level.",
+   "source": "https://www.rafflesis.com/our-school-ris",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "arab-international-academy-aia-doha": {
+   "intro": "الأكاديمية العربية الدولية في الدوحة تأسست عام 2016، وتجمع بين التميز الأكاديمي والهوية العربية والانفتاح على العالم، في مجتمع مدرسي شامل يعتني بالطلاب.",
+   "introEn": "The Arab International Academy in Doha was founded in 2016. It combines academic excellence with Arab identity and openness to the world, in a caring, inclusive school community.",
+   "source": "https://doha.aia.qa/about/about-aia",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "aspen-heights-british-school": {
+   "intro": "مدرسة أسبن هايتس البريطانية في أبوظبي مدرسة بريطانية مختلطة، وتتبع شبكة المدارس الدولية ISP (International Schools Partnership)، وتشتهر ببرامج الرفاهية ونشاطاتها التي تتجاوز 90 ناديًا.",
+   "introEn": "Aspen Heights British School in Abu Dhabi is a co-educational British school and part of the International Schools Partnership (ISP) network, known for its wellbeing programme and more than 90 clubs.",
+   "source": "https://www.ahbs.ae/our-school",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "alrayana-charter-school": {
+   "intro": "مدرسة الريانة للشروط هي أول مدرسة charter في الإمارات، وتقدم تعليمًا شاملًا لجميع الطلاب، وشعارها «ننمّي القلوب والعقول معًا».",
+   "introEn": "Al Rayana Charter School is the founding charter school of the UAE, providing a fully inclusive education, with the motto 'Growing Hearts and Minds Together'.",
+   "source": "https://charterschools.abudhabi/w/al-rayana-charter-school-1",
+   "sourceLabel": "دليل مدارس الشروط الرسمي (ADEK)",
+   "sourceLabelEn": "the ADEK charter schools directory",
+   "checked": "2026-12-12"
+  },
+  "ain-al-faydah-school": {
+   "intro": "مدرسة عين الفايضة للشروط في أبوظبي، وتضع رفاهية الطلاب والموظفين أولًا، وتصف بيئتها بأنها آمنة وسعيدة وتهتم بالنمو الفكري والجسدي والاجتماعي والانفعالي للطلاب.",
+   "introEn": "Ain Al Fayedha Charter School in Abu Dhabi puts staff and student wellbeing first and describes a safe, happy environment designed to nurture students' intellectual, physical, social and emotional development.",
+   "source": "https://charterschools.abudhabi/w/ain-al-fayda-charter-school-1-1",
+   "sourceLabel": "دليل مدارس الشروط الرسمي (ADEK)",
+   "sourceLabelEn": "the ADEK charter schools directory",
+   "checked": "2026-12-12"
+  },
+  "nas-abu-dhabi-school": {
+   "intro": "مدرسة ناس أبوظبي هي مدرسة نورد أنجليا الدولية – أبوظبي في جزيرة الريم، بمبنى جديد مصمم خصيصًا، وتتبع مجموعة Nord Anglia Education.",
+   "introEn": "NAS Abu Dhabi School is Nord Anglia International School Abu Dhabi, on Al Reem Island in a new purpose-built campus, part of Nord Anglia Education.",
+   "source": "https://www.nordangliaeducation.com/nas-abu-dhabi/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
   }
  },
  "noSource": {
@@ -520,6 +568,12 @@
   "kgis-oman": "صفحة التعريف لا تُرجع محتوى",
   "nibras-international-school": "لم يُعثر على صفحة تعريفية",
   "gems-school-of-research-and-innovation": "الموقع تسويقي فقط بدون حقائق",
-  "star-al-qusais": "لا يوجد موقع رسمي مطابق"
+  "star-al-qusais": "لا يوجد موقع رسمي مطابق",
+  "knowledge-gate-international-school": "صفحة التعريف لا تُرجع محتوى",
+  "taaleem": "مجموعة تعليمية وليست مدرسة، ولا صفحة تعريفية مناسبة",
+  "the-hamilton-international-school": "صفحة التعريف لا تُرجع محتوى",
+  "dubai-heights-academy": "الموقع تسويقي فقط بدون حقائق",
+  "mubarak-bin-mohammed-cycle-2-3-charter-school": "صفحة الدليل لا تُرجع محتوى",
+  "our-own-english-high-school-sharjah": "المصدر المتاح لمدرسة البنات وليس البنين — لا نستخدمه"
  }
 }
