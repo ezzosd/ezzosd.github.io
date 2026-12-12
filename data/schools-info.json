@@ -1,0 +1,349 @@
+{
+ "generated": "2026-12-12",
+ "schools": {
+  "dubai-british-school-emirates-hills": {
+   "intro": "مدرسة دبي البريطانية – إميرتس هيلز مدرسة دولية بريطانية في منطقة إميرتس هيلز بدبي، داخل مجتمع ذا سبرينغز آند ميدوز. تأسست عام 2005 وتتبع مجموعة Taaleem، وتستقبل الطلاب من سن 3 إلى 18 عامًا، ويدرس بها أكثر من ألف طالب. تقوم فلسفتها على التعليم الإيجابي والرفاهية الطلابية إلى جانب التحصيل الأكاديمي.",
+   "introEn": "Dubai British School Emirates Hills is a British international school in the Emirates Hills area of Dubai, in The Springs and Meadows community. Founded in 2005 and part of the Taaleem group, it teaches students aged 3 to 18 and has more than a thousand pupils, with positive education and wellbeing at the centre of its approach alongside academic achievement.",
+   "source": "https://www.dubaibritishschools.com/our-british-schools/emirates-hills",
+   "sourceLabel": "الموقع الرسمي لمدارس دبي البريطانية",
+   "sourceLabelEn": "the Dubai British Schools website",
+   "checked": "2026-12-12"
+  },
+  "jumeirah-english-speaking-school": {
+   "intro": "بدأت مدرسة جيميرا الإنجليزية (JESS) عام 1975 في مبنى قرب ساعة ديرة في دبي، ثم انتقلت إلى فيلا في جميرا بعد أن منحها الشيخ راشد بن سعيد آل مكتوم أرضًا. اليوم تضم المدرسة حرمين — جميرا والعربية رانشز — وثلاث مدارس، وأكثر من 2300 طالب.",
+   "introEn": "JESS began in 1975 in a building near the Deira Clock Tower in Dubai and moved to a villa in Jumeirah after HH Sheikh Rashid bin Saeed Al Maktoum gifted the land. Today it runs two campuses, Jumeirah and Arabian Ranches, three schools and more than 2,300 students.",
+   "source": "https://www.jess.sch.ae/about-jess/the-jess-story/",
+   "sourceLabel": "الموقع الرسمي لمدرسة JESS",
+   "sourceLabelEn": "the JESS website",
+   "checked": "2026-12-12"
+  },
+  "the-english-college-dubai": {
+   "intro": "مدرسة إنجليزية في دبي تعمل بالمنهج البريطاني، وتتبع شبكة المدارس الدولية ISP (International Schools Partnership). تقوم على قيم الطموح والامتنان والنزاهة والمرونة والاحترام، وتصف نفسها بأنها مجتمع مدرسي شامل ومتنوع.",
+   "introEn": "A British-curriculum school in Dubai and part of the International Schools Partnership (ISP) network. It is built around the values of aspiration, gratitude, integrity, resilience and respect, and describes itself as an inclusive, diverse school community.",
+   "source": "https://www.englishcollegedubai.com/our-school",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "kings-school-nad-al-sheba": {
+   "intro": "مدرسة كينغز – ند الشبا جزء من مجموعة Kings' Education التي تضم ثلاث مدارس وأكثر من 5000 طالب في دبي. وهي أحدث مدارس المجموعة وأسرعها نموًا، وحصلت على تقييم «جيد جدًا» مع عناصر «متميزة» من هيئة المعرفة والتنمية البشرية (KHDA)، ويضم مبناها أكاديمية للعلوم والتقنية والهندسة والرياضيات ومسرحًا وصالات رياضية ومسابح.",
+   "introEn": "Kings' School Nad Al Sheba is part of Kings' Education, a family of three schools and more than 5,000 students in Dubai. It is the newest and fastest-growing school in the group, rated 'Very Good' with 'Outstanding' elements by the KHDA, on a purpose-built campus with a STEM Academy, a Black Box Theatre, sports halls and pools.",
+   "source": "https://kings-edu.com/nadalsheba/welcome-to-kings-school/",
+   "sourceLabel": "الموقع الرسمي لمدارس كينغز",
+   "sourceLabelEn": "the Kings' Education website",
+   "checked": "2026-12-12"
+  },
+  "muna-british-academy": {
+   "intro": "مدرسة منى البريطانية مدرسة بالمنهج البريطاني في أبوظبي، وتصف نفسها بأنها أقدم مدارس أبوظبي حصولًا على تقييم «متميز» من دائرة التعليم والمعرفة (ADEK).",
+   "introEn": "Muna British Academy is a British-curriculum school in Abu Dhabi that describes itself as the emirate's longest-standing school rated 'Outstanding' by the Abu Dhabi Department of Education and Knowledge (ADEK).",
+   "source": "https://www.munabritishacademy.ae/about/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "newton-british-academy-barwa-city": {
+   "intro": "أكاديمية نيوتن البريطانية – مدينة بروة في قطر جزء من مدارس نيوتن الدولية، وحصلت في مايو 2022 على تقييم «متميز» في المجالات التعليمية الثمانية من هيئة المدارس البريطانية بالخارج (BSO) ووزارة التعليم البريطانية.",
+   "introEn": "Newton British Academy Barwa City is part of Newton International Schools in Qatar. In May 2022 it was rated 'Outstanding' in all eight educational areas by the Association of British Schools Overseas (BSO) and the UK Department for Education.",
+   "source": "https://newtonschools.sch.qa/campuses/newton-british-academy-barwa-city/about-us-nba-barwa/",
+   "sourceLabel": "الموقع الرسمي لمدارس نيوتن الدولية",
+   "sourceLabelEn": "the Newton International Schools website",
+   "checked": "2026-12-12"
+  },
+  "aldar-education": {
+   "intro": "مجموعة الدار للتعليم أكبر مشغّل تعليمي في أبوظبي. بدأت عام 2007 بمدرسة واحدة و250 طالبًا، وتدير اليوم أكثر من 31 مدرسة يدرس بها أكثر من 33000 طالب في الإمارات، وتخضع مدارسها لتقييم دائرة التعليم والمعرفة (ADEK).",
+   "introEn": "Aldar Education is Abu Dhabi's largest education provider. It started in 2007 with one school and 250 students and now runs more than 31 schools with over 33,000 students across the UAE; its schools are rated by the Abu Dhabi Department of Education and Knowledge (ADEK).",
+   "source": "https://www.aldar.com/education/about-aldar-education",
+   "sourceLabel": "الموقع الرسمي لمجموعة الدار",
+   "sourceLabelEn": "the Aldar Education website",
+   "checked": "2026-12-12"
+  },
+  "dubai-british-school-mira": {
+   "intro": "مدرسة دبي البريطانية – ميرا أحدث مدارس مجموعة دبي البريطانية (Dubai British Schools) في دبي، وتقدم تعليمًا بريطانيًا.",
+   "introEn": "Dubai British School Mira is the newest school in the Dubai British Schools group, offering a British education in Dubai.",
+   "source": "https://dubaibritishschools.com/our-dubai-british-schools/",
+   "sourceLabel": "الموقع الرسمي لمدارس دبي البريطانية",
+   "sourceLabelEn": "the Dubai British Schools website",
+   "checked": "2026-12-12"
+  },
+  "greenfield-international-school": {
+   "intro": "مدرسة جرينفيلد الدولية في دبي مدرسة عالمية للبكالوريا الدولية (IB World School)، ومدرجة في دليل مدارس البكالوريا الدولية الرسمي.",
+   "introEn": "Greenfield International School in Dubai is an IB World School, listed in the International Baccalaureate's official school directory.",
+   "source": "https://www.ibo.org/en/school/003749",
+   "sourceLabel": "دليل مدارس البكالوريا الدولية",
+   "sourceLabelEn": "the IB school directory",
+   "checked": "2026-12-12"
+  },
+  "jebel-ali-school": {
+   "intro": "افتُتحت مدرسة جبل علي عام 1977 لتعليم أبناء العاملين في إنشاء ميناء جبل علي، وحصلت على وضع مدرسة مستقلة غير ربحية عام 1986 بمرسوم من الشيخ مكتوم بن راشد آل مكتوم. ظلت مدرسة تتبع المنهج البريطاني وتستقبل طلابًا من جنسيات وقدرات مختلفة، وتقع في حرمها الحديث في شارع حصة بدبي، وتضم المراحل من رياض الأطفال حتى السادس (Sixth Form) الذي افتُتح عام 2021.",
+   "introEn": "Jebel Ali School opened in 1977 to educate the children of families working on the construction of Jebel Ali Port, and became an independent, non-profit school in 1986 by a decree of HH Sheikh Maktoum bin Rashid Al Maktoum. It remains a British-curriculum school for children of all nationalities and abilities, on its campus on Hessa Street in Dubai, from Foundation Stage to the Sixth Form that opened in 2021.",
+   "source": "https://jebelalischool.org/discover-jas/our-legacy/",
+   "sourceLabel": "الموقع الرسمي لمدرسة جبل علي",
+   "sourceLabelEn": "the Jebel Ali School website",
+   "checked": "2026-12-12"
+  },
+  "dubai-british-school-jumeira": {
+   "intro": "مدرسة دبي البريطانية – جميرا افتُتحت في أغسطس 2024 في منطقة الوصل بدبي على مساحة 22,227 مترًا مربعًا، وتتبع المنهج البريطاني. بدأت بمراحل الطفولة المبكرة حتى الصف السادس للأعمار من 3 إلى 11 عامًا، مع خطة للتوسع إلى مراحل أكبر.",
+   "introEn": "Dubai British School Jumeira opened in August 2024 on a 22,227 square metre site in Al Wasl, Dubai, following the UK curriculum. It opened for children aged three to 11 (EYFS 1 to Year 6) with plans to extend to older age groups.",
+   "source": "https://www.dubaibritishschools.com/our-british-schools/jumeira",
+   "sourceLabel": "الموقع الرسمي لمدارس دبي البريطانية",
+   "sourceLabelEn": "the Dubai British Schools website",
+   "checked": "2026-12-12"
+  },
+  "gems-wellington-dubai-hills": {
+   "intro": "مدرسة جيمس ويلينغتون – تلال دبي جزء من مجموعة GEMS Education في دبي، وتقوم على قيم الطموح والمسؤولية والشجاعة، وتصف نهجها التعليمي بأنه مبني على أبحاث علم الإدراك والتعليم القائم على الأدلة.",
+   "introEn": "GEMS Wellington – Dubai Hills is a GEMS Education school in Dubai built around the values of ambition, responsibility and courage, and describes its teaching approach as rooted in cognitive science and evidence-based practice.",
+   "source": "https://www.gemswellington-dubaihills.com/en/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "jumeira-baccalaureate-school": {
+   "intro": "مدرسة جميرا للبكالوريا (JBS) مدرسة تابعة لمجموعة Taaleem، ومعتمدة لبرامج البكالوريا الدولية الثلاثة (IB continuum)، ومعتمدة من مجلس المدارس الدولية (CIS)، وحاصلة على علامة الجودة من جمعية تعليم الشخصية، وتقدم كذلك دورات Pearson BTEC.",
+   "introEn": "Jumeira Baccalaureate School (JBS) is a Taaleem school and a fully authorised IB continuum school. It is accredited by the Council of International Schools, holds the Quality Mark from the Association for Character Education, and also offers Pearson BTEC courses.",
+   "source": "https://www.jbschool.ae/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "nord-anglia-international-school-dubai": {
+   "intro": "افتُتحت مدرسة نورد أنجليا الدولية – دبي عام 2014 بخمس مئة طالب، وهي جزء من مجموعة Nord Anglia Education، وتقدم مناهج معترفًا بها عالميًا لطلاب من مجتمع دولي.",
+   "introEn": "Nord Anglia International School Dubai opened in 2014 with 500 students. It is part of Nord Anglia Education and offers internationally recognised curricula to an international community.",
+   "source": "https://www.nordangliaeducation.com/nas-dubai/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "south-view-school": {
+   "intro": "مدرسة ساوث فيو تقع في منطقة الرمرام بدبي، وتصف نفسها بأنها مدرسة مجتمعية يدرس بها طلاب من أكثر من 89 جنسية.",
+   "introEn": "South View School is in Remraam, Dubai, and describes itself as a community school whose students come from more than 89 nationalities.",
+   "source": "https://www.southviewschool.com/about-us/welcome-to-svs",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gems-founders-school-dubai": {
+   "intro": "افتُتحت مدرسة جيمس فاوندرز – دبي في سبتمبر 2016 بأكثر من 1800 طالب من مرحلة الطفولة المبكرة حتى الصف الثامن، ووصل عدد طلابها إلى 6404 من FS1 حتى الصف 13 في 2022. تتبع المنهج الوطني الإنجليزي وتقدم شهادات IGCSE وA Level.",
+   "introEn": "GEMS Founders School Dubai opened in September 2016 with more than 1,800 students from FS1 to Year 8, and reached 6,404 students from FS1 to Year 13 in 2022. It follows the National Curriculum for England and offers IGCSE and A Level.",
+   "source": "https://www.gemsfoundersschool-dubai.com/en/Our-School/About-Us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "park-house-english-school": {
+   "intro": "مدرسة بارك هاوس الإنجليزية في الدوحة مدرسة بريطانية تقدم تعليمًا بريطانيًا منذ نحو ثلاثين عامًا، وتتبع شبكة المدارس الدولية ISP (International Schools Partnership).",
+   "introEn": "Park House English School in Doha is a British school with around 30 years of British education behind it, and is part of the International Schools Partnership (ISP) network.",
+   "source": "https://www.parkhouseschool.com/our-school",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "doha-academy": {
+   "intro": "أكاديمية الدوحة مدرسة نهارية مستقلة مملوكة للقطاع الخاص في الدوحة، تأسست في سبتمبر 2000، وتستقبل الطلاب من 3 إلى 18 عامًا (من رياض الأطفال حتى الصف 13). تتبع المنهج الوطني الإنجليزي وتؤهل لامتحانات كامبريدج الدولية وEDEXCEL (IGCSE في الصف 11 وAS في الصف 12)، وتدعمها شركة الفالح التعليمية بإدارة مجلس أمناء ترأسه الشيخة عائشة بنت فالح آل ثاني، وتفصل بين البنين والبنات في الفصول من الصف السادس.",
+   "introEn": "Doha Academy is an independent, privately owned day school in Doha, opened in September 2000 for students aged 3 to 18 (Kindergarten to Year 13). It follows the National Curriculum for England and prepares students for Cambridge International and Edexcel examinations (IGCSE in Year 11, AS in Year 12); it is supported by Al-Faleh Educational Holding under a board chaired by Sheikha Aisha Bint Faleh Al Thani, and separates boys and girls in classes from Year 6.",
+   "source": "https://dohaacademy.sch.qa/about-us/",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "doha-british-school": {
+   "intro": "مدرسة الدوحة البريطانية في عين خالد مدرسة دولية في قطر تعمل منذ 1997، وتستقبل البنين والبنات من 3 إلى 18 عامًا في مراحل ما قبل المدرسة والابتدائية والثانوية والسادس، وهي مدرسة عالمية للبكالوريا الدولية (IB World School).",
+   "introEn": "Doha British School in Ain Khaled is an international school in Qatar with a record of academic work since 1997. It teaches boys and girls aged 3 to 18 across pre-school, primary, secondary and sixth form, and is an IB World School.",
+   "source": "https://dohabritishschool.com/ainkhaled/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "dubai-british-school-jumeirah-park": {
+   "intro": "تأسست مدرسة دبي البريطانية – جميرا بارك عام 2015 في قلب جميرا بارك بدبي، وتقدم تعليمًا بريطانيًا للطلاب من 5 إلى 18 عامًا من مختلف الجنسيات.",
+   "introEn": "Dubai British School Jumeirah Park was founded in 2015 in the heart of Jumeirah Park, Dubai, and offers a British education to students aged 5 to 18 from around the world.",
+   "source": "https://www.dubaibritishschools.com/our-british-schools/jumeirah-park",
+   "sourceLabel": "الموقع الرسمي لمدارس دبي البريطانية",
+   "sourceLabelEn": "the Dubai British Schools website",
+   "checked": "2026-12-12"
+  },
+  "the-aquila-school": {
+   "intro": "افتُتحت مدرسة أكويلا في دبي عام 2018، وبدأت بمراحل الطفولة المبكرة والمرحلة الابتدائية، وتصف نفسها بأنها مجتمع مدرسي يحتفل بثقافة الإمارات وتقاليدها.",
+   "introEn": "The Aquila School opened in Dubai in 2018, starting with early years and primary learners, and describes itself as a community that celebrates the UAE's culture and traditions.",
+   "source": "https://www.theaquilaschool.com/our-school/why-choose-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "newton-international-academy-smash": {
+   "intro": "أكاديمية نيوتن الدولية – سماش جزء من مدارس نيوتن الدولية في قطر، وتقدم المنهج البريطاني من مرحلة الطفولة المبكرة (Foundation 1) حتى المرحلة الثانوية، ويؤدي الطلاب فيها امتحانات iGCSE وBTEC وA Level.",
+   "introEn": "Newton International Academy Smash is part of Newton International Schools in Qatar. It teaches the British curriculum from Foundation 1 through primary and secondary, with students taking iGCSE, BTEC and A Level qualifications.",
+   "source": "https://newtonschools.sch.qa/campuses/newton-international-academy-smash/about-us-nia-smash/",
+   "sourceLabel": "الموقع الرسمي لمدارس نيوتن الدولية",
+   "sourceLabelEn": "the Newton International Schools website",
+   "checked": "2026-12-12"
+  },
+  "gems-founders-mizhar-school": {
+   "intro": "مدرسة جيمس فاوندرز – المزهر جزء من مجموعة GEMS Education في دبي، وتتبع المنهج البريطاني الدولي، وتصف نفسها بأنها أحدث إضافة إلى مدارس جيمس الإنجليزية.",
+   "introEn": "GEMS Founders School – Al Mizhar is part of GEMS Education in Dubai and follows an international UK curriculum; the school describes itself as the newest addition to GEMS' English schools.",
+   "source": "https://www.gemsfoundersschool-mizhar.com/en/About-Us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "al-jazeera-academy": {
+   "intro": "أكاديمية الجزيرة في الدوحة إحدى ثلاث مدارس في مجموعة التعلّم (Ta'allum Group). يدرس طلاب المراحل الدنيا من رياض الأطفال حتى الصف الثالث في بيئة مشتركة، ومن الصف الرابع يدرس البنون والبنات في فصول منفصلة داخل أجنحة مستقلة في المبنى نفسه.",
+   "introEn": "Al Jazeera Academy in Doha is one of three schools in the Ta'allum Group. Children from Kindergarten to Year 3 learn in a co-ed environment, and from Year 4 boys and girls are taught in same-gender classes in separate wings of the same building.",
+   "source": "https://aja.edu.qa/about/",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the academy's website",
+   "checked": "2026-12-12"
+  },
+  "nord-anglia-international-school-abu-dhabi": {
+   "intro": "مدرسة نورد أنجليا الدولية – أبوظبي تقع في جزيرة الريم، في مبنى جديد مصمم خصيصًا للمدرسة، وتتبع مجموعة Nord Anglia Education.",
+   "introEn": "Nord Anglia International School Abu Dhabi is on Al Reem Island in a new, purpose-built campus, and is part of Nord Anglia Education.",
+   "source": "https://www.nordangliaeducation.com/nas-abu-dhabi/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "british-school-muscat": {
+   "intro": "افتُتحت المدرسة البريطانية في مسقط عام 1971 باسم مدرسة مسقط الإنجليزية (Muscat English Speaking School) في منزل مدير شركة B.P في رياض قرب مطرح، بثلاثة أطفال ومعلّم واحد، ثم انتقلت أكثر من مرة قبل أن تستقر في موقعها الحالي، وهي من أقدم المدارس البريطانية في عُمان.",
+   "introEn": "The British School Muscat opened in 1971 as the Muscat English Speaking School, in the B.P. manager's house in Riyam near Muttrah, with three children and one qualified teacher. It moved several times before settling on its present site and is one of Oman's longest-established British schools.",
+   "source": "https://britishschoolmuscat.com/about-us/history-of-bsm/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "harrow-international-school-dubai": {
+   "intro": "مدرسة هارو الدولية – دبي مدرسة دولية للأعمار من 3 إلى 11 عامًا، مختلطة، ويبلغ عدد طلابها نحو 400 طالب بحسب ملف المدرسة في دليل The Good Schools Guide.",
+   "introEn": "Harrow International School Dubai is an international school for ages 3 to 11, co-educational, with around 400 students according to its profile in The Good Schools Guide.",
+   "source": "https://www.goodschoolsguide.co.uk/international/profile/harrow-international-school-dubai-501576",
+   "sourceLabel": "دليل The Good Schools Guide",
+   "sourceLabelEn": "The Good Schools Guide profile",
+   "checked": "2026-12-12"
+  },
+  "nord-anglia-international-school-al-khor": {
+   "intro": "مدرسة نورد أنجليا الدولية – الخور (NAISAK) في مدينة الخور بقطر، على نحو 20 دقيقة من لوسيل، وتقدم تعليمًا بريطانيًا دوليًا ضمن مجموعة Nord Anglia Education.",
+   "introEn": "Nord Anglia International School Al Khor (NAISAK) is in Al Khor, Qatar, about 20 minutes from Lusail, and offers a British-international education as part of Nord Anglia Education.",
+   "source": "https://www.nordangliaeducation.com/nais-al-khor/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "sharjah-english-school": {
+   "intro": "مدرسة الشارقة الإنجليزية من أقدم المدارس غير الربحية في الإمارات، وتقدم تعليمًا بريطانيًا تقليديًا في سياق دولي لطلاب من جنسيات مختلفة.",
+   "introEn": "Sharjah English School is one of the oldest not-for-profit schools in the UAE, offering a traditional British education in an international context.",
+   "source": "https://www.sharjahenglishschool.org/history-and-heritage",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "noya-british-school": {
+   "intro": "مدرسة نويا البريطانية تقع في جزيرة ياس بأبوظبي، وتقدم المنهج البريطاني لمرحلة التعليم الأساسي في بيئة تصفها المدرسة بأنها شاملة ومتنوعة.",
+   "introEn": "Noya British School is on Yas Island in Abu Dhabi and offers a British curriculum for primary-age pupils in what the school describes as an inclusive, diverse environment.",
+   "source": "https://www.noya.sch.ae/en/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "al-ain-british-academy": {
+   "intro": "أكاديمية العين البريطانية في مدينة العين، وتقدم تعليمًا بريطانيًا من مرحلة الحضانة حتى الصف 13.",
+   "introEn": "Al Ain British Academy is in Al Ain and provides a British education from Nursery to Year 13.",
+   "source": "https://www.alainbritishacademy.ae/about/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "deira-international-school": {
+   "intro": "مدرسة ديرة الدولية تتبع المنهج الوطني الإنجليزي من مرحلة التأسيس حتى الصف التاسع، ثم يدرس الطلاب شهادات IGCSE في الصفين 10 و11، وبعدها برنامج البكالوريا الدولية (IBDP) أو البرنامج المهني المرتبط بها (IBCP) في الصفين 12 و13. وحصلت المدرسة على تقييم «متميز في كل فئة» في تفتيش هيئة المدارس البريطانية بالخارج (BSO).",
+   "introEn": "Deira International School follows the National Curriculum for England from Foundation Stage to Year 9, then IGCSE in Years 10 and 11, before the IB Diploma Programme or the IB Career-related Programme in Years 12 and 13. It was rated 'Outstanding in every category' in its BSO inspection.",
+   "source": "https://www.disdubai.ae/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gems-dubai-american-academy": {
+   "intro": "أكاديمية جيمس دبي الأمريكية هي المدرسة الأمريكية الرائدة في مجموعة GEMS Education، وتقدم منهجًا أمريكيًا معززًا مع دبلوم البكالوريا الدولية. وهي المدرسة الأمريكية الوحيدة في دبي الحاصلة على تقييم «متميز» من هيئة المعرفة والتنمية البشرية (KHDA)، وحصلت عليه منذ 2011، ولها أكثر من 25 عامًا من العمل التعليمي.",
+   "introEn": "GEMS Dubai American Academy is GEMS Education's flagship American school, offering an enriched American curriculum alongside the IB Diploma. It is the only American-curriculum school in Dubai rated Outstanding by the KHDA, a rating it has held since 2011, with more than 25 years of history.",
+   "source": "https://www.gemsaa-dubai.com/About-Us/About-Our-School",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "kuwait-english-school": {
+   "intro": "مدرسة الكويت الإنجليزية مدرسة بريطانية دولية في الكويت، وتصف نفسها بأنها من المدارس البريطانية الرائدة في المنطقة، وتقوم على قيم التحفيز والتحدي والتشجيع لكل طالب.",
+   "introEn": "Kuwait English School is a British international school in Kuwait that describes itself as one of the leading British schools in the region, built around values of inspiring, challenging and encouraging every pupil.",
+   "source": "https://www.kes.edu.kw/welcome-to-kes/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "bloom-world-academy": {
+   "intro": "أكاديمية بلوم وورلد في دبي مدرسة عالمية للبكالوريا الدولية (IB World Continuum School)، وتقدم مسارات تعليمية فردية لكل طالب.",
+   "introEn": "Bloom World Academy in Dubai is an IB World Continuum School offering individualised pathway options for each student.",
+   "source": "https://www.bloomworldacademy.ae/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gems-royal-dubai-school": {
+   "intro": "تأسست مدرسة جيمس رويال دبي في سبتمبر 2005، وتقدم المنهج الوطني الإنجليزي من مرحلة التأسيس حتى الصف التاسع، مع خطة للتوسع تدريجيًا حتى سن 18. حصلت على تقييم «متميز» في كل الفئات من هيئة المدارس البريطانية بالخارج (BSO) و«جيد جدًا» من هيئة المعرفة والتنمية البشرية (KHDA).",
+   "introEn": "GEMS Royal Dubai School was established in September 2005 and offers the National Curriculum for England from Foundation Stage to Year 9, expanding year by year towards ages 3 to 18. It is rated 'Outstanding' in all categories by BSO and 'Very Good' by the KHDA.",
+   "source": "https://www.royaldubaischool.com/en/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "american-school-of-dubai": {
+   "intro": "تأسست المدرسة الأمريكية في دبي عام 1966 قبل قيام دولة الإمارات، وهي من أقدم المدارس الدولية في دبي. أسستها شركة دبي للبترول لتعليم أبناء موظفيها الأمريكيين، وبدأت بأحد عشر طالبًا ومعلّمين في شقة في ديرة، وتضم اليوم أكثر من ألفي طالب في حرمها بالبرشاء.",
+   "introEn": "The American School of Dubai was established in 1966, before the founding of the UAE, making it one of the oldest international schools in Dubai. It was set up by the Dubai Petroleum Company for the children of its American expatriate workforce, opening with eleven students and two teachers in a Deira apartment, and today has more than 2,000 students at its Al Barsha campus.",
+   "source": "https://www.asdubai.org/about/history",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "bateen-world-academy": {
+   "intro": "أكاديمية البطين العالمية في أبوظبي جزء من مدارس الدار (Aldar Academies)، وحصلت على تقييم «متميز» من دائرة التعليم والمعرفة (ADEK) في آخر دورة تفتيش.",
+   "introEn": "Bateen World Academy in Abu Dhabi is part of Aldar Academies and was rated 'Outstanding' by the Abu Dhabi Department of Education and Knowledge (ADEK) in the most recent round of inspections.",
+   "source": "https://www.bateenworldacademy.ae/about/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "qatar-academy-al-khor": {
+   "intro": "بدأت أكاديمية قطر – الخور الدراسة في 7 سبتمبر 2008 بمراحل الروضة الأولى والثانية والصفوف من الأول إلى الرابع، ثم أضافت صفًا كل عام حتى الصف 12 في 2016 مع انتقالها إلى مبناها الجديد في مدينة الخور شمال قطر. وهي مدرسة عالمية كاملة للبكالوريا الدولية (IB World School) وتعتمد تعليمًا ثنائي اللغة بالعربية والإنجليزية، ويدرس بها في الأغلب طلاب قطريون ومقيمون منذ زمن طويل.",
+   "introEn": "Qatar Academy Al Khor began classes on 7 September 2008 with Kindergarten 1 and 2 and Grades 1 to 4, adding one grade a year up to Grade 12 in 2016, when it moved to its new campus in Al Khor in northern Qatar. It is a full IB World School teaching bilingually in Arabic and English, and educates mainly Qatari students and long-term residents.",
+   "source": "https://qak.edu.qa/about-us/",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "compass-international-school-doha": {
+   "intro": "مدرسة كومباس الدولية في الدوحة جزء من مجموعة Nord Anglia Education، وتقدم مناهج بريطانية ودولية عبر أكثر من حرم مدرسي في الدوحة.",
+   "introEn": "Compass International School Doha is part of Nord Anglia Education and offers British and international curricula across more than one campus in Doha.",
+   "source": "https://www.nordangliaeducation.com/cis-doha/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "swiss-international-scientific-school-in-dubai": {
+   "intro": "المدرسة السويسرية الدولية العلمية في دبي (SISD) أكبر مدرسة سويسرية خارج سويسرا، وتقدم تعليم البكالوريا الدولية مع مسارات ثنائية اللغة وتربية سويسرية، وتتبع مجموعة Nord Anglia Education.",
+   "introEn": "Swiss International Scientific School Dubai (SISD) is the largest Swiss school outside Switzerland, offering an International Baccalaureate education with bilingual pathways and Swiss educational values, as part of Nord Anglia Education.",
+   "source": "https://www.nordangliaeducation.com/sisd-dubai/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "mamoura-british-academy": {
+   "intro": "مدرسة المأمورة البريطانية في أبوظبي مدرسة بريطانية مختلطة حاصلة على تقييم «متميز» من هيئة المدارس البريطانية بالخارج (BSO)، وتقوم على قيم الثقة والاحترام والطموح.",
+   "introEn": "Mamoura British Academy in Abu Dhabi is a co-educational British school rated 'Outstanding' by BSO (British Schools Overseas), built around the values of trust, respect and aspiration.",
+   "source": "https://www.mamourabritishacademy.ae/about/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "uptown-international-school": {
+   "intro": "مدرسة أبتاون الدولية في دبي مدرسة عالمية للبكالوريا الدولية (IB World School)، ومدرجة في دليل مدارس البكالوريا الدولية الرسمي ببرامج تشمل الدبلومة والبرنامج المهني المرتبط بها.",
+   "introEn": "Uptown International School in Dubai is an IB World School listed in the International Baccalaureate's official school directory, with programmes including the IB Diploma and the IB Career-related Programme.",
+   "source": "https://www.ibo.org/en/school/002734",
+   "sourceLabel": "دليل مدارس البكالوريا الدولية",
+   "sourceLabelEn": "the IB school directory",
+   "checked": "2026-12-12"
+  }
+ }
+}

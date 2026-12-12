@@ -1,0 +1,194 @@
+// Regenerates the job / scholarship detail URLs in sitemap.xml from Supabase.
+//
+// - Static entries (home, about, country pages, ...) are kept exactly as they are.
+// - Only "/job.html?id=" and "/scholarship.html?id=" entries are rebuilt.
+// - Scholarships follow the same rule as scholarship.html: verified, eligibility
+//   confirmed, status "open" and deadline not passed. Anything else would be a
+//   soft 404 for Google.
+// - If Supabase fails or returns suspiciously little data, the file is left untouched.
+//
+// Usage:  node scripts/generate-sitemap.mjs
+// Test:   SITEMAP_FIXTURE=path/to/data.json node scripts/generate-sitemap.mjs
+//         (fixture format: { "jobs": [...], "scholarships": [...] })
+
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SITEMAP = path.join(ROOT, 'sitemap.xml');
+const SITE = 'https://teachgrant.tech';
+
+// Public (publishable) values, the same ones already shipped in index.html.
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://dutpuwqybdzhjbiwrvcc.supabase.co';
+const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk';
+
+const ID_ENTRY = /\/(job|scholarship)\.html\?id=|\/(job|scholarship)\/\d+\//;
+
+function fail(message) {
+  console.error('ERROR: ' + message);
+  process.exit(1);
+}
+
+async function fetchAll(table, columns) {
+  const rows = [];
+  const pageSize = 1000;
+  for (let from = 0; ; from += pageSize) {
+    const url = `${SUPABASE_URL}/rest/v1/${table}?select=${columns}&order=created_at.desc,id.desc`;
+    const res = await fetch(url, {
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        Range: `${from}-${from + pageSize - 1}`,
+        'Range-Unit': 'items',
+      },
+    });
+    if (!res.ok) fail(`Supabase "${table}" request failed with HTTP ${res.status}`);
+    const page = await res.json();
+    if (!Array.isArray(page)) fail(`Unexpected response for "${table}"`);
+    rows.push(...page);
+    if (page.length < pageSize) break;
+  }
+  return rows;
+}
+
+async function loadData() {
+  if (process.env.SITEMAP_FIXTURE) {
+    const fixture = JSON.parse(await readFile(process.env.SITEMAP_FIXTURE, 'utf8'));
+    return { jobs: fixture.jobs || [], scholarships: fixture.scholarships || [] };
+  }
+  const [jobs, scholarships] = await Promise.all([
+    fetchAll('jobs', 'id,created_at,deadline'),
+    fetchAll('scholarships', 'id,created_at,is_verified,eligibility_confirmed,status,deadline'),
+  ]);
+  return { jobs, scholarships };
+}
+
+function todayLocal() {
+  // Match the site's primary audience timezone so deadline visibility does not
+  // shift around midnight because GitHub Actions runs in UTC.
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Cairo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
+function isPublicScholarship(s) {
+  if (s.is_verified !== true || s.eligibility_confirmed !== true || s.status !== 'open') return false;
+  return !s.deadline || String(s.deadline).slice(0, 10) >= todayLocal();
+}
+
+// hreflang alternates live in the sitemap as well as on the page, so a search engine that only
+// reads the sitemap still learns that the Arabic and English pages are the same opportunity.
+function alternates(arUrl, enUrl) {
+  return `<xhtml:link rel="alternate" hreflang="ar" href="${arUrl}"/><xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/><xhtml:link rel="alternate" hreflang="x-default" href="${arUrl}"/>`;
+}
+
+function entry(kind, row, priority, enUrl) {
+  const id = encodeURIComponent(String(row.id));
+  const date = row.created_at ? String(row.created_at).slice(0, 10) : '';
+  const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `<lastmod>${date}</lastmod>` : '';
+  const loc = `${SITE}/${kind}/${id}/`;
+  const links = enUrl ? alternates(loc, enUrl) : '';
+  return `  <url><loc>${loc}</loc>${links}${lastmod}<changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
+}
+
+// The English page for the same listing, listed on its own line with the same alternates.
+function englishEntry(kind, id, enUrl, priority) {
+  return `  <url><loc>${enUrl}</loc>${alternates(`${SITE}/${kind}/${id}/`, enUrl)}<changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
+}
+
+const xml = await readFile(SITEMAP, 'utf8');
+const urlBlocks = xml.match(/^[ \t]*<url>[\s\S]*?<\/url>[ \t]*$/gm) || [];
+if (urlBlocks.length === 0) fail('No <url> entries found in sitemap.xml');
+
+// Detail templates without an id are not individual opportunities and should not be indexed.
+const TEMPLATE_ENTRY = /<loc>https:\/\/teachgrant\.tech\/(?:en\/)?(?:job|scholarship)\.html<\/loc>/;
+// School pages are rebuilt from the generated folders below, so old copies are dropped here.
+const SCHOOL_ENTRY = /<loc>https:\/\/teachgrant\.tech\/(?:en\/)?schools?\//;
+// Merged ids keep a forwarding page for old links but must never be listed here.
+const REDIRECTS = await readFile(path.join(ROOT, 'data', 'redirects.json'), 'utf8')
+  .then((raw) => JSON.parse(raw)).catch(() => ({}));
+const redirectPaths = Object.entries(REDIRECTS)
+  .filter(([kind]) => kind === 'job' || kind === 'scholarship')
+  .flatMap(([kind, map]) => Object.keys(map || {}).map((id) => '/' + kind + '/' + String(id).trim() + '/'));
+const isRedirect = (block) => redirectPaths.some((p) => block.includes(p));
+const staticBlocks = urlBlocks.filter((b) => !ID_ENTRY.test(b) && !TEMPLATE_ENTRY.test(b) && !SCHOOL_ENTRY.test(b) && !isRedirect(b));
+const oldIdCount = urlBlocks.length - staticBlocks.length;
+
+const { jobs, scholarships } = await loadData();
+const mergedIds = (kind) => new Set(Object.keys(REDIRECTS[kind] || {}).map((id) => String(id)));
+const mergedJobIds = mergedIds('jobs');
+const mergedScholarshipIds = mergedIds('scholarships');
+const publicScholarships = scholarships.filter(isPublicScholarship).filter((s) => !mergedScholarshipIds.has(String(s.id)));
+// Closed jobs (deadline before today) keep their page but leave the sitemap. No deadline means open.
+// Merged ids forward to their survivor, so they never get their own sitemap entry.
+const openJobs = jobs.filter((j) => !mergedJobIds.has(String(j.id))).filter((j) => !j.deadline || String(j.deadline).slice(0, 10) >= todayLocal());
+
+// School pages come from the folders the page generator just wrote, so the sitemap can never
+// list a school page that does not exist.
+async function listSchools(base) {
+  try {
+    const names = await readdir(base, { withFileTypes: true });
+    return names.filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
+  } catch {
+    return [];
+  }
+}
+// Detail pages are listed only when the page generator actually wrote them, so the sitemap can
+// never point at a /job/<id>/ that does not exist (job 590 was listed while its page was missing).
+const jobPages = await listSchools(path.join(ROOT, 'job'));
+const scholarshipPages = await listSchools(path.join(ROOT, 'scholarship'));
+const hasPage = (dirs) => (dirs.length ? (id) => dirs.includes(String(id)) : () => true);
+const arSchools = await listSchools(path.join(ROOT, 'school'));
+const enSchools = await listSchools(path.join(ROOT, 'en', 'school'));
+// English scholarship pages come from the folders scripts/generate-english-scholarships.mjs wrote,
+// so the sitemap can only list pages that actually exist.
+const enScholarships = await listSchools(path.join(ROOT, 'en', 'scholarship'));
+const enJobs = await listSchools(path.join(ROOT, 'en', 'job'));
+const enScholarshipSet = new Set(enScholarships);
+const enJobSet = new Set(enJobs);
+const schoolUrls = [
+  '  <url><loc>' + SITE + '/schools/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>',
+  ...arSchools.map((slug) => '  <url><loc>' + SITE + '/school/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>'),
+  '  <url><loc>' + SITE + '/en/schools/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>',
+  ...enSchools.map((slug) => '  <url><loc>' + SITE + '/en/school/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>'),
+];
+
+const listedJobs = openJobs.filter((j) => hasPage(jobPages)(j.id));
+const listedScholarships = publicScholarships.filter((s) => hasPage(scholarshipPages)(s.id));
+const newIdCount = listedJobs.length + listedScholarships.length + enScholarships.length + enJobs.length;
+if (newIdCount === 0) fail('Supabase returned no jobs and no scholarships; leaving sitemap.xml untouched.');
+if (oldIdCount >= 20 && newIdCount < oldIdCount * 0.5) {
+  fail(`Only ${newIdCount} detail URLs came back (sitemap had ${oldIdCount}); refusing to shrink by more than half.`);
+}
+
+// The hreflang alternates need the xhtml namespace on <urlset>.
+const header = xml.slice(0, xml.indexOf(urlBlocks[0])).replace(/\s+$/, '')
+  .replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">');
+const output =
+  header +
+  '\n' +
+  [
+    ...staticBlocks.map((b) => b.replace(/\s+$/, '')),
+    ...listedJobs.map((j) => entry('job', j, '0.8', enJobSet.has(String(j.id)) ? SITE + '/en/job/' + String(j.id) + '/' : '')),
+    ...listedJobs.filter((j) => enJobSet.has(String(j.id))).map((j) => englishEntry('job', String(j.id), SITE + '/en/job/' + String(j.id) + '/', '0.7')),
+    ...listedScholarships.map((s) => entry('scholarship', s, '0.8', enScholarshipSet.has(String(s.id)) ? SITE + '/en/scholarship/' + String(s.id) + '/' : '')),
+    ...listedScholarships.filter((s) => enScholarshipSet.has(String(s.id))).map((s) => englishEntry('scholarship', String(s.id), SITE + '/en/scholarship/' + String(s.id) + '/', '0.7')),
+    ...schoolUrls,
+  ].join('\n') +
+  '\n</urlset>\n';
+
+if (output === xml) {
+  console.log('sitemap.xml is already up to date.');
+} else {
+  await writeFile(SITEMAP, output, 'utf8');
+  console.log(
+    `sitemap.xml updated: ${staticBlocks.length} static, ${listedJobs.length} jobs, ${listedScholarships.length} scholarships, ${arSchools.length} schools, ${enJobs.length} English job pages, ${enScholarships.length} English scholarship pages (was ${oldIdCount} detail URLs).`,
+  );
+}
