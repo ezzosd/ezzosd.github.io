@@ -200,6 +200,25 @@ function englishJob(row, translations) {
   };
 }
 
+// Forwarding page for a job id merged into another listing: the English URL stays alive and
+// points at the surviving listing, so a link Google or a reader already has never 404s.
+function renderEnglishRedirect(from, to, targetIsEnglish) {
+  const target = targetIsEnglish ? '/en/job/' + to + '/' : '/job/' + to + '/';
+  return [
+    '<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width,initial-scale=1">',
+    '<meta name="robots" content="noindex,follow">',
+    '<link rel="canonical" href="' + SITE + target + '">',
+    '<meta http-equiv="refresh" content="0; url=' + target + '">',
+    '<title>This listing has moved | TeachGrant</title>',
+    '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#dcecfb,#bfe0fa);font-family:Cairo,Arial,sans-serif;color:#0a2864;text-align:center;padding:24px}h1{font-size:1.5rem;margin:0 0 8px}p{margin:0}a.b{display:inline-block;margin-top:14px;padding:11px 22px;border-radius:12px;background:#1e6fd0;color:#fff;text-decoration:none;font-weight:800}</style>',
+    '</head><body><main><h1>This listing has moved</h1><p>The job you are looking for is now on one page with the same vacancy.</p>',
+    '<a class="b" href="' + target + '">Open the job</a>',
+    '<script>location.replace(' + JSON.stringify(target) + ');</script>',
+    '</main></body></html>',
+  ].join('');
+}
+
 function renderEnglish(row, en, related, schoolSlug) {
   const id = encodeURIComponent(String(row.id));
   const canonical = SITE + '/en/job/' + id + '/';
@@ -374,6 +393,20 @@ for (const entry of ready) {
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, 'index.html'), renderEnglish(entry.row, entry.en, related, slugMap[id] || ''), 'utf8');
 }
+
+// Forwarding pages last, so a listing that still exists always wins over a merged id.
+const readyIds = new Set(ready.map((entry) => String(entry.row.id)));
+const mergedPairs = Object.entries((redirects && redirects.jobs) || {})
+  .map(([from, to]) => [String(from).trim(), String(to).trim()])
+  .filter(([from, to]) => /^\d+$/.test(from) && /^\d+$/.test(to) && from !== to);
+let forwarding = 0;
+for (const [from, to] of mergedPairs) {
+  const dir = path.join(base, from);
+  await mkdir(dir, { recursive: true });
+  await writeFile(path.join(dir, 'index.html'), MARKER + '\n' + renderEnglishRedirect(from, to, readyIds.has(to)), 'utf8');
+  forwarding++;
+}
+if (forwarding) console.log('English forwarding pages for merged ids: ' + forwarding);
 
 console.log('English job pages: ' + ready.length + ' written, ' + skipped.length + ' skipped for having no English title.');
 if (skipped.length) console.log('Skipped ids: ' + skipped.slice(0, 40).join(', ') + (skipped.length > 40 ? ' …' : ''));
