@@ -904,6 +904,62 @@
    "sourceLabel": "الموقع الرسمي للمدرسة",
    "sourceLabelEn": "the school's website",
    "checked": "2026-12-12"
+  },
+  "reigate-grammar-school-riyadh": {
+   "intro": "مدرسة رايجيت جرامر الرياض افتُتحت رسميًا في سبتمبر 2022، وهي المدرسة الوحيدة من KG حتى الصف 12 العاملة تحت برنامج المدارس الدولية لهيئة تطوير مدينة الرياض الملكية (RCRC)، وجاءت بشراكة بين مدرسة Reigate Grammar School البريطانية وشركة ADECO.",
+   "introEn": "Reigate Grammar School Riyadh officially opened in September 2022. It is the only K-12 school operating under the Royal Commission for Riyadh City (RCRC) International Schools Programme, set up in partnership between Reigate Grammar School UK and ADECO.",
+   "source": "https://reigategrammar-riyadh.com/about-us/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "british-international-school-riyadh": {
+   "intro": "المدرسة البريطانية الدولية في الرياض مدرسة نهارية بريطانية للبنين والبنات من المرحلة الابتدائية حتى السادس، ولها سبعة حرم مدرسي في السعودية، ولها 45 عامًا من العمل التعليمي.",
+   "introEn": "The British International School Riyadh is a British international day school for boys and girls from primary to sixth form, with seven campuses across Saudi Arabia and 45 years of history.",
+   "source": "https://www.bisr.com.sa/heritage",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "newton-international-school-d-ring": {
+   "intro": "مدرسة نيوتن الدولية – الدائري (D-Ring) في قطر جزء من مجموعة نيوتن، وتقدم المنهج البريطاني من Foundation Stage 1 حتى الصف الثامن.",
+   "introEn": "Newton International School D-Ring in Qatar is part of the Newton Group and teaches the British curriculum from Foundation Stage 1 to Year 8.",
+   "source": "https://newtonschools.sch.qa/campuses/newton-international-school-d-ring/about-us-nis-d-ring/",
+   "sourceLabel": "الموقع الرسمي لمدارس نيوتن",
+   "sourceLabelEn": "the Newton International Schools website",
+   "checked": "2026-12-12"
+  },
+  "st-christopher-s-school-primary": {
+   "intro": "مدرسة سانت كريستوفر في البحرين بدأت في فيلا صغيرة عام 1961، وتقدم اليوم التعليم لأكثر من 2300 طفل وشاب من 3 إلى 18 عامًا من أكثر من 70 جنسية، بفريق يتجاوز 400 معلم وإداري.",
+   "introEn": "St Christopher's School in Bahrain began in a villa in 1961 and today educates more than 2,300 children and young adults aged 3 to 18 from over 70 nations, with a staff of more than 400.",
+   "source": "https://www.st-chris.net/welcome",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "al-khor-international-school": {
+   "intro": "مدرسة الخور الدولية في قطر مملوكة لشركة قطر للطاقة للغاز الطبيعي المسال (QatarEnergy LNG)، وأُسست لخدمة أبناء العاملين فيها أساسًا، وتقع في مجتمع الخور على نحو 40 كيلومترًا شمال الدوحة، ويدرس بها أكثر من 4000 طالب في أربعة مبانٍ بفريق أكاديمي يتجاوز 500 معلم.",
+   "introEn": "Al Khor International School in Qatar is owned by QatarEnergy LNG and was established primarily for the children of its employees. It is in Al Khor Community about 40 km north of Doha, with more than 4,000 students across four buildings and over 500 academic staff.",
+   "source": "https://www.akis.sch.qa/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "british-school-dhahran": {
+   "intro": "المدرسة البريطانية في الظهران مدرسة غير ربحية مختلطة تتبع المنهج الوطني الإنجليزي من FS1 حتى الصف 13، وتقدم برنامجي IGCSE وA Level، وتتبع مجموعة المدارس الدولية (ISG)، ولها حرم رئيسي وحرم في قرية سارة للمرحلة الابتدائية.",
+   "introEn": "British School Dhahran is a not-for-profit, co-educational FS1 to Year 13 British curriculum school following the National Curriculum for England with IGCSE and A level. Part of the International Schools Group (ISG), it has a main campus and a primary-only Sara Village campus.",
+   "source": "https://www.isg.edu.sa/school/british-school-dhahran",
+   "sourceLabel": "الموقع الرسمي لمجموعة المدارس الدولية",
+   "sourceLabelEn": "the ISG website",
+   "checked": "2026-12-12"
+  },
+  "epg-salwa-school": {
+   "intro": "مدرسة سلوى جزء من مجموعة English Education Providers Group (EPG) في الكويت التي تأسست عام 1975، وتدير 35 فرعًا للمراحل المبكرة وأربعة أحرم مدرسية في سلوى والسالمية وصباح السالم والفحيحيل لأكثر من 8500 طفل من 9 أشهر إلى 13 عامًا.",
+   "introEn": "EPG Salwa School is part of the English Education Providers Group (EPG) in Kuwait, established in 1975. EPG runs 35 early-years locations and four school campuses in Salwa, Salmiya, Sabah Al Salem and Fahaheel for more than 8,500 children aged 9 months to 13 years.",
+   "source": "https://www.epg.edu.kw/aboutus/",
+   "sourceLabel": "الموقع الرسمي للمجموعة",
+   "sourceLabelEn": "the EPG website",
+   "checked": "2026-12-12"
   }
  },
  "noSource": {
@@ -950,6 +1006,9 @@
   "united-school-international": "مكرر لنفس مدرسة United School International – The Pearl",
   "repton-bahrain": "لا يوجد موقع رسمي متاح",
   "cambridge-international-school-dubai": "صفحة التعريف لا تُرجع محتوى",
-  "gems-firstpoint-school-the-villa-dubai": "مكرر لنفس مدرسة GEMS FirstPoint – The Villa"
+  "gems-firstpoint-school-the-villa-dubai": "مكرر لنفس مدرسة GEMS FirstPoint – The Villa",
+  "gems-metropole-school-al-waha": "الموقع تسويقي فقط بدون حقائق",
+  "wesgreen-international-school-sharjah": "صفحة التعريف لا تُرجع محتوى",
+  "sek-international-school-qatar": "صفحة التعريف لا تُرجع محتوى"
  }
 }
