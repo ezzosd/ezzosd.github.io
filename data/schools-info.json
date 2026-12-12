@@ -608,6 +608,70 @@
    "sourceLabel": "الموقع الرسمي للمدرسة",
    "sourceLabelEn": "the school's website",
    "checked": "2026-12-12"
+  },
+  "queen-elizabeth-s-school-dubai-sports-city": {
+   "intro": "مدرسة الملكة إليزابيث – مدينة دبي الرياضية مدرسة بريطانية في دبي، ويستند تاريخها إلى مدرسة الملكة إليزابيث في بارنت بلندن التي تأسست عام 1573 بميثاق ملكي من الملكة إليزابيث الأولى.",
+   "introEn": "Queen Elizabeth's School, Dubai Sports City is a British school in Dubai whose history draws on Queen Elizabeth's School, Barnet in London, founded in 1573 under a royal charter granted by Queen Elizabeth I.",
+   "source": "https://www.qedubaisportscity.com/about-us/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "repton-school-dubai": {
+   "intro": "مدرسة ربتون دبي أول مدرسة بريطانية مستقلة في الشرق الأوسط، وتستقبل الطلاب من 3 إلى 18 عامًا من أكثر من 80 جنسية، وتقدم المنهج البريطاني مع مسارات IGCSE وA-Level وبرامج البكالوريا الدولية، وتقبل طلابًا نهارًا ومقيمين.",
+   "introEn": "Repton Dubai is the first UK independent school in the Middle East, teaching students aged 3 to 18 from more than 80 nationalities. It offers the British curriculum with IGCSE, A-Level and International Baccalaureate pathways, for day students and boarders.",
+   "source": "https://www.reptondubai.org/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "al-rabeeh-school": {
+   "intro": "مدرسة الربيع في أبوظبي عضو في شبكة المدارس البريطانية في الشرق الأوسط (British Schools of the Middle East).",
+   "introEn": "Al Rabeeh School in Abu Dhabi is a member of British Schools of the Middle East.",
+   "source": "https://alrabeeh.sch.ae/about-us/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "pearl-british-academy": {
+   "intro": "أكاديمية اللؤلؤة البريطانية مدرسة دولية خاصة في مدينة أبوظبي، وحصلت على تقييم «متميز» من هيئة المدارس البريطانية بالخارج (BSO)، وفريقها الإداري من شبكة المدارس البريطانية في الشرق الأوسط.",
+   "introEn": "Pearl British Academy is a diverse private international English school in Abu Dhabi, rated Outstanding by BSO (British Schools Overseas), with a senior leadership team from British Schools of the Middle East.",
+   "source": "https://www.pearlbritishacademy.ae/about/",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "middle-east-international-school": {
+   "intro": "مدرسة الشرق الأوسط الدولية في الدوحة تأسست عام 1994، وتقدم تعليمًا أمريكيًا من KG1 حتى الصف 12 مع مواد العربية والدراسات الإسلامية وتاريخ قطر، وتستقبل البنين والبنات معًا.",
+   "introEn": "The Middle East International School in Doha was established in 1994. It offers an American education from KG1 to Grade 12 with Arabic, Islamic studies and Qatar history, for boys and girls together.",
+   "source": "https://www.misqatar.com/about-mis/history-of-mis",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "delhi-private-school": {
+   "intro": "مدرسة دلهي الخاصة في دبي تأسست عام 2003، وتتبع المنهج الهندي (CBSE) ومعترف بها من وزارة التربية والتعليم الإماراتية، وتقع في منطقة الجاردنز بجبل علي على مساحة 6.83 فدان.",
+   "introEn": "Delhi Private School Dubai was established in 2003 for the expatriate community in the UAE. It is approved by the UAE Ministry of Education and affiliated to the Central Board of Secondary Education, New Delhi, on a 6.83-acre campus in The Gardens, Jebel Ali.",
+   "source": "https://website.dpsdubai.com/our-school/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "american-school-of-creative-science-ascs-maliha": {
+   "intro": "مدرسة العلوم الإبداعية الأمريكية – مليحة في الشارقة تقدم منهج كاليفورنيا الأمريكي (Common Core) مع معايير NGSS للعلوم ومعايير وزارة التربية لمواد اللغة العربية.",
+   "introEn": "The American School of Creative Science – Maliha in Sharjah delivers the US California Common Core curriculum with the Next Generation Science Standards and the UAE Ministry of Education standards for Arabic subjects.",
+   "source": "https://ascs.sch.ae/sharjah-maliha/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "dubai-english-speaking-school-college": {
+   "intro": "كلية مدرسة دبي الإنجليزية (DESS College) افتُتحت عام 2005، وتقدم المرحلتين الثانوية والسادسة للأعمار من 11 إلى 18 عامًا، وهي جزء من مدارس DESS التي تضم أيضًا دبي الإنجليزية – العود ميثا (أقدم مدرسة بريطانية في دبي، احتفلت بعامها الستين في 2023) وDESS مدينة دبي الأكاديمية التي افتُتحت في سبتمبر 2025.",
+   "introEn": "DESS College opened in 2005 and provides secondary and sixth form education for ages 11 to 18. It is part of the DESS family, which also includes DESS Oud Metha, the oldest British school in Dubai, which turned 60 in 2023, and DESS Academic City, which opened in September 2025.",
+   "source": "https://dess.sch.ae/about-us",
+   "sourceLabel": "الموقع الرسمي لمدارس DESS",
+   "sourceLabelEn": "the DESS website",
+   "checked": "2026-12-12"
   }
  },
  "noSource": {
@@ -633,6 +697,8 @@
   "our-own-english-high-school-sharjah": "المصدر المتاح لمدرسة البنات وليس البنين — لا نستخدمه",
   "isp-middle-east": "جهة إدارية وليست مدرسة",
   "sherborne-school-jeddah": "صفحات الموقع لا تُرجع محتوى تعريفيًا",
-  "repton-al-barsha": "الموقع تسويقي فقط بدون حقائق تعريفية"
+  "repton-al-barsha": "الموقع تسويقي فقط بدون حقائق تعريفية",
+  "ranches-primary-school": "صفحة التعريف لا تُرجع محتوى",
+  "gems-founders-school-al-mizhar": "صفحة مكررة لنفس المدرسة المسجلة باسم GEMS Founders Mizhar"
  }
 }
