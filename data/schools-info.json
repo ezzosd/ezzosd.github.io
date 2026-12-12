@@ -216,6 +216,70 @@
    "sourceLabel": "دليل The Good Schools Guide",
    "sourceLabelEn": "The Good Schools Guide profile",
    "checked": "2026-12-12"
+  },
+  "nord-anglia-international-school-al-khor": {
+   "intro": "مدرسة نورد أنجليا الدولية – الخور (NAISAK) في مدينة الخور بقطر، على نحو 20 دقيقة من لوسيل، وتقدم تعليمًا بريطانيًا دوليًا ضمن مجموعة Nord Anglia Education.",
+   "introEn": "Nord Anglia International School Al Khor (NAISAK) is in Al Khor, Qatar, about 20 minutes from Lusail, and offers a British-international education as part of Nord Anglia Education.",
+   "source": "https://www.nordangliaeducation.com/nais-al-khor/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "sharjah-english-school": {
+   "intro": "مدرسة الشارقة الإنجليزية من أقدم المدارس غير الربحية في الإمارات، وتقدم تعليمًا بريطانيًا تقليديًا في سياق دولي لطلاب من جنسيات مختلفة.",
+   "introEn": "Sharjah English School is one of the oldest not-for-profit schools in the UAE, offering a traditional British education in an international context.",
+   "source": "https://www.sharjahenglishschool.org/history-and-heritage",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "noya-british-school": {
+   "intro": "مدرسة نويا البريطانية تقع في جزيرة ياس بأبوظبي، وتقدم المنهج البريطاني لمرحلة التعليم الأساسي في بيئة تصفها المدرسة بأنها شاملة ومتنوعة.",
+   "introEn": "Noya British School is on Yas Island in Abu Dhabi and offers a British curriculum for primary-age pupils in what the school describes as an inclusive, diverse environment.",
+   "source": "https://www.noya.sch.ae/en/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "al-ain-british-academy": {
+   "intro": "أكاديمية العين البريطانية في مدينة العين، وتقدم تعليمًا بريطانيًا من مرحلة الحضانة حتى الصف 13.",
+   "introEn": "Al Ain British Academy is in Al Ain and provides a British education from Nursery to Year 13.",
+   "source": "https://www.alainbritishacademy.ae/about/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "deira-international-school": {
+   "intro": "مدرسة ديرة الدولية تتبع المنهج الوطني الإنجليزي من مرحلة التأسيس حتى الصف التاسع، ثم يدرس الطلاب شهادات IGCSE في الصفين 10 و11، وبعدها برنامج البكالوريا الدولية (IBDP) أو البرنامج المهني المرتبط بها (IBCP) في الصفين 12 و13. وحصلت المدرسة على تقييم «متميز في كل فئة» في تفتيش هيئة المدارس البريطانية بالخارج (BSO).",
+   "introEn": "Deira International School follows the National Curriculum for England from Foundation Stage to Year 9, then IGCSE in Years 10 and 11, before the IB Diploma Programme or the IB Career-related Programme in Years 12 and 13. It was rated 'Outstanding in every category' in its BSO inspection.",
+   "source": "https://www.disdubai.ae/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gems-dubai-american-academy": {
+   "intro": "أكاديمية جيمس دبي الأمريكية هي المدرسة الأمريكية الرائدة في مجموعة GEMS Education، وتقدم منهجًا أمريكيًا معززًا مع دبلوم البكالوريا الدولية. وهي المدرسة الأمريكية الوحيدة في دبي الحاصلة على تقييم «متميز» من هيئة المعرفة والتنمية البشرية (KHDA)، وحصلت عليه منذ 2011، ولها أكثر من 25 عامًا من العمل التعليمي.",
+   "introEn": "GEMS Dubai American Academy is GEMS Education's flagship American school, offering an enriched American curriculum alongside the IB Diploma. It is the only American-curriculum school in Dubai rated Outstanding by the KHDA, a rating it has held since 2011, with more than 25 years of history.",
+   "source": "https://www.gemsaa-dubai.com/About-Us/About-Our-School",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "kuwait-english-school": {
+   "intro": "مدرسة الكويت الإنجليزية مدرسة بريطانية دولية في الكويت، وتصف نفسها بأنها من المدارس البريطانية الرائدة في المنطقة، وتقوم على قيم التحفيز والتحدي والتشجيع لكل طالب.",
+   "introEn": "Kuwait English School is a British international school in Kuwait that describes itself as one of the leading British schools in the region, built around values of inspiring, challenging and encouraging every pupil.",
+   "source": "https://www.kes.edu.kw/welcome-to-kes/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "bloom-world-academy": {
+   "intro": "أكاديمية بلوم وورلد في دبي مدرسة عالمية للبكالوريا الدولية (IB World Continuum School)، وتقدم مسارات تعليمية فردية لكل طالب.",
+   "introEn": "Bloom World Academy in Dubai is an IB World Continuum School offering individualised pathway options for each student.",
+   "source": "https://www.bloomworldacademy.ae/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
   }
  }
 }
