@@ -280,6 +280,70 @@
    "sourceLabel": "الموقع الرسمي للمدرسة",
    "sourceLabelEn": "the school's website",
    "checked": "2026-12-12"
+  },
+  "gems-royal-dubai-school": {
+   "intro": "تأسست مدرسة جيمس رويال دبي في سبتمبر 2005، وتقدم المنهج الوطني الإنجليزي من مرحلة التأسيس حتى الصف التاسع، مع خطة للتوسع تدريجيًا حتى سن 18. حصلت على تقييم «متميز» في كل الفئات من هيئة المدارس البريطانية بالخارج (BSO) و«جيد جدًا» من هيئة المعرفة والتنمية البشرية (KHDA).",
+   "introEn": "GEMS Royal Dubai School was established in September 2005 and offers the National Curriculum for England from Foundation Stage to Year 9, expanding year by year towards ages 3 to 18. It is rated 'Outstanding' in all categories by BSO and 'Very Good' by the KHDA.",
+   "source": "https://www.royaldubaischool.com/en/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "american-school-of-dubai": {
+   "intro": "تأسست المدرسة الأمريكية في دبي عام 1966 قبل قيام دولة الإمارات، وهي من أقدم المدارس الدولية في دبي. أسستها شركة دبي للبترول لتعليم أبناء موظفيها الأمريكيين، وبدأت بأحد عشر طالبًا ومعلّمين في شقة في ديرة، وتضم اليوم أكثر من ألفي طالب في حرمها بالبرشاء.",
+   "introEn": "The American School of Dubai was established in 1966, before the founding of the UAE, making it one of the oldest international schools in Dubai. It was set up by the Dubai Petroleum Company for the children of its American expatriate workforce, opening with eleven students and two teachers in a Deira apartment, and today has more than 2,000 students at its Al Barsha campus.",
+   "source": "https://www.asdubai.org/about/history",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "bateen-world-academy": {
+   "intro": "أكاديمية البطين العالمية في أبوظبي جزء من مدارس الدار (Aldar Academies)، وحصلت على تقييم «متميز» من دائرة التعليم والمعرفة (ADEK) في آخر دورة تفتيش.",
+   "introEn": "Bateen World Academy in Abu Dhabi is part of Aldar Academies and was rated 'Outstanding' by the Abu Dhabi Department of Education and Knowledge (ADEK) in the most recent round of inspections.",
+   "source": "https://www.bateenworldacademy.ae/about/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "qatar-academy-al-khor": {
+   "intro": "بدأت أكاديمية قطر – الخور الدراسة في 7 سبتمبر 2008 بمراحل الروضة الأولى والثانية والصفوف من الأول إلى الرابع، ثم أضافت صفًا كل عام حتى الصف 12 في 2016 مع انتقالها إلى مبناها الجديد في مدينة الخور شمال قطر. وهي مدرسة عالمية كاملة للبكالوريا الدولية (IB World School) وتعتمد تعليمًا ثنائي اللغة بالعربية والإنجليزية، ويدرس بها في الأغلب طلاب قطريون ومقيمون منذ زمن طويل.",
+   "introEn": "Qatar Academy Al Khor began classes on 7 September 2008 with Kindergarten 1 and 2 and Grades 1 to 4, adding one grade a year up to Grade 12 in 2016, when it moved to its new campus in Al Khor in northern Qatar. It is a full IB World School teaching bilingually in Arabic and English, and educates mainly Qatari students and long-term residents.",
+   "source": "https://qak.edu.qa/about-us/",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "compass-international-school-doha": {
+   "intro": "مدرسة كومباس الدولية في الدوحة جزء من مجموعة Nord Anglia Education، وتقدم مناهج بريطانية ودولية عبر أكثر من حرم مدرسي في الدوحة.",
+   "introEn": "Compass International School Doha is part of Nord Anglia Education and offers British and international curricula across more than one campus in Doha.",
+   "source": "https://www.nordangliaeducation.com/cis-doha/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "swiss-international-scientific-school-in-dubai": {
+   "intro": "المدرسة السويسرية الدولية العلمية في دبي (SISD) أكبر مدرسة سويسرية خارج سويسرا، وتقدم تعليم البكالوريا الدولية مع مسارات ثنائية اللغة وتربية سويسرية، وتتبع مجموعة Nord Anglia Education.",
+   "introEn": "Swiss International Scientific School Dubai (SISD) is the largest Swiss school outside Switzerland, offering an International Baccalaureate education with bilingual pathways and Swiss educational values, as part of Nord Anglia Education.",
+   "source": "https://www.nordangliaeducation.com/sisd-dubai/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "mamoura-british-academy": {
+   "intro": "مدرسة المأمورة البريطانية في أبوظبي مدرسة بريطانية مختلطة حاصلة على تقييم «متميز» من هيئة المدارس البريطانية بالخارج (BSO)، وتقوم على قيم الثقة والاحترام والطموح.",
+   "introEn": "Mamoura British Academy in Abu Dhabi is a co-educational British school rated 'Outstanding' by BSO (British Schools Overseas), built around the values of trust, respect and aspiration.",
+   "source": "https://www.mamourabritishacademy.ae/about/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "uptown-international-school": {
+   "intro": "مدرسة أبتاون الدولية في دبي مدرسة عالمية للبكالوريا الدولية (IB World School)، ومدرجة في دليل مدارس البكالوريا الدولية الرسمي ببرامج تشمل الدبلومة والبرنامج المهني المرتبط بها.",
+   "introEn": "Uptown International School in Dubai is an IB World School listed in the International Baccalaureate's official school directory, with programmes including the IB Diploma and the IB Career-related Programme.",
+   "source": "https://www.ibo.org/en/school/002734",
+   "sourceLabel": "دليل مدارس البكالوريا الدولية",
+   "sourceLabelEn": "the IB school directory",
+   "checked": "2026-12-12"
   }
  }
 }
