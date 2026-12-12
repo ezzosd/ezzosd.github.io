@@ -344,6 +344,62 @@
    "sourceLabel": "دليل مدارس البكالوريا الدولية",
    "sourceLabelEn": "the IB school directory",
    "checked": "2026-12-12"
+  },
+  "al-rabeeh-academy": {
+   "intro": "أكاديمية الربيع في مدينة محمد بن زايد بأبوظبي، وتصف نفسها بأنها مجتمع مدرسي عائلي يهتم بالهوية الوطنية، وقيمها الاحترام والمسؤولية والمرونة مع «اللطف» كخيط يربطها.",
+   "introEn": "Al Rabeeh Academy is in Mohamed Bin Zayed City, Abu Dhabi. It describes itself as a caring, family community with a strong sense of national identity, built on the values of respect, responsibility and resilience, with kindness as the strand that links them.",
+   "source": "https://alrabeehacademy.ae/about/",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "horizon-english-school-town-square": {
+   "intro": "مدرسة هورايزون الإنجليزية – تاون سكوير تفتتح في أغسطس 2027 في تاون سكوير بدبي، وتقدم المنهج البريطاني للأعمار من 3 إلى 18 عامًا، وتبدأ بمراحل من FS1 حتى الصف الثامن ثم تتوسع سنة بعد سنة حتى الصف 13، وتستند إلى خبرة مدرسة هورايزون الإنجليزية الممتدة 35 عامًا.",
+   "introEn": "Horizon English School Town Square opens in August 2027 in Town Square, Dubai, as an all-through British curriculum school for children aged 3 to 18. It launches with classes from FS1 to Year 8 and grows year by year to Year 13, drawing on 35 years of Horizon English School.",
+   "source": "https://horizontownsquare.com/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "united-school-international-the-pearl-island": {
+   "intro": "مدرسة يونايتد الدولية في جزيرة اللؤلؤة بالدوحة، وتقدم منهجًا بريطانيًا معززًا، وتقوم على خمس قيم أساسية: التميز والاحترام والمسؤولية والنزاهة والرحمة.",
+   "introEn": "United School International is on The Pearl in Doha and delivers an enhanced British curriculum built on five core values: excellence, respect, responsibility, integrity and compassion.",
+   "source": "https://unitedschool.qa/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "the-winchester-school-jebel-ali": {
+   "intro": "مدرسة وينشستر – جبل علي في دبي تتبع المنهج الوطني الإنجليزي منذ سبتمبر 2003، وهي جزء من مجموعة GEMS Education.",
+   "introEn": "The Winchester School – Jebel Ali in Dubai has been teaching the National Curriculum for England since September 2003 and is part of GEMS Education.",
+   "source": "https://www.thewinchesterschool.com/About-Us/Our-School",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "downe-house-riyadh": {
+   "intro": "مدرسة داون هاوس الرياض أول مدرسة بريطانية متميزة للبنات في الرياض، وتنقل تراث مدرسة داون هاوس البريطانية الممتد أكثر من مئة عام، مع احترام ثقافة السعودية وقيمها ولغتها، وهيئة تدريس من النساء بالكامل.",
+   "introEn": "Downe House Riyadh is the first premium British girls' school in Riyadh. It brings the heritage of Downe House in the UK, more than 100 years old, with respect for Saudi culture, values and language, and an all-female faculty.",
+   "source": "https://downehouseriyadh.com/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "jumeirah-college": {
+   "intro": "كلية جميرا في دبي مدرسة بريطانية تابعة لمجموعة GEMS Education، وحاصلة على تقييم «متميز» من هيئة المعرفة والتنمية البشرية منذ 2010، ويدرس بها طلاب من أكثر من 72 جنسية، وتقدم GCSE وA Level.",
+   "introEn": "Jumeirah College in Dubai is a British school within GEMS Education, rated Outstanding by the KHDA since 2010, with students from more than 72 nationalities and GCSE and A Level programmes.",
+   "source": "https://www.gemsjc.com/About-Us/Our-School",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "brighton-college-dubai": {
+   "intro": "كلية برايتون دبي تقع في منطقة البرشاء جنوب دبي.",
+   "introEn": "Brighton College Dubai is located in Al Barsha South, Dubai.",
+   "source": "https://www.brightoncollegedubai.ae/who-we-are",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
   }
  }
 }
