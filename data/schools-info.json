@@ -1048,6 +1048,86 @@
    "sourceLabel": "الموقع الرسمي للمدرسة",
    "sourceLabelEn": "the school's website",
    "checked": "2026-12-12"
+  },
+  "the-international-school-of-choueifat-muscat": {
+   "intro": "المدرسة الدولية للشوفيات – مسقط عضو في شبكة مدارس SABIS، وهي مدرسة نهارية مختلطة غير انتقائية تدرس بالإنجليزية، وتستقبل الطلاب من 3 إلى 18 عامًا من الروضة حتى الصف الثاني عشر، وتُعدّهم للامتحانات الخارجية المعترف بها دوليًا.",
+   "introEn": "The International School of Choueifat – Muscat is a member of the SABIS school network. It is a multinational, non-selective, co-educational, English-medium day school serving students from 3 to 18 years old (Kindergarten to Grade 12) and preparing them for internationally recognised external examinations.",
+   "source": "https://iscmuscat.edu.om/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gems-winchester-school-abu-dhabi": {
+   "intro": "مدرسة جيمس وينشستر – أبوظبي افتُتحت عام 2013، وحصلت على تقييم «جيد جدًا» من دائرة التعليم والمعرفة في أبوظبي (ADEK).",
+   "introEn": "GEMS Winchester School – Abu Dhabi opened in 2013 and is rated 'Very Good' by Abu Dhabi's Department of Education and Knowledge (ADEK).",
+   "source": "https://www.gemswinchesterschool-abudhabi.com/About-Us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gems-our-own-english-high-school-dubai": {
+   "intro": "مدرسة جيمس أو أون الإنجليزية الثانوية في دبي من أقدم مدارس الدولة والمدرسة الرائدة في مجموعة GEMS، وتقدم تعليمًا مشتركًا من الروضة حتى الصف الرابع، ثم تصبح للبنات فقط من الصف الخامس حتى الثاني عشر، وتتبع منهج المجلس المركزي للتعليم الثانوي الهندي (CBSE)، وحصلت على تقييم «جيد جدًا» من جهاز دبي للرقابة المدرسية (DSIB).",
+   "introEn": "GEMS Our Own English High School, Dubai is one of the oldest schools in the country and the flagship school of GEMS. It is co-educational from Kindergarten to Grade 4 and girls-only from Grades 5 to 12, follows the Indian Central Board of Secondary Education (CBSE) curriculum, and is rated 'Very Good' by Dubai's DSIB.",
+   "source": "https://www.gemsoo-dubai.com/About-Us/Our-School",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "american-school-of-creative-science-ascs-layyah": {
+   "intro": "المدرسة الأمريكية للعلوم الإبداعية – اللية في الشارقة تنتمي إلى مجموعة BEAM، وتقدم منهج كاليفورنيا الأمريكي (Common Core) مع معايير الجيل القادم للعلوم (NGSS)، وتذكر أن الدمج والهوية الإسلامية في صميم عملها.",
+   "introEn": "The American School of Creative Science – Al Layyah in Sharjah is part of the BEAM group. It delivers the US California Common Core curriculum along with the Next Generation Science Standards (NGSS), and says inclusion and Islamic ethos sit at the heart of its practice.",
+   "source": "https://ascs.sch.ae/sharjah-al-layyah/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "american-school-of-creative-science-ascs-nad-al-sheba": {
+   "intro": "المدرسة الأمريكية للعلوم الإبداعية – ند الشبا في دبي تتبع معايير Common Core الأمريكية في الإنجليزية والرياضيات ومعايير NGSS في العلوم، مع منهج وزارة التربية في العربية والتربية الإسلامية والدراسات الاجتماعية والتربية الأخلاقية، وتشتهر ببرنامج حفظ القرآن الكريم. يضم مجتمعها أكثر من 55 جنسية وأكثر من 1400 طالب.",
+   "introEn": "The American School of Creative Science – Nad Al Sheba in Dubai follows the US Common Core State Standards for English and Maths and the Next Generation Science Standards for Science, with the UAE Ministry of Education curriculum in Arabic, Islamic Education, Social Studies and Moral Education, and is known for its Quran memorisation programme. Its community includes more than 55 nationalities and over 1,400 students.",
+   "source": "https://ascs.sch.ae/dubai-nad-al-sheba/about/our-school",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "etqan-global-academy-ega-doha": {
+   "intro": "أكاديمية إتقان العالمية في الدوحة تأسست عام 2019، وتقدم تعليمًا دوليًا يقوم على الهوية القطرية والقيم الإسلامية واللغة العربية، وتستقبل الطلاب من 3 إلى 18 عامًا، ويقع حرمها في الخيسة ويتضمن مبنيين منفصلين للبنين والبنات.",
+   "introEn": "Etqan Global Academy in Doha was established in 2019. It offers an international education grounded in Qatari identity, Islamic values and the Arabic language, welcomes students aged 3 to 18, and its campus in Al Kheesa includes separate purpose-built boys' and girls' buildings.",
+   "source": "https://www.nordangliaeducation.com/ega-doha/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "yasmina-british-academy": {
+   "intro": "مدرسة ياسمينة البريطانية في أبوظبي تتبع المنهج الوطني الإنجليزي، وتصنَّف «متميزة» من دائرة التعليم والمعرفة (ADEK) ومن مكتب المدارس البريطانية (BSO)، وتذكر أن طلابها يحققون نتائج تتجاوز المتوسطات البريطانية والإماراتية والعالمية في جميع الصفوف.",
+   "introEn": "Yasmina British Academy in Abu Dhabi follows the English National Curriculum. It is rated Outstanding by both ADEK and the British Schools Overseas (BSO) inspectorate, and says its students' attainment and progress are significantly above UK, UAE and global averages across all year groups.",
+   "source": "https://www.yasminabritishacademy.ae/en",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "qatar-academy-msheireb": {
+   "intro": "أكاديمية قطر – مشيرب في الدوحة تضم 440 طالبًا من مرحلة Pre-3 حتى الصف الخامس، و92.1% منهم من القطريين، وهي مدرسة معتمدة من البكالوريا الدولية لبرنامج السنوات الابتدائية (IB PYP) ومن مجلس المدارس الدولية (CIS).",
+   "introEn": "Qatar Academy Msheireb in Doha has 440 students from Pre-3 to Grade 5, 92.1% of them Qatari nationals. It is an accredited IB Primary Years Programme (IB PYP) school and a CIS-accredited school.",
+   "source": "https://qam.qa/community/who-we-are/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "raffles-world-academy-sharjah": {
+   "intro": "أكاديمية رافلز العالمية – الشارقة تقع في قلب مجتمع الجادة بالشارقة، وتفتح أبوابها في أغسطس 2026 للطلاب من ما قبل الروضة حتى الصف الثامن، مع خطة للتوسع عامًا بعد عام.",
+   "introEn": "Raffles World Academy Sharjah is located in the heart of the Aljada community. It opens in August 2026 for students from Pre-K to Grade 8, with plans to expand year on year as the school grows.",
+   "source": "https://www.rwasharjah.com/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "sharjah-american-international-school": {
+   "intro": "المدرسة الأمريكية الدولية في الشارقة (SAIS) تقدم منهجًا أمريكيًا في إطار القيم والتقاليد الإسلامية، وتهدف إلى تخريج طلاب ثنائيي اللغة مسؤولين ومتكاملين، وللمدرسة حرم آخر في أبوظبي.",
+   "introEn": "Sharjah American International School (SAIS) provides an American-based curriculum within the framework of traditional Islamic values, aiming to develop responsible, well-rounded bilingual students. The school also has a campus in Abu Dhabi.",
+   "source": "https://www.saissharjah.com/vision-mission-and-values",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
   }
  },
  "noSource": {
@@ -1113,6 +1193,9 @@
   "dubai-british-foundation": "مؤسسة تعليمية خيرية وليست مدرسة",
   "asq-international": "جهة اعتماد وليست مدرسة",
   "step-by-step-centre": "مركز تأهيل وليس مدرسة",
-  "autism-intervention-specialists": "مركز تدخل وليس مدرسة"
+  "autism-intervention-specialists": "مركز تدخل وليس مدرسة",
+  "etqan-global-academy": "مكرر لنفس المدرسة المسجلة باسم etqan-global-academy-ega-doha",
+  "our-own-english-high-school-dubai": "مكرر لنفس المدرسة المسجلة باسم gems-our-own-english-high-school-dubai",
+  "our-own-english-high-school": "اسم غير محدد؛ المدرسة مسجلة باسم gems-our-own-english-high-school-dubai (دبي) وباسم our-own-english-high-school-sharjah (الشارقة)"
  }
 }
