@@ -72,6 +72,78 @@
    "sourceLabel": "دليل مدارس البكالوريا الدولية",
    "sourceLabelEn": "the IB school directory",
    "checked": "2026-12-12"
+  },
+  "jebel-ali-school": {
+   "intro": "افتُتحت مدرسة جبل علي عام 1977 لتعليم أبناء العاملين في إنشاء ميناء جبل علي، وحصلت على وضع مدرسة مستقلة غير ربحية عام 1986 بمرسوم من الشيخ مكتوم بن راشد آل مكتوم. ظلت مدرسة تتبع المنهج البريطاني وتستقبل طلابًا من جنسيات وقدرات مختلفة، وتقع في حرمها الحديث في شارع حصة بدبي، وتضم المراحل من رياض الأطفال حتى السادس (Sixth Form) الذي افتُتح عام 2021.",
+   "introEn": "Jebel Ali School opened in 1977 to educate the children of families working on the construction of Jebel Ali Port, and became an independent, non-profit school in 1986 by a decree of HH Sheikh Maktoum bin Rashid Al Maktoum. It remains a British-curriculum school for children of all nationalities and abilities, on its campus on Hessa Street in Dubai, from Foundation Stage to the Sixth Form that opened in 2021.",
+   "source": "https://jebelalischool.org/discover-jas/our-legacy/",
+   "sourceLabel": "الموقع الرسمي لمدرسة جبل علي",
+   "sourceLabelEn": "the Jebel Ali School website",
+   "checked": "2026-12-12"
+  },
+  "dubai-british-school-jumeira": {
+   "intro": "مدرسة دبي البريطانية – جميرا افتُتحت في أغسطس 2024 في منطقة الوصل بدبي على مساحة 22,227 مترًا مربعًا، وتتبع المنهج البريطاني. بدأت بمراحل الطفولة المبكرة حتى الصف السادس للأعمار من 3 إلى 11 عامًا، مع خطة للتوسع إلى مراحل أكبر.",
+   "introEn": "Dubai British School Jumeira opened in August 2024 on a 22,227 square metre site in Al Wasl, Dubai, following the UK curriculum. It opened for children aged three to 11 (EYFS 1 to Year 6) with plans to extend to older age groups.",
+   "source": "https://www.dubaibritishschools.com/our-british-schools/jumeira",
+   "sourceLabel": "الموقع الرسمي لمدارس دبي البريطانية",
+   "sourceLabelEn": "the Dubai British Schools website",
+   "checked": "2026-12-12"
+  },
+  "gems-wellington-dubai-hills": {
+   "intro": "مدرسة جيمس ويلينغتون – تلال دبي جزء من مجموعة GEMS Education في دبي، وتقوم على قيم الطموح والمسؤولية والشجاعة، وتصف نهجها التعليمي بأنه مبني على أبحاث علم الإدراك والتعليم القائم على الأدلة.",
+   "introEn": "GEMS Wellington – Dubai Hills is a GEMS Education school in Dubai built around the values of ambition, responsibility and courage, and describes its teaching approach as rooted in cognitive science and evidence-based practice.",
+   "source": "https://www.gemswellington-dubaihills.com/en/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "jumeira-baccalaureate-school": {
+   "intro": "مدرسة جميرا للبكالوريا (JBS) مدرسة تابعة لمجموعة Taaleem، ومعتمدة لبرامج البكالوريا الدولية الثلاثة (IB continuum)، ومعتمدة من مجلس المدارس الدولية (CIS)، وحاصلة على علامة الجودة من جمعية تعليم الشخصية، وتقدم كذلك دورات Pearson BTEC.",
+   "introEn": "Jumeira Baccalaureate School (JBS) is a Taaleem school and a fully authorised IB continuum school. It is accredited by the Council of International Schools, holds the Quality Mark from the Association for Character Education, and also offers Pearson BTEC courses.",
+   "source": "https://www.jbschool.ae/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "nord-anglia-international-school-dubai": {
+   "intro": "افتُتحت مدرسة نورد أنجليا الدولية – دبي عام 2014 بخمس مئة طالب، وهي جزء من مجموعة Nord Anglia Education، وتقدم مناهج معترفًا بها عالميًا لطلاب من مجتمع دولي.",
+   "introEn": "Nord Anglia International School Dubai opened in 2014 with 500 students. It is part of Nord Anglia Education and offers internationally recognised curricula to an international community.",
+   "source": "https://www.nordangliaeducation.com/nas-dubai/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "south-view-school": {
+   "intro": "مدرسة ساوث فيو تقع في منطقة الرمرام بدبي، وتصف نفسها بأنها مدرسة مجتمعية يدرس بها طلاب من أكثر من 89 جنسية.",
+   "introEn": "South View School is in Remraam, Dubai, and describes itself as a community school whose students come from more than 89 nationalities.",
+   "source": "https://www.southviewschool.com/about-us/welcome-to-svs",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "gems-founders-school-dubai": {
+   "intro": "افتُتحت مدرسة جيمس فاوندرز – دبي في سبتمبر 2016 بأكثر من 1800 طالب من مرحلة الطفولة المبكرة حتى الصف الثامن، ووصل عدد طلابها إلى 6404 من FS1 حتى الصف 13 في 2022. تتبع المنهج الوطني الإنجليزي وتقدم شهادات IGCSE وA Level.",
+   "introEn": "GEMS Founders School Dubai opened in September 2016 with more than 1,800 students from FS1 to Year 8, and reached 6,404 students from FS1 to Year 13 in 2022. It follows the National Curriculum for England and offers IGCSE and A Level.",
+   "source": "https://www.gemsfoundersschool-dubai.com/en/Our-School/About-Us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "park-house-english-school": {
+   "intro": "مدرسة بارك هاوس الإنجليزية في الدوحة مدرسة بريطانية تقدم تعليمًا بريطانيًا منذ نحو ثلاثين عامًا، وتتبع شبكة المدارس الدولية ISP (International Schools Partnership).",
+   "introEn": "Park House English School in Doha is a British school with around 30 years of British education behind it, and is part of the International Schools Partnership (ISP) network.",
+   "source": "https://www.parkhouseschool.com/our-school",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "doha-academy": {
+   "intro": "أكاديمية الدوحة مدرسة نهارية مستقلة مملوكة للقطاع الخاص في الدوحة، تأسست في سبتمبر 2000، وتستقبل الطلاب من 3 إلى 18 عامًا (من رياض الأطفال حتى الصف 13). تتبع المنهج الوطني الإنجليزي وتؤهل لامتحانات كامبريدج الدولية وEDEXCEL (IGCSE في الصف 11 وAS في الصف 12)، وتدعمها شركة الفالح التعليمية بإدارة مجلس أمناء ترأسه الشيخة عائشة بنت فالح آل ثاني، وتفصل بين البنين والبنات في الفصول من الصف السادس.",
+   "introEn": "Doha Academy is an independent, privately owned day school in Doha, opened in September 2000 for students aged 3 to 18 (Kindergarten to Year 13). It follows the National Curriculum for England and prepares students for Cambridge International and Edexcel examinations (IGCSE in Year 11, AS in Year 12); it is supported by Al-Faleh Educational Holding under a board chaired by Sheikha Aisha Bint Faleh Al Thani, and separates boys and girls in classes from Year 6.",
+   "source": "https://dohaacademy.sch.qa/about-us/",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
   }
  }
 }
