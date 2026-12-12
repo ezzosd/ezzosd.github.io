@@ -1,0 +1,77 @@
+{
+ "generated": "2026-12-12",
+ "schools": {
+  "dubai-british-school-emirates-hills": {
+   "intro": "مدرسة دبي البريطانية – إميرتس هيلز مدرسة دولية بريطانية في منطقة إميرتس هيلز بدبي، داخل مجتمع ذا سبرينغز آند ميدوز. تأسست عام 2005 وتتبع مجموعة Taaleem، وتستقبل الطلاب من سن 3 إلى 18 عامًا، ويدرس بها أكثر من ألف طالب. تقوم فلسفتها على التعليم الإيجابي والرفاهية الطلابية إلى جانب التحصيل الأكاديمي.",
+   "introEn": "Dubai British School Emirates Hills is a British international school in the Emirates Hills area of Dubai, in The Springs and Meadows community. Founded in 2005 and part of the Taaleem group, it teaches students aged 3 to 18 and has more than a thousand pupils, with positive education and wellbeing at the centre of its approach alongside academic achievement.",
+   "source": "https://www.dubaibritishschools.com/our-british-schools/emirates-hills",
+   "sourceLabel": "الموقع الرسمي لمدارس دبي البريطانية",
+   "sourceLabelEn": "the Dubai British Schools website",
+   "checked": "2026-12-12"
+  },
+  "jumeirah-english-speaking-school": {
+   "intro": "بدأت مدرسة جيميرا الإنجليزية (JESS) عام 1975 في مبنى قرب ساعة ديرة في دبي، ثم انتقلت إلى فيلا في جميرا بعد أن منحها الشيخ راشد بن سعيد آل مكتوم أرضًا. اليوم تضم المدرسة حرمين — جميرا والعربية رانشز — وثلاث مدارس، وأكثر من 2300 طالب.",
+   "introEn": "JESS began in 1975 in a building near the Deira Clock Tower in Dubai and moved to a villa in Jumeirah after HH Sheikh Rashid bin Saeed Al Maktoum gifted the land. Today it runs two campuses, Jumeirah and Arabian Ranches, three schools and more than 2,300 students.",
+   "source": "https://www.jess.sch.ae/about-jess/the-jess-story/",
+   "sourceLabel": "الموقع الرسمي لمدرسة JESS",
+   "sourceLabelEn": "the JESS website",
+   "checked": "2026-12-12"
+  },
+  "the-english-college-dubai": {
+   "intro": "مدرسة إنجليزية في دبي تعمل بالمنهج البريطاني، وتتبع شبكة المدارس الدولية ISP (International Schools Partnership). تقوم على قيم الطموح والامتنان والنزاهة والمرونة والاحترام، وتصف نفسها بأنها مجتمع مدرسي شامل ومتنوع.",
+   "introEn": "A British-curriculum school in Dubai and part of the International Schools Partnership (ISP) network. It is built around the values of aspiration, gratitude, integrity, resilience and respect, and describes itself as an inclusive, diverse school community.",
+   "source": "https://www.englishcollegedubai.com/our-school",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "kings-school-nad-al-sheba": {
+   "intro": "مدرسة كينغز – ند الشبا جزء من مجموعة Kings' Education التي تضم ثلاث مدارس وأكثر من 5000 طالب في دبي. وهي أحدث مدارس المجموعة وأسرعها نموًا، وحصلت على تقييم «جيد جدًا» مع عناصر «متميزة» من هيئة المعرفة والتنمية البشرية (KHDA)، ويضم مبناها أكاديمية للعلوم والتقنية والهندسة والرياضيات ومسرحًا وصالات رياضية ومسابح.",
+   "introEn": "Kings' School Nad Al Sheba is part of Kings' Education, a family of three schools and more than 5,000 students in Dubai. It is the newest and fastest-growing school in the group, rated 'Very Good' with 'Outstanding' elements by the KHDA, on a purpose-built campus with a STEM Academy, a Black Box Theatre, sports halls and pools.",
+   "source": "https://kings-edu.com/nadalsheba/welcome-to-kings-school/",
+   "sourceLabel": "الموقع الرسمي لمدارس كينغز",
+   "sourceLabelEn": "the Kings' Education website",
+   "checked": "2026-12-12"
+  },
+  "muna-british-academy": {
+   "intro": "مدرسة منى البريطانية مدرسة بالمنهج البريطاني في أبوظبي، وتصف نفسها بأنها أقدم مدارس أبوظبي حصولًا على تقييم «متميز» من دائرة التعليم والمعرفة (ADEK).",
+   "introEn": "Muna British Academy is a British-curriculum school in Abu Dhabi that describes itself as the emirate's longest-standing school rated 'Outstanding' by the Abu Dhabi Department of Education and Knowledge (ADEK).",
+   "source": "https://www.munabritishacademy.ae/about/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "newton-british-academy-barwa-city": {
+   "intro": "أكاديمية نيوتن البريطانية – مدينة بروة في قطر جزء من مدارس نيوتن الدولية، وحصلت في مايو 2022 على تقييم «متميز» في المجالات التعليمية الثمانية من هيئة المدارس البريطانية بالخارج (BSO) ووزارة التعليم البريطانية.",
+   "introEn": "Newton British Academy Barwa City is part of Newton International Schools in Qatar. In May 2022 it was rated 'Outstanding' in all eight educational areas by the Association of British Schools Overseas (BSO) and the UK Department for Education.",
+   "source": "https://newtonschools.sch.qa/campuses/newton-british-academy-barwa-city/about-us-nba-barwa/",
+   "sourceLabel": "الموقع الرسمي لمدارس نيوتن الدولية",
+   "sourceLabelEn": "the Newton International Schools website",
+   "checked": "2026-12-12"
+  },
+  "aldar-education": {
+   "intro": "مجموعة الدار للتعليم أكبر مشغّل تعليمي في أبوظبي. بدأت عام 2007 بمدرسة واحدة و250 طالبًا، وتدير اليوم أكثر من 31 مدرسة يدرس بها أكثر من 33000 طالب في الإمارات، وتخضع مدارسها لتقييم دائرة التعليم والمعرفة (ADEK).",
+   "introEn": "Aldar Education is Abu Dhabi's largest education provider. It started in 2007 with one school and 250 students and now runs more than 31 schools with over 33,000 students across the UAE; its schools are rated by the Abu Dhabi Department of Education and Knowledge (ADEK).",
+   "source": "https://www.aldar.com/education/about-aldar-education",
+   "sourceLabel": "الموقع الرسمي لمجموعة الدار",
+   "sourceLabelEn": "the Aldar Education website",
+   "checked": "2026-12-12"
+  },
+  "dubai-british-school-mira": {
+   "intro": "مدرسة دبي البريطانية – ميرا أحدث مدارس مجموعة دبي البريطانية (Dubai British Schools) في دبي، وتقدم تعليمًا بريطانيًا.",
+   "introEn": "Dubai British School Mira is the newest school in the Dubai British Schools group, offering a British education in Dubai.",
+   "source": "https://dubaibritishschools.com/our-dubai-british-schools/",
+   "sourceLabel": "الموقع الرسمي لمدارس دبي البريطانية",
+   "sourceLabelEn": "the Dubai British Schools website",
+   "checked": "2026-12-12"
+  },
+  "greenfield-international-school": {
+   "intro": "مدرسة جرينفيلد الدولية في دبي مدرسة عالمية للبكالوريا الدولية (IB World School)، ومدرجة في دليل مدارس البكالوريا الدولية الرسمي.",
+   "introEn": "Greenfield International School in Dubai is an IB World School, listed in the International Baccalaureate's official school directory.",
+   "source": "https://www.ibo.org/en/school/003749",
+   "sourceLabel": "دليل مدارس البكالوريا الدولية",
+   "sourceLabelEn": "the IB school directory",
+   "checked": "2026-12-12"
+  }
+ }
+}
