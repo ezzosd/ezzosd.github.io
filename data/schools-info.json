@@ -448,6 +448,78 @@
    "sourceLabel": "الموقع الرسمي للمدرسة",
    "sourceLabelEn": "the school's website",
    "checked": "2026-12-12"
+  },
+  "al-basma-british-school": {
+   "intro": "مدرسة البسمة البريطانية الدولية في أبوظبي، وحصلت على تقييم «جيد جدًا مع ملامح متميزة» من دائرة التعليم والمعرفة (ADEK).",
+   "introEn": "Al Basma British School in Abu Dhabi is a British international school rated 'Very Good with Outstanding Features' by the Abu Dhabi Department of Education and Knowledge (ADEK).",
+   "source": "https://www.albasmaschool.ae/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "sherborne-school": {
+   "intro": "مدرسة شيربورن قطر ضمن عائلة مدارس شيربورن البريطانية في الدوحة، وتستند إلى مدرسة شيربورن في دورست بالمملكة المتحدة التي تأسست بميثاق ملكي من الملك إدوارد السادس.",
+   "introEn": "Sherborne Qatar is part of the family of Sherborne British schools in Doha, drawing on Sherborne School in Dorset, UK, which was founded under royal charter by King Edward VI.",
+   "source": "https://www.sherborneqatar.org/our-story/the-sherborne-qatar-journey",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "amity-international-school-abu-dhabi": {
+   "intro": "مدرسة أميتي الدولية في أبوظبي جزء من مجموعة أميتي التعليمية غير الربحية، وتأسست في سبتمبر 2015 كمدرسة ابتدائية صغيرة تتبع المنهج الوطني لإنجلترا وويلز، وتستقبل اليوم طلابًا من 3 إلى 18 عامًا بعد نمو تجاوز 600%.",
+   "introEn": "Amity International School Abu Dhabi is part of the not-for-profit Amity Education Group. It was founded in September 2015 as a small primary school teaching the National Curriculum of England and Wales, and now takes pupils aged 3 to 18 after growing by more than 600%.",
+   "source": "https://www.amityabudhabi.com/about-us/about-amity",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "qatar-international-school": {
+   "intro": "مدرسة قطر الدولية مدرسة نهارية خاصة في الدوحة، أسسها الشيخ علي بن أحمد بن ثاني آل ثاني مع أول مديرة لها السيدة جويس جريفين عام 1977، وتعد من أوائل المدارس البريطانية الدولية في قطر، وانتقلت إلى موقعها الحالي في الدفنة عام 2001.",
+   "introEn": "Qatar International School is an English-speaking private day school in Doha. It was founded in 1977 by Sheikh Ali bin Ahmed bin Thani Al Thani with its first principal, Mrs Joyce Griffin, making it one of the first British international schools in Qatar; it moved to its current Al Dafna site in 2001.",
+   "source": "https://webmaster.qis.org/about-us/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "al-khaleej-international-school": {
+   "intro": "مدرسة الخليج الدولية (AKIS) تأسست عام 1992 في منطقة الورقاء بدبي، وتتبع منهجًا أمريكيًا معتمدة من NEASC، وتضع القيم الإماراتية واللغة العربية والتقاليد الإسلامية في قلب التعليم اليومي.",
+   "introEn": "GEMS Al Khaleej International School (AKIS) was founded in 1992 in Al Warqa'a, Dubai. It is a NEASC-accredited American curriculum school where Emirati values, Arabic language and Islamic traditions are central to everyday learning.",
+   "source": "https://gemsakinternationalschool.com/about/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "yas-american-academy": {
+   "intro": "أكاديمية ياس الأمريكية في جزيرة ياس بأبوظبي، وتقدم منهجًا أمريكيًا من رياض الأطفال حتى الصف 12 لطلاب من أكثر من 40 جنسية.",
+   "introEn": "Yas American Academy is on Yas Island in Abu Dhabi and offers an American curriculum from Kindergarten to Grade 12 to students from more than 40 nationalities.",
+   "source": "https://www.yasamericanacademy.ae/about/",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "al-shohub-private-school": {
+   "intro": "مدرسة الشهب الخاصة في مدينة خليفة بأبوظبي، وهي ضمن مدارس مجموعة الدار للتعليم.",
+   "introEn": "Al Shohub Private School is in Khalifa City, Abu Dhabi, and is part of Aldar Education.",
+   "source": "https://www.aldar.com/education/schools/al-shohub-private-school",
+   "sourceLabel": "موقع مجموعة الدار للتعليم",
+   "sourceLabelEn": "the Aldar Education website",
+   "checked": "2026-12-12"
   }
+ },
+ "noSource": {
+  "harrow-international-school-abu-dhabi": "لا يوجد موقع رسمي متاح (502)",
+  "the-british-international-school-abu-dhabi": "صفحة المدرسة الرسمية لا تُرجع محتوى",
+  "raha-international-school-kcc": "لا يوجد موقع رسمي متاح",
+  "raha-international-school-gc": "لا يوجد موقع رسمي متاح",
+  "abdulla-bin-otaiba-charter-school": "صفحة دليل مدارس أبوظبي لا تُرجع محتوى",
+  "gems-metropole-school": "الموقع تسويقي فقط بدون حقائق",
+  "gems-metropole-school-motor-city": "الموقع تسويقي فقط بدون حقائق",
+  "gems-wellington-academy-silicon-oasis": "صفحات الموقع لا تُرجع محتوى",
+  "al-bayan-bilingual-school": "الصفحة الرئيسية فقط بدون صفحة تعريفية",
+  "hayah-international-academy": "لا توجد حقائق تعريفية على الموقع",
+  "kgis-oman": "صفحة التعريف لا تُرجع محتوى",
+  "nibras-international-school": "لم يُعثر على صفحة تعريفية",
+  "gems-school-of-research-and-innovation": "الموقع تسويقي فقط بدون حقائق",
+  "star-al-qusais": "لا يوجد موقع رسمي مطابق"
  }
 }
