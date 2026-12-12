@@ -144,6 +144,78 @@
    "sourceLabel": "الموقع الرسمي للأكاديمية",
    "sourceLabelEn": "the school's website",
    "checked": "2026-12-12"
+  },
+  "doha-british-school": {
+   "intro": "مدرسة الدوحة البريطانية في عين خالد مدرسة دولية في قطر تعمل منذ 1997، وتستقبل البنين والبنات من 3 إلى 18 عامًا في مراحل ما قبل المدرسة والابتدائية والثانوية والسادس، وهي مدرسة عالمية للبكالوريا الدولية (IB World School).",
+   "introEn": "Doha British School in Ain Khaled is an international school in Qatar with a record of academic work since 1997. It teaches boys and girls aged 3 to 18 across pre-school, primary, secondary and sixth form, and is an IB World School.",
+   "source": "https://dohabritishschool.com/ainkhaled/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "dubai-british-school-jumeirah-park": {
+   "intro": "تأسست مدرسة دبي البريطانية – جميرا بارك عام 2015 في قلب جميرا بارك بدبي، وتقدم تعليمًا بريطانيًا للطلاب من 5 إلى 18 عامًا من مختلف الجنسيات.",
+   "introEn": "Dubai British School Jumeirah Park was founded in 2015 in the heart of Jumeirah Park, Dubai, and offers a British education to students aged 5 to 18 from around the world.",
+   "source": "https://www.dubaibritishschools.com/our-british-schools/jumeirah-park",
+   "sourceLabel": "الموقع الرسمي لمدارس دبي البريطانية",
+   "sourceLabelEn": "the Dubai British Schools website",
+   "checked": "2026-12-12"
+  },
+  "the-aquila-school": {
+   "intro": "افتُتحت مدرسة أكويلا في دبي عام 2018، وبدأت بمراحل الطفولة المبكرة والمرحلة الابتدائية، وتصف نفسها بأنها مجتمع مدرسي يحتفل بثقافة الإمارات وتقاليدها.",
+   "introEn": "The Aquila School opened in Dubai in 2018, starting with early years and primary learners, and describes itself as a community that celebrates the UAE's culture and traditions.",
+   "source": "https://www.theaquilaschool.com/our-school/why-choose-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "newton-international-academy-smash": {
+   "intro": "أكاديمية نيوتن الدولية – سماش جزء من مدارس نيوتن الدولية في قطر، وتقدم المنهج البريطاني من مرحلة الطفولة المبكرة (Foundation 1) حتى المرحلة الثانوية، ويؤدي الطلاب فيها امتحانات iGCSE وBTEC وA Level.",
+   "introEn": "Newton International Academy Smash is part of Newton International Schools in Qatar. It teaches the British curriculum from Foundation 1 through primary and secondary, with students taking iGCSE, BTEC and A Level qualifications.",
+   "source": "https://newtonschools.sch.qa/campuses/newton-international-academy-smash/about-us-nia-smash/",
+   "sourceLabel": "الموقع الرسمي لمدارس نيوتن الدولية",
+   "sourceLabelEn": "the Newton International Schools website",
+   "checked": "2026-12-12"
+  },
+  "gems-founders-mizhar-school": {
+   "intro": "مدرسة جيمس فاوندرز – المزهر جزء من مجموعة GEMS Education في دبي، وتتبع المنهج البريطاني الدولي، وتصف نفسها بأنها أحدث إضافة إلى مدارس جيمس الإنجليزية.",
+   "introEn": "GEMS Founders School – Al Mizhar is part of GEMS Education in Dubai and follows an international UK curriculum; the school describes itself as the newest addition to GEMS' English schools.",
+   "source": "https://www.gemsfoundersschool-mizhar.com/en/About-Us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "al-jazeera-academy": {
+   "intro": "أكاديمية الجزيرة في الدوحة إحدى ثلاث مدارس في مجموعة التعلّم (Ta'allum Group). يدرس طلاب المراحل الدنيا من رياض الأطفال حتى الصف الثالث في بيئة مشتركة، ومن الصف الرابع يدرس البنون والبنات في فصول منفصلة داخل أجنحة مستقلة في المبنى نفسه.",
+   "introEn": "Al Jazeera Academy in Doha is one of three schools in the Ta'allum Group. Children from Kindergarten to Year 3 learn in a co-ed environment, and from Year 4 boys and girls are taught in same-gender classes in separate wings of the same building.",
+   "source": "https://aja.edu.qa/about/",
+   "sourceLabel": "الموقع الرسمي للأكاديمية",
+   "sourceLabelEn": "the academy's website",
+   "checked": "2026-12-12"
+  },
+  "nord-anglia-international-school-abu-dhabi": {
+   "intro": "مدرسة نورد أنجليا الدولية – أبوظبي تقع في جزيرة الريم، في مبنى جديد مصمم خصيصًا للمدرسة، وتتبع مجموعة Nord Anglia Education.",
+   "introEn": "Nord Anglia International School Abu Dhabi is on Al Reem Island in a new, purpose-built campus, and is part of Nord Anglia Education.",
+   "source": "https://www.nordangliaeducation.com/nas-abu-dhabi/about-us",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "british-school-muscat": {
+   "intro": "افتُتحت المدرسة البريطانية في مسقط عام 1971 باسم مدرسة مسقط الإنجليزية (Muscat English Speaking School) في منزل مدير شركة B.P في رياض قرب مطرح، بثلاثة أطفال ومعلّم واحد، ثم انتقلت أكثر من مرة قبل أن تستقر في موقعها الحالي، وهي من أقدم المدارس البريطانية في عُمان.",
+   "introEn": "The British School Muscat opened in 1971 as the Muscat English Speaking School, in the B.P. manager's house in Riyam near Muttrah, with three children and one qualified teacher. It moved several times before settling on its present site and is one of Oman's longest-established British schools.",
+   "source": "https://britishschoolmuscat.com/about-us/history-of-bsm/",
+   "sourceLabel": "الموقع الرسمي للمدرسة",
+   "sourceLabelEn": "the school's website",
+   "checked": "2026-12-12"
+  },
+  "harrow-international-school-dubai": {
+   "intro": "مدرسة هارو الدولية – دبي مدرسة دولية للأعمار من 3 إلى 11 عامًا، مختلطة، ويبلغ عدد طلابها نحو 400 طالب بحسب ملف المدرسة في دليل The Good Schools Guide.",
+   "introEn": "Harrow International School Dubai is an international school for ages 3 to 11, co-educational, with around 400 students according to its profile in The Good Schools Guide.",
+   "source": "https://www.goodschoolsguide.co.uk/international/profile/harrow-international-school-dubai-501576",
+   "sourceLabel": "دليل The Good Schools Guide",
+   "sourceLabelEn": "The Good Schools Guide profile",
+   "checked": "2026-12-12"
   }
  }
 }
