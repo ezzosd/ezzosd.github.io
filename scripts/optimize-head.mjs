@@ -22,6 +22,12 @@ const FONT_PRELOAD = '<link rel="preload" href="/fonts/cairo-arabic.woff2" as="f
 // AdSense site-verification tag. Only proves domain ownership; it renders nothing.
 const ADSENSE_CLIENT = 'ca-pub-9728671533248107';
 const ADSENSE_TAG = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT + '" crossorigin="anonymous"></script>';
+// Google Analytics 4. The measurement ID is the teachgrant.tech web stream's own ID;
+// the tag is the standard gtag.js snippet and sends only the default page_view.
+const GA4_ID = 'G-SQS71M39V5';
+const GA4_TAG = '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA4_ID + '"></script>' +
+  '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}' +
+  'gtag("js",new Date());gtag("config","' + GA4_ID + '");</script>';
 // PWA tags: the manifest makes the site installable; the worker serves the offline page.
 const PWA_TAG = '<link rel="manifest" href="/manifest.json">' +
   '<meta name="theme-color" content="#102B46">' +
@@ -76,6 +82,11 @@ function transform(html) {
   if (!s.includes('rel="manifest"') && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {
     const m = /<meta charset[^>]*>/i.exec(s) || /<head[^>]*>/i.exec(s);
     if (m) s = s.slice(0, m.index + m[0].length) + PWA_TAG + s.slice(m.index + m[0].length);
+  }
+  // 7. Google Analytics 4 (the only analytics tag; skipped on meta-refresh redirect stubs)
+  if (!s.includes(GA4_ID) && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {
+    const m = /<meta charset[^>]*>/i.exec(s) || /<head[^>]*>/i.exec(s);
+    if (m) s = s.slice(0, m.index + m[0].length) + GA4_TAG + s.slice(m.index + m[0].length);
   }
   return s;
 }
