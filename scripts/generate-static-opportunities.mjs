@@ -718,6 +718,11 @@ function remindersHtml(W, title, deadline, canonical) {
   }).join('');
 }
 
+// The year belongs in the document title and the description so a page can match
+// "… 2026" searches. Added once, and never when the listing's own text already
+// carries a year of its own.
+const TITLE_YEAR = '2026';
+const HAS_YEAR = /\b20\d\d\b/;
 function renderPage(kind, item, allRows = []) {
   const isJob = kind === 'job';
   const id = encodeURIComponent(String(item.id));
@@ -751,15 +756,27 @@ function renderPage(kind, item, allRows = []) {
   if (!summary) summary = isJob
     ? 'تفاصيل الوظيفة التعليمية وشروط التقديم عبر TeachGrant.'
     : 'تفاصيل المنحة الدراسية وشروط التقديم عبر TeachGrant.';
+  if (!HAS_YEAR.test(summary)) {
+    const yearSuffix = isJob ? ' — وظيفة تعليمية 2026' : ' — منحة دراسية 2026';
+    summary = summary.slice(0, Math.max(0, 158 - yearSuffix.length)) + yearSuffix;
+  }
   // Titles are never cut mid-word. The heading and the share preview carry the whole title; the
   // document title shortens only at a word boundary, and drops the employer before it would have
   // to cut the job title itself, because half an employer name reads worse than none.
   const employer = isJob ? String(item.company || '').replace(/\s+/g, ' ').trim() : '';
   const seoTitle = (() => {
-    const full = employer ? title + ' في ' + employer : title;
+    // Every document title ends with a year: the listing's own when it names one (an August
+    // 2027 start), otherwise the current year. The trim shortens the role text, never the year.
+    const ownYear = (title.match(/\b20\d\d\b/) || [])[0];
+    const endsWithYear = ownYear ? new RegExp(ownYear + '\\s*$').test(title) : false;
+    const tail = ownYear ? (endsWithYear ? '' : ' ' + ownYear) : ' ' + TITLE_YEAR;
+    const titleYear = title + tail;
+    const full = employer ? titleYear + ' في ' + employer : titleYear;
     if (full.length <= 62) return full;
-    if (title.length <= 62) return title;
-    return trimWords(title, 62);
+    if (titleYear.length <= 62) return titleYear;
+    const yearTail = ' ' + (ownYear || TITLE_YEAR);
+    const base = ownYear ? title.replace(new RegExp('\\s*' + ownYear + '\\s*$'), '') : title;
+    return trimWords(base, 62 - yearTail.length) + yearTail;
   })();
   const meta = isJob ? jobMeta(item.description) : {};
   // A job page points at its employer's school page: one clear link, with how many roles
@@ -1222,7 +1239,8 @@ async function updateHubPages(rows) {
     const count = page.noCount ? null : matches.length;
     const heading = count === null ? page.heading : page.heading + ': ' + countPhrase(count);
     let next = html
-      .replace(/<title>[^<]*<\/title>/, '<title>' + escapeHtml(heading + ' | تيتش جرانت') + '</title>')
+      .replace(/<title>[^<]*<\/title>/, '<title>' + escapeHtml((HAS_YEAR.test(page.heading) ? heading : page.heading + ' ' + TITLE_YEAR + (count === null ? '' : ': ' + countPhrase(count))) + ' | تيتش جرانت') + '</title>')
+      .replace(/(<meta name="description" content=")([^"]*)(")/, (m, a, body, c) => HAS_YEAR.test(body) ? m : a + body + ' — وظائف تعليمية 2026' + c)
       .replace(/<h1([^>]*)>[^<]*<\/h1>/, (match, attrs) => '<h1' + attrs.replace(/\s*data-hub-label="[^"]*"/g, '') + ' data-hub-label="' + escapeHtml(page.heading) + '">' + escapeHtml(heading) + '</h1>');
     if (!page.noCount) {
       const maxMatch = html.match(/MAX=(\d+)/);
