@@ -173,10 +173,8 @@ function renderEnglish(row, en, related) {
     '<ol>' + steps.map((step) => '<li>' + step + '</li>').join('') + '</ol>' +
     '<p>Looking for more? <a href="/en/scholarships/">Browse all scholarships</a></p></section>';
 
-  const titleYear = /\b20\d\d\b/.test(en.title) ? en.title : en.title + ' 2026';
-  let summary = (en.summary || (en.description ? short(en.description, 155) : en.title)).slice(0, 158);
-  if (!/\b20\d\d\b/.test(summary)) summary = summary.slice(0, 158 - ' — scholarship 2026'.length) + ' — scholarship 2026';
-  const seoTitle = (titleYear.length > 55 ? (/\b20\d\d\b/.test(en.title) ? en.title.slice(0, 54).trimEnd() + '…' : en.title.slice(0, 49).trimEnd() + '… 2026') : titleYear) + ' | TeachGrant';
+  const summary = (en.summary || (en.description ? short(en.description, 155) : en.title)).slice(0, 158);
+  const seoTitle = (en.title.length > 55 ? en.title.slice(0, 54).trimEnd() + '…' : en.title) + ' | TeachGrant';
   const relatedHtml = related.length
     ? '<section class="related"><h2>Similar scholarships</h2><div class="related-list">' + related.map((entry) =>
         '<a class="related-item" href="/en/scholarship/' + encodeURIComponent(String(entry.row.id)) + '/"><strong>' +

@@ -9,3 +9,6 @@ Sitemap: https://teachgrant.tech/sitemap.xml
 Feed: https://teachgrant.tech/feed.xml
 Summary: https://teachgrant.tech/ai/summary.json
 LLMS: https://teachgrant.tech/llms.txt
+LLMS-Full: https://teachgrant.tech/llms-full.txt
+FAQ: https://teachgrant.tech/ai/faq.json
+Services: https://teachgrant.tech/ai/service.json

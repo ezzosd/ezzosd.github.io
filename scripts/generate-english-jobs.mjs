@@ -260,11 +260,9 @@ function renderEnglish(row, en, related, schoolSlug) {
     '<ol>' + steps.map((step) => '<li>' + step + '</li>').join('') + '</ol>' +
     '<p>Looking for more? <a href="/en/jobs/">Browse all teaching jobs</a></p></section>';
 
-  const titleYear = /\b20\d\d\b/.test(en.title) ? en.title : en.title + ' 2026';
-  let summary = en.summary.slice(0, 158);
-  if (!/\b20\d\d\b/.test(summary)) summary = summary.slice(0, 158 - ' — teaching job 2026'.length) + ' — teaching job 2026';
-  const fullTitle = en.company ? titleYear + ' at ' + en.company : titleYear;
-  const seoTitle = (fullTitle.length > 60 ? titleYear : fullTitle) + ' | TeachGrant';
+  const summary = en.summary.slice(0, 158);
+  const fullTitle = en.company ? en.title + ' at ' + en.company : en.title;
+  const seoTitle = (fullTitle.length > 60 ? en.title : fullTitle) + ' | TeachGrant';
 
   const relatedHtml = related.length
     ? '<section class="related"><h2>Similar jobs</h2><div class="related-list">' + related.map((entry) =>
