@@ -11,6 +11,17 @@
 (function (w) {
   var d = document;
   w.TG_BLOCK_SOCIAL_BAR = true;
+  /* Owner decision, Dec 13 2026: every Adsterra unit is switched off. Nothing is requested
+     from the ad network and every ad container is hidden, so the page keeps its shape with no
+     empty boxes. Flip ADS_ENABLED to true to bring the units back. */
+  var ADS_ENABLED = false;
+  if (!ADS_ENABLED) {
+    try {
+      var kill = d.createElement('style');
+      kill.textContent = '#tg-visitor-ad,.teachgrant-desktop-ad,.teachgrant-side-ad,.teachgrant-ad-slot,.tg-page-ad,.tg-mid-ad,#tg-page-ad-slot,#tg-300x250-slot,#tg-native-ad-slot{display:none!important}';
+      (d.head || d.documentElement).appendChild(kill);
+    } catch (e) {}
+  }
   var UNITS = {
     s: { key: '46faab192c449aa12daeec954acec581', w: 320, h: 50 },
     m: { key: '76d1317c7ba136f5c70dd4fa335e2beb', w: 468, h: 60 },
@@ -23,6 +34,7 @@
 
   /* Mount one Adsterra unit inside its own sandboxed frame. */
   function mount(slot, key, cw, ch) {
+    if (!ADS_ENABLED) return null;
     if (!slot || !key || !slot.appendChild) return null;
     if (slot.getAttribute && slot.getAttribute('data-tg-ad') === key) return null;
     try { slot.setAttribute('data-tg-ad', key); } catch (e) {}
@@ -79,7 +91,7 @@
   }
 
   function inject() {
-    if (admin || noAds || d.getElementById('tg-page-ad-slot')) return;
+    if (!ADS_ENABLED || admin || noAds || d.getElementById('tg-page-ad-slot')) return;
     var box = d.createElement('div');
     box.className = 'tg-page-ad';
     box.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Ad space' : 'مساحة إعلانية');
@@ -94,7 +106,7 @@
 
   /* One extra banner inside the listing grid of /jobs/ and /scholarships/, after the 3rd card. The page re-renders
      the grid with innerHTML, so the same slot node is put back after every render (before paint). Height reserved. */
-  if (/^\/(jobs|scholarships)\/?$/.test(path) && !admin) {
+  if (ADS_ENABLED && /^\/(jobs|scholarships)\/?$/.test(path) && !admin) {
     var AFTER = 3, mid = null;
     var st2 = d.createElement('style');
     st2.textContent = '.tg-mid-ad{grid-column:1/-1;text-align:center;direction:rtl;padding:6px 0;min-height:' + (unit.h + 28) + 'px}' +

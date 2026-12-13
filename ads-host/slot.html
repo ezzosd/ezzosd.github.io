@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ad</title>
+<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>
+</head>
+<body>
+<script>
+/* Ad host page. It is served from its own origin (ads.teachgrant.tech), so the creative
+   it loads has its own storage and cookies and can never reach the page that embeds it.
+   It reports "ready" only when a creative has actually painted, so the embedding page can
+   keep the slot hidden (fail closed) instead of showing an empty rectangle. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var key = q.get('key') || '', w = parseInt(q.get('w'), 10) || 728, h = parseInt(q.get('h'), 10) || 90;
+  function report(ok, why) {
+    try { parent.postMessage({ tg: 'ad', ok: ok, why: why || '' }, '*'); } catch (e) {}
+  }
+  if (!/^[0-9a-f]{32}$/.test(key)) { report(false, 'bad-key'); return; }
+  window.atOptions = { key: key, format: 'iframe', height: h, width: w, params: {} };
+  var s = document.createElement('script');
+  s.setAttribute('data-cfasync', 'false');
+  s.src = 'https://bauval.org/22/' + key;
+  document.body.appendChild(s);
+  var started = Date.now(), settled = false;
+  function painted() {
+    if ([].slice.call(document.images).some(function (i) { return i.naturalWidth > 2 && i.naturalHeight > 2; })) return true;
+    var f = document.querySelector('iframe');
+    try {
+      var d = f && f.contentDocument;
+      if (d && [].slice.call(d.images).some(function (i) { return i.naturalWidth > 2 && i.naturalHeight > 2; })) return true;
+    } catch (e) {}
+    return false;
+  }
+  var timer = setInterval(function () {
+    if (settled) return;
+    if (painted()) { settled = true; clearInterval(timer); report(true); }
+    else if (Date.now() - started > 15000) { settled = true; clearInterval(timer); report(false, 'timeout'); }
+  }, 400);
+})();
+</script>
+</body>
+</html>
