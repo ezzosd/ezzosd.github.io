@@ -2,10 +2,13 @@ name = "tg-refresh"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 
-# Every 15 minutes: cheap enough to run constantly, quick enough that a new
-# listing is on the crawler-facing pages within a quarter of an hour.
+# Four times a day, the same times as the GitHub cron in
+# .github/workflows/update-sitemap.yml: 06:07, 12:07, 18:07 and 23:07 Cairo
+# (UTC+2 in winter; an hour later in Cairo summer time). The Worker only
+# dispatches the workflow when Supabase data differs from what the site serves,
+# so batching its checks keeps one publish window instead of a queue.
 [triggers]
-crons = ["*/15 * * * *"]
+crons = ["7 4,10,16,21 * * *"]
 
 [vars]
 GH_OWNER = "ezzosd"
