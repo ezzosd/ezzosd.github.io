@@ -135,7 +135,7 @@ function salaryEn(meta) {
   return currency + ' ' + amount + (unit ? ' ' + unit : '');
 }
 
-const CSS = '*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172b43;font-family:Cairo,"Segoe UI",system-ui,Arial,sans-serif;line-height:1.85}a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:20;background:#102b46;color:#fff;padding:14px max(4%,calc((100% - 1180px)/2));min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 5px 22px rgba(16,43,70,.12)}.brand{font-size:1.25rem;font-weight:900;color:#f0c36b}.top nav{display:flex;align-items:center;gap:12px}.top nav a{font-weight:800}.top nav a:last-child{border:1px solid #64748b;border-radius:9px;padding:5px 10px}main{width:min(960px,92%);margin:30px auto 52px}.crumb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;color:#64748b;font-weight:600}.crumb a{color:#2563eb}article{position:relative;background:#fff;border:1px solid #e2eaf3;border-radius:22px;padding:clamp(22px,4.5vw,48px);box-shadow:0 16px 45px rgba(16,43,70,.075);overflow:hidden}article:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#d9a441,#2563eb)}.tag{display:inline-block;padding:5px 14px;border-radius:30px;background:#eaf2ff;color:#1d5cc2;font-size:.85rem;font-weight:800}h1{font-size:clamp(1.55rem,3.7vw,2.3rem);line-height:1.35;margin:12px 0 8px;color:#102b46;overflow-wrap:anywhere;text-wrap:balance}.org{color:#52657b;font-weight:700;margin-bottom:20px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:22px 0 28px}.fact{border:1px solid #e3eaf3;border-radius:14px;padding:14px 16px;background:#f5f8fc;min-height:78px}.fact b{display:block;color:#64748b;font-size:.8rem}.fact span{display:block;font-weight:800;overflow-wrap:anywhere}.overview{margin:18px 0;padding:14px 18px;background:#eef5fd;border-radius:14px}.overview p{margin:0}.copy{color:#354a61;font-size:.98rem;line-height:1.9;overflow-wrap:anywhere}.copy p{margin:0 0 13px}h2{font-size:1.18rem;color:#102b46;margin:28px 0 10px;padding-bottom:8px;border-bottom:1px solid #e8edf4}.howto{margin:22px 0;padding:16px 18px;background:#fff;border:1px solid #dde6f0;border-radius:14px}.howto ol{margin:0;padding-inline-start:22px}.howto a{color:#0b6bcb;font-weight:700}.apply{display:flex;justify-content:center;align-items:center;min-height:54px;margin-top:24px;padding:12px 18px;border-radius:13px;background:#0f9f75;color:#fff;font-weight:900}.source{display:inline-block;margin-top:16px;padding:8px 12px;border:1px solid #d9e5f5;border-radius:10px;background:#f6f9ff;color:#2563eb;font-weight:700}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}.actions button,.actions a.act{border:1px solid #dce6f1;background:#fff;color:#29445f;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer;display:inline-block}.actions button:hover,.actions a.act:hover{background:#f2f7fd}.related{margin-top:30px;padding-top:22px;border-top:1px solid #e5ebf3}.related-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.related-item{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.related-item strong{display:block;color:#102b46;line-height:1.5}.related-item span{display:block;color:#64748b;font-size:.85rem;margin-top:4px}.related-item:hover{border-color:#b8ccec;background:#fff}.notemp{margin:10px 0 0;font-size:.85rem;line-height:1.7;color:#64748b}.notemp a{color:#2563eb;text-decoration:underline}footer{text-align:center;color:#64748b;padding:20px;font-size:.9rem}@media(max-width:650px){.top{padding:12px 4%}.top nav{gap:8px}.top nav a{font-size:.86rem}main{margin:20px auto 36px}article{border-radius:17px;padding:22px 18px}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fact{padding:12px}.fact span{font-size:.9rem}}@media print{.top,.crumb,.actions,.apply,.source,footer{display:none!important}body{background:#fff}main{width:100%;margin:0}article{box-shadow:none;border:0;padding:0}}';
+const CSS = '.updated{margin:0 0 18px;font-size:.85rem;color:#64748b}.faq{margin:26px 0;padding:18px 20px;background:#f7fafd;border:1px solid #e2eaf3;border-radius:16px}.faq h2{margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid #e8edf4}.faq details{border-top:1px solid #e9eff7;padding:11px 0}.faq details:first-of-type{border-top:0;padding-top:4px}.faq summary{font-weight:800;color:#102b46;cursor:pointer}.faq summary::marker{color:#d9a441}.faq p{margin:8px 0 0;color:#354a61;font-size:.95rem}*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172b43;font-family:Cairo,"Segoe UI",system-ui,Arial,sans-serif;line-height:1.85}a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:20;background:#102b46;color:#fff;padding:14px max(4%,calc((100% - 1180px)/2));min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 5px 22px rgba(16,43,70,.12)}.brand{font-size:1.25rem;font-weight:900;color:#f0c36b}.top nav{display:flex;align-items:center;gap:12px}.top nav a{font-weight:800}.top nav a:last-child{border:1px solid #64748b;border-radius:9px;padding:5px 10px}main{width:min(960px,92%);margin:30px auto 52px}.crumb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;color:#64748b;font-weight:600}.crumb a{color:#2563eb}article{position:relative;background:#fff;border:1px solid #e2eaf3;border-radius:22px;padding:clamp(22px,4.5vw,48px);box-shadow:0 16px 45px rgba(16,43,70,.075);overflow:hidden}article:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#d9a441,#2563eb)}.tag{display:inline-block;padding:5px 14px;border-radius:30px;background:#eaf2ff;color:#1d5cc2;font-size:.85rem;font-weight:800}h1{font-size:clamp(1.55rem,3.7vw,2.3rem);line-height:1.35;margin:12px 0 8px;color:#102b46;overflow-wrap:anywhere;text-wrap:balance}.org{color:#52657b;font-weight:700;margin-bottom:20px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:22px 0 28px}.fact{border:1px solid #e3eaf3;border-radius:14px;padding:14px 16px;background:#f5f8fc;min-height:78px}.fact b{display:block;color:#64748b;font-size:.8rem}.fact span{display:block;font-weight:800;overflow-wrap:anywhere}.overview{margin:18px 0;padding:14px 18px;background:#eef5fd;border-radius:14px}.overview p{margin:0}.copy{color:#354a61;font-size:.98rem;line-height:1.9;overflow-wrap:anywhere}.copy p{margin:0 0 13px}h2{font-size:1.18rem;color:#102b46;margin:28px 0 10px;padding-bottom:8px;border-bottom:1px solid #e8edf4}.howto{margin:22px 0;padding:16px 18px;background:#fff;border:1px solid #dde6f0;border-radius:14px}.howto ol{margin:0;padding-inline-start:22px}.howto a{color:#0b6bcb;font-weight:700}.apply{display:flex;justify-content:center;align-items:center;min-height:54px;margin-top:24px;padding:12px 18px;border-radius:13px;background:#0f9f75;color:#fff;font-weight:900}.source{display:inline-block;margin-top:16px;padding:8px 12px;border:1px solid #d9e5f5;border-radius:10px;background:#f6f9ff;color:#2563eb;font-weight:700}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}.actions button,.actions a.act{border:1px solid #dce6f1;background:#fff;color:#29445f;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer;display:inline-block}.actions button:hover,.actions a.act:hover{background:#f2f7fd}.related{margin-top:30px;padding-top:22px;border-top:1px solid #e5ebf3}.related-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.related-item{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.related-item strong{display:block;color:#102b46;line-height:1.5}.related-item span{display:block;color:#64748b;font-size:.85rem;margin-top:4px}.related-item:hover{border-color:#b8ccec;background:#fff}.notemp{margin:10px 0 0;font-size:.85rem;line-height:1.7;color:#64748b}.notemp a{color:#2563eb;text-decoration:underline}footer{text-align:center;color:#64748b;padding:20px;font-size:.9rem}@media(max-width:650px){.top{padding:12px 4%}.top nav{gap:8px}.top nav a{font-size:.86rem}main{margin:20px auto 36px}article{border-radius:17px;padding:22px 18px}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fact{padding:12px}.fact span{font-size:.9rem}}@media print{.top,.crumb,.actions,.apply,.source,footer{display:none!important}body{background:#fff}main{width:100%;margin:0}article{box-shadow:none;border:0;padding:0}}';
 
 function schemaScript(schema) {
   return '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>';
@@ -270,6 +270,41 @@ function renderEnglish(row, en, related, schoolSlug) {
         escapeHtml(entry.en.title) + '</strong><span>' + escapeHtml([entry.en.company || entry.en.country].filter(Boolean).join(' · ')) + '</span></a>').join('') + '</div></section>'
     : '';
 
+  // Visible FAQ + FAQPage schema, built only from what this listing states.
+  const updatedIso = row.created_at ? String(row.created_at).slice(0, 10) : '';
+  const updatedLabel = /^\d{4}-\d{2}-\d{2}$/.test(updatedIso)
+    ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(updatedIso + 'T12:00:00Z'))
+    : '';
+  const updatedHtml = updatedLabel
+    ? '<p class="updated">Last updated: <time datetime="' + updatedIso + '">' + updatedLabel + '</time></p>'
+    : '';
+  const deadlineAnswer = expired
+    ? 'Applications for this listing have closed.'
+    : (row.deadline
+      ? 'The deadline is ' + String(row.deadline).slice(0, 10) + '.'
+      : 'The advert does not state a deadline; check the school\'s official page before applying.');
+  const placeAnswer = (en.city || en.country) ? [en.city, en.country].filter(Boolean).join(', ') + '.' : 'The advert does not state a location; check the official advert.';
+  const applyAnswer = expired
+    ? 'This listing is closed.'
+    : (apply
+      ? 'Apply on the school\'s official page through the apply button on this page. TeachGrant charges no fees.'
+      : 'The application link has not been added yet; check the official advert.');
+  const faqPairs = [
+    ['When is the deadline for this job?', deadlineAnswer],
+    ['Where is the job located?', placeAnswer],
+    ['What does the advert require?', en.requirements ? String(en.requirements).replace(/\s+/g, ' ').slice(0, 180) : 'The advert does not list requirements in detail; check the official advert.'],
+    ['Does the advert state a salary?', 'Salaries and benefits vary by school and are listed only when the original advert states a figure; check the official advert.'],
+    ['How do I apply?', applyAnswer],
+  ];
+  const faqHtml = '<section class="faq"><h2>Frequently asked questions</h2>' +
+    faqPairs.map(([q, a], i) => '<details' + (i === 0 ? ' open' : '') + '><summary>' + escapeHtml(q) + '</summary><p>' + escapeHtml(a) + '</p></details>').join('') +
+    '</section>';
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': canonical + '#faq',
+    mainEntity: faqPairs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  };
   const schema = {
     '@context': 'https://schema.org', '@type': 'JobPosting', title: en.title,
     description: [en.description, en.requirements].filter(Boolean).join(' ') || summary,
@@ -277,6 +312,7 @@ function renderEnglish(row, en, related, schoolSlug) {
     url: canonical, inLanguage: 'en', directApply: Boolean(apply), industry: 'Education',
     identifier: { '@type': 'PropertyValue', name: 'TeachGrant', value: String(row.id) },
     publisher: { '@type': 'Organization', '@id': SITE + '/#org', name: 'TeachGrant', url: SITE + '/' },
+    author: { '@type': 'Organization', name: 'فريق تيتش جرانت', alternateName: 'TeachGrant Team', url: SITE + '/about/' },
   };
   if (row.deadline) schema.validThrough = String(row.deadline).slice(0, 10);
   if (row.created_at) {
@@ -318,7 +354,7 @@ function renderEnglish(row, en, related, schoolSlug) {
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
     '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
     '<title>' + escapeHtml(seoTitle) + '</title>',
-    '<style>' + CSS + '</style>' + schemaScript(schema) + schemaScript(crumbs) + '</head><body>',
+    '<style>' + CSS + '</style>' + schemaScript(schema) + schemaScript(crumbs) + schemaScript(faqSchema) + '</head><body>',
     '<header class="top"><a class="brand" href="/en/">TeachGrant</a><nav><a href="/en/jobs/">All teaching jobs</a><a href="/job/' + id + '/" lang="ar" hreflang="ar">العربية</a></nav></header>',
     '<main><div class="crumb"><a href="/en/">Home</a><span>›</span><a href="/en/jobs/">Teaching jobs</a><span>›</span><span>Details</span></div>',
     '<article><span class="tag">Teaching job</span>',
@@ -326,6 +362,7 @@ function renderEnglish(row, en, related, schoolSlug) {
     '<div class="org">' + (schoolSlug
       ? '<a href="/en/school/' + schoolSlug + '/" style="color:#2563eb;text-decoration:underline">' + escapeHtml(en.company || 'Employer') + '</a>'
       : escapeHtml(en.company || 'Employer not listed')) + '</div>',
+    updatedHtml,
     '<div class="actions">' +
       '<a class="act" href="https://wa.me/?text=' + encodeURIComponent(fullTitle + ' ' + canonical) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
       '<a class="act" href="https://t.me/share/url?url=' + encodeURIComponent(canonical) + '&text=' + encodeURIComponent(fullTitle) + '" target="_blank" rel="noopener noreferrer">Telegram</a>' +
@@ -339,6 +376,7 @@ function renderEnglish(row, en, related, schoolSlug) {
       ? '<a class="apply" href="' + escapeHtml(apply) + '" target="_blank" rel="noopener noreferrer">Apply on the official website ↗</a>'
       : '<p>The application link has not been added yet. <a href="' + arabicUrl + '">See the Arabic page</a>.</p>'),
     (expired ? '' : '<p class="notemp">TeachGrant is not an employer or an agency. Applications go to the school through its own official page, and no one should ask you for money for a job. <a href="/contact/">Contact us</a></p>'),
+    faqHtml,
     relatedHtml,
     '</article></main><footer>TeachGrant — teaching jobs and scholarships worldwide<p style="margin:10px 0 0;font-size:12px;line-height:1.7;opacity:.72">© TeachGrant. All rights reserved.</p></footer>',
     '<script>function copyLink(b){var u=location.href;function ok(){var t=b.textContent;b.textContent="Copied ✓";setTimeout(function(){b.textContent=t},1800)}if(navigator.clipboard){navigator.clipboard.writeText(u).then(ok,function(){window.prompt("Copy this link:",u)})}else{window.prompt("Copy this link:",u)}}</script>',
