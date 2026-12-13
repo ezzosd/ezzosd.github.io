@@ -169,6 +169,13 @@ const HUB_CSS = `
 }
 `;
 
+function withYear(t) {
+  if (/\b20\d\d\b/.test(t)) return t;
+  // Keep the year next to the subject, before the counts: "Teaching jobs in the Gulf 2026 – 1,187 open posts".
+  if (/ – /.test(t)) return t.replace(/ – /, ' 2026 – ');
+  return / \| TeachGrant$/.test(t) ? t.replace(/ \| TeachGrant$/, ' 2026 | TeachGrant') : t + ' 2026';
+}
+function withYearDesc(t) { return /\b20\d\d\b/.test(t) ? t : t + ' 2026'; }
 function head({ title, desc, canonical, arUrl, jsonLd, ogTitle }) {
   return `<!doctype html>
 <html lang="en" dir="ltr">
@@ -179,8 +186,8 @@ function head({ title, desc, canonical, arUrl, jsonLd, ogTitle }) {
 <link rel="preload" href="/fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style id="tg-font">${fontCss}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
+<title>${esc(withYear(title))}</title>
+<meta name="description" content="${esc(withYearDesc(desc))}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${canonical}">
 <link rel="alternate" hreflang="en" href="${canonical}">
