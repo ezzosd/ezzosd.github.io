@@ -89,6 +89,19 @@
   <url><loc>https://teachgrant.tech/en/scholarships/bachelor/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teachgrant.tech/en/scholarships/masters/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teachgrant.tech/en/scholarships/fully-funded/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://teachgrant.tech/job/1274/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1273/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1272/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1271/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1270/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1269/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1268/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1267/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1266/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1265/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1264/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1263/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1262/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://teachgrant.tech/job/1261/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://teachgrant.tech/job/1261/"/><xhtml:link rel="alternate" hreflang="en" href="https://teachgrant.tech/en/job/1261/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://teachgrant.tech/job/1261/"/><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://teachgrant.tech/job/1260/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://teachgrant.tech/job/1260/"/><xhtml:link rel="alternate" hreflang="en" href="https://teachgrant.tech/en/job/1260/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://teachgrant.tech/job/1260/"/><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://teachgrant.tech/job/1259/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://teachgrant.tech/job/1259/"/><xhtml:link rel="alternate" hreflang="en" href="https://teachgrant.tech/en/job/1259/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://teachgrant.tech/job/1259/"/><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -2579,6 +2592,7 @@
   <url><loc>https://teachgrant.tech/school/al-walaa-kg/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/aldar-education/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/alrayana-charter-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://teachgrant.tech/school/american-creativity-academy/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/american-school-of-creative-science-ascs-layyah/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/american-school-of-creative-science-ascs-maliha/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/american-school-of-creative-science-ascs-nad-al-sheba/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -2805,6 +2819,7 @@
   <url><loc>https://teachgrant.tech/en/school/al-walaa-kg/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/aldar-education/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/alrayana-charter-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://teachgrant.tech/en/school/american-creativity-academy/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/american-school-of-creative-science-ascs-layyah/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/american-school-of-creative-science-ascs-maliha/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/american-school-of-creative-science-ascs-nad-al-sheba/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
