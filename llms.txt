@@ -1,0 +1,45 @@
+# TeachGrant | تيتش جرانت
+
+> منصة عربية (عربي وإنجليزي) للوظائف التعليمية والمنح الدراسية: وظائف مدارس دولية وخاصة في الخليج ومصر، ومنح دراسية موثقة من الجهات المانحة الرسمية، مع أدلة وأدوات مجانية للمعلمين.
+
+TeachGrant موقع مستقل، ليس جهة توظيف ولا وكالة، ولا يتقاضى أموالًا من المتقدمين. كل إعلان وظيفة أو منحة يقود إلى صفحة التقديم الرسمية لجهة العمل أو الجهة المانحة. المحتوى بالعربية افتراضيًا، وصفحات الوظائف والمنح متاحة أيضًا بالإنجليزية. الصفحات مبنية HTML ثابتًا، فالمحتوى مقروء دون تنفيذ جافاسكريبت.
+
+## الوظائف
+- [جميع الوظائف](https://teachgrant.tech/jobs/): بحث وفلاتر حسب الدولة والتخصص والمنهج الدراسي.
+- [وظائف الإمارات](https://teachgrant.tech/jobs/): أكبر مجموعة على الموقع.
+- [وظائف قطر](https://teachgrant.tech/jobs/): وظائف المدارس الدولية في الدوحة ولوسيل واللؤلؤة.
+- [وظائف حسب التخصص](https://teachgrant.tech/jobs/subject/math/): رياضيات، علوم، إنجليزي، ابتدائي وغيرها.
+
+## المنح الدراسية
+- [جميع المنح](https://teachgrant.tech/scholarships/): منح ممولة كليًا وجزئيًا، بكالوريوس وماجستير ودكتوراه.
+- [المنح بالإنجليزية](https://teachgrant.tech/en/scholarships/)
+
+## المدارس
+- [دليل المدارس](https://teachgrant.tech/schools/): صفحة لكل مدرسة تجمع وظائفها المفتوحة ومعلوماتها.
+
+## الأدلة
+- [كل الأدلة](https://teachgrant.tech/guides/): أدلة مفصلة بمصادر رسمية عن التقديم والعمل في الخليج.
+- [رخصة المعلم في الإمارات](https://teachgrant.tech/guides/uae-teacher-licence/)
+- [التوظيف في مدارس دبي و KHDA](https://teachgrant.tech/guides/dubai-khda-teacher-hiring/)
+
+## أدوات المعلم (مجانية، بلا تسجيل)
+- [مطابقة السيرة الذاتية مع الوظائف](https://teachgrant.tech/services/cv-match/)
+- [متتبع التقديم](https://teachgrant.tech/services/tracker/)
+- [مولّد أوراق العمل](https://teachgrant.tech/services/worksheet/)
+- [بنك أسئلة المقابلات](https://teachgrant.tech/services/interview-bank/)
+- [كل الأدوات](https://teachgrant.tech/services/)
+
+## English
+- [Home](https://teachgrant.tech/en/)
+- [Jobs](https://teachgrant.tech/en/jobs/)
+- [Scholarships](https://teachgrant.tech/en/scholarships/)
+- [Schools](https://teachgrant.tech/en/schools/)
+
+## عن الموقع والتواصل
+- [من نحن](https://teachgrant.tech/about/)
+- [تواصل معنا](https://teachgrant.tech/contact/): contact@teachgrant.tech
+- [إعلان مدفوع للمدارس](https://teachgrant.tech/for-schools/)
+
+## Optional
+- [خريطة الموقع](https://teachgrant.tech/sitemap.xml)
+- [أحدث الوظائف والمنح (RSS)](https://teachgrant.tech/feed.xml)

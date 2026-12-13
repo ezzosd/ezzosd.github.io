@@ -848,9 +848,18 @@ function renderPage(kind, item, allRows = []) {
     ov.push('تتغير مواعيد المنح وشروطها بين دورة وأخرى، فاعتمد دائمًا على الموقع الرسمي للتأكد.');
   }
   const overviewHtml = '<section class="overview"><h2>نظرة عامة</h2><p>' + ov.map(escapeHtml).join(' ') + '</p></section>';
+  // The site's own entity is defined once in scripts/site-schema.mjs and injected on every page
+  // with this @id; pages reference it here instead of repeating the fields.
+  const siteOrgRef = {'@type': 'Organization', '@id': SITE + '/#org', name: 'TeachGrant', url: SITE + '/'};
+  const siteRef = {'@type': 'WebSite', '@id': SITE + '/#website', name: 'TeachGrant', url: SITE + '/'};
+  const postedDate = item.created_at ? String(item.created_at).slice(0, 10) : '';
   const schema = (isJob && !expired)
-    ? {'@context':'https://schema.org','@type':'JobPosting','title':title,'description':[plainText(descriptionRaw), plainText(requirements)].filter(Boolean).join(' ') || summary,'hiringOrganization':{'@type':'Organization','name':company},'url':canonical}
-    : {'@context':'https://schema.org','@type':'WebPage','name':title,'description':summary,'url':canonical,'inLanguage':'ar','isPartOf':{'@type':'WebSite','name':'TeachGrant','url':SITE + '/'}};
+    ? {'@context':'https://schema.org','@type':'JobPosting','title':title,'description':[plainText(descriptionRaw), plainText(requirements)].filter(Boolean).join(' ') || summary,'hiringOrganization':{'@type':'Organization','name':company},'url':canonical,'publisher':siteOrgRef}
+    : {'@context':'https://schema.org','@type':'Article','headline':title,'description':summary,'url':canonical,'mainEntityOfPage':{'@type':'WebPage','@id':canonical},'inLanguage':'ar','author':siteOrgRef,'publisher':siteOrgRef,'isPartOf':siteRef};
+  if (postedDate && (schema['@type'] === 'Article' || schema['@type'] === 'JobPosting')) {
+    if (schema['@type'] === 'Article') schema.datePublished = postedDate;
+    schema.dateModified = postedDate;
+  }
   if (isJob && !expired) {
     if (item.deadline) schema.validThrough = String(item.deadline).slice(0, 10);
     if (item.created_at) schema.datePosted = String(item.created_at).slice(0, 10);

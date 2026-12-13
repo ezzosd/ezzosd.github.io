@@ -181,10 +181,17 @@ function renderEnglish(row, en, related) {
         escapeHtml(entry.en.title) + '</strong><span>' + escapeHtml([entry.en.company || entry.en.country].filter(Boolean).join(' · ')) + '</span></a>').join('') + '</div></section>'
     : '';
 
+  const siteOrgRef = { '@type': 'Organization', '@id': SITE + '/#org', name: 'TeachGrant', url: SITE + '/' };
   const schema = {
-    '@context': 'https://schema.org', '@type': 'WebPage', name: en.title, description: summary,
-    url: canonical, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: 'TeachGrant', url: SITE + '/en/' },
+    '@context': 'https://schema.org', '@type': 'Article', headline: en.title, description: summary,
+    url: canonical, inLanguage: 'en', author: siteOrgRef, publisher: siteOrgRef,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    isPartOf: { '@type': 'WebSite', '@id': SITE + '/#website', name: 'TeachGrant', url: SITE + '/en/' },
   };
+  if (row.created_at) {
+    schema.datePublished = String(row.created_at).slice(0, 10);
+    schema.dateModified = String(row.created_at).slice(0, 10);
+  }
   const crumbs = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'TeachGrant', item: SITE + '/en/' },

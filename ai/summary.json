@@ -1,0 +1,34 @@
+{
+  "name": "TeachGrant",
+  "alternate_name": "تيتش جرانت",
+  "url": "https://teachgrant.tech/",
+  "description": "منصة عربية للوظائف التعليمية والمنح الدراسية: وظائف مدارس في الخليج ومصر ومنح دراسية موثقة، مع أدلة وأدوات مجانية للمعلمين.",
+  "description_en": "An Arabic-first platform for teaching jobs in the Gulf and Egypt and for scholarships, with guides and free tools for teachers.",
+  "languages": ["ar", "en"],
+  "publisher": {
+    "type": "Organization",
+    "name": "TeachGrant",
+    "email": "contact@teachgrant.tech",
+    "telephone": "+201125638514",
+    "same_as": [
+      "https://t.me/TeachGrant",
+      "https://t.me/TeachGrantScholarships",
+      "https://www.facebook.com/teachgrant.tech",
+      "https://x.com/Teachgrn",
+      "https://www.youtube.com/@TeachGrantTech",
+      "https://www.tiktok.com/@teachgrant0"
+    ]
+  },
+  "key_pages": {
+    "jobs": "https://teachgrant.tech/jobs/",
+    "scholarships": "https://teachgrant.tech/scholarships/",
+    "schools": "https://teachgrant.tech/schools/",
+    "guides": "https://teachgrant.tech/guides/",
+    "tools": "https://teachgrant.tech/services/",
+    "about": "https://teachgrant.tech/about/",
+    "contact": "https://teachgrant.tech/contact/"
+  },
+  "sitemap": "https://teachgrant.tech/sitemap.xml",
+  "feed": "https://teachgrant.tech/feed.xml",
+  "notes": "كل إعلان يقود إلى صفحة التقديم الرسمية لجهة العمل. الموقع ليس جهة توظيف ولا يتقاضى أموالًا من المتقدمين."
+}
