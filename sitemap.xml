@@ -89,6 +89,12 @@
   <url><loc>https://teachgrant.tech/en/scholarships/bachelor/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teachgrant.tech/en/scholarships/masters/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teachgrant.tech/en/scholarships/fully-funded/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://teachgrant.tech/job/1261/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1260/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1259/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1258/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1257/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1256/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://teachgrant.tech/job/1255/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://teachgrant.tech/job/1255/"/><xhtml:link rel="alternate" hreflang="en" href="https://teachgrant.tech/en/job/1255/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://teachgrant.tech/job/1255/"/><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://teachgrant.tech/job/1254/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://teachgrant.tech/job/1254/"/><xhtml:link rel="alternate" hreflang="en" href="https://teachgrant.tech/en/job/1254/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://teachgrant.tech/job/1254/"/><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://teachgrant.tech/job/1253/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://teachgrant.tech/job/1253/"/><xhtml:link rel="alternate" hreflang="en" href="https://teachgrant.tech/en/job/1253/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://teachgrant.tech/job/1253/"/><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -2754,6 +2760,7 @@
   <url><loc>https://teachgrant.tech/school/the-english-college-dubai/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/the-hamilton-international-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/the-international-school-of-choueifat-muscat/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://teachgrant.tech/school/the-kaust-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/the-millennium-school-dubai/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/the-millennium-school-gems/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/the-modern-montessori-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -2979,6 +2986,7 @@
   <url><loc>https://teachgrant.tech/en/school/the-english-college-dubai/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/the-hamilton-international-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/the-international-school-of-choueifat-muscat/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://teachgrant.tech/en/school/the-kaust-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/the-millennium-school-dubai/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/the-millennium-school-gems/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/the-modern-montessori-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
