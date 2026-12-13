@@ -1069,7 +1069,7 @@ function countPhrase(n) {
   // Non-breaking space: the count and its noun wrap as one unit instead of splitting a heading.
   return arJobsWord(n).replace(' ', '\u00A0').replace('لا\u00A0وظائف مفتوحة', 'لا وظائف مفتوحة');
 }
-const HUB_COUNTRY = { QA: { slug: 'qatar', label: 'قطر' }, AE: { slug: 'uae', label: 'الإمارات' }, SA: { slug: 'saudi-arabia', label: 'السعودية' }, KW: { slug: 'kuwait', label: 'الكويت' }, OM: { slug: 'oman', label: 'عُمان' }, EG: { slug: 'egypt', label: 'مصر' }, BH: { slug: 'bahrain', label: 'البحرين' }, JO: { slug: 'jordan', label: 'الأردن' } };
+const HUB_COUNTRY = { QA: { slug: 'qatar', label: 'قطر' }, AE: { slug: 'uae', label: 'الإمارات' }, SA: { slug: 'saudi-arabia', label: 'السعودية', heading: 'وظائف معلمين في السعودية 2026' }, KW: { slug: 'kuwait', label: 'الكويت' }, OM: { slug: 'oman', label: 'عُمان' }, EG: { slug: 'egypt', label: 'مصر' }, BH: { slug: 'bahrain', label: 'البحرين' }, JO: { slug: 'jordan', label: 'الأردن' } };
 // Subject hubs, matched against the listing's own specialty text. A value that reads as a
 // qualification rather than a subject is skipped instead of being forced into a bucket.
 const HUB_SUBJECTS = [
@@ -1196,7 +1196,7 @@ async function updateHubPages(rows) {
   const open = rows.filter((row) => !isExpired(row));
   const pages = [
     { file: 'jobs/index.html', heading: 'وظائف تعليمية للمعلمين', countAll: true },
-    ...Object.values(HUB_COUNTRY).map((country) => ({ file: 'jobs/' + country.slug + '/index.html', heading: 'وظائف معلمين في ' + country.label, country })),
+    ...Object.values(HUB_COUNTRY).map((country) => ({ file: 'jobs/' + country.slug + '/index.html', heading: country.heading || ('وظائف معلمين في ' + country.label), country })),
     { file: 'jobs/subject/index.html', heading: 'وظائف المعلمين حسب التخصص', noCount: true },
     ...HUB_SUBJECTS.map((hub) => ({ file: 'jobs/subject/' + hub.slug + '/index.html', heading: hub.title })),
   ];
