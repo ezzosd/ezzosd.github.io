@@ -314,7 +314,7 @@ function renderEnglish(row, en, related, schoolSlug) {
     '<meta property="og:type" content="article"><meta property="og:site_name" content="TeachGrant"><meta property="og:locale" content="en_US">',
     '<meta property="og:title" content="' + escapeHtml(fullTitle) + ' | TeachGrant">',
     '<meta property="og:description" content="' + escapeHtml(summary) + '"><meta property="og:url" content="' + canonical + '">',
-    '<meta property="og:image" content="' + SITE + '/teachgrant-banner.png?v=2">',
+    '<meta property="og:image" content="' + SITE + '/owl/og.png?v=2">',
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
     '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
     '<title>' + escapeHtml(seoTitle) + '</title>',

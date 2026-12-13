@@ -192,7 +192,7 @@ function head({ title, desc, canonical, arUrl, jsonLd, ogTitle }) {
 <meta property="og:title" content="${esc(ogTitle || title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE}/owl/og.png?v=1">
+<meta property="og:image" content="${SITE}/owl/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="48x48" href="/owl/favicon-48.png?v=1">
 <link rel="apple-touch-icon" href="/owl/favicon-192.png?v=1">

@@ -55,7 +55,7 @@ def page(path, title, desc, h1, lead, body, lang='ar', cur='', jsonld=None, eyeb
 <link rel="canonical" href="%s">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TeachGrant">
 <meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">
-<meta property="og:image" content="%s/owl/og.png?v=1">
+<meta property="og:image" content="%s/owl/og.png?v=2">
 <link rel="icon" href="/teachgrant-banner.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">

@@ -117,7 +117,7 @@ function head(lang, title, desc, slug, extra = '') {
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link rel="canonical" href="${url(lang, slug)}">
 <link rel="alternate" hreflang="ar" href="${url('ar', slug)}"><link rel="alternate" hreflang="en" href="${url('en', slug)}"><link rel="alternate" hreflang="x-default" href="${url('ar', slug)}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${url(lang, slug)}"><meta property="og:image" content="${SITE}/teachgrant-banner.png">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${url(lang, slug)}"><meta property="og:image" content="${SITE}/owl/og.png?v=2">
 <link rel="icon" href="/teachgrant-banner.png?v=2">
 <link rel="stylesheet" href="/services/tools.css?v=${V}">
 ${extra}</head>
