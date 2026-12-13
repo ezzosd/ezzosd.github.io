@@ -108,6 +108,7 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
    const j=data;const _tgx=(window.TGX&&window.TGX.get('jobs',j.id))||{};const title=j.title_en||_tgx.title_en||j.title||'Teaching job';
    const marker=String(j.description||'').match(/<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/);
    let meta={};if(marker){try{meta=JSON.parse(decodeURIComponent(escape(atob(marker[1]))))}catch(e){}}
+   if(meta.archived===true){root.innerHTML='<div class="muted">This job is not available. <a href="/en/#jobs">See open jobs</a></div>';return}
    const description=String(j.description_en||_tgx.description_en||j.description||'').replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g,'').trim();
    document.title=title+((j.company&&title.toLowerCase().indexOf(String(j.company).toLowerCase())<0)?' at '+j.company:'')+' | Requirements and how to apply | TeachGrant';
    const plain=String(description.replace(/<[^>]*>/g,' ').replace(/\s+/g,' '));

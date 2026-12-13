@@ -107,6 +107,7 @@ body{background:#f3f6fb;color:#172b43}.top{position:sticky;top:0;z-index:20;box-
    const j=data,title=j.title||'وظيفة تعليمية';
    const marker=String(j.description||'').match(/<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/);
    let meta={};if(marker){try{meta=JSON.parse(decodeURIComponent(escape(atob(marker[1]))))}catch(e){}}
+   if(meta.archived===true){root.innerHTML='<div class="muted">الوظيفة غير متاحة. <a href="/#jobs">عرض الوظائف المفتوحة</a></div>';return}
    const description=String(j.description||'').replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g,'').trim();
    const salaryLabel=(()=>{const n=v=>v===null||v===undefined||v===''?null:Number(v);const lo=n(meta.salaryMin),hi=n(meta.salaryMax),cur=String(meta.salaryCurrency||'').toUpperCase(),unit=String(meta.salaryUnit||'').toUpperCase();const U={HOUR:'بالساعة',DAY:'يوميًا',WEEK:'أسبوعيًا',MONTH:'شهريًا',YEAR:'سنويًا'};const ok=x=>x!==null&&Number.isFinite(x)&&x>=0;if(!cur||!U[unit]||(!ok(lo)&&!ok(hi)))return '';const f=x=>x.toLocaleString('en-US');return cur+' '+(ok(lo)&&ok(hi)&&lo!==hi?f(lo)+' - '+f(hi):f(ok(lo)?lo:hi))+' '+U[unit]})();
    document.title=title+(j.company?' في '+j.company:'')+' | الشروط وطريقة التقديم | تيتش جرانت';

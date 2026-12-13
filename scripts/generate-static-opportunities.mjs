@@ -1300,9 +1300,10 @@ if (jobs.length < 10 || publicScholarships.length < 5) {
 // A merged id is never rendered as a listing of its own, even while its source row still exists:
 // it gets the forwarding page from data/redirects.json instead, so it cannot show up as a
 // duplicate listing, in hub cards, in related links or in the sitemap.
+const archivedJobIds = new Set(JSON.parse(await readFile(path.join(ROOT, 'data', 'archived-job-ids.json'), 'utf8')).jobs.map(String));
 const jobRedirects = redirectsFor('job');
 const scholarshipRedirects = redirectsFor('scholarship');
-const liveJobs = jobs.filter((row) => !jobRedirects[String(row.id)]);
+const liveJobs = jobs.filter((row) => !archivedJobIds.has(String(row.id)) && !jobRedirects[String(row.id)]);
 const liveScholarships = publicScholarships.filter((row) => !scholarshipRedirects[String(row.id)]);
 EN_SCHOLARSHIP_IDS = new Set(liveScholarships.filter((row) => englishScholarship(row, TRANSLATIONS)).map((row) => String(row.id)));
 if (EN_SCHOLARSHIP_IDS.size) console.log('Scholarships with an English page: ' + EN_SCHOLARSHIP_IDS.size + '.');
