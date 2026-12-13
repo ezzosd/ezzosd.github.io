@@ -51,6 +51,16 @@ export const siteGraph = {
       ],
     },
     {
+      // The editorial team named as the author of listing and guide pages. Kept next to the
+      // site Organization so every page references one shared identity.
+      '@type': 'Organization',
+      '@id': SITE + '/#team',
+      name: 'فريق تيتش جرانت',
+      alternateName: 'TeachGrant Team',
+      url: SITE + '/about/',
+      parentOrganization: { '@id': ORG_ID },
+    },
+    {
       '@type': 'WebSite',
       '@id': WEBSITE_ID,
       name: 'TeachGrant',
