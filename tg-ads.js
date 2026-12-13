@@ -15,12 +15,26 @@
      from the ad network and every ad container is hidden, so the page keeps its shape with no
      empty boxes. Flip ADS_ENABLED to true to bring the units back. */
   var ADS_ENABLED = false;
+  var AD_BOXES = '#tg-visitor-ad,.teachgrant-desktop-ad,.teachgrant-side-ad,.teachgrant-ad-slot,.tg-page-ad,.tg-mid-ad,#tg-page-ad-slot,#tg-300x250-slot,#tg-native-ad-slot';
+  function hideAdBoxes() {
+    var nodes = d.querySelectorAll(AD_BOXES);
+    for (var i = 0; i < nodes.length; i++) {
+      // Inline + important so no page rule (including the mobile layout rules) can bring
+      // an empty box back.
+      nodes[i].style.setProperty('display', 'none', 'important');
+      nodes[i].setAttribute('aria-hidden', 'true');
+    }
+  }
   if (!ADS_ENABLED) {
     try {
       var kill = d.createElement('style');
-      kill.textContent = '#tg-visitor-ad,.teachgrant-desktop-ad,.teachgrant-side-ad,.teachgrant-ad-slot,.tg-page-ad,.tg-mid-ad,#tg-page-ad-slot,#tg-300x250-slot,#tg-native-ad-slot{display:none!important}';
+      kill.textContent = AD_BOXES.replace(/,/g, ',') + '{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important}';
       (d.head || d.documentElement).appendChild(kill);
     } catch (e) {}
+    hideAdBoxes();
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', hideAdBoxes); else hideAdBoxes();
+    w.addEventListener('load', hideAdBoxes);
+    setTimeout(hideAdBoxes, 1200);
   }
   var UNITS = {
     s: { key: '46faab192c449aa12daeec954acec581', w: 320, h: 50 },
