@@ -130,17 +130,8 @@ body{background:#f3f6fb;color:#172b43}.top{position:sticky;top:0;z-index:20;box-
     (apply?'<a class="apply" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">التقديم عبر الموقع الرسمي ↗</a>':'<p class="muted">لم يتم إضافة رابط التقديم بعد.</p>')+
     '<p class="tg-alert-line"><a href="https://t.me/TeachBridgebot?start=j-'+encodeURIComponent(String(j.id))+'" target="_blank" rel="noopener noreferrer">نبّهني بوظائف مشابهة على تيليجرام</a></p>';
    loadRelatedJobs(j.id);
-   (function(){
-     if(sessionStorage.getItem('tb_admin_mode')==='1')return;
-     var slot=document.getElementById('tg-page-ad-slot');
-     if(!slot||slot.dataset.loaded==='1')return;
-     slot.dataset.loaded='1';
-     window.atOptions={key:'78266c4832fe41249a5bd02e3f9ee8cd',format:'iframe',height:250,width:300,params:{}};
-     var adScript=document.createElement('script');
-     adScript.setAttribute('data-cfasync','false');
-     adScript.src='https://bauval.org/22/78266c4832fe41249a5bd02e3f9ee8cd';
-     slot.appendChild(adScript);
-   })();
+   // The 300x250 Adsterra unit is no longer loaded here: it redirected visitors to an
+   // external site. The width-matched banner unit in tg-ads.js fills the same slot.
    const schema={'@context':'https://schema.org','@type':'JobPosting','title':title,'description':description||desc,'hiringOrganization':{'@type':'Organization','name':j.company||'جهة العمل'},'url':canonical};
    const remoteCountries=Array.isArray(meta.remoteCountries)?meta.remoteCountries.filter(code=>/^[A-Z]{2}$/.test(String(code).toUpperCase())).map(code=>String(code).toUpperCase()):[];
    if(meta.remote===true){
