@@ -276,9 +276,13 @@ function renderEnglish(row, en, related, schoolSlug) {
     hiringOrganization: { '@type': 'Organization', name: en.company || 'TeachGrant listing' },
     url: canonical, inLanguage: 'en', directApply: Boolean(apply), industry: 'Education',
     identifier: { '@type': 'PropertyValue', name: 'TeachGrant', value: String(row.id) },
+    publisher: { '@type': 'Organization', '@id': SITE + '/#org', name: 'TeachGrant', url: SITE + '/' },
   };
   if (row.deadline) schema.validThrough = String(row.deadline).slice(0, 10);
-  if (row.created_at) schema.datePosted = String(row.created_at).slice(0, 10);
+  if (row.created_at) {
+    schema.datePosted = String(row.created_at).slice(0, 10);
+    schema.dateModified = String(row.created_at).slice(0, 10);
+  }
   if (en.jobType === 'Full-time') schema.employmentType = 'FULL_TIME';
   else if (en.jobType === 'Part-time') schema.employmentType = 'PART_TIME';
   else if (en.jobType === 'Fixed-term contract') schema.employmentType = 'CONTRACTOR';

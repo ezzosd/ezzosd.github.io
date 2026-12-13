@@ -53,6 +53,14 @@ jobs:
       - name: Optimise page heads (fonts, logo, favicon)
         run: node scripts/optimize-head.mjs
 
+      # Must run after every other generator: it rewrites the site-level Organization/WebSite
+      # JSON-LD block on all pages, and nothing after it may replace a page head.
+      - name: Write the site Organization/WebSite schema into every page
+        run: node scripts/inject-site-schema.mjs
+
+      - name: Generate the RSS feed of new listings
+        run: node scripts/generate-feed.mjs
+
       - name: Commit if changed
         run: |
           if git diff --quiet; then
@@ -83,6 +91,8 @@ jobs:
             node scripts/generate-sitemap.mjs
             node scripts/generate-listings.mjs
             node scripts/optimize-head.mjs
+            node scripts/inject-site-schema.mjs
+            node scripts/generate-feed.mjs
             git add -A
             if git diff --cached --quiet; then
               echo "Nothing left to commit after taking the newest main."
