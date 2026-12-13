@@ -132,6 +132,12 @@
             const fill = function(id, items, isJob) {
                 const el = document.getElementById(id); if (!el || !items.length) return;
                 const sorted = isJob ? pickDiverseJobs(items, 6) : items.slice().sort(function(a, b) { return String(b.created_at || '').localeCompare(String(a.created_at || '')); }).slice(0, 6);
+                // The first screen is already rendered in the HTML. Re-rendering the same six cards
+                // only throws away that paint and shifts the page, so skip when the order matches.
+                const base = isJob ? '/job/' : '/scholarship/';
+                const want = sorted.map(function(x) { return base + encodeURIComponent(String(x.id)) + '/'; });
+                const have = Array.prototype.map.call(el.children, function(c) { const a = c.querySelector('a'); return a ? a.getAttribute('href') : ''; });
+                if (have.length === want.length && have.every(function(h, i) { return h === want[i]; })) return;
                 el.innerHTML = '';
                 sorted.forEach(function(item) { try { el.insertAdjacentHTML('beforeend', createCard(item, isJob)); } catch (e) { console.error(e); } });
             };
@@ -205,12 +211,14 @@ const TG_SNAP = {};
             if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
         }
         async function loadJobs() {
-            let rows; try { rows = tgOpen(await tgSnap('jobs')); } catch (e) { return loadJobsLive(); }
-            tgRevalidate('jobs', rows, loadJobsLive); return rows;
+            // The build writes a small homepage snapshot (open rows, short card text); the full
+            // table is only read if that file is missing.
+            let rows; try { rows = tgOpen(await tgSnap('home-jobs')); } catch (e) { try { rows = tgOpen(await tgSnap('jobs')); } catch (e2) { return loadJobsLive(); } }
+            return rows;
         }
         async function loadScholarships() {
-            let rows; try { rows = tgFilterScholarships(tgOpen(await tgSnap('scholarships'))); } catch (e) { return loadScholarshipsLive(); }
-            tgRevalidate('scholarships', rows, loadScholarshipsLive); return rows;
+            let rows; try { rows = tgFilterScholarships(tgOpen(await tgSnap('home-scholarships'))); } catch (e) { try { rows = tgFilterScholarships(tgOpen(await tgSnap('scholarships'))); } catch (e2) { return loadScholarshipsLive(); } }
+            return rows;
         }
         function tgFilterScholarships(rows) {
             const now = new Date();
@@ -814,6 +822,16 @@ const TG_SNAP = {};
         };
         window.addEventListener('load', function() { window.__tgInitWebApp(); });
 
-        renderPublicData();
+        // The cards and counters are already in the HTML, so the data files (and the work of
+        // re-rendering them) are scheduled after the load event instead of before first paint.
+        (function tgScheduleFirstRender() {
+            const run = function() { renderPublicData(); };
+            const later = function() {
+                if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 2000 });
+                else setTimeout(run, 120);
+            };
+            if (document.readyState === 'complete') later();
+            else window.addEventListener('load', later);
+        })();
     
     

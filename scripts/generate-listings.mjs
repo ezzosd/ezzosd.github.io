@@ -62,6 +62,37 @@ await put('jobs', jobs);
 await put('scholarships', scholarships);
 await put('settings', settings.map((r) => ({ key: r.key, value: r.value })));
 
+// ---- Slim homepage snapshot ----
+// The homepage only needs the open rows and the short card text; shipping the full table made the
+// phone parse several megabytes before it could show anything. The build writes a small file that
+// keeps every field a card reads, including the base64 meta comment at the end of a description.
+const HOME_DESC_CHARS = 420;
+const homeToday = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+const trimDescription = (value) => {
+  const text = String(value || '');
+  const meta = /<!--TG_JOB_META:[\s\S]*?-->/.exec(text);
+  const body = text.replace(/<!--TG_JOB_META:[\s\S]*?-->/g, ' ').replace(/\s+/g, ' ').trim();
+  const short = body.length > HOME_DESC_CHARS ? body.slice(0, HOME_DESC_CHARS) : body;
+  return short + (meta ? '\n' + meta[0] : '');
+};
+const cardJob = (j) => ({
+  id: j.id, title: j.title, title_en: j.title_en || '', company: j.company || '', company_en: j.company_en || '',
+  location: j.location || '', location_en: j.location_en || '', type: j.type || '', deadline: j.deadline || '',
+  created_at: j.created_at || '', description: trimDescription(j.description), school: j.school || '',
+});
+const cardScholarship = (s2) => ({
+  id: s2.id, title: s2.title, title_en: s2.title_en || '', company: s2.company || '', company_en: s2.company_en || '',
+  country: s2.country || '', location: s2.location || '', funding: s2.funding || '', type: s2.type || '',
+  deadline: s2.deadline || '', created_at: s2.created_at || '', status: s2.status || '',
+  is_verified: s2.is_verified, eligibility_confirmed: s2.eligibility_confirmed,
+  apply_link: s2.apply_link || '', link: s2.link || '', description: trimDescription(s2.description),
+});
+const homeJobs = jobs.filter((j) => { const d = String(j.deadline || '').slice(0, 10); return !d || d >= homeToday; }).map(cardJob);
+const homeScholarships = scholarships.filter((s2) => s2.is_verified === true && s2.eligibility_confirmed === true && s2.status === 'open').map(cardScholarship);
+await put('home-jobs', homeJobs);
+await put('home-scholarships', homeScholarships);
+console.log('Homepage snapshot: ' + homeJobs.length + ' jobs, ' + homeScholarships.length + ' scholarships.');
+
 async function inject(file, id, html) {
   const f = path.join(ROOT, file);
   let s = await readFile(f, 'utf8');
@@ -84,6 +115,31 @@ await inject('jobs/index.html', 'grid', featuredFirst(jobs).slice(0, 12).map(job
 await inject('jobs/index.html', 'count', 'الوظائف المتاحة: ' + jobs.length);
 await inject('scholarships/index.html', 'grid', scholarships.filter((s) => s.featured === true).concat(scholarships.filter((s) => s.featured !== true)).map((s) => '<li><a href="/scholarship/' + encodeURIComponent(s.id) + '/">' + esc(s.title || 'منحة دراسية') + '</a>' + (s.featured === true ? FEATURED_BADGE : '') + (s.country || s.location ? ' — ' + esc(s.country || s.location) : '') + '</li>').join(''));
 await inject('scholarships/index.html', 'count', 'الفرص المتاحة ضمن هذا التصنيف: ' + scholarships.length);
+
+// ---- Homepage: the "closing soon" strip is rendered at build time ----
+// It used to be filled (and un-hidden) by an inline script after two more data fetches, which
+// pushed everything below it down while the page was being read: the single largest layout shift.
+const CLOSE_WINDOW_DAYS = 14;
+const todayIso = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+const closeEnd = new Date(Date.parse(todayIso + 'T00:00:00Z') + CLOSE_WINDOW_DAYS * 864e5).toISOString().slice(0, 10);
+const soonItems = []
+  .concat(jobs.filter((j) => j.deadline).map((j) => ({ kind: 'job', row: j })))
+  .concat(scholarships.filter((s2) => s2.status === 'open' && s2.deadline).map((s2) => ({ kind: 'scholarship', row: s2 })))
+  .filter((x) => { const d = String(x.row.deadline).slice(0, 10); return d >= todayIso && d <= closeEnd; })
+  .sort((a, b) => (String(a.row.deadline) < String(b.row.deadline) ? -1 : 1))
+  .slice(0, 8);
+const soonHtml = soonItems.map((x) => {
+  const days = Math.round((Date.parse(String(x.row.deadline).slice(0, 10) + 'T00:00:00Z') - Date.parse(todayIso + 'T00:00:00Z')) / 864e5);
+  const when = days === 0 ? 'تغلق اليوم' : days === 1 ? 'تغلق غدًا' : 'تغلق خلال ' + days + ' أيام';
+  return '<a class="tg-soon-item" href="/' + x.kind + '/' + encodeURIComponent(x.row.id) + '/"><strong>' + esc(x.row.title || '') + '</strong><span>' + when + '</span></a>';
+}).join('');
+await inject('index.html', 'closingSoon', soonHtml);
+if (soonItems.length) {
+  const f = path.join(ROOT, 'index.html');
+  const html = await readFile(f, 'utf8');
+  const opened = html.replace('<section class="container tg-soon" id="closingSoon" hidden>', '<section class="container tg-soon" id="closingSoon">');
+  if (opened !== html) await writeFile(f, opened);
+}
 
 // ---- Homepage: reuse the page's own createCard so the markup is identical ----
 // The homepage script now lives in js/home.js, so look there as well as in index.html.
