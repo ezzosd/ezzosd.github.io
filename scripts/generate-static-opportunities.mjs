@@ -985,6 +985,25 @@ function renderPage(kind, item, allRows = []) {
 
 // Forwarding page for a merged id. GitHub Pages cannot answer with a real 301, so this is the
 // closest it gets: an instant redirect plus a canonical link to the surviving listing.
+// A merged id whose survivor has since been deleted: land on the hub rather than a dead page.
+function renderGone(kind) {
+  const isJob = kind === 'job';
+  const target = isJob ? '/jobs/' : '/scholarships/';
+  const title = isJob ? 'هذا الإعلان لم يعد متاحًا' : 'هذه المنحة لم تعد متاحة';
+  return [
+    '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width,initial-scale=1">',
+    '<meta name="robots" content="noindex,follow">',
+    '<link rel="canonical" href="' + SITE + target + '">',
+    '<title>' + title + ' | تيتش جرانت</title>',
+    '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#dcecfb,#bfe0fa);font-family:Cairo,Arial,sans-serif;color:#0a2864;text-align:center;padding:24px}h1{font-size:1.5rem;margin:0 0 8px}p{margin:0}a.b{display:inline-block;margin-top:14px;padding:11px 22px;border-radius:12px;background:#1e6fd0;color:#fff;text-decoration:none;font-weight:800}.en{opacity:.75;font-size:.95rem;margin-top:14px}</style>',
+    '</head><body><main><h1>' + title + '</h1><p>انتهى هذا الإعلان وأُزيل من الموقع. تصفّح ' + (isJob ? 'الوظائف' : 'المنح') + ' المفتوحة حاليًا.</p>',
+    '<a class="b" href="' + target + '">' + (isJob ? 'تصفّح الوظائف' : 'تصفّح المنح') + '</a>',
+    '<p class="en">This listing is no longer available. <a href="' + target + '">Browse what is open now</a>.</p>',
+    '</main></body></html>',
+  ].join('');
+}
+
 function renderRedirect(kind, from, to) {
   const isJob = kind === 'job';
   const target = '/' + kind + '/' + to + '/';
@@ -1035,10 +1054,13 @@ async function writeGenerated(kind, rows) {
   for (const [from, to] of pairs) {
     const dir = path.join(base, from);
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, 'index.html'), renderRedirect(kind, from, to), 'utf8');
+    // The survivor can itself disappear later (its row is deleted from the database). A forwarder
+    // must never point at a page that no longer exists, so it falls back to the hub instead.
+    const html = live.has(to) ? renderRedirect(kind, from, to) : renderGone(kind);
+    await writeFile(path.join(dir, 'index.html'), html, 'utf8');
   }
   if (pairs.length) {
-    console.log('Forwarding pages for ' + kind + ': ' + pairs.map(([f, t]) => f + ' -> ' + t).join(', ') + '.');
+    console.log('Forwarding pages for ' + kind + ': ' + pairs.map(([f, t]) => f + ' -> ' + t + (live.has(t) ? '' : ' (target gone: hub)')).join(', ') + '.');
   }
 }
 

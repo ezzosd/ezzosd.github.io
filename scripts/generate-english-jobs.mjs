@@ -202,8 +202,7 @@ function englishJob(row, translations) {
 
 // Forwarding page for a job id merged into another listing: the English URL stays alive and
 // points at the surviving listing, so a link Google or a reader already has never 404s.
-function renderEnglishRedirect(from, to, targetIsEnglish) {
-  const target = targetIsEnglish ? '/en/job/' + to + '/' : '/job/' + to + '/';
+function renderEnglishRedirect(target) {
   return [
     '<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width,initial-scale=1">',
@@ -399,11 +398,14 @@ const readyIds = new Set(ready.map((entry) => String(entry.row.id)));
 const mergedPairs = Object.entries((redirects && redirects.jobs) || {})
   .map(([from, to]) => [String(from).trim(), String(to).trim()])
   .filter(([from, to]) => /^\d+$/.test(from) && /^\d+$/.test(to) && from !== to);
+const allJobIds = new Set(jobs.map((row) => String(row.id)));
 let forwarding = 0;
 for (const [from, to] of mergedPairs) {
   const dir = path.join(base, from);
   await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, 'index.html'), MARKER + '\n' + renderEnglishRedirect(from, to, readyIds.has(to)), 'utf8');
+  // A survivor that was deleted from the database sends readers to the English hub, never to a 404.
+  const target = !allJobIds.has(to) ? '/en/jobs/' : (readyIds.has(to) ? '/en/job/' + to + '/' : '/job/' + to + '/');
+  await writeFile(path.join(dir, 'index.html'), MARKER + '\n' + renderEnglishRedirect(target), 'utf8');
   forwarding++;
 }
 if (forwarding) console.log('English forwarding pages for merged ids: ' + forwarding);
