@@ -56,8 +56,9 @@ try {
 } catch { /* No slug map yet: the views show the employer as plain text. */ }
 
 await mkdir(path.join(ROOT, 'data'), { recursive: true });
-const generated = new Date().toISOString();
-const put = (name, rows) => writeFile(path.join(ROOT, 'data', name + '.json'), JSON.stringify({ generated, rows }));
+// No build timestamp in these files: a timestamp that changes on every run makes
+// every scheduled run commit even when no listing changed. Nothing reads it.
+const put = (name, rows) => writeFile(path.join(ROOT, 'data', name + '.json'), JSON.stringify({ rows }));
 await put('jobs', jobs);
 await put('scholarships', scholarships);
 await put('settings', settings.map((r) => ({ key: r.key, value: r.value })));

@@ -691,7 +691,7 @@ async function writeSchools(schools) {
   const slugMap = {};
   for (const school of schools) for (const job of school.jobs) slugMap[String(job.id)] = school.slug;
   await mkdir(path.join(ROOT, 'data'), { recursive: true });
-  await writeFile(path.join(ROOT, 'data', 'school-slugs.json'), JSON.stringify({ generated: new Date().toISOString(), map: slugMap }), 'utf8');
+  await writeFile(path.join(ROOT, 'data', 'school-slugs.json'), JSON.stringify({ map: slugMap }), 'utf8');
 }
 
 function reminderLink(title, deadline, url) {

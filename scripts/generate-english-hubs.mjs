@@ -133,8 +133,8 @@ for (const row of scholRaw) {
 }
 scholarships.sort((a, b) => (a.id < b.id ? 1 : a.id > b.id ? -1 : 0));
 
-await writeFile(path.join(ROOT, 'data', 'jobs-en.json'), JSON.stringify({ generated: new Date().toISOString(), rows: jobs }), 'utf8');
-await writeFile(path.join(ROOT, 'data', 'scholarships-en.json'), JSON.stringify({ generated: new Date().toISOString(), rows: scholarships }), 'utf8');
+await writeFile(path.join(ROOT, 'data', 'jobs-en.json'), JSON.stringify({ rows: jobs }), 'utf8');
+await writeFile(path.join(ROOT, 'data', 'scholarships-en.json'), JSON.stringify({ rows: scholarships }), 'utf8');
 
 /* ---------- shared page shell ---------- */
 const schoolPage = await read('en/schools/index.html');

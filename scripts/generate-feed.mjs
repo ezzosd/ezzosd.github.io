@@ -73,7 +73,10 @@ const merged = [
   .sort((a, b) => String(b.row.created_at || '').localeCompare(String(a.row.created_at || '')))
   .slice(0, MAX_ITEMS);
 
-const now = new Date().toUTCString();
+// Derived from the newest item rather than the build clock: a run that brings no
+// new listing must leave feed.xml byte-identical.
+const newest = merged.find(({ row }) => row.created_at);
+const lastBuild = newest ? new Date(newest.row.created_at).toUTCString() : null;
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
@@ -82,7 +85,7 @@ const xml = [
   '    <link>' + SITE + '/</link>',
   '    <description>أحدث الوظائف التعليمية والمنح الدراسية المفتوحة على تيتش جرانت.</description>',
   '    <language>ar</language>',
-  '    <lastBuildDate>' + now + '</lastBuildDate>',
+  ...(lastBuild ? ['    <lastBuildDate>' + lastBuild + '</lastBuildDate>'] : []),
   '    <atom:link href="' + SITE + '/feed.xml" rel="self" type="application/rss+xml"/>',
   ...merged.map(({ row, kind }) => item(row, kind)),
   '  </channel>',
