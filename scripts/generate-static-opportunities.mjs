@@ -765,14 +765,18 @@ function renderPage(kind, item, allRows = []) {
   // to cut the job title itself, because half an employer name reads worse than none.
   const employer = isJob ? String(item.company || '').replace(/\s+/g, ' ').trim() : '';
   const seoTitle = (() => {
-    const added = !HAS_YEAR.test(title);
-    const tail = added ? ' ' + TITLE_YEAR : '';
+    // Every document title ends with a year: the listing's own when it names one (an August
+    // 2027 start), otherwise the current year. The trim shortens the role text, never the year.
+    const ownYear = (title.match(/\b20\d\d\b/) || [])[0];
+    const endsWithYear = ownYear ? new RegExp(ownYear + '\\s*$').test(title) : false;
+    const tail = ownYear ? (endsWithYear ? '' : ' ' + ownYear) : ' ' + TITLE_YEAR;
     const titleYear = title + tail;
     const full = employer ? titleYear + ' في ' + employer : titleYear;
     if (full.length <= 62) return full;
     if (titleYear.length <= 62) return titleYear;
-    // Trim the role text, never the year: a title cut before the year loses the point of it.
-    return trimWords(title, 62 - tail.length) + tail;
+    const yearTail = ' ' + (ownYear || TITLE_YEAR);
+    const base = ownYear ? title.replace(new RegExp('\\s*' + ownYear + '\\s*$'), '') : title;
+    return trimWords(base, 62 - yearTail.length) + yearTail;
   })();
   const meta = isJob ? jobMeta(item.description) : {};
   // A job page points at its employer's school page: one clear link, with how many roles
