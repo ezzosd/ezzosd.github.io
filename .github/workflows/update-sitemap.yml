@@ -7,12 +7,13 @@ on:
   push:
     branches: [main]
   schedule:
-    # Every 30 minutes, but off :00 and :30: GitHub's own docs name the top of
-    # the hour as the busiest moment, when scheduled runs are most likely to be
-    # delayed or dropped. This is a fallback only - worker/refresh dispatches
-    # this workflow when the data actually changes, because GitHub drops most
-    # scheduled fires (six in five days on 5 Dec 2026).
-    - cron: '7,37 * * * *'
+    # Four times a day, timed for Cairo: 06:07, 12:07, 18:07 and 23:07 (UTC+2 in winter).
+    # GitHub cron runs in UTC only, so in Cairo's summer time (UTC+3) these land an hour later.
+    # Minutes are :07 rather than :00 because GitHub's own docs name the top of the hour as the
+    # busiest moment, when scheduled runs are delayed or dropped (six runs in five days on
+    # 5 Dec 2026). Fewer, batched runs also keep the Pages deployment queue from backing up.
+    # worker/refresh still dispatches this workflow when listings actually change.
+    - cron: '7 4,10,16,21 * * *'
   workflow_dispatch:       # lets you run it manually from the Actions tab
 
 permissions:
