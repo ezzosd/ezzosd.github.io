@@ -28,7 +28,10 @@
     try { slot.setAttribute('data-tg-ad', key); } catch (e) {}
     var f = d.createElement('iframe');
     f.width = cw; f.height = ch;
-    f.setAttribute('sandbox', 'allow-scripts');
+    // allow-same-origin only so the network can store its own cookies and actually fill the
+    // unit; the sandbox still withholds allow-top-navigation, so a creative cannot send the
+    // visitor away or open a window.
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
     f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     f.setAttribute('title', 'إعلان');
     f.setAttribute('aria-label', 'إعلان');
