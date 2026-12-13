@@ -89,6 +89,23 @@
   <url><loc>https://teachgrant.tech/en/scholarships/bachelor/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teachgrant.tech/en/scholarships/masters/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teachgrant.tech/en/scholarships/fully-funded/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://teachgrant.tech/job/1356/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1355/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1354/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1353/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1352/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1351/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1350/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1349/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1348/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1347/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1346/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1345/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1344/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1343/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1342/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1341/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1340/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://teachgrant.tech/job/1339/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://teachgrant.tech/job/1339/"/><xhtml:link rel="alternate" hreflang="en" href="https://teachgrant.tech/en/job/1339/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://teachgrant.tech/job/1339/"/><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://teachgrant.tech/job/1338/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://teachgrant.tech/job/1338/"/><xhtml:link rel="alternate" hreflang="en" href="https://teachgrant.tech/en/job/1338/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://teachgrant.tech/job/1338/"/><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://teachgrant.tech/job/1337/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://teachgrant.tech/job/1337/"/><xhtml:link rel="alternate" hreflang="en" href="https://teachgrant.tech/en/job/1337/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://teachgrant.tech/job/1337/"/><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -2714,6 +2731,7 @@
   <url><loc>https://teachgrant.tech/school/al-ain-british-academy/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/al-ain-english-speaking-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/al-basma-british-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://teachgrant.tech/school/al-bassam-schools/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/al-bayan-bilingual-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/al-danah-charter-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/al-forsan-kg/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -2955,6 +2973,7 @@
   <url><loc>https://teachgrant.tech/en/school/al-ain-british-academy/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/al-ain-english-speaking-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/al-basma-british-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://teachgrant.tech/en/school/al-bassam-schools/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/al-bayan-bilingual-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/al-danah-charter-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/al-forsan-kg/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
