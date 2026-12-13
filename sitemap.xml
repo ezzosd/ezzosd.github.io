@@ -89,6 +89,11 @@
   <url><loc>https://teachgrant.tech/en/scholarships/bachelor/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teachgrant.tech/en/scholarships/masters/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teachgrant.tech/en/scholarships/fully-funded/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://teachgrant.tech/job/1303/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1302/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1301/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1300/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teachgrant.tech/job/1299/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://teachgrant.tech/job/1298/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://teachgrant.tech/job/1298/"/><xhtml:link rel="alternate" hreflang="en" href="https://teachgrant.tech/en/job/1298/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://teachgrant.tech/job/1298/"/><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://teachgrant.tech/job/1297/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://teachgrant.tech/job/1297/"/><xhtml:link rel="alternate" hreflang="en" href="https://teachgrant.tech/en/job/1297/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://teachgrant.tech/job/1297/"/><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://teachgrant.tech/job/1296/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://teachgrant.tech/job/1296/"/><xhtml:link rel="alternate" hreflang="en" href="https://teachgrant.tech/en/job/1296/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://teachgrant.tech/job/1296/"/><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -2837,6 +2842,7 @@
   <url><loc>https://teachgrant.tech/school/taaleem/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/taaleem-holdings/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/the-american-international-school-muscat/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://teachgrant.tech/school/the-american-international-school-of-muscat/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/the-american-school-of-kuwait/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/the-aquila-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/the-british-international-school-abu-dhabi/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -3072,6 +3078,7 @@
   <url><loc>https://teachgrant.tech/en/school/taaleem/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/taaleem-holdings/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/the-american-international-school-muscat/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://teachgrant.tech/en/school/the-american-international-school-of-muscat/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/the-american-school-of-kuwait/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/the-aquila-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/the-british-international-school-abu-dhabi/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
