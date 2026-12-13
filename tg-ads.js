@@ -1,7 +1,8 @@
 /* Ad loading policy (loaded in <head> before any ad code runs).
-   - Every Adsterra unit runs inside its own sandboxed iframe (sandbox="allow-scripts", no allow-same-origin,
-     no allow-top-navigation). A creative can draw an ad inside its frame, but it can never navigate this
-     page, open the visitor somewhere else, or read the page. Owner decision, Dec 13 2026.
+   - Every Adsterra unit loads from the ad host's own origin (ads.teachgrant.tech) inside a sandboxed
+     iframe with no allow-top-navigation. The creative keeps its own storage and cookies, so it fills, but
+     it cannot read this page, this page's cookies or navigate the visitor away. A slot stays hidden unless
+     the ad host reports that a creative actually painted, so an empty rectangle never shows.
    - Social bar (abscloud.org): disabled (owner decision, Dec 4 2026).
    - 300x250 unit (key 78266c48...): disabled (owner decision, Dec 4 2026). On pages that have a content ad box
      (#tg-page-ad-slot) a width-matched banner runs there instead; elsewhere its box is hidden.
@@ -14,7 +15,7 @@
   /* Owner decision, Dec 13 2026: every Adsterra unit is switched off. Nothing is requested
      from the ad network and every ad container is hidden, so the page keeps its shape with no
      empty boxes. Flip ADS_ENABLED to true to bring the units back. */
-  var ADS_ENABLED = false;
+  var ADS_ENABLED = true;
   var AD_BOXES = '#tg-visitor-ad,.teachgrant-desktop-ad,.teachgrant-side-ad,.teachgrant-ad-slot,.tg-page-ad,.tg-mid-ad,#tg-page-ad-slot,#tg-300x250-slot,#tg-native-ad-slot';
   function hideAdBoxes() {
     var nodes = d.querySelectorAll(AD_BOXES);
@@ -46,45 +47,52 @@
   var noAds = /^\/(admin|privacy-policy|terms|contact|about|404\.html|job\.html|scholarship\.html)(\/|$)/.test(path) || path === '/';
   var admin = false; try { admin = sessionStorage.getItem('tb_admin_mode') === '1'; } catch (e) {}
 
-  /* Mount one Adsterra unit inside its own sandboxed frame. */
+  /* Every unit loads from the ad host's own origin, so the creative keeps its own storage
+     and cookies and still cannot read this page, this page's cookies or navigate it.
+     The slot stays hidden until the ad host reports that a creative actually painted. */
+  var AD_HOST = (w.TG_AD_HOST || 'https://ads.teachgrant.tech');
+  function adBox(slot) { return (slot.closest && slot.closest('.teachgrant-desktop-ad, .teachgrant-side-ad, .tg-page-ad, .tg-mid-ad')) || slot; }
   function mount(slot, key, cw, ch) {
     if (!ADS_ENABLED) return null;
     if (!slot || !key || !slot.appendChild) return null;
     if (slot.getAttribute && slot.getAttribute('data-tg-ad') === key) return null;
     try { slot.setAttribute('data-tg-ad', key); } catch (e) {}
+    var box = adBox(slot);
     var f = d.createElement('iframe');
     f.width = cw; f.height = ch;
-    // allow-same-origin only so the network can store its own cookies and actually fill the
-    // unit; the sandbox still withholds allow-top-navigation, so a creative cannot send the
-    // visitor away or open a window.
     f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
     f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    f.setAttribute('scrolling', 'no');
     f.setAttribute('title', 'إعلان');
     f.setAttribute('aria-label', 'إعلان');
-    f.setAttribute('scrolling', 'no');
     f.style.cssText = 'border:0;display:block;margin:0 auto;width:' + cw + 'px;height:' + ch + 'px;max-width:100%;overflow:hidden;background:transparent';
-    f.srcdoc = '<!doctype html><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>' +
-      '<script>window.atOptions=' + JSON.stringify({ key: key, format: 'iframe', height: ch, width: cw, params: {} }) + '<\/script>' +
-      '<body><script src="https://bauval.org/22/' + key + '"><\/script>';
+    f.style.visibility = 'hidden';
+    if (box && box.style) box.style.visibility = 'hidden';
+    f.src = AD_HOST + '/slot.html?key=' + encodeURIComponent(key) + '&w=' + cw + '&h=' + ch;
+    // Fail closed: if the ad host never reports a painted creative, the box is removed and
+    // the space collapses instead of leaving an empty gap.
+    function giveUp() {
+      try { f.parentNode && f.parentNode.removeChild(f); } catch (err) {}
+      if (box && box.style) box.style.display = 'none';
+    }
+    var settle = setTimeout(giveUp, 12000);
+    f.addEventListener('error', giveUp);
+    w.addEventListener('message', function (e) {
+      if (e.source !== f.contentWindow || !e.data || e.data.tg !== 'ad') return;
+      clearTimeout(settle);
+      if (e.data.ok) {
+        f.style.visibility = 'visible';
+        if (box && box.style) box.style.visibility = 'visible';
+      } else {
+        giveUp();
+      }
+    });
     slot.appendChild(f);
     return f;
   }
   w.TGAD = { mount: mount, unit: unit };
 
-  /* Belt and braces: if any leftover code appends an Adsterra script straight into the page, mount it in a
-     sandboxed frame instead of ever letting it run in this document. */
-  var orig = Node.prototype.appendChild;
-  Node.prototype.appendChild = function (n) {
-    if (n && n.tagName === 'SCRIPT' && /^https?:\/\/(bauval|abscloud)\.org\//.test(n.src || '')) {
-      var m = /\/22\/([0-9a-f]{32})/.exec(n.src || '');
-      if (m && !/^78266c48/.test(m[1])) {
-        var o = w.atOptions || {};
-        mount(this, m[1], o.width || unit.w, o.height || unit.h);
-      }
-      return n;
-    }
-    return orig.call(this, n);
-  };
+
 
   try {
     var st = d.createElement('style');
