@@ -43,3 +43,6 @@ TeachGrant موقع مستقل، ليس جهة توظيف ولا وكالة، و
 ## Optional
 - [خريطة الموقع](https://teachgrant.tech/sitemap.xml)
 - [أحدث الوظائف والمنح (RSS)](https://teachgrant.tech/feed.xml)
+- [الدليل الكامل للمحركات والوكلاء](https://teachgrant.tech/llms-full.txt)
+- [أسئلة وأجوبة الموقع (JSON)](https://teachgrant.tech/ai/faq.json)
+- [خدمات الموقع (JSON)](https://teachgrant.tech/ai/service.json)
