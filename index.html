@@ -1316,7 +1316,7 @@ var w=document.getElementById('tg-visitor-ad'),t=document.getElementById('tg-vis
       if(!w||!t||!x||!p||!c)return;
       try{if(sessionStorage.getItem('tg_visitor_ad_closed')==='1'){w.style.display='none';return;}}catch(e){}
       var loaded=false;
-      function openAd(){w.classList.add('is-open');t.setAttribute('aria-expanded','true');p.setAttribute('aria-hidden','false');if(loaded)return;loaded=true;window.atOptions={key:'78266c4832fe41249a5bd02e3f9ee8cd',format:'iframe',height:250,width:300,params:{}};var a=document.createElement('script');a.setAttribute('data-cfasync','false');a.src='https://bauval.org/22/78266c4832fe41249a5bd02e3f9ee8cd';c.appendChild(a);}
+      function openAd(){w.classList.add('is-open');t.setAttribute('aria-expanded','true');p.setAttribute('aria-hidden','false');if(loaded)return;loaded=true;if(window.TGAD&&window.TGAD.mount){window.TGAD.mount(c,'78266c4832fe41249a5bd02e3f9ee8cd',300,250);}}
       t.addEventListener('click',function(){if(w.classList.contains('is-open')){w.classList.remove('is-open');t.setAttribute('aria-expanded','false');p.setAttribute('aria-hidden','true');}else{openAd();}});
       x.addEventListener('click',function(){w.style.display='none';try{sessionStorage.setItem('tg_visitor_ad_closed','1');}catch(e){}});
     })();
@@ -1325,47 +1325,30 @@ var w=document.getElementById('tg-visitor-ad'),t=document.getElementById('tg-vis
     <script>
     (function () {
 
-        // Load the three desktop banner units one at a time so each script
-        // reads its own atOptions before the next unit replaces the global.
+        // Every unit runs inside its own sandboxed frame (TGAD.mount in tg-ads.js), so a
+        // creative can draw an ad but can never navigate this page or send the visitor away.
         var desktopAds = [
-            { id: 'tg-ad-top', key: '84072b8f7fcb8babdc4eafc32d11ee83', width: 728, height: 90, src: 'https://bauval.org/22/84072b8f7fcb8babdc4eafc32d11ee83' },
-            { id: 'tg-ad-middle', key: '76d1317c7ba136f5c70dd4fa335e2beb', width: 468, height: 60, src: 'https://bauval.org/22/76d1317c7ba136f5c70dd4fa335e2beb' },
-            { id: 'tg-ad-bottom', key: '46faab192c449aa12daeec954acec581', width: 320, height: 50, src: 'https://bauval.org/22/46faab192c449aa12daeec954acec581' },
-            { id: 'tg-ad-side-tall', key: 'b132299f94ef9a508c7201e514ae00c6', width: 160, height: 600, src: 'https://bauval.org/22/b132299f94ef9a508c7201e514ae00c6' },
-            { id: 'tg-ad-side-short', key: 'dddd64204e927f142f0f71ce24880aa2', width: 160, height: 300, src: 'https://bauval.org/22/dddd64204e927f142f0f71ce24880aa2' }
+            { id: 'tg-ad-top', key: '84072b8f7fcb8babdc4eafc32d11ee83', width: 728, height: 90 },
+            { id: 'tg-ad-middle', key: '76d1317c7ba136f5c70dd4fa335e2beb', width: 468, height: 60 },
+            { id: 'tg-ad-bottom', key: '46faab192c449aa12daeec954acec581', width: 320, height: 50 },
+            { id: 'tg-ad-side-tall', key: 'b132299f94ef9a508c7201e514ae00c6', width: 160, height: 600 },
+            { id: 'tg-ad-side-short', key: 'dddd64204e927f142f0f71ce24880aa2', width: 160, height: 300 }
         ];
-        var desktopIndex = 0;
-        function loadNextDesktopAd() {
-            if (desktopIndex >= desktopAds.length) return;
-            var ad = desktopAds[desktopIndex++];
-            var slot = document.getElementById(ad.id);
+        function mountDesktopAds() {
+            if (!window.TGAD || !window.TGAD.mount) return;
             var isMobile = window.innerWidth <= 767;
             var isWideDesktop = window.innerWidth >= 1440;
-            var isSideAd = ad.id.indexOf('tg-ad-side-') === 0;
-            // Phones get only the compact 320x50 unit; side units load only
-            // when their fixed-position containers are actually visible.
-            var shouldLoad = isMobile
-                ? ad.id === 'tg-ad-bottom'
-                : (!isSideAd || isWideDesktop);
-            if (!slot || !shouldLoad) {
-                loadNextDesktopAd();
-                return;
+            for (var i = 0; i < desktopAds.length; i++) {
+                var ad = desktopAds[i];
+                var slot = document.getElementById(ad.id);
+                var isSideAd = ad.id.indexOf('tg-ad-side-') === 0;
+                // Phones get only the compact 320x50 unit; side units load only when visible.
+                var shouldLoad = isMobile ? ad.id === 'tg-ad-bottom' : (!isSideAd || isWideDesktop);
+                if (slot && shouldLoad) window.TGAD.mount(slot, ad.key, ad.width, ad.height);
             }
-            window.atOptions = {
-                key: ad.key,
-                format: 'iframe',
-                height: ad.height,
-                width: ad.width,
-                params: {}
-            };
-            var script = document.createElement('script');
-            script.setAttribute('data-cfasync', 'false');
-            script.src = ad.src;
-            script.onload = loadNextDesktopAd;
-            script.onerror = loadNextDesktopAd;
-            slot.appendChild(script);
         }
-        loadNextDesktopAd();
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountDesktopAds);
+        else mountDesktopAds();
     })();
 
         </script>
