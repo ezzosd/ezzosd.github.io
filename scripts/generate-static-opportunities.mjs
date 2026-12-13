@@ -851,7 +851,9 @@ function renderPage(kind, item, allRows = []) {
   // The site's own entity is defined once in scripts/site-schema.mjs and injected on every page
   // with this @id; pages reference it here instead of repeating the fields.
   const siteOrgRef = {'@type': 'Organization', '@id': SITE + '/#org', name: 'TeachGrant', url: SITE + '/'};
-  const teamRef = {'@type': 'Organization', '@id': SITE + '/#team', name: 'فريق تيتش جرانت', url: SITE + '/about/'};
+  // The author the site owner chose for listing pages, inline so every page still carries
+  // exactly one site-level Organization entity.
+  const teamRef = {'@type': 'Organization', name: 'فريق تيتش جرانت', url: SITE + '/about/'};
   const siteRef = {'@type': 'WebSite', '@id': SITE + '/#website', name: 'TeachGrant', url: SITE + '/'};
   const postedDate = item.created_at ? String(item.created_at).slice(0, 10) : '';
   const schema = (isJob && !expired)

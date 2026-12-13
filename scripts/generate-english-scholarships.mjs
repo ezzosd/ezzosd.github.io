@@ -182,7 +182,7 @@ function renderEnglish(row, en, related) {
     : '';
 
   const siteOrgRef = { '@type': 'Organization', '@id': SITE + '/#org', name: 'TeachGrant', url: SITE + '/' };
-  const teamRef = { '@type': 'Organization', '@id': SITE + '/#team', name: 'فريق تيتش جرانت', url: SITE + '/about/' };
+  const teamRef = { '@type': 'Organization', name: 'فريق تيتش جرانت', url: SITE + '/about/' };
   const schema = {
     '@context': 'https://schema.org', '@type': 'Article', headline: en.title, description: summary,
     url: canonical, inLanguage: 'en', author: teamRef, publisher: siteOrgRef,
