@@ -208,7 +208,7 @@ function renderEnglish(row, en, related) {
     ['How do I apply?', applyAnswer],
   ];
   const faqHtml = '<section class="faq"><h2>Frequently asked questions</h2>' +
-    faqPairs.map(([q, a], i) => '<details' + (i === 0 ? ' open' : '') + '><summary>' + escapeHtml(q) + '</summary><p>' + escapeHtml(a) + '</p></details>').join('') +
+    faqPairs.map(([q, a], i) => '<details open><summary>' + escapeHtml(q) + '</summary><p>' + escapeHtml(a) + '</p></details>').join('') +
     '</section>';
   const faqSchema = {
     '@context': 'https://schema.org',

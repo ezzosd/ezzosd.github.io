@@ -960,7 +960,7 @@ function renderPage(kind, item, allRows = []) {
         ['إزاي أقدّم على المنحة؟', applyAnswer],
       ];
   const faqHtml = '<section class="faq"><h2>أسئلة شائعة</h2>' +
-    faqPairs.map(([q, a], i) => '<details' + (i === 0 ? ' open' : '') + '><summary>' + escapeHtml(q) + '</summary><p>' + escapeHtml(a) + '</p></details>').join('') +
+    faqPairs.map(([q, a], i) => '<details open><summary>' + escapeHtml(q) + '</summary><p>' + escapeHtml(a) + '</p></details>').join('') +
     '</section>';
   const faqSchema = {
     '@context': 'https://schema.org',
