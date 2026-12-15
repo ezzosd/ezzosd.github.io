@@ -58,6 +58,12 @@
     if (slot.getAttribute && slot.getAttribute('data-tg-ad') === key) return null;
     try { slot.setAttribute('data-tg-ad', key); } catch (e) {}
     var box = adBox(slot);
+    // A container collapsed earlier by collapseEmpty() comes back the moment it gets a unit;
+    // otherwise a slot that was hidden on load would receive its frame while still hidden.
+    if (box && box.style) {
+      if (box.style.display === 'none') box.style.display = '';
+      box.removeAttribute && box.removeAttribute('aria-hidden');
+    }
     var f = d.createElement('iframe');
     f.width = cw; f.height = ch;
     f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
