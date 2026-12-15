@@ -154,6 +154,23 @@
     };
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', wire); else wire();
   }
-  var boot = function () { fillExisting(); inject(); };
+  /* Fail closed for containers that never get a unit. The 300x250 box (switched off on
+     Dec 4) and the native slot keep their reserved height and their "إعلان" label on the
+     homepage with nothing inside, which reads as a broken ad. Any ad container with no
+     frame and no mounted unit collapses, on load and again after the mount timeout, so a
+     page never shows a labelled empty rectangle. */
+  function collapseEmpty() {
+    var nodes = d.querySelectorAll(AD_BOXES);
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.querySelector('iframe') || el.getAttribute('data-tg-ad')) continue;
+      if (el.offsetHeight > 0) {
+        el.style.setProperty('display', 'none', 'important');
+        el.setAttribute('aria-hidden', 'true');
+      }
+    }
+  }
+
+  var boot = function () { fillExisting(); inject(); collapseEmpty(); setTimeout(collapseEmpty, 13000); };
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
 })(window);
