@@ -79,7 +79,10 @@
     // the space collapses instead of leaving an empty gap.
     function giveUp() {
       try { f.parentNode && f.parentNode.removeChild(f); } catch (err) {}
-      if (box && box.style) box.style.display = 'none';
+      // !important: the phone layout sets #tg-ad-bottom to display:flex !important, which beat
+      // the plain inline none and left an empty 56 px box on phones when nothing filled.
+      if (box && box.style) box.style.setProperty('display', 'none', 'important');
+      try { slot.removeAttribute('data-tg-ad'); } catch (err) {}
     }
     var settle = setTimeout(giveUp, 12000);
     f.addEventListener('error', giveUp);
