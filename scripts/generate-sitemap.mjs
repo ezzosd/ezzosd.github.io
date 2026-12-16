@@ -58,7 +58,7 @@ async function loadData() {
     return { jobs: fixture.jobs || [], scholarships: fixture.scholarships || [] };
   }
   const [jobs, scholarships] = await Promise.all([
-    fetchAll('jobs', 'id,created_at,deadline'),
+    fetchAll('jobs', 'id,created_at,deadline,location'),
     fetchAll('scholarships', 'id,created_at,is_verified,eligibility_confirmed,status,deadline'),
   ]);
   return { jobs, scholarships };
@@ -80,6 +80,10 @@ function todayLocal() {
 function isPublicScholarship(s) {
   if (s.is_verified !== true || s.eligibility_confirmed !== true || s.status !== 'open') return false;
   return !s.deadline || String(s.deadline).slice(0, 10) >= todayLocal();
+}
+
+function isEgyptJob(job) {
+  return /(?:\bEgypt\b|مصر|القاهرة|الجيزة|الإسكندرية|القاهره|الجيزه|الاسكندرية|Cairo|Giza|Alexandria|6th of October|6 أكتوبر)/i.test(String(job.location || ''));
 }
 
 // hreflang alternates live in the sitemap as well as on the page, so a search engine that only
@@ -117,7 +121,7 @@ const redirectPaths = Object.entries(REDIRECTS)
   .filter(([kind]) => kind === 'job' || kind === 'scholarship')
   .flatMap(([kind, map]) => Object.keys(map || {}).map((id) => '/' + kind + '/' + String(id).trim() + '/'));
 const isRedirect = (block) => redirectPaths.some((p) => block.includes(p));
-const staticBlocks = urlBlocks.filter((b) => !ID_ENTRY.test(b) && !TEMPLATE_ENTRY.test(b) && !SCHOOL_ENTRY.test(b) && !isRedirect(b));
+const staticBlocks = urlBlocks.filter((b) => !ID_ENTRY.test(b) && !TEMPLATE_ENTRY.test(b) && !SCHOOL_ENTRY.test(b) && !isRedirect(b) && !b.includes('<loc>https://teachgrant.tech/jobs/egypt/</loc>'));
 const oldIdCount = urlBlocks.length - staticBlocks.length;
 
 const { jobs, scholarships } = await loadData();
@@ -127,7 +131,7 @@ const mergedScholarshipIds = mergedIds('scholarships');
 const publicScholarships = scholarships.filter(isPublicScholarship).filter((s) => !mergedScholarshipIds.has(String(s.id)));
 // Closed jobs (deadline before today) keep their page but leave the sitemap. No deadline means open.
 // Merged ids forward to their survivor, so they never get their own sitemap entry.
-const openJobs = jobs.filter((j) => !mergedJobIds.has(String(j.id))).filter((j) => !j.deadline || String(j.deadline).slice(0, 10) >= todayLocal());
+const openJobs = jobs.filter((j) => !mergedJobIds.has(String(j.id))).filter((j) => !isEgyptJob(j)).filter((j) => !j.deadline || String(j.deadline).slice(0, 10) >= todayLocal());
 
 // School pages come from the folders the page generator just wrote, so the sitemap can never
 // list a school page that does not exist.
