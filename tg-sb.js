@@ -9,9 +9,6 @@
   function cairoToday() {
     try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); } catch (e) { return new Date().toISOString().slice(0, 10); }
   }
-  function isEgyptJob(row) {
-    return /(?:\bEgypt\b|مصر|القاهرة|الجيزة|الإسكندرية|القاهره|الجيزه|الاسكندرية|Cairo|Giza|Alexandria|6th of October|6 أكتوبر)/i.test(String(row && row.location || ''));
-  }
   var mergedJobsPromise = null;
   function mergedJobIds() {
     if (!mergedJobsPromise) {
@@ -26,7 +23,7 @@
   }
   function publicRows(table, rows) {
     rows = rows || [];
-    if (table === 'jobs') return rows.filter(function (row) { return !isEgyptJob(row); });
+    if (table === 'jobs') return rows;
     if (table === 'scholarships') return rows.filter(function (row) {
       return row.is_verified === true && row.eligibility_confirmed === true && row.status === 'open';
     });
