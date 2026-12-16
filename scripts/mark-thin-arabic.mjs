@@ -77,7 +77,8 @@ for (const type of ['job', 'scholarship', 'school']) {
   const own = ownWordCount(pages);
   pages.forEach(async (p, i) => {});
   for (let i = 0; i < pages.length; i += 1) {
-    const thin = own[i] < MIN_OWN_WORDS;
+    const excluded = /data-tg-excluded=["']egypt["']/i.test(pages[i].html);
+    const thin = excluded || own[i] < MIN_OWN_WORDS;
     if (thin) blocked.add(pages[i].rel);
     const next = setRobots(pages[i].html, thin);
     if (next !== pages[i].html) {
