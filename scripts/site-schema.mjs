@@ -28,7 +28,7 @@ export const siteGraph = {
       },
       image: SITE + '/teachgrant-banner.png',
       description:
-        'منصة عربية للوظائف التعليمية والمنح الدراسية: وظائف مدارس في الخليج ومصر ومنح دراسية موثقة من الجهات الرسمية.',
+        'منصة عربية للوظائف التعليمية في الخليج والأسواق الدولية والمنح الدراسية الموثقة من الجهات الرسمية.',
       email: 'contact@teachgrant.tech',
       contactPoint: [
         {
