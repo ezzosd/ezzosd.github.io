@@ -68,6 +68,9 @@ function todayCairo() {
   return values.year + '-' + values.month + '-' + values.day;
 }
 
+function isEgyptJob(item) {
+  return /(?:\bEgypt\b|مصر|القاهرة|الجيزة|الإسكندرية|القاهره|الجيزه|الاسكندرية|Cairo|Giza|Alexandria|6th of October|6 أكتوبر)/i.test(String(item.location || ''));
+}
 function isExpired(item) {
   const d = String(item.deadline || '').slice(0, 10);
   return /^\d{4}-\d{2}-\d{2}$/.test(d) && d < todayCairo();
@@ -394,7 +397,7 @@ const [jobs, translations, redirects, schoolSlugs] = await Promise.all([
 const mergedJobs = new Set(Object.keys((redirects && redirects.jobs) || {}).map((id) => String(id).trim()));
 const slugMap = schoolSlugs.map || {};
 
-const live = jobs.filter((row) => !isExpired(row)).filter((row) => !mergedJobs.has(String(row.id)));
+const live = jobs.filter((row) => !isExpired(row)).filter((row) => !isEgyptJob(row)).filter((row) => !mergedJobs.has(String(row.id)));
 if (live.length < 10) fail('Supabase returned suspiciously few open jobs (' + live.length + '); no English pages were written.');
 
 const ready = [];
