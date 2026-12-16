@@ -34,7 +34,6 @@ async function fetchAll(table, order = '&order=created_at.desc') {
 
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
 const open = (x) => { const d = String(x.deadline || '').slice(0, 10); return !d || d >= today; };
-const isEgyptJob = (row) => /(?:\bEgypt\b|مصر|القاهرة|الجيزة|الإسكندرية|القاهره|الجيزه|الاسكندرية|Cairo|Giza|Alexandria|6th of October|6 أكتوبر)/i.test(String(row.location || ''));
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 // Ids merged into another listing are skipped here too, so they never appear as a card or a count.
@@ -42,7 +41,7 @@ const REDIRECTS = JSON.parse(await readFile(path.join(ROOT, 'data', 'redirects.j
 const merged = (kind) => new Set(Object.keys((REDIRECTS && REDIRECTS[kind]) || {}).map(String));
 const mergedJobs = merged('jobs');
 const mergedScholarships = merged('scholarships');
-const jobs = (await fetchAll('jobs')).filter(open).filter((row) => !isEgyptJob(row)).filter((row) => !mergedJobs.has(String(row.id)));
+const jobs = (await fetchAll('jobs')).filter(open).filter((row) => !mergedJobs.has(String(row.id)));
 const scholarships = (await fetchAll('scholarships')).filter(open).filter((row) => !mergedScholarships.has(String(row.id)));
 const settings = await fetchAll('settings', '');
 // Paid scholarship listings: data/featured.json {"scholarships":["7","12"]} (ids). Off unless an id is listed.

@@ -82,10 +82,6 @@ function isPublicScholarship(s) {
   return !s.deadline || String(s.deadline).slice(0, 10) >= todayLocal();
 }
 
-function isEgyptJob(job) {
-  return /(?:\bEgypt\b|مصر|القاهرة|الجيزة|الإسكندرية|القاهره|الجيزه|الاسكندرية|Cairo|Giza|Alexandria|6th of October|6 أكتوبر)/i.test(String(job.location || ''));
-}
-
 // hreflang alternates live in the sitemap as well as on the page, so a search engine that only
 // reads the sitemap still learns that the Arabic and English pages are the same opportunity.
 function alternates(arUrl, enUrl) {
@@ -131,7 +127,7 @@ const mergedScholarshipIds = mergedIds('scholarships');
 const publicScholarships = scholarships.filter(isPublicScholarship).filter((s) => !mergedScholarshipIds.has(String(s.id)));
 // Closed jobs (deadline before today) keep their page but leave the sitemap. No deadline means open.
 // Merged ids forward to their survivor, so they never get their own sitemap entry.
-const openJobs = jobs.filter((j) => !mergedJobIds.has(String(j.id))).filter((j) => !isEgyptJob(j)).filter((j) => !j.deadline || String(j.deadline).slice(0, 10) >= todayLocal());
+const openJobs = jobs.filter((j) => !mergedJobIds.has(String(j.id))).filter((j) => !j.deadline || String(j.deadline).slice(0, 10) >= todayLocal());
 
 // School pages come from the folders the page generator just wrote, so the sitemap can never
 // list a school page that does not exist.
