@@ -108,13 +108,60 @@ function isPublicScholarship(item) {
 
 function short(v, n) { const t = plainText(v); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t.replace(/[.،。]+$/, ''); }
 // Cuts only between words: a half word plus an ellipsis reads as a broken title.
-function trimWords(v, max) {
-  const t = String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
-  if (t.length <= max) return t;
-  const cut = t.slice(0, max);
-  const space = cut.lastIndexOf(' ');
-  const head = (space > max * 0.55 ? cut.slice(0, space) : cut).replace(/[\s،,:;.\-–—]+$/, '');
-  return head ? head + '…' : t.slice(0, max) + '…';
+// Document titles never end in half a word and never carry an ellipsis. The employer is dropped
+// whole before the job title is shortened, a trailing school name is treated as one unit that is
+// never cut in the middle, and only whole words ever come off the title.
+const BRAND_SUFFIX = ' | تيتش جرانت';
+const DOC_TITLE_MAX = 60;
+const DANGLING = new Set(['at', 'in', 'on', 'for', 'of', 'and', 'the', 'a', 'an', 'to', 'with', 'by', 'from', 'as', 'or', '&', '·', '–', '-', '—', '|', ',', '،', 'و', 'في', 'من', 'على', 'إلى', 'عن', 'مع', 'بـ', 'لـ', 'ب']);
+function trimConnectors(text) {
+  const words = String(text || '').trim().split(' ').filter(Boolean);
+  while (words.length && DANGLING.has(words[words.length - 1])) words.pop();
+  return words.join(' ').replace(/[\s،,:;.\-–—]+$/, '');
+}
+function dropTrailingWords(text, max) {
+  const words = String(text || '').split(' ').filter(Boolean);
+  const kept = [];
+  let cut = 0;
+  for (const word of words) {
+    const next = kept.length ? kept.join(' ') + ' ' + word : word;
+    if (next.length > max) break;
+    kept.push(word);
+    cut += 1;
+  }
+  // Never leave half a Latin name behind: a run of Latin words is one unit, so a cut that lands
+  // inside one backs off to the start of the run.
+  const latin = (w) => /[A-Za-z]/.test(w || '');
+  while (kept.length && latin(kept[kept.length - 1]) && latin(words[cut])) {
+    kept.pop();
+    cut -= 1;
+  }
+  return trimConnectors(kept.join(' ') || words[0] || '');
+}
+function fitDocTitle(title, employer) {
+  const budget = DOC_TITLE_MAX - BRAND_SUFFIX.length;
+  const t = String(title == null ? '' : title).replace(/\s+/g, ' ').trim();
+  const e = String(employer == null ? '' : employer).replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t) return e;
+  const withEmployer = e ? t + ' | ' + e : t;
+  if (withEmployer.length <= budget) return withEmployer;
+  if (t.length <= budget) return t;
+  // A trailing segment after a dash is usually the school name: it is one unit, never cut.
+  const parts = t.split(/\s+[–—-]\s+/);
+  const tail = parts.length > 1 ? parts[parts.length - 1].trim() : '';
+  const head = parts.length > 1 ? parts.slice(0, -1).join(' – ') : t;
+  const key = (v) => v.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  // Only a short Latin segment is treated as the school name; a long English role description is
+  // not a name and must not survive on its own while the Arabic title is thrown away.
+  const tailIsName = Boolean(tail) && tail.length <= 32 && (/^[A-Za-z0-9&'’\s.]+$/.test(tail) || (e && key(tail) === key(e)));
+  if (tailIsName) {
+    const room = budget - tail.length - 3;
+    if (room > 8) {
+      const shortenedHead = dropTrailingWords(head, room);
+      if (shortenedHead) return shortenedHead + ' – ' + tail;
+    }
+  }
+  return dropTrailingWords(t, budget) || t;
 }
 // Arabic counted noun for roles: 1 وظيفة واحدة, 2 وظيفتان, 3-10 وظائف, 11+ وظيفة.
 function arJobsWord(n) {
@@ -157,14 +204,18 @@ function safeUrl(value) {
   }
 }
 
+const JOB_META_CACHE = new Map();
 function jobMeta(description) {
-  const match = String(description || '').match(/<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/);
-  if (!match) return {};
-  try {
-    return JSON.parse(Buffer.from(match[1], 'base64').toString('utf8'));
-  } catch {
-    return {};
+  const raw = String(description || '');
+  const cached = JOB_META_CACHE.get(raw);
+  if (cached) return cached;
+  let meta = {};
+  const match = raw.match(/<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/);
+  if (match) {
+    try { meta = JSON.parse(Buffer.from(match[1], 'base64').toString('utf8')); } catch { meta = {}; }
   }
+  JOB_META_CACHE.set(raw, meta);
+  return meta;
 }
 
 function salaryLabel(meta) {
@@ -804,13 +855,9 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   // document title shortens only at a word boundary, and drops the employer before it would have
   // to cut the job title itself, because half an employer name reads worse than none.
   const employer = isJob ? String(item.company || '').replace(/\s+/g, ' ').trim() : '';
-  const seoTitle = (() => {
-    // Keep the full opportunity title in H1; reserve space for the brand in the browser title.
-    const shortEmployer = employer.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim().split(' ').slice(0, 2).join(' ');
-    const withEmployer = shortEmployer ? title + ' | ' + shortEmployer : title;
-    const core = withEmployer.length <= 48 ? withEmployer : title;
-    return core.length <= 48 ? core : trimWords(core, 48);
-  })();
+  // The H1 keeps the whole title; the document title stays inside 60 characters including the
+  // brand suffix.
+  const seoTitle = fitDocTitle(title, employer);
   const meta = isJob ? (opts.meta || jobMeta(item.description)) : {};
   // A job page points at its employer's school page: one clear link, with how many roles
   // that school has open right now.

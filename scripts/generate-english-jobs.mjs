@@ -262,7 +262,29 @@ function renderEnglish(row, en, related, schoolSlug) {
 
   const summary = en.summary.slice(0, 158);
   const fullTitle = en.company ? en.title + ' at ' + en.company : en.title;
-  const seoTitle = (fullTitle.length > 60 ? en.title : fullTitle) + ' | TeachGrant';
+  // Same rule as the Arabic pages: the employer goes before the title is shortened, and the title
+  // itself only ever loses whole words.
+  const EN_TITLE_CONNECTORS = new Set(['at','in','on','for','of','and','the','a','an','to','with','by','from','as','or','–','-','—','|',',']);
+const trimEnTitleTail = (value) => {
+  const words = String(value || '').trim().split(' ').filter(Boolean);
+  while (words.length && EN_TITLE_CONNECTORS.has(words[words.length - 1])) words.pop();
+  return words.join(' ');
+};
+const seoTitle = (() => {
+    const budget = 60 - ' | TeachGrant'.length;
+    const full = String(fullTitle || '').replace(/\s+/g, ' ').trim();
+    const only = String(en.title || '').replace(/\s+/g, ' ').trim();
+    if (full.length <= budget) return full + ' | TeachGrant';
+    if (only.length <= budget) return only + ' | TeachGrant';
+    const words = only.split(' ');
+    let out = '';
+    for (const word of words) {
+      const next = out ? out + ' ' + word : word;
+      if (next.length > budget) break;
+      out = next;
+    }
+    return (trimEnTitleTail(out) || words[0]) + ' | TeachGrant';
+  })();
 
   const relatedHtml = related.length
     ? '<section class="related"><h2>Similar jobs</h2><div class="related-list">' + related.map((entry) =>

@@ -174,7 +174,27 @@ function renderEnglish(row, en, related) {
     '<p>Looking for more? <a href="/en/scholarships/">Browse all scholarships</a></p></section>';
 
   const summary = (en.summary || (en.description ? short(en.description, 155) : en.title)).slice(0, 158);
-  const seoTitle = (en.title.length > 55 ? en.title.slice(0, 54).trimEnd() + '…' : en.title) + ' | TeachGrant';
+  // The document title never ends in half a word or an ellipsis: whole trailing words are dropped
+  // until the title fits beside the brand.
+  const EN_TITLE_CONNECTORS = new Set(['at','in','on','for','of','and','the','a','an','to','with','by','from','as','or','–','-','—','|',',']);
+const trimEnTitleTail = (value) => {
+  const words = String(value || '').trim().split(' ').filter(Boolean);
+  while (words.length && EN_TITLE_CONNECTORS.has(words[words.length - 1])) words.pop();
+  return words.join(' ');
+};
+const seoTitle = (() => {
+    const budget = 60 - ' | TeachGrant'.length;
+    const t = String(en.title || '').replace(/\s+/g, ' ').trim();
+    if (t.length <= budget) return t + ' | TeachGrant';
+    const words = t.split(' ');
+    let out = '';
+    for (const word of words) {
+      const next = out ? out + ' ' + word : word;
+      if (next.length > budget) break;
+      out = next;
+    }
+    return (trimEnTitleTail(out) || words[0]) + ' | TeachGrant';
+  })();
   const relatedHtml = related.length
     ? '<section class="related"><h2>Similar scholarships</h2><div class="related-list">' + related.map((entry) =>
         '<a class="related-item" href="/en/scholarship/' + encodeURIComponent(String(entry.row.id)) + '/"><strong>' +
