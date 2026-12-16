@@ -193,7 +193,8 @@ function unescapeHtml(value) {
 }
 
 function staleItemFromPage(html, id) {
-  const grab = (re) => { const m = String(html || '').match(re); return m ? unescapeHtml(m[1]) : ''; };
+  const clean = (value) => unescapeHtml(String(value || '').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+  const grab = (re) => { const m = String(html || '').match(re); return m ? clean(m[1]) : ''; };
   const h1 = grab(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
   // Forwarding and "gone" stubs have no real listing behind them; they keep their own page.
   if (!h1 || /لم يعد متاحًا|اتدمج/.test(h1)) return null;
