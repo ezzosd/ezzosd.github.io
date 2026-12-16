@@ -183,6 +183,40 @@ function stripJobMeta(value) {
   return String(value || '').replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g, '').trim();
 }
 
+// A listing that has left the source still keeps its old link working. Its page is rewritten as a
+// closed page, and everything printed on that page is read back from the page it replaces, so the
+// title, employer and place stay exactly what the visitor was originally shown.
+function unescapeHtml(value) {
+  return String(value || '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&').trim();
+}
+
+function staleItemFromPage(html, id) {
+  const grab = (re) => { const m = String(html || '').match(re); return m ? unescapeHtml(m[1]) : ''; };
+  const h1 = grab(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  // Forwarding and "gone" stubs have no real listing behind them; they keep their own page.
+  if (!h1 || /لم يعد متاحًا|اتدمج/.test(h1)) return null;
+  const org = grab(/<p class="org"[^>]*>([\s\S]*?)<\/p>/i);
+  const fact = (label) => grab(new RegExp('<b>' + label + '<\\/b><span>([\\s\S]*?)<\\/span>', 'i'));
+  const country = fact('الدولة');
+  const city = fact('المدينة');
+  const specialty = fact('التخصص');
+  const type = fact('نوع الوظيفة');
+  return {
+    id,
+    title: h1,
+    company: org,
+    location: country && country !== 'غير محددة' ? country : '',
+    type: type && type !== 'غير محدد' ? type : '',
+    description: '',
+    meta: {
+      city: city && city !== 'غير محددة' ? city : '',
+      specialty: specialty && specialty !== 'غير محدد' ? specialty : '',
+    },
+  };
+}
+
 function richText(value) {
   let source = String(value || '');
   if (!/<[a-z][^>]*>/i.test(source)) return escapeHtml(source).replace(/\r?\n/g, '<br>');
@@ -719,7 +753,7 @@ function remindersHtml(W, title, deadline, canonical) {
   }).join('');
 }
 
-function renderPage(kind, item, allRows = []) {
+function renderPage(kind, item, allRows = [], opts = {}) {
   const isJob = kind === 'job';
   const id = encodeURIComponent(String(item.id));
   const title = String(item.title || (isJob ? 'وظيفة تعليمية' : 'منحة دراسية'));
@@ -763,7 +797,7 @@ function renderPage(kind, item, allRows = []) {
     const core = withEmployer.length <= 48 ? withEmployer : title;
     return core.length <= 48 ? core : trimWords(core, 48);
   })();
-  const meta = isJob ? jobMeta(item.description) : {};
+  const meta = isJob ? (opts.meta || jobMeta(item.description)) : {};
   // A job page points at its employer's school page: one clear link, with how many roles
   // that school has open right now.
   const employerSlug = isJob ? schoolSlugFor(company) : '';
@@ -775,8 +809,8 @@ function renderPage(kind, item, allRows = []) {
   const apply = safeUrl(item.apply_link || item.link);
   const source = isJob ? safeUrl(meta.source) : safeUrl(item.verification_url);
   const W = isJob ? null : tgWin(item.id, 'ar', todayCairo());
-  const expired = isExpired(item);
-  const neutralClosed = CLOSED_NEUTRAL.has(String(item.id));
+  const expired = isExpired(item) || Boolean(opts.closedByRemoval);
+  const neutralClosed = CLOSED_NEUTRAL.has(String(item.id)) || Boolean(opts.closedByRemoval);
   const facts = isJob
     ? [
         ['الدولة', location], ['المدينة', meta.city || 'غير محددة'], ['التخصص', meta.specialty || 'غير محدد'],
@@ -899,8 +933,8 @@ function renderPage(kind, item, allRows = []) {
     schema.identifier = {'@type':'PropertyValue','name':'TeachGrant','value':String(item.id)};
     schema.industry = 'Education';
   }
-  const relatedRows = allRows
-    .filter((candidate) => String(candidate.id) !== String(item.id))
+  const scoredRelated = allRows
+    .filter((candidate) => String(candidate.id) !== String(item.id) && !isExpired(candidate))
     .map((candidate) => {
       const candidateMeta = isJob ? jobMeta(candidate.description) : {};
       const sameLocation = String(candidate.location || candidate.country || '').trim().toLowerCase() === location.trim().toLowerCase();
@@ -908,11 +942,25 @@ function renderPage(kind, item, allRows = []) {
         ? Boolean(meta.specialty && candidateMeta.specialty && String(meta.specialty).trim().toLowerCase() === String(candidateMeta.specialty).trim().toLowerCase())
         : Boolean(item.study_level && candidate.study_level && item.study_level === candidate.study_level);
       return { candidate, score: (sameLocation ? 2 : 0) + (sameTopic ? 2 : 0) };
-    })
-    .filter((entry) => entry.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
-    .map(({ candidate }) => {
+    });
+  // Same place and same subject first, then any listing that is still open. A closed page must
+  // always hand the visitor somewhere to go, so the slots are filled rather than left empty.
+  // Open pages keep the three closest matches they have always shown. A closed page shows four and
+  // fills any gap with listings that are still open, so a visitor landing on a dead advert always
+  // has somewhere to go.
+  const slots = expired ? 4 : 3;
+  const picked = scoredRelated.filter((entry) => entry.score > 0).sort((a, b) => b.score - a.score).slice(0, slots);
+  if (expired && picked.length < slots) {
+    const taken = new Set(picked.map((entry) => String(entry.candidate.id)));
+    const rest = scoredRelated
+      .filter((entry) => !taken.has(String(entry.candidate.id)))
+      .sort((a, b) => String(b.candidate.created_at || '').localeCompare(String(a.candidate.created_at || '')));
+    for (const entry of rest) {
+      if (picked.length >= slots) break;
+      picked.push(entry);
+    }
+  }
+  const relatedRows = picked.slice(0, slots).map(({ candidate }) => {
       const candidateTitle = String(candidate.title || (isJob ? 'وظيفة تعليمية' : 'منحة دراسية'));
       const candidateCompany = String(candidate.company || (isJob ? 'جهة العمل' : 'الجهة المانحة'));
       const candidateLocation = String(candidate.location || candidate.country || '');
@@ -1104,7 +1152,19 @@ async function writeGenerated(kind, rows, relatedRows = rows) {
     const oldFile = path.join(base, name.name, 'index.html');
     try {
       const oldContent = await readFile(oldFile, 'utf8');
-      if (oldContent.includes(GENERATED_MARKER)) await rm(path.join(base, name.name), { recursive: true, force: true });
+      if (!oldContent.includes(GENERATED_MARKER)) continue;
+      // Forwarding pages for merged ids carry their own job; leave them alone.
+      if (oldContent.includes('data-tg-merged')) continue;
+      // The advert is gone from the source. Keep the old link alive as a closed page instead of
+      // deleting it: it still loads for anyone arriving from an old link, says the ad ended, drops
+      // out of the index, and points at listings that are still open.
+      const stale = staleItemFromPage(oldContent, name.name);
+      if (!stale) {
+        await writeFile(oldFile, renderGone(kind), 'utf8');
+        continue;
+      }
+      const openRows = rows.filter((row) => !isExpired(row));
+      await writeFile(oldFile, renderPage(kind, stale, openRows, { closedByRemoval: true, meta: stale.meta }), 'utf8');
     } catch { /* Keep unknown folders untouched. */ }
   }
   for (const row of rows) {
