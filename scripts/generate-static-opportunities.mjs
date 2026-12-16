@@ -193,22 +193,32 @@ function unescapeHtml(value) {
 }
 
 function staleItemFromPage(html, id) {
-  const clean = (value) => unescapeHtml(String(value || '').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
-  const grab = (re) => { const m = String(html || '').match(re); return m ? clean(m[1]) : ''; };
+  const source = String(html || '');
+  const clean = (value) => unescapeHtml(value).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const grab = (re) => { const m = source.match(re); return m ? clean(m[1]) : ''; };
   const h1 = grab(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
   // Forwarding and "gone" stubs have no real listing behind them; they keep their own page.
   if (!h1 || /لم يعد متاحًا|اتدمج/.test(h1)) return null;
-  const org = grab(/<[a-z]+ class="org"[^>]*>([\s\S]*?)<\/[a-z]+>/i);
-  const fact = (label) => grab(new RegExp('<b>' + label + '<\\/b><span>([\\s\S]*?)<\\/span>', 'i'));
-  const country = fact('الدولة');
-  const city = fact('المدينة');
+  // The structured data the page already carries is the most reliable record of what it showed.
+  let posting = null;
+  for (const block of source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      const parsed = JSON.parse(block[1]);
+      if (parsed && parsed['@type'] === 'JobPosting') { posting = parsed; break; }
+    } catch { /* Not this block. */ }
+  }
+  const address = (posting && posting.jobLocation && posting.jobLocation.address) || {};
+  const company = clean((posting && posting.hiringOrganization && posting.hiringOrganization.name) || grab(/<[a-z]+ class="org"[^>]*>([\s\S]*?)<\/[a-z]+>/i));
+  const country = clean(address.addressCountry === 'AE' ? 'الإمارات' : address.addressCountry === 'QA' ? 'قطر' : address.addressCountry === 'SA' ? 'السعودية' : address.addressCountry === 'KW' ? 'الكويت' : address.addressCountry === 'BH' ? 'البحرين' : address.addressCountry === 'OM' ? 'عُمان' : address.addressCountry === 'EG' ? 'مصر' : address.addressCountry === 'JO' ? 'الأردن' : '');
+  const city = clean(address.addressLocality || '');
+  const fact = (label) => grab(new RegExp('<b>' + label + '<\\/b><span>([\\s\\S]*?)<\\/span>', 'i'));
   const specialty = fact('التخصص');
   const type = fact('نوع الوظيفة');
   return {
     id,
     title: h1,
-    company: org,
-    location: country && country !== 'غير محددة' ? country : '',
+    company,
+    location: country,
     type: type && type !== 'غير محدد' ? type : '',
     description: '',
     meta: {
