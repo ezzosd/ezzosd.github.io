@@ -98,6 +98,12 @@ function isExpired(item) {
   return /^\d{4}-\d{2}-\d{2}$/.test(d) && d < todayCairo();
 }
 
+// Egypt teaching vacancies remain in the source database and on their old detail URLs,
+// but are outside the site's public job coverage.
+function isEgyptJob(item) {
+  return /(?:\bEgypt\b|مصر|القاهرة|الجيزة|الإسكندرية|القاهره|الجيزه|الاسكندرية|Cairo|Giza|Alexandria|6th of October|6 أكتوبر)/i.test(String(item.location || ''));
+}
+
 function isPublicScholarship(item) {
   return item.is_verified === true &&
     item.eligibility_confirmed === true &&
@@ -756,10 +762,11 @@ function renderPage(kind, item, allRows = []) {
   // to cut the job title itself, because half an employer name reads worse than none.
   const employer = isJob ? String(item.company || '').replace(/\s+/g, ' ').trim() : '';
   const seoTitle = (() => {
-    const full = employer ? title + ' في ' + employer : title;
-    if (full.length <= 62) return full;
-    if (title.length <= 62) return title;
-    return trimWords(title, 62);
+    // Keep the full opportunity title in H1; reserve space for the brand in the browser title.
+    const shortEmployer = employer.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim().split(' ').slice(0, 2).join(' ');
+    const withEmployer = shortEmployer ? title + ' | ' + shortEmployer : title;
+    const core = withEmployer.length <= 48 ? withEmployer : title;
+    return core.length <= 48 ? core : trimWords(core, 48);
   })();
   const meta = isJob ? jobMeta(item.description) : {};
   // A job page points at its employer's school page: one clear link, with how many roles
@@ -774,6 +781,7 @@ function renderPage(kind, item, allRows = []) {
   const source = isJob ? safeUrl(meta.source) : safeUrl(item.verification_url);
   const W = isJob ? null : tgWin(item.id, 'ar', todayCairo());
   const expired = isExpired(item);
+  const excludedJob = isJob && isEgyptJob(item);
   const neutralClosed = CLOSED_NEUTRAL.has(String(item.id));
   const facts = isJob
     ? [
@@ -998,7 +1006,7 @@ function renderPage(kind, item, allRows = []) {
     GENERATED_MARKER,
     '<!doctype html><html lang="ar" dir="rtl"><head>',
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-    expired ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">',
+    expired || excludedJob ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large'>',
     '<meta name="description" content="' + escapeHtml(summary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     ...(enStaticPage || enJobPage ? [
@@ -1016,7 +1024,7 @@ function renderPage(kind, item, allRows = []) {
     '<style>' + CSS + (expired ? CLOSED_CSS : '') + '</style>' + jsonLd + '</head><body>',
     '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + backPath + '">' + (isJob ? 'جميع الوظائف' : 'جميع المنح') + '</a><a href="' + enPath + '" lang="en" hreflang="en">English</a></nav></header>',
     '<main><div class="crumb"><a href="/">الرئيسية</a><span>‹</span><a href="' + backPath + '">' + (isJob ? 'الوظائف' : 'المنح') + '</a><span>‹</span><span>التفاصيل</span></div>',
-    '<article id="content"' + (guard ? ' data-deadline="' + dl + '"' : '') + '><span class="tag">' + (isJob ? 'وظيفة تعليمية' : 'منحة دراسية') + '</span>' + (isFeaturedItem(item, isJob) ? FEATURED_BADGE : ''),
+    '<article id="content"' + (excludedJob ? ' data-tg-excluded="egypt"' : '') + (guard ? ' data-deadline="' + dl + '"' : '') + '><span class="tag">' + (isJob ? 'وظيفة تعليمية' : 'منحة دراسية') + '</span>' + (isFeaturedItem(item, isJob) ? FEATURED_BADGE : ''),
     '<h1>' + escapeHtml(title) + '</h1><div class="org">' + (isJob && schoolSlugFor(company)
       ? '<a href="/school/' + schoolSlugFor(company) + '/" style="color:#2563eb;text-decoration:underline">' + escapeHtml(company) + '</a>'
       : escapeHtml(company)) + '</div>',
@@ -1089,7 +1097,7 @@ function renderRedirect(kind, from, to) {
   ].join('');
 }
 
-async function writeGenerated(kind, rows) {
+async function writeGenerated(kind, rows, relatedRows = rows) {
   const base = path.join(ROOT, kind);
   await mkdir(base, { recursive: true });
   const redirects = redirectsFor(kind);
@@ -1110,7 +1118,7 @@ async function writeGenerated(kind, rows) {
     if (!/^\d+$/.test(id)) fail('Invalid ' + kind + ' id encountered; refusing to generate a path.');
     const dir = path.join(base, id);
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, 'index.html'), renderPage(kind, row, rows.filter((r) => !isExpired(r))), 'utf8');
+    await writeFile(path.join(dir, 'index.html'), renderPage(kind, row, relatedRows.filter((r) => !isExpired(r))), 'utf8');
   }
   // Forwarding pages, written after the live rows so a listing that still exists always wins.
   const live = new Set(rows.map((row) => String(row.id)));
@@ -1133,7 +1141,7 @@ function countPhrase(n) {
   // Non-breaking space: the count and its noun wrap as one unit instead of splitting a heading.
   return arJobsWord(n).replace(' ', '\u00A0').replace('لا\u00A0وظائف مفتوحة', 'لا وظائف مفتوحة');
 }
-const HUB_COUNTRY = { QA: { slug: 'qatar', label: 'قطر', heading: 'وظائف معلمين في قطر 2026' }, AE: { slug: 'uae', label: 'الإمارات', heading: 'وظائف معلمين في الإمارات 2026' }, SA: { slug: 'saudi-arabia', label: 'السعودية', heading: 'وظائف معلمين في السعودية 2026' }, KW: { slug: 'kuwait', label: 'الكويت', heading: 'وظائف معلمين في الكويت 2026' }, OM: { slug: 'oman', label: 'عُمان', heading: 'وظائف معلمين في عُمان 2026' }, EG: { slug: 'egypt', label: 'مصر', heading: 'وظائف معلمين في مصر 2026' }, BH: { slug: 'bahrain', label: 'البحرين', heading: 'وظائف معلمين في البحرين 2026' }, JO: { slug: 'jordan', label: 'الأردن', heading: 'وظائف معلمين في الأردن 2026' } };
+const HUB_COUNTRY = { QA: { slug: 'qatar', label: 'قطر', heading: 'وظائف معلمين في قطر 2026' }, AE: { slug: 'uae', label: 'الإمارات', heading: 'وظائف معلمين في الإمارات 2026' }, SA: { slug: 'saudi-arabia', label: 'السعودية', heading: 'وظائف معلمين في السعودية 2026' }, KW: { slug: 'kuwait', label: 'الكويت', heading: 'وظائف معلمين في الكويت 2026' }, OM: { slug: 'oman', label: 'عُمان', heading: 'وظائف معلمين في عُمان 2026' }, BH: { slug: 'bahrain', label: 'البحرين', heading: 'وظائف معلمين في البحرين 2026' }, JO: { slug: 'jordan', label: 'الأردن', heading: 'وظائف معلمين في الأردن 2026' } };
 // Subject hubs, matched against the listing's own specialty text. A value that reads as a
 // qualification rather than a subject is skipped instead of being forced into a bucket.
 const HUB_SUBJECTS = [
@@ -1309,11 +1317,12 @@ EN_SCHOLARSHIP_IDS = new Set(liveScholarships.filter((row) => englishScholarship
 if (EN_SCHOLARSHIP_IDS.size) console.log('Scholarships with an English page: ' + EN_SCHOLARSHIP_IDS.size + '.');
 const merged = (jobs.length - liveJobs.length) + (publicScholarships.length - liveScholarships.length);
 if (merged) console.log('Skipping ' + merged + ' merged id(s) that have a forwarding page.');
-const schools = buildSchools(liveJobs);
+const publicJobs = liveJobs.filter((row) => !isEgyptJob(row));
+const schools = buildSchools(publicJobs);
 for (const school of schools) SCHOOL_BY_SLUG.set(school.slug, school);
-await writeGenerated('job', liveJobs);
+await writeGenerated('job', liveJobs, publicJobs);
 await writeGenerated('scholarship', liveScholarships);
 await writeSchools(schools);
-await updateHubPages(liveJobs);
+await updateHubPages(publicJobs);
 await updateSchoolLinks(schools);
 console.log('Static pages generated: ' + liveJobs.length + ' jobs, ' + liveScholarships.length + ' public scholarships and ' + schools.length + ' schools.');
