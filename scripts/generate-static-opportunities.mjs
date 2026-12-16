@@ -99,12 +99,6 @@ function isExpired(item) {
   return /^\d{4}-\d{2}-\d{2}$/.test(d) && d < todayCairo();
 }
 
-// Egypt teaching vacancies remain in the source database and on their old detail URLs,
-// but are outside the site's public job coverage.
-function isEgyptJob(item) {
-  return /(?:\bEgypt\b|مصر|القاهرة|الجيزة|الإسكندرية|القاهره|الجيزه|الاسكندرية|Cairo|Giza|Alexandria|6th of October|6 أكتوبر)/i.test(String(item.location || ''));
-}
-
 function isPublicScholarship(item) {
   return item.is_verified === true &&
     item.eligibility_confirmed === true &&
@@ -782,7 +776,6 @@ function renderPage(kind, item, allRows = []) {
   const source = isJob ? safeUrl(meta.source) : safeUrl(item.verification_url);
   const W = isJob ? null : tgWin(item.id, 'ar', todayCairo());
   const expired = isExpired(item);
-  const excludedJob = isJob && isEgyptJob(item);
   const neutralClosed = CLOSED_NEUTRAL.has(String(item.id));
   const facts = isJob
     ? [
@@ -1007,7 +1000,7 @@ function renderPage(kind, item, allRows = []) {
     GENERATED_MARKER,
     '<!doctype html><html lang="ar" dir="rtl"><head>',
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-    expired || excludedJob ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">',
+    expired ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">',
     '<meta name="description" content="' + escapeHtml(summary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     ...(enStaticPage || enJobPage ? [
@@ -1025,7 +1018,7 @@ function renderPage(kind, item, allRows = []) {
     '<style>' + CSS + (expired ? CLOSED_CSS : '') + '</style>' + jsonLd + '</head><body>',
     '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + backPath + '">' + (isJob ? 'جميع الوظائف' : 'جميع المنح') + '</a><a href="' + enPath + '" lang="en" hreflang="en">English</a></nav></header>',
     '<main><div class="crumb"><a href="/">الرئيسية</a><span>‹</span><a href="' + backPath + '">' + (isJob ? 'الوظائف' : 'المنح') + '</a><span>‹</span><span>التفاصيل</span></div>',
-    '<article id="content"' + (excludedJob ? ' data-tg-excluded="egypt"' : '') + (guard ? ' data-deadline="' + dl + '"' : '') + '><span class="tag">' + (isJob ? 'وظيفة تعليمية' : 'منحة دراسية') + '</span>' + (isFeaturedItem(item, isJob) ? FEATURED_BADGE : ''),
+    '<article id="content"' + (guard ? ' data-deadline="' + dl + '"' : '') + '><span class="tag">' + (isJob ? 'وظيفة تعليمية' : 'منحة دراسية') + '</span>' + (isFeaturedItem(item, isJob) ? FEATURED_BADGE : ''),
     '<h1>' + escapeHtml(title) + '</h1><div class="org">' + (isJob && schoolSlugFor(company)
       ? '<a href="/school/' + schoolSlugFor(company) + '/" style="color:#2563eb;text-decoration:underline">' + escapeHtml(company) + '</a>'
       : escapeHtml(company)) + '</div>',
@@ -1318,7 +1311,7 @@ EN_SCHOLARSHIP_IDS = new Set(liveScholarships.filter((row) => englishScholarship
 if (EN_SCHOLARSHIP_IDS.size) console.log('Scholarships with an English page: ' + EN_SCHOLARSHIP_IDS.size + '.');
 const merged = (jobs.length - liveJobs.length) + (publicScholarships.length - liveScholarships.length);
 if (merged) console.log('Skipping ' + merged + ' merged id(s) that have a forwarding page.');
-const publicJobs = liveJobs.filter((row) => !isEgyptJob(row));
+const publicJobs = liveJobs;
 const schools = buildSchools(publicJobs);
 for (const school of schools) SCHOOL_BY_SLUG.set(school.slug, school);
 await writeGenerated('job', liveJobs, publicJobs);
