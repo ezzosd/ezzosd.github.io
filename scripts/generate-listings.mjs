@@ -180,4 +180,12 @@ await inject('index.html', 'tgStatScholarships', num(verified.length));
 // Countries, not location labels: only a location that resolves to a known country counts, so a
 // scholarship whose location reads "جامعات شريكة" can never inflate the number.
 await inject('index.html', 'tgStatCountries', num(new Set(jobs.concat(verified).map((x) => TGFilters.countryOf(x.location)).filter(Boolean)).size));
+// Hero map legend: same live counts, per dataset (desktop legend + mobile strip).
+const tgCountryCount = (list) => new Set(list.map((x) => TGFilters.countryOf(x.location)).filter(Boolean)).size;
+for (const suf of ['', 'M']) {
+  await inject('index.html', 'tgMapJobs' + suf, num(jobs.length));
+  await inject('index.html', 'tgMapJobCountries' + suf, num(tgCountryCount(jobs)));
+  await inject('index.html', 'tgMapScholarships' + suf, num(verified.length));
+  await inject('index.html', 'tgMapSchCountries' + suf, num(tgCountryCount(verified)));
+}
 console.log('Listing snapshot: ' + jobs.length + ' jobs, ' + scholarships.length + ' scholarships (' + verified.length + ' verified).');
