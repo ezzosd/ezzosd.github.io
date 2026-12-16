@@ -39,6 +39,9 @@ jobs:
       - name: Generate static opportunity pages
         run: node scripts/generate-static-opportunities.mjs
 
+      - name: Merge duplicate job pages and redirect the merged stubs
+        run: node scripts/merge-duplicate-jobs.mjs
+
       - name: Add the written insight paragraph to job pages
         run: node scripts/inject-job-insights.mjs
 
