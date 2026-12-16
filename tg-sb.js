@@ -9,6 +9,12 @@
   function cairoToday() {
     try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); } catch (e) { return new Date().toISOString().slice(0, 10); }
   }
+  function isEgyptJob(row) {
+    return /(?:\bEgypt\b|مصر|القاهرة|الجيزة|الإسكندرية|القاهره|الجيزه|الاسكندرية|Cairo|Giza|Alexandria|6th of October|6 أكتوبر)/i.test(String(row && row.location || ''));
+  }
+  function publicRows(table, rows) {
+    return table === 'jobs' ? (rows || []).filter(function (row) { return !isEgyptJob(row); }) : (rows || []);
+  }
   function sig(rows) {
     return (rows || []).map(function (x) {
       return [x.id, x.title, x.deadline, x.company, x.location, String(x.description || '').length].join('|');
@@ -23,9 +29,11 @@
       from: function (t) {
         var q = { cols: '*', or: '', ord: '', lim: '' };
         function live() {
-          var u = url + '/rest/v1/' + t + '?select=' + encodeURIComponent(q.cols) + q.or + q.ord + q.lim;
+          var cols = q.cols;
+          if (t === 'jobs' && !/(^|,)location(,|$)/.test(cols)) cols += ',location';
+          var u = url + '/rest/v1/' + t + '?select=' + encodeURIComponent(cols) + q.or + q.ord + q.lim;
           return fetch(u, { headers: { apikey: key, Authorization: 'Bearer ' + key } }).then(function (r) {
-            return r.json().then(function (j) { return r.ok ? { data: j, error: null } : { data: null, error: j }; });
+            return r.json().then(function (j) { return r.ok ? { data: publicRows(t, j), error: null } : { data: null, error: j }; });
           }).catch(function (e) { return { data: null, error: e }; });
         }
         function fromSnapshot() {
@@ -33,7 +41,7 @@
           if (!SNAP[t] || !m || (q.ordCol && q.ordCol !== 'created_at.desc')) return Promise.reject(new Error('unsupported'));
           var today = cairoToday();
           return snapshot(t).then(function (rows) {
-            var out = rows.filter(function (r) { var d = String(r.deadline || '').slice(0, 10); return !d || d >= today; });
+            var out = publicRows(t, rows).filter(function (r) { var d = String(r.deadline || '').slice(0, 10); return !d || d >= today; });
             if (q.limN) out = out.slice(0, q.limN);
             return { data: out, error: null };
           });
