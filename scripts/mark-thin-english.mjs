@@ -19,19 +19,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://teachgrant.tech';
 const DRY = process.argv.includes('--dry');
 
-// English pages written for English readers, kept indexable.
-const KEEP = [
-  /^\/en\/$/,
-  /^\/en\/about\/$/,
-  /^\/en\/contact\/$/,
-  /^\/en\/privacy-policy\/$/,
-  /^\/en\/terms\/$/,
-  /^\/en\/schools\/$/,
-  /^\/en\/jobs\/$/,
-  /^\/en\/jobs\/[^/]+\/$/,
-  /^\/en\/scholarships\/$/,
-  /^\/en\/scholarships\/[^/]+\/$/,
-];
+// The whole English mirror stays out of the index: it is a translation of the Arabic source, and
+// the Arabic page is the original work. English pages remain live and reachable, never indexed.
+const KEEP = [];
 
 async function walk(dir, out = []) {
   let entries;
@@ -78,3 +68,26 @@ if (!DRY && removed) await writeFile(sitemapPath, sitemap, 'utf8');
 console.log('English pages: ' + files.length + ', kept indexable: ' + (files.length - blocked.size) +
   ', set noindex: ' + blocked.size + ', meta changed: ' + changed +
   ', sitemap entries removed: ' + removed + ', sitemap URLs now: ' + (sitemap.match(/<loc>/g) || []).length);
+
+// With the English mirror out of the index, the Arabic pages must not advertise it as an
+// hreflang alternate: an alternate pointing at a noindex URL is a conflicting signal. The
+// English pages themselves stay reachable and keep their own canonical.
+async function walkAr(dir, out = []) {
+  let entries;
+  try { entries = await readdir(dir, { withFileTypes: true }); } catch { return out; }
+  for (const e of entries) {
+    if (e.name === 'en' || e.name === 'preview' || e.name.startsWith('.')) continue;
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) await walkAr(p, out);
+    else if (e.name.endsWith('.html')) out.push(p);
+  }
+  return out;
+}
+let hrefFixed = 0;
+for (const file of await walkAr(ROOT)) {
+  const html = await readFile(file, 'utf8');
+  if (!html.includes('hreflang="en"')) continue;
+  const next = html.replace(/[ \t]*<link[^>]*hreflang="en"[^>]*>\s*/gi, '');
+  if (next !== html) { hrefFixed += 1; if (!DRY) await writeFile(file, next, 'utf8'); }
+}
+console.log('Arabic pages with an English hreflang alternate removed: ' + hrefFixed);
