@@ -1135,7 +1135,7 @@ function countPhrase(n) {
   // Non-breaking space: the count and its noun wrap as one unit instead of splitting a heading.
   return arJobsWord(n).replace(' ', '\u00A0').replace('لا\u00A0وظائف مفتوحة', 'لا وظائف مفتوحة');
 }
-const HUB_COUNTRY = { QA: { slug: 'qatar', label: 'قطر', heading: 'وظائف معلمين في قطر 2026' }, AE: { slug: 'uae', label: 'الإمارات', heading: 'وظائف معلمين في الإمارات 2026' }, SA: { slug: 'saudi-arabia', label: 'السعودية', heading: 'وظائف معلمين في السعودية 2026' }, KW: { slug: 'kuwait', label: 'الكويت', heading: 'وظائف معلمين في الكويت 2026' }, OM: { slug: 'oman', label: 'عُمان', heading: 'وظائف معلمين في عُمان 2026' }, BH: { slug: 'bahrain', label: 'البحرين', heading: 'وظائف معلمين في البحرين 2026' }, JO: { slug: 'jordan', label: 'الأردن', heading: 'وظائف معلمين في الأردن 2026' } };
+const HUB_COUNTRY = { QA: { slug: 'qatar', label: 'قطر', heading: 'وظائف معلمين في قطر 2027' }, AE: { slug: 'uae', label: 'الإمارات', heading: 'وظائف معلمين في الإمارات 2027' }, SA: { slug: 'saudi-arabia', label: 'السعودية', heading: 'وظائف معلمين في السعودية 2027' }, KW: { slug: 'kuwait', label: 'الكويت', heading: 'وظائف معلمين في الكويت 2027' }, OM: { slug: 'oman', label: 'عُمان', heading: 'وظائف معلمين في عُمان 2027' }, BH: { slug: 'bahrain', label: 'البحرين', heading: 'وظائف معلمين في البحرين 2027' }, JO: { slug: 'jordan', label: 'الأردن', heading: 'وظائف معلمين في الأردن 2027' } };
 // Subject hubs, matched against the listing's own specialty text. A value that reads as a
 // qualification rather than a subject is skipped instead of being forced into a bucket.
 const HUB_SUBJECTS = [
