@@ -1357,7 +1357,7 @@ var w=document.getElementById('tg-visitor-ad'),t=document.getElementById('tg-vis
 <script>
 (function(){
   var U="https://dutpuwqybdzhjbiwrvcc.supabase.co/rest/v1/",K="sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk";
-  function ymd(d){return d.toISOString().slice(0,10)}
+  function ymd(d){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
   function isEgyptJob(x){return /(?:\bEgypt\b|مصر|القاهرة|الجيزة|الإسكندرية|القاهره|الجيزه|الاسكندرية|Cairo|Giza|Alexandria|6th of October|6 أكتوبر)/i.test(String(x.location||""));}
   var now=new Date(),today=ymd(now),end=ymd(new Date(now.getTime()+14*864e5));
   var en=false;try{en=localStorage.getItem("teachgrant-language")==="en"||/[?&]lang=en/.test(location.search)}catch(e){}
