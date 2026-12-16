@@ -129,6 +129,28 @@ const publicScholarships = scholarships.filter(isPublicScholarship).filter((s) =
 // Merged ids forward to their survivor, so they never get their own sitemap entry.
 const openJobs = jobs.filter((j) => !mergedJobIds.has(String(j.id))).filter((j) => !j.deadline || String(j.deadline).slice(0, 10) >= todayLocal());
 
+// A page goes into the sitemap only when the page itself is indexable. The thin-content pass
+// writes noindex,follow into every page it keeps out of the index, so reading the page's own
+// robots tag keeps the sitemap in step with that decision whatever order the pipeline runs in
+// (the previous behaviour listed pages the site had already told Google to ignore).
+async function isIndexable(rel) {
+  try {
+    const html = await readFile(path.join(ROOT, rel, 'index.html'), 'utf8');
+    return !/<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(html);
+  } catch {
+    return false;
+  }
+}
+
+async function indexableDirs(dirName) {
+  const names = await listSchools(path.join(ROOT, dirName));
+  const keep = [];
+  for (const name of names) {
+    if (await isIndexable(dirName + '/' + name)) keep.push(name);
+  }
+  return keep;
+}
+
 // School pages come from the folders the page generator just wrote, so the sitemap can never
 // list a school page that does not exist.
 async function listSchools(base) {
@@ -141,15 +163,15 @@ async function listSchools(base) {
 }
 // Detail pages are listed only when the page generator actually wrote them, so the sitemap can
 // never point at a /job/<id>/ that does not exist (job 590 was listed while its page was missing).
-const jobPages = await listSchools(path.join(ROOT, 'job'));
-const scholarshipPages = await listSchools(path.join(ROOT, 'scholarship'));
+const jobPages = await indexableDirs('job');
+const scholarshipPages = await indexableDirs('scholarship');
 const hasPage = (dirs) => (dirs.length ? (id) => dirs.includes(String(id)) : () => true);
-const arSchools = await listSchools(path.join(ROOT, 'school'));
-const enSchools = await listSchools(path.join(ROOT, 'en', 'school'));
+const arSchools = await indexableDirs('school');
+const enSchools = await indexableDirs('en/school');
 // English scholarship pages come from the folders scripts/generate-english-scholarships.mjs wrote,
 // so the sitemap can only list pages that actually exist.
-const enScholarships = await listSchools(path.join(ROOT, 'en', 'scholarship'));
-const enJobs = await listSchools(path.join(ROOT, 'en', 'job'));
+const enScholarships = await indexableDirs('en/scholarship');
+const enJobs = await indexableDirs('en/job');
 const enScholarshipSet = new Set(enScholarships);
 const enJobSet = new Set(enJobs);
 const schoolUrls = [

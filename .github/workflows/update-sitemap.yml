@@ -60,9 +60,6 @@ jobs:
       - name: Write the English UI text into /en/
         run: node scripts/localize-english-home.mjs
 
-      - name: Generate sitemap.xml
-        run: node scripts/generate-sitemap.mjs
-
       - name: Build listing snapshot and pre-rendered first screen
         run: node scripts/generate-listings.mjs
 
@@ -81,6 +78,11 @@ jobs:
 
       - name: Mark thin Arabic listing pages and filter the sitemap
         run: node scripts/mark-thin-arabic.mjs
+
+      # Runs last, after the thin passes have written their noindex tags: the sitemap is built
+      # from each page's own robots meta, so this order keeps it accurate in a single run.
+      - name: Generate sitemap.xml
+        run: node scripts/generate-sitemap.mjs
 
       - name: Generate the RSS feed of new listings
         run: node scripts/generate-feed.mjs
