@@ -51,9 +51,6 @@ async function* walk(dir) {
 
 function transform(html, rel = '') {
   let s = html;
-  // ads-host/ is the ad iframe's own page: it carries no site tags, no consent banner and no
-  // AdSense tag, because an ad-network script must never load inside another ad's frame.
-  const adHost = rel.startsWith('ads-host/');
   // 1. fonts
   if (/fonts\.googleapis\.com\/css2?\?family=Cairo/.test(s) || !s.includes('id="tg-font"')) {
     s = s.replace(/<link[^>]*href="https:\/\/fonts\.googleapis\.com\/css2?\?family=Cairo[^>]*>\s*/g, '');
@@ -76,12 +73,12 @@ function transform(html, rel = '') {
     if (pre.length) s = s.replace('</head>', pre.join('') + '</head>');
   }
   // 4. ad loading policy + banner slots (see /tg-ads.js); legal, contact, about and admin pages carry no ads
-  if (!adHost && !s.includes('/tg-ads.js') && !/<meta http-equiv="refresh"/i.test(s)) {
+  if (!s.includes('/tg-ads.js') && !/<meta http-equiv="refresh"/i.test(s)) {
     const m = /<meta charset[^>]*>/i.exec(s) || /<head[^>]*>/i.exec(s);
     if (m) s = s.slice(0, m.index + m[0].length) + '<script src="/tg-ads.js"></script>' + s.slice(m.index + m[0].length);
   }
   // 5. AdSense site verification (the account is not approved yet, so no ad units and no reserved space)
-  if (!adHost && !s.includes(ADSENSE_CLIENT) && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {
+  if (!s.includes(ADSENSE_CLIENT) && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {
     s = s.replace('</head>', ADSENSE_TAG + '</head>');
   }
   // 6. Installable web app: manifest link, theme colour, and service worker registration
@@ -92,7 +89,7 @@ function transform(html, rel = '') {
     if (m) s = s.slice(0, m.index + m[0].length) + PWA_TAG + s.slice(m.index + m[0].length);
   }
   // 6b. Consent Mode v2 defaults, pushed before gtag('config') and before any ad script runs.
-  if (!adHost && !s.includes('gtag("consent","default"')) {
+  if (!s.includes('gtag("consent","default"')) {
     const gi = s.indexOf('<script async src="https://www.googletagmanager.com/gtag/js');
     if (gi > 0) s = s.slice(0, gi) + CONSENT_DEFAULT + s.slice(gi);
     else {
@@ -101,11 +98,11 @@ function transform(html, rel = '') {
     }
   }
   // 6c. The consent banner itself.
-  if (!adHost && !s.includes('/consent.js') && s.includes('</head>')) {
+  if (!s.includes('/consent.js') && s.includes('</head>')) {
     s = s.replace('</head>', CONSENT_JS + '</head>');
   }
   // 7. Google Analytics 4 (the only analytics tag; skipped on meta-refresh redirect stubs)
-  if (!adHost && !s.includes(GA4_ID) && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {
+  if (!s.includes(GA4_ID) && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {
     const m = /<meta charset[^>]*>/i.exec(s) || /<head[^>]*>/i.exec(s);
     if (m) {
       const head = (s.includes('gtag("consent","default"') ? '' : CONSENT_DEFAULT) +
