@@ -1357,15 +1357,25 @@ var w=document.getElementById('tg-visitor-ad'),t=document.getElementById('tg-vis
 <script>
 (function(){
   var U="https://dutpuwqybdzhjbiwrvcc.supabase.co/rest/v1/",K="sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk";
-  function ymd(d){return d.toISOString().slice(0,10)}
+  function ymd(d){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
   function isEgyptJob(x){return /(?:\bEgypt\b|مصر|القاهرة|الجيزة|الإسكندرية|القاهره|الجيزه|الاسكندرية|Cairo|Giza|Alexandria|6th of October|6 أكتوبر)/i.test(String(x.location||""));}
   var now=new Date(),today=ymd(now),end=ymd(new Date(now.getTime()+14*864e5));
   var en=false;try{en=localStorage.getItem("teachgrant-language")==="en"||/[?&]lang=en/.test(location.search)}catch(e){}
-  function get(t,cols,extra){return fetch("/data/"+t+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return j.rows.filter(function(x){var d=String(x.deadline||"").slice(0,10);return d>=today&&d<=end&&(t!=="jobs"||!isEgyptJob(x))&&(t!=="scholarships"||x.status==="open")}).sort(function(a,b){return String(a.deadline)<String(b.deadline)?-1:1}).slice(0,6).map(function(x){return{id:x.id,title:x.title,deadline:String(x.deadline).slice(0,10)}})}).catch(function(){return getLive(t,cols,extra)})}
-  function getLive(t,cols,extra){return fetch(U+t+"?select="+cols+"&deadline=gte."+today+"&deadline=lte."+end+extra+"&order=deadline.asc&limit=6",{headers:{apikey:K,Authorization:"Bearer "+K}}).then(function(r){return r.ok?r.json():[]}).then(function(rows){return t==="jobs"?rows.filter(function(x){return !isEgyptJob(x)}):rows}).catch(function(){return []})}
+  function get(t,cols,extra){return fetch("/data/"+t+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return j.rows.filter(function(x){var d=String(x.deadline||"").slice(0,10);return d>=today&&d<=end&&(t!=="jobs"||!isEgyptJob(x))&&(t!=="scholarships"||(x.status==="open"&&x.is_verified===true&&x.eligibility_confirmed===true))}).sort(function(a,b){return String(a.deadline)<String(b.deadline)?-1:1}).slice(0,6).map(function(x){return{id:x.id,title:x.title,deadline:String(x.deadline).slice(0,10)}})}).catch(function(){return getLive(t,cols,extra)})}
+  function getLive(t,cols,extra){
+    return fetch(U+t+"?select="+cols+"&deadline=gte."+today+"&deadline=lte."+end+extra+"&order=deadline.asc&limit=6",{headers:{apikey:K,Authorization:"Bearer "+K}})
+      .then(function(r){return r.ok?r.json():[]})
+      .then(function(rows){
+        if(t!=="jobs")return rows;
+        return fetch("/data/redirects.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(map){
+          var merged=new Set(Object.keys((map&&map.jobs)||{}));
+          return rows.filter(function(x){return !isEgyptJob(x)&&!merged.has(String(x.id))});
+        }).catch(function(){return rows.filter(function(x){return !isEgyptJob(x)})});
+      }).catch(function(){return []});
+  }
   var __box=document.getElementById("closingSoon"),__list=document.getElementById("closingSoonList");
   if(__list&&__list.children.length){__box.hidden=false;if(en)document.getElementById("closingSoonTitle").textContent="Closing soon";return;}
-  Promise.all([get("jobs","id,title,deadline,location",""),get("scholarships","id,title,deadline","&status=eq.open")]).then(function(r){
+  Promise.all([get("jobs","id,title,deadline,location",""),get("scholarships","id,title,deadline,is_verified,eligibility_confirmed,status","&status=eq.open&is_verified=eq.true&eligibility_confirmed=eq.true")]).then(function(r){
     var items=[];
     r[0].forEach(function(x){items.push({k:"job",x:x})});r[1].forEach(function(x){items.push({k:"scholarship",x:x})});
     items.sort(function(a,b){return a.x.deadline<b.x.deadline?-1:1});items=items.slice(0,8);

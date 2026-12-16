@@ -12,8 +12,25 @@
   function isEgyptJob(row) {
     return /(?:\bEgypt\b|مصر|القاهرة|الجيزة|الإسكندرية|القاهره|الجيزه|الاسكندرية|Cairo|Giza|Alexandria|6th of October|6 أكتوبر)/i.test(String(row && row.location || ''));
   }
+  var mergedJobsPromise = null;
+  function mergedJobIds() {
+    if (!mergedJobsPromise) {
+      mergedJobsPromise = fetch('/data/redirects.json').then(function (r) {
+        if (!r.ok) throw new Error('redirect map');
+        return r.json();
+      }).then(function (j) {
+        return new Set(Object.keys((j && j.jobs) || {}).map(String));
+      }).catch(function () { return new Set(); });
+    }
+    return mergedJobsPromise;
+  }
   function publicRows(table, rows) {
-    return table === 'jobs' ? (rows || []).filter(function (row) { return !isEgyptJob(row); }) : (rows || []);
+    rows = rows || [];
+    if (table === 'jobs') return rows.filter(function (row) { return !isEgyptJob(row); });
+    if (table === 'scholarships') return rows.filter(function (row) {
+      return row.is_verified === true && row.eligibility_confirmed === true && row.status === 'open';
+    });
+    return rows;
   }
   function sig(rows) {
     return (rows || []).map(function (x) {
@@ -33,7 +50,13 @@
           if (t === 'jobs' && !/(^|,)location(,|$)/.test(cols)) cols += ',location';
           var u = url + '/rest/v1/' + t + '?select=' + encodeURIComponent(cols) + q.or + q.ord + q.lim;
           return fetch(u, { headers: { apikey: key, Authorization: 'Bearer ' + key } }).then(function (r) {
-            return r.json().then(function (j) { return r.ok ? { data: publicRows(t, j), error: null } : { data: null, error: j }; });
+            return r.json().then(function (j) {
+              if (!r.ok) return { data: null, error: j };
+              if (t === 'jobs') return mergedJobIds().then(function (ids) {
+                return { data: publicRows(t, j).filter(function (row) { return !ids.has(String(row.id)); }), error: null };
+              });
+              return { data: publicRows(t, j), error: null };
+            });
           }).catch(function (e) { return { data: null, error: e }; });
         }
         function fromSnapshot() {
