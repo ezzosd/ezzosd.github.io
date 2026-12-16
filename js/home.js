@@ -204,6 +204,10 @@ const TG_SNAP = {};
         function tgCairoToday() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
         function tgSig(rows) { return (rows || []).map(function (x) { return [x.id, x.title, x.deadline, x.company, x.location, String(x.description || '').length].join('|'); }).join('~'); }
         function tgOpen(rows) { const t = tgCairoToday(); return rows.filter(function (x) { const d = String(x.deadline || '').slice(0, 10); return !d || d >= t; }); }
+        function tgIsEgyptJob(row) {
+            return /(?:\bEgypt\b|مصر|القاهرة|الجيزة|الإسكندرية|القاهره|الجيزه|الاسكندرية|Cairo|Giza|Alexandria|6th of October|6 أكتوبر)/i.test(String(row && row.location || ''));
+        }
+        function tgPublicJobs(rows) { return (rows || []).filter(function (row) { return !tgIsEgyptJob(row); }); }
         // Listings come from the static snapshot first (no database round trip before first paint);
         // the live table is re-read after load and the page re-renders only if something changed.
         function tgRevalidate(key, first, liveFn) {
@@ -214,7 +218,7 @@ const TG_SNAP = {};
             // The build writes a small homepage snapshot (open rows, short card text); the full
             // table is only read if that file is missing.
             let rows; try { rows = tgOpen(await tgSnap('home-jobs')); } catch (e) { try { rows = tgOpen(await tgSnap('jobs')); } catch (e2) { return loadJobsLive(); } }
-            return rows;
+            return tgPublicJobs(rows);
         }
         async function loadScholarships() {
             let rows; try { rows = tgFilterScholarships(tgOpen(await tgSnap('home-scholarships'))); } catch (e) { try { rows = tgFilterScholarships(tgOpen(await tgSnap('scholarships'))); } catch (e2) { return loadScholarshipsLive(); } }
@@ -237,7 +241,7 @@ const TG_SNAP = {};
                 console.error('خطأ في تحميل الوظائف:', error);
                 throw new Error('تعذر تحميل الوظائف. تحقق من الاتصال وحاول مرة أخرى.');
             }
-            return Array.isArray(data) ? data : [];
+            return tgPublicJobs(Array.isArray(data) ? data : []);
         }
 
         async function loadScholarshipsLive() {
