@@ -165,6 +165,17 @@ html[dir='ltr'] .copy ul,html[dir='ltr'] .copy ol{padding-inline-start:24px}
     '<div class="tg-page-ad" aria-label="Advertisement area"><span class="tg-page-ad-label">Advertisement</span><div class="tg-page-ad-slot" id="tg-page-ad-slot"></div></div>'+
     (apply?'<a class="apply" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">Apply on the official website ↗</a>':'<p class="muted">No application link has been added yet.</p>');
    loadRelatedJobs(j.id);
+   (function(){
+     if(sessionStorage.getItem('tb_admin_mode')==='1')return;
+     var slot=document.getElementById('tg-page-ad-slot');
+     if(!slot||slot.dataset.loaded==='1')return;
+     slot.dataset.loaded='1';
+     window.atOptions={key:'78266c4832fe41249a5bd02e3f9ee8cd',format:'iframe',height:250,width:300,params:{}};
+     var adScript=document.createElement('script');
+     adScript.setAttribute('data-cfasync','false');
+     adScript.src='https://bauval.org/22/78266c4832fe41249a5bd02e3f9ee8cd';
+     slot.appendChild(adScript);
+   })();
    const schema={'@context':'https://schema.org','@type':'JobPosting','title':title,'description':description||desc,'hiringOrganization':{'@type':'Organization','name':j.company||'Employer'},'url':canonical};
    const remoteCountries=Array.isArray(meta.remoteCountries)?meta.remoteCountries.filter(code=>/^[A-Z]{2}$/.test(String(code).toUpperCase())).map(code=>String(code).toUpperCase()):[];
    if(meta.remote===true){

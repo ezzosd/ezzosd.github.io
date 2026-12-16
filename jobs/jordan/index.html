@@ -78,4 +78,14 @@ const FB='<span class="tg-feat" style="display:inline-block;background:#d9a441;c
 (async()=>{const box=document.getElementById("jobs");try{const {data,error}=await client.from("jobs").select("*").or('deadline.is.null,deadline.gte.'+new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})).order("created_at",{ascending:false});if(error)throw error;let rows=(data||[]).filter(j=>{const location=String(j.location||"").trim().toLocaleLowerCase("ar");return aliases.some(alias=>location.includes(alias.toLocaleLowerCase("ar")));});const count=document.createElement("p");count.className="muted";count.textContent="عدد الفرص المطابقة حالياً: "+rows.length;if(window.tgSetHubCount)window.tgSetHubCount(rows.length);box.parentNode.insertBefore(count,box);rows=rows.filter(j=>isF(meta(j.description))).concat(rows.filter(j=>!isF(meta(j.description))));if(!rows.length){box.innerHTML='<p class="status">لا توجد حالياً إعلانات وظائف مطابقة في قاعدة البيانات. تابع الصفحة لاحقاً أو تصفح جميع الفرص من الموقع الرئيسي.</p>';return}box.innerHTML=rows.map(j=>{const m=meta(j.description);const apply=safeUrl(j.apply_link||j.link||j.url);return '<article class="job"><h3><a class="job-title-link" href="/job/'+encodeURIComponent(j.id)+'/">'+esc(j.title||"وظيفة تعليمية")+'</a>'+(isF(m)?FB:'')+'</h3><p class="muted">'+esc(j.company||"جهة العمل غير محددة")+'</p><p>الدولة: '+esc(j.location||"")+'</p><p>المدينة: '+esc(m.city||"غير محددة")+'</p><p>التخصص: '+esc(m.specialty||"غير محدد")+'</p><p class="muted">'+esc(clean(j.description).slice(0,240))+'</p>'+(apply!=="#"?'<a class="apply" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">التقديم على الوظيفة ↗</a>':'')+'</article>'}).join("")}catch(e){console.error(e);box.innerHTML='<p class="status">تعذر تحميل الوظائف حالياً. يمكنك تصفح أحدث الفرص من الموقع الرئيسي.</p>'}})();
 </script>
 
+<script>
+(function(){
+ if(sessionStorage.getItem('tb_admin_mode')==='1')return;
+ var slot=document.getElementById('tg-page-ad-slot');
+ if(!slot||slot.dataset.loaded==='1')return;
+ slot.dataset.loaded='1';
+ window.atOptions={key:'78266c4832fe41249a5bd02e3f9ee8cd',format:'iframe',height:250,width:300,params:{}};
+ var s=document.createElement('script');s.setAttribute('data-cfasync','false');s.src='https://bauval.org/22/78266c4832fe41249a5bd02e3f9ee8cd';slot.appendChild(s);
+})();
+</script>
 </body></html>

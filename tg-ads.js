@@ -12,7 +12,7 @@
 (function (w) {
   var d = document;
   w.TG_BLOCK_SOCIAL_BAR = true;
-  var ADS_ENABLED = false;  /* off during AdSense review; set true to restore Adsterra */
+  var ADS_ENABLED = true;
   var AD_BOXES = '#tg-visitor-ad,.teachgrant-desktop-ad,.teachgrant-side-ad,.teachgrant-ad-slot,.tg-page-ad,.tg-mid-ad,#tg-page-ad-slot,#tg-300x250-slot,#tg-native-ad-slot';
   var UNITS = {
     s: { key: '46faab192c449aa12daeec954acec581', w: 320, h: 50 },
