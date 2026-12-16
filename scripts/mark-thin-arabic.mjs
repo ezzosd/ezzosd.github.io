@@ -1,4 +1,4 @@
-// Flags Arabic listing pages whose own text is too thin to index.
+// Flags Arabic listing and school pages whose own text is too thin to index.
 //
 // A listing page carries a lot of shared furniture (breadcrumb, facts, FAQ, related jobs). What
 // makes it worth indexing is the words that are not shared with the other listings, so this
@@ -72,7 +72,7 @@ function setRobots(html, noindex) {
 
 const blocked = new Set();
 let changed = 0;
-for (const type of ['job', 'scholarship']) {
+for (const type of ['job', 'scholarship', 'school']) {
   const pages = await pagesIn(type);
   const own = ownWordCount(pages);
   pages.forEach(async (p, i) => {});
