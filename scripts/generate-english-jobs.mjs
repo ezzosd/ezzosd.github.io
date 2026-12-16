@@ -7,6 +7,7 @@
 // one; its /en/job.html?id= fallback still exists.
 //
 // Usage: node scripts/generate-english-jobs.mjs
+// The public English jobs feed follows the same Gulf-first location scope as the Arabic directory.
 
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
