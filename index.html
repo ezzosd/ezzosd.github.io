@@ -195,7 +195,7 @@
 
         footer { background-color: var(--primary-dark); color: white; padding: 60px 0 20px; }
         .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
-        .footer-col h4 { font-size: 1.2rem; margin-bottom: 20px; color: var(--primary-light); }
+        .footer-col h3 { font-size: 1.2rem; margin-bottom: 20px; color: var(--primary-light); }
         .footer-col ul { list-style: none; }
         .footer-col ul li { margin-bottom: 10px; }
         .footer-col ul a { color: #CBD5E1; transition: color 0.3s; }
@@ -373,7 +373,7 @@
       .btn-apply { border-radius:12px;background:linear-gradient(135deg,#173d62,#2563a6);padding:12px 16px; }
       .btn-apply:hover { background:linear-gradient(135deg,#d9a441,#edbd62);color:#172b43; }
       footer { background:linear-gradient(135deg,#102b46,#0b2035);padding:54px 0 20px; }
-      .footer-col h4 { color:#e4b34e; }
+      .footer-col h3 { color:#e4b34e; }
       .footer-bottom { border-color:rgba(255,255,255,.14); }
       
       
@@ -509,7 +509,7 @@
         #extra-offers > div { grid-template-columns:1fr !important; gap:10px !important; }
         footer { padding:36px 0 18px; }
         .footer-grid { grid-template-columns:1fr; gap:22px; margin-bottom:25px; }
-        .footer-col h4 { margin-bottom:9px; }
+        .footer-col h3 { margin-bottom:9px; }
         .social-list { gap:8px; }
         .social-list li a { padding:8px 11px; }
         #offersFloatBtn { bottom:14px; right:12px; z-index:90; min-height:42px; }
@@ -1241,11 +1241,11 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
             <div class="container">
                 <div class="footer-grid">
                     <div class="footer-col">
-                        <h4>TeachGrant — تيتش جرانت</h4>
+                        <h3>TeachGrant — تيتش جرانت</h3>
                         <p style="color: #CBD5E1; line-height: 1.8;" data-i18n="footerIntro">جسرك نحو مستقبل تعليمي أفضل. نجمع لك أفضل الفرص والمنح من جميع أنحاء العالم في مكان واحد.</p>
                     </div>
                     <div class="footer-col">
-                        <h4 data-i18n="footerQuickLinks">روابط سريعة</h4>
+                        <h3 data-i18n="footerQuickLinks">روابط سريعة</h3>
                         <ul>
                             <li><a href="#jobs">الوظائف التعليمية</a></li>
                             <li><a href="/schools/">دليل المدارس</a></li>
@@ -1256,12 +1256,12 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
                             <li><a href="/scholarships/vocational/">منح التعليم المهني والتقني</a></li>
                             <li><a href="/scholarships/masters/">منح الماجستير</a></li>
                             <li><a href="/scholarships/fully-funded/">المنح الممولة بالكامل</a></li>
-                            <li><a href="/jobs/uae/">وظائف معلمين في الإمارات 2026</a></li><li><a href="/jobs/saudi-arabia/">وظائف معلمين في السعودية 2026</a></li><li><a href="/jobs/kuwait/">وظائف معلمين في الكويت 2026</a></li><li><a href="/jobs/oman/">وظائف معلمين في عُمان 2026</a></li><li></li><li><a href="/jobs/bahrain/">وظائف معلمين في البحرين 2026</a></li><li><a href="/jobs/jordan/">وظائف معلمين في الأردن 2026</a></li>
+                            <li><a href="/jobs/uae/">وظائف معلمين في الإمارات 2026</a></li><li><a href="/jobs/saudi-arabia/">وظائف معلمين في السعودية 2026</a></li><li><a href="/jobs/kuwait/">وظائف معلمين في الكويت 2026</a></li><li><a href="/jobs/oman/">وظائف معلمين في عُمان 2026</a></li><li><a href="/jobs/bahrain/">وظائف معلمين في البحرين 2026</a></li><li><a href="/jobs/jordan/">وظائف معلمين في الأردن 2026</a></li>
                             <li><a href="/jobs/qatar/">وظائف معلمين في قطر 2026</a></li>
                         </ul>
                     </div>
                     <div class="footer-col">
-                        <h4 data-i18n="footerContact">تواصل معنا</h4>
+                        <h3 data-i18n="footerContact">تواصل معنا</h3>
                         <ul id="socialLinksFooter" class="social-list">
                             <li><a href="mailto:contact@teachgrant.tech" aria-label="راسل TeachGrant عبر البريد الإلكتروني"><i class="fas fa-envelope"></i> <span dir="ltr">contact@teachgrant.tech</span></a></li>
                             <li><a id="link-fb" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> <span data-i18n="facebook">فيسبوك</span></a></li>
@@ -1305,7 +1305,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
 
 
     <script>window.TGX={jobs:{},scholarships:{},get:function(k,id){var m=this[k]||{};return m[String(id)]||null;}};(function(){var en=false;try{en=localStorage.getItem('teachgrant-language')==='en'||/[?&]lang=en/.test(location.search)||document.documentElement.lang==='en'}catch(e){}if(!en)return;fetch('/data/translations.json').then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;window.TGX.jobs=d.jobs||{};window.TGX.scholarships=d.scholarships||{};try{if(typeof renderPublicData==='function')renderPublicData();}catch(e){}try{if(typeof renderLatestRails==='function')renderLatestRails();}catch(e){}}).catch(function(){});})();</script><script src="/tg-filters.js" defer></script><script src="/tg-stories.js" defer></script><script src="/tg-windows.js" defer></script>
-    <script src="/js/home.js?v=20261210" defer></script>
+    <script src="/js/home.js?v=20261216" defer></script>
 
 
 
