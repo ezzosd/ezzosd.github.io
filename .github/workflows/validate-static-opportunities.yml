@@ -24,6 +24,8 @@ jobs:
           node --check scripts/site-schema.mjs
           node --check scripts/inject-site-schema.mjs
           node --check scripts/generate-feed.mjs
+          node --check tg-sb.js
+          node --check services/tools.js
       - name: Check generated page routing references
         run: |
           grep -q '"/job/"' index.html || grep -q "'/job/'" index.html
