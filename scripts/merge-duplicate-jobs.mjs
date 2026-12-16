@@ -21,7 +21,7 @@ function schoolHref(html) { const m = /href="(\/school\/[^"]+\/)"/.exec(html); r
 function jobHrefs(html) { return [...html.matchAll(/href="(\/job\/\d+\/)"/g)].map(m => m[1]); }
 
 function redirectPage(target, label) {
-  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+  return '<!doctype html><html lang="ar" dir="rtl" ' + STUB_MARK + '="1"><head><meta charset="utf-8">' +
     '<title>' + label + '</title>' +
     '<link rel="canonical" href="https://teachgrant.tech' + target + '">' +
     '<meta name="robots" content="noindex,follow">' +
