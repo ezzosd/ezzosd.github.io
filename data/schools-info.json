@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12",
+ "generated": "2026-12-16",
  "schools": {
   "dubai-british-school-emirates-hills": {
    "intro": "مدرسة دبي البريطانية – إميرتس هيلز مدرسة دولية بريطانية في منطقة إميرتس هيلز بدبي، داخل مجتمع ذا سبرينغز آند ميدوز. تأسست عام 2005 وتتبع مجموعة Taaleem، وتستقبل الطلاب من سن 3 إلى 18 عامًا، ويدرس بها أكثر من ألف طالب. تقوم فلسفتها على التعليم الإيجابي والرفاهية الطلابية إلى جانب التحصيل الأكاديمي.",
@@ -34,12 +34,12 @@
    "checked": "2026-12-12"
   },
   "muna-british-academy": {
-   "intro": "مدرسة منى البريطانية مدرسة بالمنهج البريطاني في أبوظبي، وتصف نفسها بأنها أقدم مدارس أبوظبي حصولًا على تقييم «متميز» من دائرة التعليم والمعرفة (ADEK).",
-   "introEn": "Muna British Academy is a British-curriculum school in Abu Dhabi that describes itself as the emirate's longest-standing school rated 'Outstanding' by the Abu Dhabi Department of Education and Knowledge (ADEK).",
-   "source": "https://www.munabritishacademy.ae/about/",
-   "sourceLabel": "الموقع الرسمي للمدرسة",
-   "sourceLabelEn": "the school's website",
-   "checked": "2026-12-12"
+   "intro": "أكاديمية منى البريطانية (Muna British Academy) مدرسة بريطانية في جزيرة السعديات بأبوظبي، تُدرّس المنهج الوطني الإنجليزي من مرحلة الحضانة حتى الصف التاسع، مع توسّع تدريجي نحو المراحل الثانوية العليا. حصلت المدرسة على تقييم «متميّز» من دائرة التعليم والمعرفة في أبوظبي ثلاث مرات متتالية، وتصف إدارتها نفسها بأنها من أقدم المدارس الحاصلة على هذا التقييم في الإمارة. انتقلت المدرسة إلى حرم جديد في السعديات أطلقت عليه «حرم لاجونز»، صُمم وفق معايير الاستدامة وحصل على تصنيف «استدامة اللؤلؤة 5»، وهو أعلى تصنيف في برنامج استدامة؛ وبذلك تكون أول مدرسة في أبوظبي وأول مشروع تعليمي في الإمارة يحصل على هذا التصنيف، والثالث على مستوى المباني في المنطقة. يضم الحرم مسابح ومسارح وقاعات رياضية وملاعب كرة قدم للصغار والكبار ومختبرات علوم وتقنية واستوديوهات للدراما والرقص، وتقول المدرسة إنها جزء من مجموعة الدار أكاديميز. وتقوم فلسفتها المعلنة على «تمكين الجيل القادم من تشكيل مستقبلنا»، مع قيم خمس: التميّز والإبداع والشغف والاحترام والتعاون، وتربط ذلك برفاهية الطلاب وشراكة أولياء الأمور. أما ما يهم المعلم المتقدم فعليًا: المدرسة تعمل بمنهج إنجليزي وتخضع لتفتيش «ارتقاء» في أبوظبي، فالإعلانات تتوقع خبرة في المنهج الوطني الإنجليزي وفي التعامل مع متطلبات التفتيش والتخطيط للدروس، وتوسّع المرحلة الثانوية يعني طلبًا متزايدًا على معلمي المواد في الصفوف الأعلى. وتنشر المدرسة إعلاناتها على منصتها، وتظهر الوظائف المفتوحة منها هنا مع تاريخ الإغلاق ورابط التقديم الرسمي.",
+   "introEn": "Muna British Academy is a British school on Saadiyat Island in Abu Dhabi, teaching the English National Curriculum from Nursery to Year 9 as its secondary provision grows. It has been rated Outstanding by Abu Dhabi's Department of Education and Knowledge (ADEK) three times in a row. Its new Saadiyat campus, the Lagoons, was built to sustainability standards and holds the Estidama Pearl 5 rating: the first school in Abu Dhabi and the first education project in the emirate to reach it. The campus includes pools, an auditorium, sports pitches, science and technology labs, and drama and dance studios, and the school says it is part of Aldar Academies. For a teacher, the English curriculum and ADEK inspection framework shape what the adverts ask for, and the growing secondary phase means steady demand for subject teachers in the upper years.",
+   "source": "https://www.munabritishacademy.ae/lagoons-admissions/",
+   "sourceLabel": "الموقع الرسمي لأكاديمية منى البريطانية",
+   "sourceLabelEn": "the Muna British Academy website",
+   "checked": "2026-12-16"
   },
   "newton-british-academy-barwa-city": {
    "intro": "أكاديمية نيوتن البريطانية – مدينة بروة في قطر جزء من مدارس نيوتن الدولية، وحصلت في مايو 2022 على تقييم «متميز» في المجالات التعليمية الثمانية من هيئة المدارس البريطانية بالخارج (BSO) ووزارة التعليم البريطانية.",
@@ -154,12 +154,12 @@
    "checked": "2026-12-12"
   },
   "dubai-british-school-jumeirah-park": {
-   "intro": "تأسست مدرسة دبي البريطانية – جميرا بارك عام 2015 في قلب جميرا بارك بدبي، وتقدم تعليمًا بريطانيًا للطلاب من 5 إلى 18 عامًا من مختلف الجنسيات.",
-   "introEn": "Dubai British School Jumeirah Park was founded in 2015 in the heart of Jumeirah Park, Dubai, and offers a British education to students aged 5 to 18 from around the world.",
+   "intro": "مدرسة دبي البريطانية – جُميرا بارك (Dubai British School Jumeirah Park) مدرسة بريطانية تأسست عام 2015 في قلب منطقة جُميرا بارك بدبي، وتستقبل طلابًا من سن 5 إلى 18 عامًا من جنسيات مختلفة، وتقدّم منهجًا بريطانيًا واسعًا ومتوازنًا. المدرسة جزء من مجموعة مدارس دبي البريطانية (Dubai British Schools)، التي تضم أيضًا مدرسة دبي البريطانية – إميرتس هيلز. وتقول المدرسة إنها تضع رفاهية الطلاب ومصلحة المجتمع في قلب عملها، وإن رسالتها اكتشاف مواهب كل طالب سواء كانت أكاديمية أو رياضية أو فنية، مع قيمة متساوية للرياضة والفنون والأنشطة الإثرائية إلى جانب التحصيل الأكاديمي. وتلفت المدرسة إلى شراكة عمل مع «دبي بيرفورمنج آرتس» (Dubai Performing Arts) وإلى مرافق ومنهج في الفنون التعبيرية، وتعتبر ذلك ما يميّزها عن غيرها من المدارس البريطانية في دبي. وتصف نفسها بأنها من المدارس البريطانية الحديثة التي انطلقت بنجاح في السنوات الأخيرة، وأنها تبني علاقتها مع أولياء الأمور على الاستماع والاستجابة السريعة. أما ما يهم المعلم المتقدم: المدرسة تعمل بالمنهج البريطاني ومراحلها من الابتدائي إلى الثانوي، وتخضع لتفتيش هيئة المعرفة والتنمية البشرية في دبي، فالإعلانات تطلب عادة خبرة في المنهج البريطاني وفي المرحلة المحددة، وقد تذكر الفنون التعبيرية أو الرياضة كجزء من نصاب المدرسة. الوظائف المفتوحة لدى المدرسة تُعرض هنا مع تاريخ الإغلاق المعلن ورابط التقديم الرسمي.",
+   "introEn": "Dubai British School Jumeirah Park is a British school founded in 2015 in the Jumeirah Park district of Dubai, teaching students aged 5 to 18 from many nationalities. It is part of the Dubai British Schools group, which also includes Dubai British School Emirates Hills. The school says it puts student wellbeing and the interests of its community first, and its mission is to find and develop each student's talents, whether academic, sporting or artistic, giving sport, the expressive arts and enrichment the same weight as academic standards. It points to a partnership with Dubai Performing Arts and to its expressive-arts curriculum as what sets it apart among British schools in the city. For applicants, the British curriculum, the KHDA inspection framework and the age range from primary to sixth form shape what the adverts ask for.",
    "source": "https://www.dubaibritishschools.com/our-british-schools/jumeirah-park",
    "sourceLabel": "الموقع الرسمي لمدارس دبي البريطانية",
    "sourceLabelEn": "the Dubai British Schools website",
-   "checked": "2026-12-12"
+   "checked": "2026-12-16"
   },
   "the-aquila-school": {
    "intro": "افتُتحت مدرسة أكويلا في دبي عام 2018، وبدأت بمراحل الطفولة المبكرة والمرحلة الابتدائية، وتصف نفسها بأنها مجتمع مدرسي يحتفل بثقافة الإمارات وتقاليدها.",
@@ -1232,6 +1232,38 @@
    "sourceLabel": "صفحة المدرسة على موقع مدارس الشراكة – دائرة التعليم والمعرفة (ADEK)",
    "sourceLabelEn": "the school page on the ADEK charter schools website",
    "checked": "2026-12-12"
+  },
+  "al-bassam-schools": {
+   "intro": "مدارس البسّام (Al-Bassam Schools) مجموعة مدارس أهلية في الدمام شرق السعودية، تأسست عام 2001 بخطوة أولى تمثلت في افتتاح مدرسة للبنات استقبلت في بدايتها مرحلتي رياض الأطفال والابتدائي للبنين والبنات، ثم توسّعت تدريجيًا حتى صارت مؤسسة تعليمية متكاملة تخدم المراحل من رياض الأطفال إلى الثانوية. تقع المدارس في حي الشاطئ على شارع المحار في الدمام، ولها ثلاثة مقرات: مبنى للبنين ومبنى للبنات ومدرسة دولية، لكل منها رقم تواصل مستقل. وتقدم المدارس برنامجًا يجمع المنهج الأمريكي وبرنامج البكالوريا الدولية (IB) إلى جانب المنهج الوطني المعتمد، وهو مزيج يظهر أثره في نوعية الشهادات التي تطلبها الإعلانات وفي المصطلحات التي تستخدمها لوصف المراحل. وتربط المدرسة فلسفتها برؤية السعودية 2030، وتتحدث عن بيئة تعليمية تجمع التحصيل الأكاديمي وتربية القيم وبناء الشخصية والتمكين الرقمي، وعن استثمارها في فريق من المعلمين المؤهلين. أما ما يعنيه ذلك لمن يقدّم على وظيفة فيها: المدرسة تعمل بأكثر من مسار منهجي في الوقت نفسه، فالإعلان غالبًا يحدد المسار والمرحلة والمقر (بنين أو بنات أو المدرسة الدولية)، ومن يقرأ الإعلان جيدًا يعرف أي قسم سيعمل فيه وأي منهج سيُدرّس. والوظائف المفتوحة لدى المدارس تظهر في هذه الصفحة مع تاريخ الإغلاق المعلن ورابط التقديم الرسمي لدى المدرسة.",
+   "introEn": "Al-Bassam Schools is a private school group in Dammam in eastern Saudi Arabia, founded in 2001 with a first girls' school that began with kindergarten and primary grades for boys and girls. It has since grown into a full institution covering kindergarten through secondary school, with three sites in the Al-Shati district on Al-Mahar Street: a boys' campus, a girls' campus and an international school. It offers a programme that combines the American curriculum, the International Baccalaureate and the approved national curriculum, and ties its approach to Saudi Vision 2030, values education and digital skills. For applicants, the important detail is that the advert usually names the curriculum, the stage and the campus, so the posting itself tells you which section and which programme the role belongs to.",
+   "source": "https://albassamschools.com/en/about-our-school/",
+   "sourceLabel": "الموقع الرسمي لمدارس البسّام",
+   "sourceLabelEn": "the Al-Bassam Schools website",
+   "checked": "2026-12-16"
+  },
+  "american-united-school-of-kuwait": {
+   "intro": "المدرسة الأمريكية المتحدة في الكويت (American United School of Kuwait – AUS) مدرسة أمريكية المنهج في منطقة حولي، وتقدّم نفسها كمجتمع تعليمي يضم أكثر من 1200 طالب و189 معلمًا من 51 جنسية. وتذكر المدرسة على موقعها نسبًا صغيرة للفصل: 1 إلى 20 في المرحلة الابتدائية و1 إلى 16 في الثانوية، إلى جانب 55 فريقًا رياضيًا وبرنامج تقنية يوفر جهازًا لكل طالب («التعلم في أي وقت وأي مكان»). وتخرّج في دفعة 2026 نحو 92 طالبًا، وهي أرقام تعطي فكرة عن حجم المدرسة ونطاق عملها. رسالة المدرسة المعلنة هي تقديم تعليم أمريكي متميّز يجعل الطالب متعلمًا مدى الحياة ومواطنًا عالميًا مسؤولًا، وتضيف في فلسفتها أن التعلم لا ينحصر في الفصل، وأنها تتعامل مع الطالب ككل بمشاركة الأسرة، وتحترم القيمة الثقافية والاجتماعية لكل فرد، وتتعامل مع التقنية كجزء أصيل من حياة الطالب لا كإضافة. وللمدرسة شراكة مع مؤسسة ريال مدريد (Real Madrid Foundation) في الكويت، وهي شراكة تظهر في برامج الرياضة والأنشطة. أما ما يفيد المعلم المتقدم: المنهج أمريكي والتدريس بالإنجليزية، والإعلانات تذكر المرحلة (ابتدائي أو ثانوي) وال مادة، ومن يقدّم لوظيفة في مدرسة بهذا الحجم يجد عادة هيكلًا إداريًا واضحًا وأقسامًا منفصلة لكل مرحلة. الوظائف المفتوحة في المدرسة تُعرض في هذه الصفحة مع تاريخ الإغلاق ورابط التقديم الرسمي.",
+   "introEn": "American United School of Kuwait (AUS) is an American-curriculum school in Hawalli, Kuwait. Its own figures put the community at more than 1,200 students and 189 teachers from 51 nationalities, with class ratios of 1:20 in the elementary years and 1:16 in secondary, 55 sports teams, a one-device-per-student technology programme, and 92 graduates in the class of 2026. Its stated mission is an outstanding American education that produces lifelong learners and responsible global citizens, and it describes learning as something that happens anywhere rather than only in a classroom. It also runs a partnership with the Real Madrid Foundation in Kuwait. For a teacher, the adverts name the stage and the subject, and a school of this size runs separate elementary and secondary structures.",
+   "source": "https://www.aus.edu.kw/",
+   "sourceLabel": "الموقع الرسمي للمدرسة الأمريكية المتحدة في الكويت",
+   "sourceLabelEn": "the American United School of Kuwait website",
+   "checked": "2026-12-16"
+  },
+  "cole-al-jabr": {
+   "intro": "مدرسة الجبر (École Al Jabr) مدرسة فرنسية في الدار البيضاء بالمغرب، تأسست عام 1986، وهي معتمدة من وزارة التربية الوطنية الفرنسية وشريكة للوكالة الفرنسية للتعليم في الخارج (AEFE)، ويؤدي تعليمها إلى امتحاني «بريفيه» و«بكالوريا» الفرنسيين. تستقبل المدرسة الطلاب من مرحلة «التمهيدي الصغير جدًا» (toute petite section) حتى الصف النهائي (Terminale)، وتعمل على ثلاثة مواقع داخل الدار البيضاء: موقع الأوازيس (Oasis) وموقع بوسكورة (Bouskoura) وموقع دار بوعزة (Dar Bouazza)، وللموقع الأول عنوانان منفصلان للتمهيدي والابتدائي من جهة وللإعدادي والثانوي من جهة أخرى. وتقول المدرسة إن لها أربعة عقود من الخبرة، وإنها تعمل على ضمان جودة الاستقبال والتكوين والمرافقة لكل طالب بهدف قيادته إلى التميّز، ودعم نموه وثقافته، وتنمية قيمه المدنية وحسه النقدي، وتسهيل اندماجه الاجتماعي والمهني. وتقوم قيمها المعلنة على الاحترام والنمو والالتزام والتميّز، ويديرها حاليًا مدير فرنسي جديد. أما ما يفيد المعلم المتقدم: المدرسة تسير على المنهج الفرنسي وتُدرّس بالفرنسية في الأساس، والإعلانات تذكر المرحلة والموقع، ومن يعمل فيها يحتاج إلمامًا بالمناهج الفرنسية وبمستوى اللغة الفرنسية المطلوب للتدريس، وقد تكون هناك حاجة للإنجليزية كلغة إضافية. والوظائف المفتوحة في المدرسة تُعرض في هذه الصفحة مع تاريخ الإغلاق ورابط التقديم الرسمي.",
+   "introEn": "Ecole Al Jabr is a French school in Casablanca, Morocco, founded in 1986 and accredited by the French Ministry of Education as an AEFE partner school, leading students to the French brevet and baccalaureat. It takes pupils from the very first nursery class to the final year of lycee, across three sites in Casablanca: Oasis, Bouskoura and Dar Bouazza, with the Oasis site split between a primary address and a secondary one. The school describes four decades of experience and aims to guide each pupil towards excellence, support their development and culture, build civic values and critical thinking, and ease their social and professional integration. Its stated values are respect, fulfilment, commitment and excellence. For a teacher, the French curriculum and the language of instruction are the key facts the adverts turn on, along with the site and the stage.",
+   "source": "https://ecolealjabr.com/decouvrez-al-jabr/",
+   "sourceLabel": "الموقع الرسمي لمدرسة الجبر",
+   "sourceLabelEn": "the Ecole Al Jabr website",
+   "checked": "2026-12-16"
+  },
+  "international-school-of-london-qatar": {
+   "intro": "المدرسة الدولية في لندن – قطر (International School of London Qatar – ISL Qatar) مدرسة في منطقة North Duhail بالدوحة، تعمل ببرامج البكالوريا الدولية الثلاثة كاملة: برنامج السنوات الابتدائية (PYP) وبرنامج السنوات المتوسطة (MYP) وبرنامج الدبلوم (DP)، وتعرّف نفسها بأنها مدرسة IB عالمية. المدرسة معتمدة دوليًا من NEASC، وتضم أكثر من 1190 طالبًا من أكثر من 80 جنسية، وفريقًا تعليميًا من نحو 50 دولة، وهو تنوع ينعكس على طريقة العمل داخل الصف. وتذكر المدرسة أن أحدث نتائجها في البكالوريا بلغت 43 نقطة، مقابل متوسط عالمي يذكر الموقع أنه 30 نقطة. ومن أبرز ما تميّز به المدرسة برنامج اللغات الأم، الذي يدعم حاليًا 12 لغة (منها العربية والفرنسية والألمانية واليابانية والبرتغالية والروسية والإسبانية والصينية واليونانية وغيرها)، إلى جانب لغات حديثة يدرسها معظم الطلاب مثل العربية والفرنسية والإسبانية، ودعم للطلاب الجدد في اللغة الإنجليزية. وتقوم قيمها المعلنة على الانتماء والنزاهة والمثابرة واللطف، ورسالتها «تمكين المتعلمين ليقودوا بالتعاطف والتعاون والإبداع والتفكير النقدي». أما ما يهم المعلم المتقدم: العمل في مدرسة IB يتطلب فهمًا لبرامج البكالوريا وتقييمها، والتنوع اللغوي يعني أن جزءًا من الطلاب يتعلم بلغة أم غير لغة التدريس، وهي نقطة تظهر عادة في الإعلانات. والوظائف المفتوحة في المدرسة تُعرض هنا مع تاريخ الإغلاق ورابط التقديم الرسمي.",
+   "introEn": "The International School of London Qatar (ISL Qatar) is a full IB World School in North Duhail, Doha, running the Primary Years, Middle Years and Diploma Programmes. It is accredited by NEASC, has more than 1,190 students from over 80 nationalities and a teaching community drawn from about 50 countries, and reports a top IB score of 43 points against a global average it puts at 30. Its home-language programme currently supports 12 languages, alongside modern languages such as Arabic, French and Spanish and support for students new to English. Its stated values are belonging, integrity, grit and kindness. For a teacher, IB programme experience and an awareness of multilingual classrooms are the practical requirements the adverts tend to reflect.",
+   "source": "https://www.islqatar.org/about-us/welcome",
+   "sourceLabel": "الموقع الرسمي للمدرسة الدولية في لندن – قطر",
+   "sourceLabelEn": "the ISL Qatar website",
+   "checked": "2026-12-16"
   }
  },
  "noSource": {
