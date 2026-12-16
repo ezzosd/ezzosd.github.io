@@ -1006,7 +1006,7 @@ function renderPage(kind, item, allRows = []) {
     GENERATED_MARKER,
     '<!doctype html><html lang="ar" dir="rtl"><head>',
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-    expired || excludedJob ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large'>',
+    expired || excludedJob ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">',
     '<meta name="description" content="' + escapeHtml(summary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     ...(enStaticPage || enJobPage ? [
