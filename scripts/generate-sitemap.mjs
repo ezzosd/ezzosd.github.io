@@ -103,8 +103,15 @@ function englishEntry(kind, id, enUrl, priority) {
 }
 
 const xml = await readFile(SITEMAP, 'utf8');
-const urlBlocks = xml.match(/^[ \t]*<url>[\s\S]*?<\/url>[ \t]*$/gm) || [];
-if (urlBlocks.length === 0) fail('No <url> entries found in sitemap.xml');
+// sitemap.xml is now an index; the entries live in the per-type child sitemaps.
+const isIndex = /<sitemapindex/.test(xml);
+const readChild = async (name) => {
+  try { return await readFile(path.join(ROOT, name), 'utf8'); } catch { return ''; }
+};
+const jobChildXml = await readChild('sitemap-jobs.xml');
+const sourceXml = isIndex ? jobChildXml : xml;
+const urlBlocks = sourceXml.match(/^[ \t]*<url>[\s\S]*?<\/url>[ \t]*$/gm) || [];
+if (urlBlocks.length === 0 && !isIndex) fail('No <url> entries found in sitemap.xml');
 
 // Detail templates without an id are not individual opportunities and should not be indexed.
 const TEMPLATE_ENTRY = /<loc>https:\/\/teachgrant\.tech\/(?:en\/)?(?:job|scholarship)\.html<\/loc>/;
@@ -187,6 +194,22 @@ const schoolUrls = [
   ...enSchools.map((slug) => '  <url><loc>' + SITE + '/en/school/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>'),
 ];
 
+// Guide pages are hand-written HTML, so they are listed from their folders with the page's own
+// last-modified date. They get a sitemap of their own: a small, rarely changing file Google can
+// read on its own schedule instead of waiting behind 1,271 job URLs.
+const guideSlugs = (await listSchools(path.join(ROOT, 'guides'))).filter((slug) => slug !== 'index.html');
+const guideUrls = [];
+for (const slug of guideSlugs) {
+  let lastmod = '';
+  try {
+    const html = await readFile(path.join(ROOT, 'guides', slug, 'index.html'), 'utf8');
+    const meta = html.match(/<meta property="article:modified_time" content="([\d-]{10})"/);
+    if (meta) lastmod = '<lastmod>' + meta[1] + '</lastmod>';
+  } catch {}
+  guideUrls.push('  <url><loc>' + SITE + '/guides/' + slug + '/' + '</loc>' + lastmod + '<changefreq>monthly</changefreq><priority>0.7</priority></url>');
+}
+const guideHubUrl = '  <url><loc>' + SITE + '/guides/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
+
 const listedJobs = openJobs.filter((j) => hasPage(jobPages)(j.id));
 const listedScholarships = publicScholarships.filter((s) => hasPage(scholarshipPages)(s.id));
 const newIdCount = listedJobs.length + listedScholarships.length + enScholarships.length + enJobs.length;
@@ -199,25 +222,44 @@ if (oldIdCount >= 20 && newIdCount < oldIdCount * 0.5) {
 const header = xml.slice(0, xml.indexOf(urlBlocks[0])).replace(/\s+$/, '')
   .replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">');
-const output =
-  header +
-  '\n' +
-  [
-    ...staticBlocks.map((b) => b.replace(/\s+$/, '')),
-    ...listedJobs.map((j) => entry('job', j, '0.8', enJobSet.has(String(j.id)) ? SITE + '/en/job/' + String(j.id) + '/' : '')),
-    ...listedJobs.filter((j) => enJobSet.has(String(j.id))).map((j) => englishEntry('job', String(j.id), SITE + '/en/job/' + String(j.id) + '/', '0.7')),
-    ...listedScholarships.map((s) => entry('scholarship', s, '0.8', enScholarshipSet.has(String(s.id)) ? SITE + '/en/scholarship/' + String(s.id) + '/' : '')),
-    ...listedScholarships.filter((s) => enScholarshipSet.has(String(s.id))).map((s) => englishEntry('scholarship', String(s.id), SITE + '/en/scholarship/' + String(s.id) + '/', '0.7')),
-    ...hubUrls,
-    ...schoolUrls,
-  ].join('\n') +
-  '\n</urlset>\n';
+const pageBlocks = [
+  ...staticBlocks.map((b) => b.replace(/\s+$/, '')),
+  ...hubUrls,
+];
+const jobBlocks = [
+  ...listedJobs.map((j) => entry('job', j, '0.8', enJobSet.has(String(j.id)) ? SITE + '/en/job/' + String(j.id) + '/' : '')),
+  ...listedJobs.filter((j) => enJobSet.has(String(j.id))).map((j) => englishEntry('job', String(j.id), SITE + '/en/job/' + String(j.id) + '/', '0.7')),
+];
+const scholarshipBlocks = [
+  ...listedScholarships.map((s) => entry('scholarship', s, '0.8', enScholarshipSet.has(String(s.id)) ? SITE + '/en/scholarship/' + String(s.id) + '/' : '')),
+  ...listedScholarships.filter((s) => enScholarshipSet.has(String(s.id))).map((s) => englishEntry('scholarship', String(s.id), SITE + '/en/scholarship/' + String(s.id) + '/', '0.7')),
+];
 
-if (output === xml) {
-  console.log('sitemap.xml is already up to date.');
+const childFile = (blocks) => header + '\n' + blocks.join('\n') + '\n</urlset>\n';
+const children = {
+  'sitemap-pages.xml': pageBlocks,
+  'sitemap-jobs.xml': jobBlocks,
+  'sitemap-schools.xml': schoolUrls,
+  'sitemap-scholarships.xml': scholarshipBlocks,
+  'sitemap-guides.xml': [guideHubUrl, ...guideUrls],
+};
+const indexXml = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  Object.keys(children).map((name) => '  <sitemap><loc>' + SITE + '/' + name + '</loc><lastmod>' + todayLocal() + '</lastmod></sitemap>').join('\n') +
+  '\n</sitemapindex>\n';
+
+let changed = false;
+for (const [name, blocks] of Object.entries(children)) {
+  const file = path.join(ROOT, name);
+  const next = childFile(blocks);
+  const prev = await readFile(file, 'utf8').catch(() => '');
+  if (prev !== next) { await writeFile(file, next, 'utf8'); changed = true; }
+}
+if (xml !== indexXml) { await writeFile(SITEMAP, indexXml, 'utf8'); changed = true; }
+
+if (!changed) {
+  console.log('sitemaps are already up to date.');
 } else {
-  await writeFile(SITEMAP, output, 'utf8');
   console.log(
-    `sitemap.xml updated: ${staticBlocks.length} static, ${listedJobs.length} jobs, ${listedScholarships.length} scholarships, ${arSchools.length} schools, ${enJobs.length} English job pages, ${enScholarships.length} English scholarship pages (was ${oldIdCount} detail URLs).`,
+    'sitemaps updated: ' + pageBlocks.length + ' pages, ' + jobBlocks.length + ' job URLs, ' + schoolUrls.length + ' schools, ' + scholarshipBlocks.length + ' scholarships, ' + (guideUrls.length + 1) + ' guide URLs.',
   );
 }
