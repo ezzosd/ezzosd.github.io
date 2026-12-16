@@ -5,6 +5,9 @@ Job lists on these pages load client-side from Supabase and link only to TeachGr
 import os, json, html, datetime
 from data import SUBJECTS, GUIDES, VERIFIED
 
+# Year at the end of each subject page description (part of the page name). Bump once a year.
+YEAR = '2027'
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SITE = 'https://teachgrant.tech'
 E = html.escape
@@ -154,7 +157,7 @@ def subjects():
         body += '<section class="panel"><h2>أسئلة شائعة</h2>%s</section>' % faq
         ld = [crumbs([('الرئيسية', '/'), ('الوظائف', '/jobs/'), (s['name'], path)]),
               {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s['faq']]}]
-        page(path, s['title'], s['desc'], s['h1'], s['lead'], body, 'ar', jsonld=ld, extra_script=jobs_js(s['kw']))
+        page(path, s['title'], s['desc'] + ' — وظائف تعليمية ' + YEAR, s['h1'], s['lead'], body, 'ar', jsonld=ld, extra_script=jobs_js(s['kw']))
         built.append(path)
         cards += '<a class="card" href="%s"><h3>%s</h3><p>%s</p></a>' % (path, E(s['name']), E(s['lead']))
     return cards
