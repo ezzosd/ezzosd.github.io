@@ -22,6 +22,11 @@ const FONT_PRELOAD = '<link rel="preload" href="/fonts/cairo-arabic.woff2" as="f
 // AdSense site-verification tag. Only proves domain ownership; it renders nothing.
 const ADSENSE_CLIENT = 'ca-pub-9728671533248107';
 const ADSENSE_TAG = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT + '" crossorigin="anonymous"></script>';
+// Google Consent Mode v2 defaults. Pushed before gtag('config') and before any ad script runs,
+// so nothing non-essential is stored until /consent.js records a choice.
+const CONSENT_DEFAULT = '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}' +
+  'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});</script>';
+const CONSENT_JS = '<script src="/consent.js" defer></script>';
 // Google Analytics 4. The measurement ID is the teachgrant.tech web stream's own ID;
 // the tag is the standard gtag.js snippet and sends only the default page_view.
 const GA4_ID = 'G-SQS71M39V5';
@@ -44,8 +49,11 @@ async function* walk(dir) {
   }
 }
 
-function transform(html) {
+function transform(html, rel = '') {
   let s = html;
+  // ads-host/ is the ad iframe's own page: it carries no site tags, no consent banner and no
+  // AdSense tag, because an ad-network script must never load inside another ad's frame.
+  const adHost = rel.startsWith('ads-host/');
   // 1. fonts
   if (/fonts\.googleapis\.com\/css2?\?family=Cairo/.test(s) || !s.includes('id="tg-font"')) {
     s = s.replace(/<link[^>]*href="https:\/\/fonts\.googleapis\.com\/css2?\?family=Cairo[^>]*>\s*/g, '');
@@ -68,12 +76,12 @@ function transform(html) {
     if (pre.length) s = s.replace('</head>', pre.join('') + '</head>');
   }
   // 4. ad loading policy + banner slots (see /tg-ads.js); legal, contact, about and admin pages carry no ads
-  if (!s.includes('/tg-ads.js') && !/<meta http-equiv="refresh"/i.test(s)) {
+  if (!adHost && !s.includes('/tg-ads.js') && !/<meta http-equiv="refresh"/i.test(s)) {
     const m = /<meta charset[^>]*>/i.exec(s) || /<head[^>]*>/i.exec(s);
     if (m) s = s.slice(0, m.index + m[0].length) + '<script src="/tg-ads.js"></script>' + s.slice(m.index + m[0].length);
   }
   // 5. AdSense site verification (the account is not approved yet, so no ad units and no reserved space)
-  if (!s.includes(ADSENSE_CLIENT) && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {
+  if (!adHost && !s.includes(ADSENSE_CLIENT) && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {
     s = s.replace('</head>', ADSENSE_TAG + '</head>');
   }
   // 6. Installable web app: manifest link, theme colour, and service worker registration
@@ -83,10 +91,27 @@ function transform(html) {
     const m = /<meta charset[^>]*>/i.exec(s) || /<head[^>]*>/i.exec(s);
     if (m) s = s.slice(0, m.index + m[0].length) + PWA_TAG + s.slice(m.index + m[0].length);
   }
+  // 6b. Consent Mode v2 defaults, pushed before gtag('config') and before any ad script runs.
+  if (!adHost && !s.includes('gtag("consent","default"')) {
+    const gi = s.indexOf('<script async src="https://www.googletagmanager.com/gtag/js');
+    if (gi > 0) s = s.slice(0, gi) + CONSENT_DEFAULT + s.slice(gi);
+    else {
+      const m = /<meta charset[^>]*>/i.exec(s) || /<head[^>]*>/i.exec(s);
+      if (m) s = s.slice(0, m.index + m[0].length) + CONSENT_DEFAULT + s.slice(m.index + m[0].length);
+    }
+  }
+  // 6c. The consent banner itself.
+  if (!adHost && !s.includes('/consent.js') && s.includes('</head>')) {
+    s = s.replace('</head>', CONSENT_JS + '</head>');
+  }
   // 7. Google Analytics 4 (the only analytics tag; skipped on meta-refresh redirect stubs)
-  if (!s.includes(GA4_ID) && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {
+  if (!adHost && !s.includes(GA4_ID) && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {
     const m = /<meta charset[^>]*>/i.exec(s) || /<head[^>]*>/i.exec(s);
-    if (m) s = s.slice(0, m.index + m[0].length) + GA4_TAG + s.slice(m.index + m[0].length);
+    if (m) {
+      const head = (s.includes('gtag("consent","default"') ? '' : CONSENT_DEFAULT) +
+                   (s.includes('/consent.js') ? '' : CONSENT_JS);
+      s = s.slice(0, m.index + m[0].length) + head + GA4_TAG + s.slice(m.index + m[0].length);
+    }
   }
   return s;
 }
@@ -95,7 +120,7 @@ let changed = 0, total = 0;
 for await (const file of walk(ROOT)) {
   total++;
   const before = await readFile(file, 'utf8');
-  const after = transform(before);
+  const after = transform(before, path.relative(ROOT, file).split(path.sep).join('/'));
   if (after !== before) { await writeFile(file, after); changed++; }
 }
 console.log('optimize-head: ' + changed + ' of ' + total + ' pages updated.');

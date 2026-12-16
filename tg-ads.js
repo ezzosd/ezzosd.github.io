@@ -51,9 +51,11 @@
      and cookies and still cannot read this page, this page's cookies or navigate it.
      The slot stays hidden until the ad host reports that a creative actually painted. */
   var AD_HOST = (w.TG_AD_HOST || 'https://ads.teachgrant.tech');
+  function consentOk() { return w.TG_CONSENT_OK === true; }
   function adBox(slot) { return (slot.closest && slot.closest('.teachgrant-desktop-ad, .teachgrant-side-ad, .tg-page-ad, .tg-mid-ad')) || slot; }
   function mount(slot, key, cw, ch) {
     if (!ADS_ENABLED) return null;
+    if (!consentOk()) return null;  /* no ad request before the visitor's choice (/consent.js) */
     if (!slot || !key || !slot.appendChild) return null;
     if (slot.getAttribute && slot.getAttribute('data-tg-ad') === key) return null;
     try { slot.setAttribute('data-tg-ad', key); } catch (e) {}
@@ -82,6 +84,7 @@
       // !important: the phone layout sets #tg-ad-bottom to display:flex !important, which beat
       // the plain inline none and left an empty 56 px box on phones when nothing filled.
       if (box && box.style) box.style.setProperty('display', 'none', 'important');
+      if (box && box.classList) box.classList.remove('tg-ad-live');
       try { slot.removeAttribute('data-tg-ad'); } catch (err) {}
     }
     var settle = setTimeout(giveUp, 12000);
@@ -92,6 +95,7 @@
       if (e.data.ok) {
         f.style.visibility = 'visible';
         if (box && box.style) box.style.visibility = 'visible';
+        if (box && box.classList) box.classList.add('tg-ad-live');
       } else {
         giveUp();
       }
@@ -105,7 +109,10 @@
 
   try {
     var st = d.createElement('style');
-    st.textContent = '#tg-visitor-ad{display:none!important}' +
+    /* Nothing shows until a creative has actually painted: the boxes are hidden by default and
+       revealed by .tg-ad-live, so no labelled white rectangle is ever visible while a unit loads. */
+    st.textContent = '.teachgrant-desktop-ad:not(.tg-ad-live),.teachgrant-side-ad:not(.tg-ad-live),.tg-page-ad:not(.tg-ad-live),.tg-mid-ad:not(.tg-ad-live),.teachgrant-ad-slot:not(.tg-ad-live){display:none!important}' +
+      '#tg-visitor-ad{display:none!important}' +
       '.tg-page-ad{direction:rtl;text-align:center;margin:24px auto;padding:12px 10px;border:1px solid #e7edf3;border-radius:14px;background:#f8fafc;max-width:100%;overflow:hidden}' +
       '.tg-page-ad-label{display:block;color:#8492a1;font-size:11px;margin-bottom:8px}' +
       '.tg-page-ad-slot{margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;max-width:100%}' +
@@ -181,5 +188,8 @@
   }
 
   var boot = function () { fillExisting(); inject(); collapseEmpty(); setTimeout(collapseEmpty, 13000); };
+  /* The visitor's consent may arrive after this script runs (the banner is deferred), so the
+     units are mounted again the moment consent is granted. */
+  w.addEventListener('tg-consent-change', function () { if (consentOk()) boot(); else collapseEmpty(); });
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
 })(window);
