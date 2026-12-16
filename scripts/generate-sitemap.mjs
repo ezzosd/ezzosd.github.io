@@ -117,7 +117,9 @@ const redirectPaths = Object.entries(REDIRECTS)
   .filter(([kind]) => kind === 'job' || kind === 'scholarship')
   .flatMap(([kind, map]) => Object.keys(map || {}).map((id) => '/' + kind + '/' + String(id).trim() + '/'));
 const isRedirect = (block) => redirectPaths.some((p) => block.includes(p));
-const staticBlocks = urlBlocks.filter((b) => !ID_ENTRY.test(b) && !TEMPLATE_ENTRY.test(b) && !SCHOOL_ENTRY.test(b) && !isRedirect(b) && !b.includes('<loc>https://teachgrant.tech/jobs/egypt/</loc>'));
+// Hub URLs are rebuilt from the folders below, so a copy already in the file is dropped here.
+const HUB_ENTRY = /<loc>https:\/\/teachgrant\.tech\/jobs\/[a-z-]+\/<\/loc>/;
+const staticBlocks = urlBlocks.filter((b) => !ID_ENTRY.test(b) && !TEMPLATE_ENTRY.test(b) && !SCHOOL_ENTRY.test(b) && !HUB_ENTRY.test(b) && !isRedirect(b));
 const oldIdCount = urlBlocks.length - staticBlocks.length;
 
 const { jobs, scholarships } = await loadData();
@@ -167,6 +169,9 @@ const jobPages = await indexableDirs('job');
 const scholarshipPages = await indexableDirs('scholarship');
 const hasPage = (dirs) => (dirs.length ? (id) => dirs.includes(String(id)) : () => true);
 const arSchools = await indexableDirs('school');
+// Country hubs (/jobs/<country>/) are folders the page generator writes; they are listed from
+// the folder list so the sitemap follows the site instead of the previous copy of itself.
+const jobHubs = await indexableDirs('jobs');
 const enSchools = await indexableDirs('en/school');
 // English scholarship pages come from the folders scripts/generate-english-scholarships.mjs wrote,
 // so the sitemap can only list pages that actually exist.
@@ -174,6 +179,7 @@ const enScholarships = await indexableDirs('en/scholarship');
 const enJobs = await indexableDirs('en/job');
 const enScholarshipSet = new Set(enScholarships);
 const enJobSet = new Set(enJobs);
+const hubUrls = jobHubs.map((slug) => '  <url><loc>' + SITE + '/jobs/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>');
 const schoolUrls = [
   '  <url><loc>' + SITE + '/schools/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>',
   ...arSchools.map((slug) => '  <url><loc>' + SITE + '/school/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>'),
@@ -202,6 +208,7 @@ const output =
     ...listedJobs.filter((j) => enJobSet.has(String(j.id))).map((j) => englishEntry('job', String(j.id), SITE + '/en/job/' + String(j.id) + '/', '0.7')),
     ...listedScholarships.map((s) => entry('scholarship', s, '0.8', enScholarshipSet.has(String(s.id)) ? SITE + '/en/scholarship/' + String(s.id) + '/' : '')),
     ...listedScholarships.filter((s) => enScholarshipSet.has(String(s.id))).map((s) => englishEntry('scholarship', String(s.id), SITE + '/en/scholarship/' + String(s.id) + '/', '0.7')),
+    ...hubUrls,
     ...schoolUrls,
   ].join('\n') +
   '\n</urlset>\n';
