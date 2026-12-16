@@ -174,7 +174,6 @@ const pickDiverseJobs = (rows, n) => {
 const diverseJobCards = (rows, n) => pickDiverseJobs(rows, n).map((r) => createCard(r, true)).join('');
 const num = (n) => n.toLocaleString('ar');
 await inject('index.html', 'latestJobsRail', diverseJobCards(jobs, 6));
-await inject('index.html', 'latestScholarshipsRail', cards(verified, false));
 await inject('index.html', 'jobsGrid', cards(jobs, true));
 await inject('index.html', 'scholarshipsGrid', cards(verified, false));
 await inject('index.html', 'tgStatJobs', num(jobs.length));
