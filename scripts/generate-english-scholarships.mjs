@@ -259,7 +259,10 @@ const seoTitle = (() => {
     MARKER,
     '<!doctype html><html lang="en" dir="ltr"><head>',
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-    expired ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">',
+    // The English page is a translation of the Arabic original, and the Arabic page is the one
+    // that gets indexed. Writing the tag here keeps a partial run (generator only, no thin pass)
+    // from quietly putting the mirror back into the index.
+    '<meta name="robots" content="noindex,follow">',
     '<meta name="description" content="' + escapeHtml(summary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<link rel="alternate" hreflang="ar" href="' + arabicUrl + '">',

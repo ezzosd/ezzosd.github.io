@@ -363,7 +363,9 @@ const seoTitle = (() => {
     MARKER,
     '<!doctype html><html lang="en" dir="ltr"><head>',
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-    expired ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">',
+    // Same rule as the English scholarship pages: the mirror stays out of the index, and the tag
+    // is written here so a partial run cannot invert it.
+    '<meta name="robots" content="noindex,follow">',
     '<meta name="description" content="' + escapeHtml(summary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<link rel="alternate" hreflang="ar" href="' + arabicUrl + '">',
