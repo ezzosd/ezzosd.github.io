@@ -1,5 +1,6 @@
 // Pre-render public TeachGrant opportunity details as static HTML for search crawlers.
 // This script is read-only against Supabase and writes only generated numeric-ID folders.
+// Public job hubs intentionally exclude Egypt; source records and legacy detail URLs remain preserved.
 // Existing job.html?id=... and scholarship.html?id=... pages remain available as fallbacks.
 
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
