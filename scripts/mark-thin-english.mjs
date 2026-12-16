@@ -91,3 +91,14 @@ for (const file of await walkAr(ROOT)) {
   if (next !== html) { hrefFixed += 1; if (!DRY) await writeFile(file, next, 'utf8'); }
 }
 console.log('Arabic pages with an English hreflang alternate removed: ' + hrefFixed);
+
+// The sitemap carries the same alternates inside each Arabic <url>; drop the English ones there
+// too so the sitemap and the pages agree.
+let smAlternates = 0;
+{
+  const sitemapFile = path.join(ROOT, 'sitemap.xml');
+  const xml = await readFile(sitemapFile, 'utf8');
+  const next = xml.replace(/<xhtml:link[^>]*hreflang="en"[^>]*\/>/g, '');
+  if (next !== xml) { smAlternates = (xml.match(/hreflang="en"/g) || []).length; if (!DRY) await writeFile(sitemapFile, next, 'utf8'); }
+}
+console.log('Sitemap English alternates removed: ' + smAlternates);
