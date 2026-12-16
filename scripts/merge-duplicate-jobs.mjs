@@ -84,5 +84,21 @@ for (const [, list] of groups) {
     p.stub = true; dupWrites++;
   }
 }
+// Persist job-to-job merges so snapshots and the sitemap never link to redirect stubs.
+const redirectsPath = path.join(ROOT, 'data', 'redirects.json');
+const redirects = await readFile(redirectsPath, 'utf8').then((raw) => JSON.parse(raw)).catch(() => ({}));
+redirects.jobs = redirects.jobs || {};
+let redirectsAdded = 0;
+for (const id of dirs) {
+  const file = path.join(JOBS, id, 'index.html');
+  let html; try { html = await readFile(file, 'utf8'); } catch { continue; }
+  if (!html.includes(STUB_MARK)) continue;
+  const target = (html.match(/<link rel="canonical" href="https:\/\/teachgrant\.tech\/job\/(\d+)\/"/i) || [])[1];
+  if (target && target !== id && redirects.jobs[id] !== target) {
+    redirects.jobs[id] = target;
+    redirectsAdded++;
+  }
+}
+if (redirectsAdded) await writeFile(redirectsPath, JSON.stringify(redirects, null, 2) + '\n', 'utf8');
 console.log('merge-duplicate-jobs: ' + stubWrites + ' merged stubs redirected, ' + dupWrites +
-  ' duplicates redirected across ' + groupsTouched + ' groups.');
+  ' duplicates redirected across ' + groupsTouched + ' groups; ' + redirectsAdded + ' redirect map entries saved.');
