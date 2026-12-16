@@ -28,5 +28,5 @@ jobs:
           node --check services/tools.js
       - name: Check generated page routing references
         run: |
-          grep -q '"/job/"' index.html || grep -q "'/job/'" index.html
-          grep -q '"/scholarship/"' index.html || grep -q "'/scholarship/'" index.html
+          grep -q 'href="/job/' jobs/index.html
+          grep -q 'href="/scholarship/' scholarships/index.html
