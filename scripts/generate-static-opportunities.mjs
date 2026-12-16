@@ -146,20 +146,15 @@ function fitDocTitle(title, employer) {
   const withEmployer = e ? t + ' | ' + e : t;
   if (withEmployer.length <= budget) return withEmployer;
   if (t.length <= budget) return t;
-  // A trailing segment after a dash is usually the school name: it is one unit, never cut.
+  // The meaning lives in the title; the school name is a detail. A trailing Latin segment (the
+  // school name or an English echo of the role) is dropped whole before a single Arabic word is
+  // given up, and it is never cut in the middle.
   const parts = t.split(/\s+[–—-]\s+/);
-  const tail = parts.length > 1 ? parts[parts.length - 1].trim() : '';
-  const head = parts.length > 1 ? parts.slice(0, -1).join(' – ') : t;
-  const key = (v) => v.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  // Only a short Latin segment is treated as the school name; a long English role description is
-  // not a name and must not survive on its own while the Arabic title is thrown away.
-  const tailIsName = Boolean(tail) && tail.length <= 32 && (/^[A-Za-z0-9&'’\s.]+$/.test(tail) || (e && key(tail) === key(e)));
-  if (tailIsName) {
-    const room = budget - tail.length - 3;
-    if (room > 8) {
-      const shortenedHead = dropTrailingWords(head, room);
-      if (shortenedHead) return shortenedHead + ' – ' + tail;
-    }
+  while (parts.length > 1 && /[A-Za-z]/.test(parts[parts.length - 1]) && !/[\u0600-\u06FF]/.test(parts[parts.length - 1])) parts.pop();
+  const head = parts.join(' – ');
+  if (head !== t) {
+    if (head.length <= budget) return head;
+    return dropTrailingWords(head, budget) || head;
   }
   return dropTrailingWords(t, budget) || t;
 }
