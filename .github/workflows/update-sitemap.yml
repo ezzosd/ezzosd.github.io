@@ -39,6 +39,9 @@ jobs:
       - name: Generate static opportunity pages
         run: node scripts/generate-static-opportunities.mjs
 
+      - name: Add the written insight paragraph to job pages
+        run: node scripts/inject-job-insights.mjs
+
       - name: Generate English scholarship pages
         run: node scripts/generate-english-scholarships.mjs
 
