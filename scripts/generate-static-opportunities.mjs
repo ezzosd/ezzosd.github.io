@@ -197,7 +197,7 @@ function staleItemFromPage(html, id) {
   const h1 = grab(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
   // Forwarding and "gone" stubs have no real listing behind them; they keep their own page.
   if (!h1 || /لم يعد متاحًا|اتدمج/.test(h1)) return null;
-  const org = grab(/<p class="org"[^>]*>([\s\S]*?)<\/p>/i);
+  const org = grab(/<[a-z]+ class="org"[^>]*>([\s\S]*?)<\/[a-z]+>/i);
   const fact = (label) => grab(new RegExp('<b>' + label + '<\\/b><span>([\\s\S]*?)<\\/span>', 'i'));
   const country = fact('الدولة');
   const city = fact('المدينة');
