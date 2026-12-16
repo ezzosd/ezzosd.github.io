@@ -1,0 +1,101 @@
+// Flags Arabic listing pages whose own text is too thin to index.
+//
+// A listing page carries a lot of shared furniture (breadcrumb, facts, FAQ, related jobs). What
+// makes it worth indexing is the words that are not shared with the other listings, so this
+// script measures each page against the boilerplate its own page type repeats: 5-word sequences
+// that appear on 15% or more of that type are template, everything else counts as the page's own
+// text. Pages under 300 own words get "noindex,follow" and leave sitemap.xml.
+//
+// Runs after the Arabic generators, before the workflow commits. Idempotent.
+//
+// Usage: node scripts/mark-thin-arabic.mjs [--dry]
+
+import { readFile, writeFile, readdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = 'https://teachgrant.tech';
+const MIN_OWN_WORDS = 300;
+const DRY = process.argv.includes('--dry');
+
+async function pagesIn(dirName) {
+  const dir = path.join(ROOT, dirName);
+  const entries = await readdir(dir, { withFileTypes: true }).catch(() => []);
+  const out = [];
+  for (const e of entries) {
+    if (!e.isDirectory()) continue;
+    const file = path.join(dir, e.name, 'index.html');
+    try { out.push({ rel: '/' + dirName + '/' + e.name + '/', file, html: await readFile(file, 'utf8') }); } catch {}
+  }
+  return out;
+}
+
+function tokens(html) {
+  let s = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
+  const m = s.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+  if (m) s = m[1];
+  s = s.replace(/<[^>]+>/g, ' ');
+  return (s.match(/[\p{L}\p{N}]+/gu) || []);
+}
+
+function ownWordCount(pages) {
+  const df = new Map();
+  const gramsPerPage = [];
+  for (const p of pages) {
+    const w = tokens(p.html);
+    const set = new Set();
+    for (let i = 0; i + 5 <= w.length; i += 1) set.add(w.slice(i, i + 5).join('\u0001'));
+    gramsPerPage.push({ words: w, grams: set });
+    for (const g of set) df.set(g, (df.get(g) || 0) + 1);
+  }
+  const threshold = Math.max(3, Math.floor(pages.length * 0.15));
+  const boiler = new Set();
+  for (const [g, c] of df) if (c >= threshold) boiler.add(g);
+  return gramsPerPage.map(({ words }) => {
+    let own = 0;
+    for (let i = 0; i < words.length; i += 1) {
+      const gram = words.slice(Math.min(i, Math.max(0, words.length - 5)), Math.min(i, Math.max(0, words.length - 5)) + 5).join('\u0001');
+      if (!boiler.has(gram)) own += 1;
+    }
+    return own;
+  });
+}
+
+function setRobots(html, noindex) {
+  const want = noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large';
+  if (/<meta\s+name=["']robots["'][^>]*>/i.test(html)) {
+    return html.replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="' + want + '">');
+  }
+  return html.replace(/<\/head>/i, '<meta name="robots" content="' + want + '">\n</head>');
+}
+
+const blocked = new Set();
+let changed = 0;
+for (const type of ['job', 'scholarship']) {
+  const pages = await pagesIn(type);
+  const own = ownWordCount(pages);
+  pages.forEach(async (p, i) => {});
+  for (let i = 0; i < pages.length; i += 1) {
+    const thin = own[i] < MIN_OWN_WORDS;
+    if (thin) blocked.add(pages[i].rel);
+    const next = setRobots(pages[i].html, thin);
+    if (next !== pages[i].html) {
+      changed += 1;
+      if (!DRY) await writeFile(pages[i].file, next, 'utf8');
+    }
+  }
+  console.log(type + ': pages ' + pages.length + ', under ' + MIN_OWN_WORDS + ' own words: ' + own.filter((n) => n < MIN_OWN_WORDS).length);
+}
+
+const sitemapPath = path.join(ROOT, 'sitemap.xml');
+let sitemap = await readFile(sitemapPath, 'utf8');
+let removed = 0;
+sitemap = sitemap.replace(/<url>([\s\S]*?)<\/url>\s*/g, (block, inner) => {
+  const loc = (inner.match(/<loc>([^<]+)<\/loc>/) || [])[1] || '';
+  const rel = loc.slice(SITE.length).split('?')[0];
+  if (blocked.has(rel)) { removed += 1; return ''; }
+  return block;
+});
+if (!DRY && removed) await writeFile(sitemapPath, sitemap, 'utf8');
+console.log('meta changed: ' + changed + ', sitemap entries removed: ' + removed + ', sitemap URLs now: ' + (sitemap.match(/<loc>/g) || []).length);
