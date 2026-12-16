@@ -24,7 +24,7 @@
 </script></script>
     <meta name="google-site-verification" content="6J_JWN9bIs5f9eDtOn371bBYhVLjU8qiuOJk9-7I0r0" />
 
-    <meta name="description" content="TeachGrant (تيتش جرانت): موقع عربي لوظائف المعلمين في الإمارات وقطر والخليج ومنح دراسية، بتفاصيل التقديم ومواعيد الإغلاق وروابط رسمية. لا علاقة له بمنحة TEACH الأمريكية.">
+    <meta name="description" content="وظائف معلمين في الخليج ومنح دراسية موثوقة، مع شروط التقديم والمواعيد وروابط الجهات الرسمية.">
     <meta name="keywords" content="وظائف تعليمية, وظائف معلمين, منح دراسية, منح للمعلمين, TeachGrant, teaching jobs, scholarships">
     <meta name="author" content="TeachGrant">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -49,7 +49,7 @@
     <meta name="twitter:description" content="TeachGrant (تيتش جرانت): موقع عربي لوظائف المعلمين في الإمارات وقطر والخليج ومنح دراسية، بتفاصيل التقديم ومواعيد الإغلاق وروابط رسمية. لا علاقة له بمنحة TEACH الأمريكية.">
     <meta name="twitter:image" content="https://teachgrant.tech/owl/og.png?v=2">
 
-    <title>TeachGrant | تيتش جرانت — وظائف المعلمين في الخليج ومنح دراسية</title>
+    <title>TeachGrant | وظائف المعلمين في الخليج والمنح الدراسية</title>
 
     
     <link rel="preload" as="image" href="/teachgrant-banner-160.webp" fetchpriority="high">
@@ -1256,7 +1256,7 @@ body.tg-scrolled #tg-visitor-ad,body.tg-scrolled #tg-whatsapp-float{opacity:1;po
                             <li><a href="/scholarships/vocational/">منح التعليم المهني والتقني</a></li>
                             <li><a href="/scholarships/masters/">منح الماجستير</a></li>
                             <li><a href="/scholarships/fully-funded/">المنح الممولة بالكامل</a></li>
-                            <li><a href="/jobs/uae/">وظائف معلمين في الإمارات 2026</a></li><li><a href="/jobs/saudi-arabia/">وظائف معلمين في السعودية 2026</a></li><li><a href="/jobs/kuwait/">وظائف معلمين في الكويت 2026</a></li><li><a href="/jobs/oman/">وظائف معلمين في عُمان 2026</a></li><li><a href="/jobs/egypt/">وظائف معلمين في مصر 2026</a></li><li><a href="/jobs/bahrain/">وظائف معلمين في البحرين 2026</a></li><li><a href="/jobs/jordan/">وظائف معلمين في الأردن 2026</a></li>
+                            <li><a href="/jobs/uae/">وظائف معلمين في الإمارات 2026</a></li><li><a href="/jobs/saudi-arabia/">وظائف معلمين في السعودية 2026</a></li><li><a href="/jobs/kuwait/">وظائف معلمين في الكويت 2026</a></li><li><a href="/jobs/oman/">وظائف معلمين في عُمان 2026</a></li><li></li><li><a href="/jobs/bahrain/">وظائف معلمين في البحرين 2026</a></li><li><a href="/jobs/jordan/">وظائف معلمين في الأردن 2026</a></li>
                             <li><a href="/jobs/qatar/">وظائف معلمين في قطر 2026</a></li>
                         </ul>
                     </div>
@@ -1358,13 +1358,14 @@ var w=document.getElementById('tg-visitor-ad'),t=document.getElementById('tg-vis
 (function(){
   var U="https://dutpuwqybdzhjbiwrvcc.supabase.co/rest/v1/",K="sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk";
   function ymd(d){return d.toISOString().slice(0,10)}
+  function isEgyptJob(x){return /(?:\\bEgypt\\b|مصر|القاهرة|الجيزة|الإسكندرية|القاهره|الجيزه|الاسكندرية|Cairo|Giza|Alexandria|6th of October|6 أكتوبر)/i.test(String(x.location||""));}
   var now=new Date(),today=ymd(now),end=ymd(new Date(now.getTime()+14*864e5));
   var en=false;try{en=localStorage.getItem("teachgrant-language")==="en"||/[?&]lang=en/.test(location.search)}catch(e){}
-  function get(t,cols,extra){return fetch("/data/"+t+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return j.rows.filter(function(x){var d=String(x.deadline||"").slice(0,10);return d>=today&&d<=end&&(t!=="scholarships"||x.status==="open")}).sort(function(a,b){return String(a.deadline)<String(b.deadline)?-1:1}).slice(0,6).map(function(x){return{id:x.id,title:x.title,deadline:String(x.deadline).slice(0,10)}})}).catch(function(){return getLive(t,cols,extra)})}
-  function getLive(t,cols,extra){return fetch(U+t+"?select="+cols+"&deadline=gte."+today+"&deadline=lte."+end+extra+"&order=deadline.asc&limit=6",{headers:{apikey:K,Authorization:"Bearer "+K}}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []})}
+  function get(t,cols,extra){return fetch("/data/"+t+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return j.rows.filter(function(x){var d=String(x.deadline||"").slice(0,10);return d>=today&&d<=end&&(t!=="jobs"||!isEgyptJob(x))&&(t!=="scholarships"||x.status==="open")}).sort(function(a,b){return String(a.deadline)<String(b.deadline)?-1:1}).slice(0,6).map(function(x){return{id:x.id,title:x.title,deadline:String(x.deadline).slice(0,10)}})}).catch(function(){return getLive(t,cols,extra)})}
+  function getLive(t,cols,extra){return fetch(U+t+"?select="+cols+"&deadline=gte."+today+"&deadline=lte."+end+extra+"&order=deadline.asc&limit=6",{headers:{apikey:K,Authorization:"Bearer "+K}}).then(function(r){return r.ok?r.json():[]}).then(function(rows){return t==="jobs"?rows.filter(function(x){return !isEgyptJob(x)}):rows}).catch(function(){return []})}
   var __box=document.getElementById("closingSoon"),__list=document.getElementById("closingSoonList");
   if(__list&&__list.children.length){__box.hidden=false;if(en)document.getElementById("closingSoonTitle").textContent="Closing soon";return;}
-  Promise.all([get("jobs","id,title,deadline",""),get("scholarships","id,title,deadline","&status=eq.open")]).then(function(r){
+  Promise.all([get("jobs","id,title,deadline,location",""),get("scholarships","id,title,deadline","&status=eq.open")]).then(function(r){
     var items=[];
     r[0].forEach(function(x){items.push({k:"job",x:x})});r[1].forEach(function(x){items.push({k:"scholarship",x:x})});
     items.sort(function(a,b){return a.x.deadline<b.x.deadline?-1:1});items=items.slice(0,8);
