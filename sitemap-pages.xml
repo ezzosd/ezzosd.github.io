@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>https://teachgrant.tech/sitemap-pages.xml</loc><lastmod>2026-12-16</lastmod></sitemap>
-  <sitemap><loc>https://teachgrant.tech/sitemap-jobs.xml</loc><lastmod>2026-12-16</lastmod></sitemap>
-  <sitemap><loc>https://teachgrant.tech/sitemap-schools.xml</loc><lastmod>2026-12-16</lastmod></sitemap>
-  <sitemap><loc>https://teachgrant.tech/sitemap-scholarships.xml</loc><lastmod>2026-12-16</lastmod></sitemap>
-  <sitemap><loc>https://teachgrant.tech/sitemap-guides.xml</loc><lastmod>2026-12-16</lastmod></sitemap>
+  <sitemap><loc>https://teachgrant.tech/sitemap-pages.xml</loc><lastmod>2026-12-17</lastmod></sitemap>
+  <sitemap><loc>https://teachgrant.tech/sitemap-jobs.xml</loc><lastmod>2026-12-17</lastmod></sitemap>
+  <sitemap><loc>https://teachgrant.tech/sitemap-schools.xml</loc><lastmod>2026-12-17</lastmod></sitemap>
+  <sitemap><loc>https://teachgrant.tech/sitemap-scholarships.xml</loc><lastmod>2026-12-17</lastmod></sitemap>
+  <sitemap><loc>https://teachgrant.tech/sitemap-guides.xml</loc><lastmod>2026-12-17</lastmod></sitemap>
 </sitemapindex>
   <url><loc>https://teachgrant.tech/jobs/bahrain/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://teachgrant.tech/jobs/egypt/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
