@@ -308,7 +308,7 @@ const TG_SNAP = {};
             Object.keys(labels).sort((a, b) => b.length - a.length).forEach(ar => {
                 const en = labels[ar];
                 if (!ar || !en) return;
-                const escaped = ar.replace(/[.*+?^$()|[\]\\]/g, '\\        function createCard(item, isJob) {');
+                const escaped = ar.replace(/[.*+?^$()|[\]\\]/g, ch => '\\' + ch);
                 const pattern = new RegExp('(^|[^\\u0600-\\u06FF])' + escaped + '(?=$|[^\\u0600-\\u06FF])', 'g');
                 text = text.replace(pattern, (_, lead) => lead + en);
             });
