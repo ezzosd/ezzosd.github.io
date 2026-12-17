@@ -92,7 +92,21 @@ const homeJobs = jobs.filter((j) => { const d = String(j.deadline || '').slice(0
 const homeScholarships = scholarships.filter((s2) => s2.is_verified === true && s2.eligibility_confirmed === true && s2.status === 'open').map(cardScholarship);
 await put('home-jobs', homeJobs);
 await put('home-scholarships', homeScholarships);
-console.log('Homepage snapshot: ' + homeJobs.length + ' jobs, ' + homeScholarships.length + ' scholarships.');
+
+// The homepage needs short English card copy, not the full translation catalogue.
+const translations = JSON.parse(await readFile(path.join(ROOT, 'data', 'translations.json'), 'utf8'));
+const translationFields = ['title_en', 'summary_en', 'company_en', 'location_en', 'type_en', 'country_en', 'city_en', 'specialty_en'];
+const compactEntry = (source) => {
+  const entry = {};
+  for (const field of translationFields) if (source && source[field]) entry[field] = source[field];
+  if (!entry.summary_en && source && source.description_en) entry.summary_en = source.description_en;
+  return entry;
+};
+const homeTranslations = { jobs: {}, scholarships: {}, labels: translations.labels || {} };
+for (const row of homeJobs) homeTranslations.jobs[String(row.id)] = compactEntry((translations.jobs || {})[String(row.id)]);
+for (const row of homeScholarships) homeTranslations.scholarships[String(row.id)] = compactEntry((translations.scholarships || {})[String(row.id)]);
+await writeFile(path.join(ROOT, 'data', 'home-translations.json'), JSON.stringify(homeTranslations), 'utf8');
+console.log('Homepage snapshot: ' + homeJobs.length + ' jobs, ' + homeScholarships.length + ' scholarships; compact English translations generated.');
 
 async function inject(file, id, html) {
   const f = path.join(ROOT, file);
