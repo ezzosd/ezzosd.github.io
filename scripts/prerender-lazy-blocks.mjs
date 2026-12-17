@@ -68,6 +68,16 @@ function block(html, id, placeholder, inner, wrap) {
   return html.replace(placeholder, wrap ? wrap[0] + a + inner + b + wrap[1] : a + inner + b);
 }
 
+// A page whose listing panel is already in the HTML needs neither the snapshot preload nor the
+// database read its own script would otherwise do on first paint.
+const JOB_PRELOAD = '<link rel="preload" href="/data/jobs.json" as="fetch" crossorigin data-tg-preload>';
+const dropJobsPreload = (html) => html.split(JOB_PRELOAD).join('');
+const PANEL_GUARD = 'if(box.children.length&&box.getAttribute("data-tg-ids"))return;';
+const panelGuard = (html) => html.replace(
+  /var KW=(\[[^\]]*\]),MAX=(\d+),box=document\.getElementById\("tg-jobs"\);if\(!box\)return;/,
+  'var KW=$1,MAX=$2,box=document.getElementById("tg-jobs");if(!box)return;' + PANEL_GUARD,
+);
+
 // ---- Country hubs: /jobs/<country>/ ----
 // The page's own script renders one <article class="job"> per open advert whose location matches
 // one of its aliases, newest first, featured adverts first.
@@ -114,6 +124,7 @@ for (const slug of countryDirs) {
   if (existingCount) next = next.replace(existingCount[0], countLine);
   else next = next.replace(/<div id="jobs" class="jobs"(?: data-tg-ssr="1")?>/, countLine + JOB_BOX);
   next = next.replace(/<div id="jobs" class="jobs"(?! data-tg-ssr="1")/, '<div id="jobs" class="jobs" data-tg-ssr="1"');
+  next = dropJobsPreload(next);
   // The script must not add a second count line above the one now in the HTML, and must not
   // fetch the whole job table to rebuild a list the HTML already carries.
   next = next.replace(
@@ -199,7 +210,26 @@ for (const slug of guideDirs) {
   // With the same ids already in the HTML the panel's script finds nothing to change.
   const ids = rows.map((j) => String(j.id)).join(',');
   next = next.replace(/<div id="tg-jobs"(?: data-tg-ids="[^"]*")?>/, '<div id="tg-jobs" data-tg-ids="' + ids + '">');
+  if (rows.length) {
+    next = panelGuard(next);
+    next = dropJobsPreload(next);
+  }
   await write(file, next, html);
+}
+
+// ---- Subject hubs: /jobs/subject/<subject>/ ----
+// scripts/content/build.py already pre-renders these panels; the page script only needs to stay
+// out of the way, and the 5 MB snapshot preload has nothing left to feed.
+const subjectDirs = (await readdir(path.join(ROOT, 'jobs', 'subject'), { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name);
+let panelPages = 0;
+for (const slug of subjectDirs) {
+  const file = 'jobs/subject/' + slug + '/index.html';
+  const html = await readFile(path.join(ROOT, file), 'utf8').catch(() => null);
+  if (!html) continue;
+  if (!/<div id="tg-jobs" data-tg-ids="[^"]+"[^>]*>[\s\S]{0,400}?<article class="job">/.test(html)) continue;
+  let next = dropJobsPreload(panelGuard(html));
+  await write(file, next, html);
+  panelPages += 1;
 }
 
 // ---- Home counters: the two "جاري تحميل..." lines above the listing grids ----
@@ -266,4 +296,5 @@ await write('en/index.html', en, enBefore);
 console.log('Country hubs: ' + countryDirs.length + ' pages, ' + countryRows + ' adverts pre-rendered.');
 console.log('Scholarship-type hubs: ' + typeDirs.length + ' pages, ' + typeRows + ' scholarships pre-rendered.');
 console.log('Guides: ' + guideRows + ' related adverts pre-rendered.');
+console.log('Subject hubs already pre-rendered: ' + panelPages + ' pages guarded.');
 console.log('Files changed: ' + changed + ', already current: ' + skipped + '.');

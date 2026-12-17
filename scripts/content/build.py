@@ -84,7 +84,7 @@ JOBS_JS = '''
 <script src="/tg-sb.js"></script>
 <script>
 (function(){
-var KW=%s,MAX=%d,box=document.getElementById("tg-jobs");if(!box)return;
+var KW=%s,MAX=%d,box=document.getElementById("tg-jobs");if(!box)return;if(box.children.length&&box.getAttribute("data-tg-ids"))return;
 var client=supabase.createClient("https://dutpuwqybdzhjbiwrvcc.supabase.co","sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk");
 function meta(d){var m=String(d||"").match(/<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/);if(!m)return{};try{return JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){return{}}}
 function clean(s){return String(s||"").replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g,"").replace(/<[^>]*>/g," ").trim()}

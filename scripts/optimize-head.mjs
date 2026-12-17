@@ -68,7 +68,10 @@ function transform(html, rel = '') {
   // 3. snapshot preloads for pages that read listings through tg-sb.js
   if (s.includes('/tg-sb.js') && !s.includes('data-tg-preload')) {
     const pre = [];
-    if (/from\((["'])jobs\1\)/.test(s)) pre.push('<link rel="preload" href="/data/jobs.json" as="fetch" crossorigin data-tg-preload>');
+    // A pre-rendered listing panel (scripts/prerender-lazy-blocks.mjs) needs no snapshot: the page
+    // script returns before its database read, so the preload would only download 5 MB of JSON.
+    const panelReady = s.includes('data-tg-ssr="1"') || /<div id="tg-jobs" data-tg-ids="[^"]+"/.test(s);
+    if (!panelReady && /from\((["'])jobs\1\)/.test(s)) pre.push('<link rel="preload" href="/data/jobs.json" as="fetch" crossorigin data-tg-preload>');
     if (/from\((["'])scholarships\1\)/.test(s)) pre.push('<link rel="preload" href="/data/scholarships.json" as="fetch" crossorigin data-tg-preload>');
     if (pre.length) s = s.replace('</head>', pre.join('') + '</head>');
   }
