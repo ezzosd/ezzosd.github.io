@@ -73,7 +73,7 @@ function enLocation(row) {
   const cityKey = TGFilters.cityOf(row.location || '');
   const city = TGFilters.en(cityKey) || '';
   if (city && country && city !== country) return city + ', ' + country;
-  return country || city || oneLine(row.location);
+  return country || city || (/عن بعد/.test(oneLine(row.location)) ? 'Remote' : 'Location not specified');
 }
 function fmtDate(iso) {
   const d = String(iso || '').slice(0, 10);
@@ -82,6 +82,7 @@ function fmtDate(iso) {
   return day + ' ' + MONTHS[m - 1] + ' ' + y;
 }
 const CURRICULUM_EN = { british: 'British', american: 'American', ib: 'IB', indian: 'Indian', national: 'National' };
+const JOB_CATEGORY_EN = { 'إداري': 'Administration', 'تدريس': 'Teaching', 'دعم تعليمي': 'Education support', 'أخرى': 'Other' };
 
 /* ---------- English job records ---------- */
 const jobs = [];
@@ -102,6 +103,7 @@ for (const row of jobsRaw) {
     country: COUNTRY_EN[TGFilters.countryOf(row.location || '')] || '',
     type: enType(row),
     curriculum: CURRICULUM_EN[String(meta.curriculum || '').toLowerCase()] || '',
+    category: JOB_CATEGORY_EN[TGFilters.jobCategoryOf(title, row.type, meta.specialty || '')] || 'Other',
     summary: summary.length > 190 ? summary.slice(0, 187).replace(/\s+\S*$/, '') + '…' : summary,
     deadline,
     closedNeutral: CLOSED_NEUTRAL.has(id),
@@ -145,6 +147,7 @@ const fontCss = [...schoolPage.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map
 
 const HUB_CSS = `
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:0 0 18px}
+.filters:has(#role){grid-template-columns:2fr 1fr 1fr 1fr}
 .filters input,.filters select{width:100%;border:1px solid #d8e3f0;border-radius:12px;padding:11px 13px;font:inherit;color:#172b43;background:#fff}
 .count{color:#52657b;font-weight:800;margin:4px 0 14px}
 .joblist{display:grid;grid-template-columns:1fr;gap:10px}
@@ -239,7 +242,7 @@ function schCard(s) {
 const hubJs = (dataFile, kind) => `<script>
 (function(){
   var DATA=null, shown=0, PAGE=24, PRESET=window.TG_PRESET||{};
-  var q=document.getElementById('q'), c=document.getElementById('country'), cu=document.getElementById('curriculum');
+  var q=document.getElementById('q'), c=document.getElementById('country'), cu=document.getElementById('curriculum'), role=document.getElementById('role');
   var grid=document.getElementById('grid'), count=document.getElementById('count'), more=document.getElementById('more');
   function norm(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/\\s+/g,' ').trim();}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
@@ -251,10 +254,11 @@ const hubJs = (dataFile, kind) => `<script>
     return '<a class="jobcard" href="'+href+'"><strong>'+esc(r.title)+'</strong>'+(org?'<span class="jc-org">'+esc(org)+'</span>':'')+'<span class="jc-meta">'+esc(meta)+'</span>'+(r.summary?'<p>'+esc(r.summary)+'</p>':'')+'</a>';
   }
   function filter(){
-    var s=norm(q&&q.value), cc=c&&c.value, cv=cu&&cu.value;
+    var s=norm(q&&q.value), cc=c&&c.value, cv=cu&&cu.value, rc=role&&role.value;
     return DATA.filter(function(r){
       if(cc && r.country!==cc) return false;
       if(cv && r.curriculum!==cv) return false;
+      if(rc && r.category!==rc) return false;
       if(!s) return true;
       return norm([r.title,r.company,r.location,r.country,r.type,r.curriculum,r.summary].join(' ')).indexOf(s)>-1;
     });
@@ -272,6 +276,7 @@ const hubJs = (dataFile, kind) => `<script>
   function fill(){
     var countries=[...new Set(DATA.map(function(r){return r.country;}).filter(Boolean))].sort();
     countries.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;c.appendChild(o);});
+    if(role){var cats=[...new Set(DATA.map(function(r){return r.category;}).filter(Boolean))].sort();cats.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;role.appendChild(o);});}
     var curs=[...new Set(DATA.map(function(r){return r.curriculum;}).filter(Boolean))].sort();
     curs.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;cu.appendChild(o);});
     if(!curs.length) cu.hidden=true;
@@ -283,11 +288,13 @@ const hubJs = (dataFile, kind) => `<script>
     if(p.get('q')) q.value=p.get('q');
     if(p.get('country')) c.value=p.get('country');
     if(p.get('curriculum')) cu.value=p.get('curriculum');
+    if(p.get('role') && role) role.value=p.get('role');
     render(true);
   }).catch(function(){count.textContent='Listings could not load right now.';});
   q&&q.addEventListener('input',function(){render(true);});
   c&&c.addEventListener('change',function(){render(true);});
   cu&&cu.addEventListener('change',function(){render(true);});
+  role&&role.addEventListener('change',function(){render(true);});
   more&&more.addEventListener('click',function(){render(false);});
 })();
 </script>`;
@@ -379,7 +386,7 @@ for (const hub of jobHubs) {
     `<h1>${esc(h1)}</h1>`,
     `<p class="org">${esc(intro)}</p>`,
     `<div class="hublinks">${hub.links.map(([l, h]) => `<a href="${h}">${esc(l)}</a>`).join('')}</div>`,
-    '<div class="filters"><input id="q" type="search" placeholder="Search by job, school, city or curriculum" aria-label="Search jobs"><select id="country" aria-label="Country"><option value="">All countries</option></select><select id="curriculum" aria-label="Curriculum"><option value="">All curricula</option></select></div>',
+    '<div class="filters"><input id="q" type="search" placeholder="Search by job, school, city or curriculum" aria-label="Search jobs"><select id="country" aria-label="Country"><option value="">All countries</option></select><select id="role" aria-label="Job category"><option value="">All job categories</option></select><select id="curriculum" aria-label="Curriculum"><option value="">All curricula</option></select></div>',
     adSlot,
     `<p class="count" id="count">${rows.length.toLocaleString('en-US')} listings available</p>`,
     `<div class="joblist" id="grid">${rows.slice(0, 24).map(card).join('')}</div>`,
