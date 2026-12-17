@@ -108,10 +108,12 @@ const isIndex = /<sitemapindex/.test(xml);
 const readChild = async (name) => {
   try { return await readFile(path.join(ROOT, name), 'utf8'); } catch { return ''; }
 };
-const jobChildXml = await readChild('sitemap-jobs.xml');
-const sourceXml = isIndex ? jobChildXml : xml;
-const urlBlocks = sourceXml.match(/^[ \t]*<url>[\s\S]*?<\/url>[ \t]*$/gm) || [];
-if (urlBlocks.length === 0 && !isIndex) fail('No <url> entries found in sitemap.xml');
+const entries = (source) => source.match(/^[ \t]*<url>[\s\S]*?<\/url>[ \t]*$/gm) || [];
+const urlBlocks = entries(isIndex ? await readChild('sitemap-pages.xml') : xml);
+if (urlBlocks.length === 0) fail('No <url> entries found in the pages sitemap.');
+const oldDetailBlocks = isIndex
+  ? entries(await readChild('sitemap-jobs.xml')).concat(entries(await readChild('sitemap-scholarships.xml')))
+  : urlBlocks;
 
 // Detail templates without an id are not individual opportunities and should not be indexed.
 const TEMPLATE_ENTRY = /<loc>https:\/\/teachgrant\.tech\/(?:en\/)?(?:job|scholarship)\.html<\/loc>/;
@@ -126,8 +128,9 @@ const redirectPaths = Object.entries(REDIRECTS)
 const isRedirect = (block) => redirectPaths.some((p) => block.includes(p));
 // Hub URLs are rebuilt from the folders below, so a copy already in the file is dropped here.
 const HUB_ENTRY = /<loc>https:\/\/teachgrant\.tech\/jobs\/[a-z-]+\/<\/loc>/;
-const staticBlocks = urlBlocks.filter((b) => !ID_ENTRY.test(b) && !TEMPLATE_ENTRY.test(b) && !SCHOOL_ENTRY.test(b) && !HUB_ENTRY.test(b) && !isRedirect(b));
-const oldIdCount = urlBlocks.length - staticBlocks.length;
+const guideEntry = /<loc>https:\/\/teachgrant\.tech\/guides\//;
+const staticCandidates = urlBlocks.filter((b) => !ID_ENTRY.test(b) && !TEMPLATE_ENTRY.test(b) && !SCHOOL_ENTRY.test(b) && !HUB_ENTRY.test(b) && !guideEntry.test(b) && !isRedirect(b));
+const oldIdCount = oldDetailBlocks.filter((b) => ID_ENTRY.test(b)).length;
 
 const { jobs, scholarships } = await loadData();
 const mergedIds = (kind) => new Set(Object.keys(REDIRECTS[kind] || {}).map((id) => String(id)));
@@ -199,7 +202,7 @@ const schoolUrls = [
 // Guide pages are hand-written HTML, so they are listed from their folders with the page's own
 // last-modified date. They get a sitemap of their own: a small, rarely changing file Google can
 // read on its own schedule instead of waiting behind 1,271 job URLs.
-const guideSlugs = (await listSchools(path.join(ROOT, 'guides'))).filter((slug) => slug !== 'index.html');
+const guideSlugs = await indexableDirs('guides');
 const guideUrls = [];
 for (const slug of guideSlugs) {
   let lastmod = '';
@@ -220,14 +223,17 @@ if (oldIdCount >= 20 && newIdCount < oldIdCount * 0.5) {
   fail(`Only ${newIdCount} detail URLs came back (sitemap had ${oldIdCount}); refusing to shrink by more than half.`);
 }
 
-// The hreflang alternates need the xhtml namespace on <urlset>.
-const header = xml.slice(0, xml.indexOf(urlBlocks[0])).replace(/\s+$/, '')
-  .replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">');
-const pageBlocks = [
-  ...staticBlocks.map((b) => b.replace(/\s+$/, '')),
-  ...hubUrls,
-];
+// A child sitemap must be a urlset regardless of the previous generation's format.
+const header = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">';
+const staticBlocks = new Map();
+for (const block of staticCandidates) {
+  const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  if (!loc?.startsWith(SITE + '/')) continue;
+  const rel = loc.slice(SITE.length + 1).replace(/\/$/, '');
+  if (!/^(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/.test(rel) || !(await isIndexable(rel))) continue;
+  staticBlocks.set(loc, block.replace(/\s+$/, ''));
+}
+const pageBlocks = [...staticBlocks.values(), ...hubUrls];
 const jobBlocks = [
   ...listedJobs.map((j) => entry('job', j, '0.8', enJobSet.has(String(j.id)) ? SITE + '/en/job/' + String(j.id) + '/' : '')),
   ...listedJobs.filter((j) => enJobSet.has(String(j.id))).map((j) => englishEntry('job', String(j.id), SITE + '/en/job/' + String(j.id) + '/', '0.7')),
