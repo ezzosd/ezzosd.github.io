@@ -1,0 +1,260 @@
+// Pre-renders the blocks that used to appear only after a Supabase round trip.
+//
+// Country hubs, scholarship-type hubs, the "related jobs" panel on guides and the two home
+// counters shipped a "جارٍ تحميل..." placeholder and filled themselves from JavaScript, so a
+// crawler, an ad reviewer, a slow phone or anyone with JS off saw a loading message instead of
+// the page's content. This script writes the same markup the page's own script produces into
+// the HTML, inside <!--TG_SSR:...--> markers, so the page is complete on first paint and the
+// script finds nothing to change when it runs.
+//
+// The markup is copied from the page scripts, not invented here: same classes, same order,
+// same strings. Nothing visible changes.
+//
+// Runs after scripts/generate-listings.mjs (it reads the data/*.json snapshots that writes).
+// Usage: node scripts/prerender-lazy-blocks.mjs
+
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const { tgWin } = createRequire(import.meta.url)('../tg-windows.js');
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+
+const readJson = (rel) => readFile(path.join(ROOT, rel), 'utf8').then((raw) => JSON.parse(raw)).catch(() => ({ rows: [] }));
+const jobs = (await readJson('data/jobs.json')).rows;
+const scholarships = (await readJson('data/scholarships.json')).rows;
+const homeJobs = (await readJson('data/home-jobs.json')).rows;
+const homeScholarships = (await readJson('data/home-scholarships.json')).rows;
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const meta = (description) => {
+  const m = /<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/.exec(String(description || ''));
+  if (!m) return {};
+  try { return JSON.parse(Buffer.from(m[1], 'base64').toString('utf8')); } catch { return {}; }
+};
+const cleanMeta = (s) => String(s || '').replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g, '').trim();
+const isF = (m) => m && (m.featured === true || m.featured === 'true');
+const safeUrl = (v) => { try { const u = new URL(String(v || '')); return ['http:', 'https:'].includes(u.protocol) ? u.href : '#'; } catch { return '#'; } };
+const FEATURED_BADGE = '<span class="tg-feat" style="display:inline-block;background:#d9a441;color:#172b43;font-weight:800;font-size:12px;line-height:1;padding:5px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle">إعلان مميز</span>';
+const isOpen = (row) => { const d = String(row.deadline || '').slice(0, 10); return !d || d >= today; };
+const byNewest = (a, b) => String(b.created_at || '').localeCompare(String(a.created_at || ''));
+const featuredFirst = (list) => list.filter((x) => x.featured === true).concat(list.filter((x) => x.featured !== true));
+
+let changed = 0;
+let skipped = 0;
+
+async function write(file, next, before) {
+  if (next === before) { skipped += 1; return; }
+  await writeFile(path.join(ROOT, file), next);
+  changed += 1;
+}
+
+// Replaces the content of a marked block, or creates the block from the placeholder the page
+// shipped before this script existed.
+function block(html, id, placeholder, inner, wrap) {
+  const a = '<!--TG_SSR:' + id + '-->';
+  const b = '<!--/TG_SSR:' + id + '-->';
+  const i = html.indexOf(a);
+  if (i >= 0) {
+    const j = html.indexOf(b, i);
+    if (j < 0) throw new Error('unclosed marker ' + id);
+    return html.slice(0, i + a.length) + inner + html.slice(j);
+  }
+  if (placeholder == null) return null;
+  if (!html.includes(placeholder)) return null;
+  return html.replace(placeholder, wrap ? wrap[0] + a + inner + b + wrap[1] : a + inner + b);
+}
+
+// ---- Country hubs: /jobs/<country>/ ----
+// The page's own script renders one <article class="job"> per open advert whose location matches
+// one of its aliases, newest first, featured adverts first.
+const countryJob = (j) => {
+  const m = meta(j.description);
+  const apply = safeUrl(j.apply_link || j.link || j.url);
+  return '<article class="job"><h3><a class="job-title-link" href="/job/' + encodeURIComponent(j.id) + '/">' + esc(j.title || 'وظيفة تعليمية') + '</a>' + (isF(m) ? FEATURED_BADGE : '') + '</h3>'
+    + '<p class="muted">' + esc(j.company || 'جهة العمل غير محددة') + '</p>'
+    + '<p>الدولة: ' + esc(j.location || '') + '</p>'
+    + '<p>المدينة: ' + esc(m.city || 'غير محددة') + '</p>'
+    + '<p>التخصص: ' + esc(m.specialty || 'غير محدد') + '</p>'
+    + '<p class="muted">' + esc(cleanMeta(j.description).slice(0, 240)) + '</p>'
+    + (apply !== '#' ? '<a class="apply" href="' + esc(apply) + '" target="_blank" rel="noopener noreferrer">التقديم على الوظيفة ↗</a>' : '')
+    + '</article>';
+};
+const NO_COUNTRY_JOBS = '<p class="status">لا توجد حالياً إعلانات وظائف مطابقة في قاعدة البيانات. تابع الصفحة لاحقاً أو تصفح جميع الفرص من الموقع الرئيسي.</p>';
+
+const countryDirs = (await readdir(path.join(ROOT, 'jobs'), { withFileTypes: true }))
+  .filter((d) => d.isDirectory() && d.name !== 'subject').map((d) => d.name);
+let countryRows = 0;
+for (const slug of countryDirs) {
+  const file = 'jobs/' + slug + '/index.html';
+  const html = await readFile(path.join(ROOT, file), 'utf8').catch(() => null);
+  if (!html) continue;
+  const aliasesMatch = /const aliases=(\[[^\]]*\])/.exec(html);
+  if (!aliasesMatch) { console.log('skip (no aliases): ' + file); continue; }
+  const aliases = JSON.parse(aliasesMatch[1]).map((a) => String(a).trim().toLocaleLowerCase('ar'));
+  const rows = featuredFirst(jobs
+    .filter(isOpen)
+    .filter((j) => { const location = String(j.location || '').trim().toLocaleLowerCase('ar'); return aliases.some((alias) => location.includes(alias)); })
+    .sort(byNewest));
+  countryRows += rows.length;
+  let next = block(html, 'countryJobs', '<div id="jobs" class="jobs"><p class="status">جارٍ تحميل الوظائف...</p></div>',
+    rows.length ? rows.map(countryJob).join('') : NO_COUNTRY_JOBS,
+    ['<div id="jobs" class="jobs">', '</div>']);
+  if (next == null) { console.log('skip (no #jobs placeholder): ' + file); continue; }
+  // The count line the script inserts above the list: written here so the list does not move
+  // down when the script runs.
+  const countLine = '<p class="muted tg-hub-count">عدد الفرص المطابقة حالياً: ' + rows.length + '</p>';
+  const existingCount = /<p class="muted tg-hub-count">[^<]*<\/p>/.exec(next);
+  if (existingCount) next = next.replace(existingCount[0], countLine);
+  else next = next.replace('<div id="jobs" class="jobs">', countLine + '<div id="jobs" class="jobs">');
+  // The script must not add a second count line above the one now in the HTML.
+  next = next.replace(
+    'const count=document.createElement("p");count.className="muted";count.textContent="عدد الفرص المطابقة حالياً: "+rows.length;if(window.tgSetHubCount)window.tgSetHubCount(rows.length);box.parentNode.insertBefore(count,box);',
+    'let count=box.parentNode.querySelector(".tg-hub-count");if(!count){count=document.createElement("p");count.className="muted tg-hub-count";box.parentNode.insertBefore(count,box)}count.textContent="عدد الفرص المطابقة حالياً: "+rows.length;if(window.tgSetHubCount)window.tgSetHubCount(rows.length);',
+  );
+  await write(file, next, html);
+}
+
+// ---- Scholarship-type hubs: /scholarships/<type>/ ----
+// Same card markup as the page's render(), same category test, same count line.
+const schCard = (s) => {
+  const l = safeUrl(s.apply_link || s.link);
+  const W = tgWin(s.id, 'ar');
+  return '<article class="card"><h2><a class="scholarship-title" href="/scholarship/' + encodeURIComponent(s.id) + '/">' + esc(s.title || 'منحة دراسية') + '</a>' + (s.featured === true ? FEATURED_BADGE : '') + '</h2>'
+    + '<div class="muted">' + esc(s.company || 'الجهة المعلنة') + '</div>'
+    + '<div class="tags"><span class="tag">' + esc(s.country || s.location || 'الدولة غير محددة') + '</span><span class="tag">' + esc(s.funding || s.type || 'تفاصيل التمويل بالإعلان') + '</span></div>'
+    + '<p class="muted">' + (W && W.cardDeadline ? esc(W.status) : 'آخر موعد: ' + esc(s.deadline || 'راجع المصدر')) + '</p>'
+    + (l ? '<a class="apply" target="_blank" rel="noopener noreferrer" href="' + esc(l) + '">' + (W ? W.applyLabel : 'التفاصيل والتقديم الرسمي ↗') + '</a>' : '<span class="apply">رابط التقديم غير متوفر</span>')
+    + '</article>';
+};
+const norm = (x) => String(x || '').toLocaleLowerCase('ar').normalize('NFKC');
+const schText = (s) => norm([s.title, s.company, s.country, s.location, s.funding, s.type, s.description, s.requirements].join(' '));
+const categoryTest = (mode) => {
+  if (mode === 'all') return () => true;
+  if (mode === 'bachelor') return (s) => /بكالوريوس|bachelor|undergraduate|الثانوية العامة/.test(schText(s));
+  if (mode === 'masters') return (s) => /ماجستير|master|msc|graduate/.test(schText(s));
+  return (s) => /ممولة بالكامل|تمويل كامل|fully funded|full funding|full scholarship/.test(schText(s));
+};
+const typeDirs = (await readdir(path.join(ROOT, 'scholarships'), { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name);
+const openScholarships = scholarships.filter(isOpen).sort(byNewest).slice(0, 500);
+let typeRows = 0;
+for (const slug of typeDirs) {
+  const file = 'scholarships/' + slug + '/index.html';
+  const html = await readFile(path.join(ROOT, file), 'utf8').catch(() => null);
+  if (!html) continue;
+  const modeMatch = /mode="([a-z-]+)"/.exec(html);
+  if (!modeMatch) { console.log('skip (no mode): ' + file); continue; }
+  const arr = featuredFirst(openScholarships.filter(categoryTest(modeMatch[1])));
+  typeRows += arr.length;
+  let next = block(html, 'typeGrid', '<div class="grid" id="grid"><p>جارٍ التحميل...</p></div>',
+    arr.length ? arr.map(schCard).join('') : '<div class="empty">لا توجد نتائج مطابقة الآن. جرّب تصنيفًا آخر أو تصفح كل المنح.</div>',
+    ['<div class="grid" id="grid">', '</div>']);
+  if (next == null) { console.log('skip (no #grid placeholder): ' + file); continue; }
+  next = block(next, 'typeCount', '<p class="count" id="count">تحميل المنح...</p>',
+    'الفرص المتاحة ضمن هذا التصنيف: ' + arr.length, ['<p class="count" id="count">', '</p>']);
+  await write(file, next, html);
+}
+
+// ---- Guides: the "related jobs" panel ----
+// Same rows, same markup and same data-tg-ids the guide's own script writes, so the script
+// finds the list already there and leaves it alone.
+const guideDirs = (await readdir(path.join(ROOT, 'guides'), { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name);
+let guideRows = 0;
+for (const slug of guideDirs) {
+  const file = 'guides/' + slug + '/index.html';
+  const html = await readFile(path.join(ROOT, file), 'utf8').catch(() => null);
+  if (!html) continue;
+  if (!html.includes('<!--TG_SSR:jobs-->') && !html.includes('<div id="tg-jobs"><p class="muted">جارٍ تحميل الوظائف...</p></div>')) continue;
+  const kwMatch = /var KW=(\[[^\]]*\]),MAX=(\d+)/.exec(html);
+  if (!kwMatch) continue;
+  const KW = JSON.parse(kwMatch[1]).map((k) => String(k).toLowerCase());
+  const MAX = Number(kwMatch[2]);
+  const matched = jobs.filter(isOpen).sort(byNewest).filter((j) => {
+    const m = meta(j.description);
+    const t = [j.title, m.specialty, m.stage, j.location, m.city].join(' ').toLowerCase();
+    return !KW.length || KW.some((k) => t.includes(k));
+  });
+  const rows = matched.slice(0, MAX);
+  guideRows += rows.length;
+  const inner = rows.length
+    ? '<p class="muted">' + matched.length + ' وظيفة مطابقة حاليًا</p>' + rows.map((j) => {
+      const m = meta(j.description);
+      return '<article class="job"><h3><a href="/job/' + encodeURIComponent(j.id) + '/">' + esc(j.title || '') + '</a></h3><p>' + esc(j.company || '') + '</p><p>' + esc(j.location || '') + (m.city ? ' - ' + esc(m.city) : '') + '</p></article>';
+    }).join('') + '<a class="btn" href="/jobs/">عرض كل الوظائف</a>'
+    : '<p class="muted">لا توجد حاليًا وظائف منشورة مطابقة. تابع الصفحة لاحقًا أو تصفح كل الوظائف.</p>';
+  let next = block(html, 'jobs', '<div id="tg-jobs"><p class="muted">جارٍ تحميل الوظائف...</p></div>', inner, ['<div id="tg-jobs">', '</div>']);
+  if (next == null) continue;
+  // With the same ids already in the HTML the panel's script finds nothing to change.
+  const ids = rows.map((j) => String(j.id)).join(',');
+  next = next.replace(/<div id="tg-jobs"(?: data-tg-ids="[^"]*")?>/, '<div id="tg-jobs" data-tg-ids="' + ids + '">');
+  await write(file, next, html);
+}
+
+// ---- Home counters: the two "جاري تحميل..." lines above the listing grids ----
+const HOME_CARDS = 6;
+const arUnit = (n, one, few) => { const k = Number(n) || 0; return k >= 3 && k <= 10 ? few : one; };
+let home = await readFile(path.join(ROOT, 'index.html'), 'utf8');
+const homeBefore = home;
+home = block(home, 'jobsCount', '<strong id="jobsCount" class="listing-count">جاري تحميل الوظائف...</strong>',
+  'عرض ' + HOME_CARDS + ' من أصل ' + homeJobs.length + ' ' + arUnit(homeJobs.length, 'وظيفة', 'وظائف'),
+  ['<strong id="jobsCount" class="listing-count">', '</strong>']);
+home = block(home, 'scholarshipsCount', '<strong id="scholarshipsCount" class="listing-count">جاري تحميل المنح...</strong>',
+  'عرض ' + HOME_CARDS + ' من أصل ' + homeScholarships.length + ' ' + arUnit(homeScholarships.length, 'منحة', 'منح'),
+  ['<strong id="scholarshipsCount" class="listing-count">', '</strong>']);
+await write('index.html', home, homeBefore);
+
+// ---- English home: rail, both grids and their counters ----
+// Same createCard the page uses, read out of js/home-en.js so the markup cannot drift.
+const enScript = await readFile(path.join(ROOT, 'js', 'home-en.js'), 'utf8');
+const from = enScript.indexOf('const JOB_META_MARKER');
+const to = enScript.indexOf('function bindCardEvents');
+if (from < 0 || to < from) throw new Error('createCard source not found in js/home-en.js');
+// The page's own translation table (TGX), so an English card carries the English title and
+// summary the page shows, not the Arabic fallback.
+const translations = await readJson('data/translations.json');
+const TGX = {
+  jobs: translations.jobs || {}, scholarships: translations.scholarships || {}, labels: translations.labels || {},
+  get(kind, id) { const m = this[kind] || {}; return m[String(id)] || null; },
+  en(value) {
+    const n = String(value == null ? '' : value).replace(/[\u2013\u2014]/g, '-').replace(/\s+/g, ' ').trim();
+    if (!n) return '';
+    if (!/[\u0600-\u06FF]/.test(n)) return n;
+    return (this.labels && this.labels[n]) || '';
+  },
+};
+const enCreateCard = new Function('tgLanguage', 'window', 'tgWin', 'TGX', enScript.slice(from, to) + '; return createCard;')('en', { tgWin }, tgWin, TGX);
+const pickDiverse = (rows, n) => {
+  const groups = new Map();
+  rows.slice().sort(byNewest).forEach((r) => {
+    const key = String((r && r.company) || '').trim() || ('id:' + r.id);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(r);
+  });
+  const lists = [...groups.values()];
+  const out = [];
+  while (out.length < n && lists.some((l) => l.length)) {
+    for (let i = 0; i < lists.length && out.length < n; i += 1) if (lists[i].length) out.push(lists[i].shift());
+  }
+  return out;
+};
+let en = await readFile(path.join(ROOT, 'en', 'index.html'), 'utf8');
+const enBefore = en;
+en = block(en, 'enLatestRail', '<div class="tg-rail" id="latestJobsRail"><p class="loading-text" data-i18n="loadingShort"></p></div>',
+  pickDiverse(homeJobs, HOME_CARDS).map((r) => enCreateCard(r, true)).join(''), ['<div class="tg-rail" id="latestJobsRail">', '</div>']);
+en = block(en, 'enJobsGrid', '<div class="grid-container" id="jobsGrid"><p class="loading-text">Loading...</p></div>',
+  homeJobs.slice().sort(byNewest).slice(0, HOME_CARDS).map((r) => enCreateCard(r, true)).join(''), ['<div class="grid-container" id="jobsGrid">', '</div>']);
+en = block(en, 'enScholarshipsGrid', '<div class="grid-container" id="scholarshipsGrid"><p class="loading-text">Loading...</p></div>',
+  homeScholarships.slice().sort(byNewest).slice(0, HOME_CARDS).map((r) => enCreateCard(r, false)).join(''), ['<div class="grid-container" id="scholarshipsGrid">', '</div>']);
+en = block(en, 'enJobsCount', '<strong id="jobsCount" class="listing-count">Loading jobs...</strong>',
+  'Showing ' + HOME_CARDS + ' of ' + homeJobs.length + ' jobs', ['<strong id="jobsCount" class="listing-count">', '</strong>']);
+en = block(en, 'enScholarshipsCount', '<strong id="scholarshipsCount" class="listing-count">Loading scholarships...</strong>',
+  'Showing ' + HOME_CARDS + ' of ' + homeScholarships.length + ' scholarships', ['<strong id="scholarshipsCount" class="listing-count">', '</strong>']);
+await write('en/index.html', en, enBefore);
+
+console.log('Country hubs: ' + countryDirs.length + ' pages, ' + countryRows + ' adverts pre-rendered.');
+console.log('Scholarship-type hubs: ' + typeDirs.length + ' pages, ' + typeRows + ' scholarships pre-rendered.');
+console.log('Guides: ' + guideRows + ' related adverts pre-rendered.');
+console.log('Files changed: ' + changed + ', already current: ' + skipped + '.');
