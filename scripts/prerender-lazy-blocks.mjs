@@ -100,17 +100,26 @@ for (const slug of countryDirs) {
     .filter((j) => { const location = String(j.location || '').trim().toLocaleLowerCase('ar'); return aliases.some((alias) => location.includes(alias)); })
     .sort(byNewest));
   countryRows += rows.length;
+  // data-tg-ssr tells the page's own script that the list is already in the HTML: it skips its
+  // database read (and the ~5 MB snapshot behind it) and leaves the pre-rendered list alone.
+  const JOB_BOX = '<div id="jobs" class="jobs" data-tg-ssr="1">';
   let next = block(html, 'countryJobs', '<div id="jobs" class="jobs"><p class="status">جارٍ تحميل الوظائف...</p></div>',
     rows.length ? rows.map(countryJob).join('') : NO_COUNTRY_JOBS,
-    ['<div id="jobs" class="jobs">', '</div>']);
+    [JOB_BOX, '</div>']);
   if (next == null) { console.log('skip (no #jobs placeholder): ' + file); continue; }
   // The count line the script inserts above the list: written here so the list does not move
   // down when the script runs.
   const countLine = '<p class="muted tg-hub-count">عدد الفرص المطابقة حالياً: ' + rows.length + '</p>';
   const existingCount = /<p class="muted tg-hub-count">[^<]*<\/p>/.exec(next);
   if (existingCount) next = next.replace(existingCount[0], countLine);
-  else next = next.replace('<div id="jobs" class="jobs">', countLine + '<div id="jobs" class="jobs">');
-  // The script must not add a second count line above the one now in the HTML.
+  else next = next.replace(/<div id="jobs" class="jobs"(?: data-tg-ssr="1")?>/, countLine + JOB_BOX);
+  next = next.replace(/<div id="jobs" class="jobs"(?! data-tg-ssr="1")/, '<div id="jobs" class="jobs" data-tg-ssr="1"');
+  // The script must not add a second count line above the one now in the HTML, and must not
+  // fetch the whole job table to rebuild a list the HTML already carries.
+  next = next.replace(
+    '(async()=>{const box=document.getElementById("jobs");try{',
+    '(async()=>{const box=document.getElementById("jobs");if(box&&box.getAttribute("data-tg-ssr")==="1")return;try{',
+  );
   next = next.replace(
     'const count=document.createElement("p");count.className="muted";count.textContent="عدد الفرص المطابقة حالياً: "+rows.length;if(window.tgSetHubCount)window.tgSetHubCount(rows.length);box.parentNode.insertBefore(count,box);',
     'let count=box.parentNode.querySelector(".tg-hub-count");if(!count){count=document.createElement("p");count.className="muted tg-hub-count";box.parentNode.insertBefore(count,box)}count.textContent="عدد الفرص المطابقة حالياً: "+rows.length;if(window.tgSetHubCount)window.tgSetHubCount(rows.length);',
