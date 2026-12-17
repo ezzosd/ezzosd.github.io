@@ -36,7 +36,7 @@ footer{background:#0b2035;color:#d5e0ec;padding:28px 0;text-align:center;font-si
 <script src="/tg-sb.js"></script>
 <script>
 (function(){
-var KW=["الإمارات", "الامارات", "UAE", "دبي", "أبوظبي", "الشارقة"],MAX=8,box=document.getElementById("tg-jobs");if(!box)return;if(box.children.length&&box.getAttribute("data-tg-ids"))return;if(box.children.length&&box.getAttribute("data-tg-ids"))return;
+var KW=["الإمارات", "الامارات", "UAE", "دبي", "أبوظبي", "الشارقة"],MAX=8,box=document.getElementById("tg-jobs");if(!box)return;if(box.children.length&&box.getAttribute("data-tg-ids"))return;
 var client=supabase.createClient("https://dutpuwqybdzhjbiwrvcc.supabase.co","sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk");
 function meta(d){var m=String(d||"").match(/<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/);if(!m)return{};try{return JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){return{}}}
 function clean(s){return String(s||"").replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g,"").replace(/<[^>]*>/g," ").trim()}

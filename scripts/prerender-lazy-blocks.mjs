@@ -74,8 +74,8 @@ const JOB_PRELOAD = '<link rel="preload" href="/data/jobs.json" as="fetch" cross
 const dropJobsPreload = (html) => html.split(JOB_PRELOAD).join('');
 const PANEL_GUARD = 'if(box.children.length&&box.getAttribute("data-tg-ids"))return;';
 const panelGuard = (html) => html.replace(
-  /var KW=(\[[^\]]*\]),MAX=(\d+),box=document\.getElementById\("tg-jobs"\);if\(!box\)return;/,
-  'var KW=$1,MAX=$2,box=document.getElementById("tg-jobs");if(!box)return;' + PANEL_GUARD,
+  /(var KW=\[[^\]]*\],MAX=\d+,box=document\.getElementById\("tg-jobs"\);if\(!box\)return;)(?!if\(box\.children)/,
+  '$1' + PANEL_GUARD,
 );
 
 // ---- Country hubs: /jobs/<country>/ ----
