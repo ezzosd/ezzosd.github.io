@@ -70,7 +70,7 @@ function enType(row) {
 function enLocation(row) {
   const countryKey = TGFilters.countryOf(row.location || '');
   const country = COUNTRY_EN[countryKey] || TGFilters.en(countryKey) || '';
-  const cityKey = TGFilters.cityOf(row.location || '');
+  const cityKey = TGFilters.cityOf(row.location || '') || metaOf(row).city || '';
   const city = TGFilters.en(cityKey) || '';
   if (city && country && city !== country) return city + ', ' + country;
   return country || city || (/عن بعد/.test(oneLine(row.location)) ? 'Remote' : 'Location not specified');
@@ -103,7 +103,7 @@ for (const row of jobsRaw) {
     country: COUNTRY_EN[TGFilters.countryOf(row.location || '')] || '',
     type: enType(row),
     curriculum: CURRICULUM_EN[String(meta.curriculum || '').toLowerCase()] || '',
-    category: JOB_CATEGORY_EN[TGFilters.jobCategoryOf(title, row.type, meta.specialty || '')] || 'Other',
+    category: JOB_CATEGORY_EN[TGFilters.jobCategoryOf(row.title, row.type, meta.specialty || '')] || 'Other',
     summary: summary.length > 190 ? summary.slice(0, 187).replace(/\s+\S*$/, '') + '…' : summary,
     deadline,
     closedNeutral: CLOSED_NEUTRAL.has(id),
