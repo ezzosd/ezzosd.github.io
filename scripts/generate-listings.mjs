@@ -1,4 +1,5 @@
 // Builds the static listing snapshot (data/*.json) and pre-renders the first screenful of
+// Includes the compact English homepage translation asset; this path triggers the sitemap rebuild.
 // cards into /, /jobs/ and /scholarships/ so visitors see listings without waiting for a
 // database round trip. Pages still refresh from Supabase after load (see tg-sb.js and the
 // loaders in index.html). Read-only against Supabase; writes only data/ and the marked
