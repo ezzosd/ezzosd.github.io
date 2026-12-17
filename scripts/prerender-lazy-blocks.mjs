@@ -35,7 +35,26 @@ const meta = (description) => {
   if (!m) return {};
   try { return JSON.parse(Buffer.from(m[1], 'base64').toString('utf8')); } catch { return {}; }
 };
-const cleanMeta = (s) => String(s || '').replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g, '').trim();
+// Same text the country page's own script puts in a card: tags stripped, entities decoded,
+// whitespace collapsed, and cut on a word boundary rather than mid-word.
+const cleanMeta = (s) => String(s || '')
+  .replace(/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/g, ' ')
+  .replace(/<[^>]*>/g, ' ')
+  .replace(/&nbsp;/gi, ' ')
+  .replace(/&amp;/gi, '&')
+  .replace(/&quot;/gi, '"')
+  .replace(/&#0?39;/g, "'")
+  .replace(/&lt;/gi, '<')
+  .replace(/&gt;/gi, '>')
+  .replace(/\s+/g, ' ')
+  .trim();
+const snippet = (s, n) => {
+  const t = cleanMeta(s);
+  if (t.length <= n) return t;
+  const c = t.slice(0, n);
+  const i = c.lastIndexOf(' ');
+  return (i > 40 ? c.slice(0, i) : c).replace(/[\s،,.:;!?\-–—]+$/, '');
+};
 const isF = (m) => m && (m.featured === true || m.featured === 'true');
 const safeUrl = (v) => { try { const u = new URL(String(v || '')); return ['http:', 'https:'].includes(u.protocol) ? u.href : '#'; } catch { return '#'; } };
 const FEATURED_BADGE = '<span class="tg-feat" style="display:inline-block;background:#d9a441;color:#172b43;font-weight:800;font-size:12px;line-height:1;padding:5px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle">إعلان مميز</span>';
@@ -89,7 +108,7 @@ const countryJob = (j) => {
     + '<p>الدولة: ' + esc(j.location || '') + '</p>'
     + '<p>المدينة: ' + esc(m.city || 'غير محددة') + '</p>'
     + '<p>التخصص: ' + esc(m.specialty || 'غير محدد') + '</p>'
-    + '<p class="muted">' + esc(cleanMeta(j.description).slice(0, 240)) + '</p>'
+    + '<p class="muted">' + esc(snippet(j.description, 240)) + '</p>'
     + (apply !== '#' ? '<a class="apply" href="' + esc(apply) + '" target="_blank" rel="noopener noreferrer">التقديم على الوظيفة ↗</a>' : '')
     + '</article>';
 };
