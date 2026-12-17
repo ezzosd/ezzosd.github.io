@@ -20,6 +20,7 @@ export const GUIDES = {
   'gulf-teacher-salary-benefits': { label: 'كيف تقرأ عرض العمل', desc: 'الأساسي والبدلات ومكافأة نهاية الخدمة.' },
   'gulf-teacher-salaries-comparison': { label: 'مقارنة الرواتب الرسمية', desc: 'ما هو منشور رسميًا وما لا يُنشر.' },
   'gulf-teacher-job-sites': { label: 'أين تبحث عن وظيفة خليجية', desc: 'البوابات وصفحات المدارس بلا وسطاء.' },
+  'oman-teacher-jobs': { label: 'وظائف المعلمين في سلطنة عُمان', desc: 'مسار الوافدين والمدارس الخاصة والوثائق والتأشيرة.' },
   'certificate-attestation': { label: 'تصديق الشهادات ومعادلتها', desc: 'الفرق بينهما وأين يتأخر الملف عادة.' },
   'police-clearance-certificate': { label: 'شهادة حسن السيرة (الفيش)', desc: 'لماذا تُطلب وكيف تستخرجها.' },
   'teacher-family-relocation': { label: 'الانتقال مع الأسرة', desc: 'تأشيرات المرافقين ومدارس الأبناء.' },
@@ -45,6 +46,7 @@ const COUNTRY_JOB_GUIDE = {
   AE: 'uae-teacher-licence',
   QA: 'qatar-teacher-licence',
   SA: 'saudi-teacher-licence',
+  OM: 'oman-teacher-jobs',
   EG: 'gulf-teacher-job-sites',
 };
 
@@ -68,7 +70,7 @@ const COUNTRY_PAGE_GUIDES = {
   egypt: ['gulf-teacher-job-sites', 'gulf-teacher-work-visa', 'saudi-work-conditions-egyptian-teachers'],
   kuwait: ['gulf-teacher-salary-benefits', 'gulf-teacher-work-visa', 'certificate-attestation'],
   bahrain: ['gulf-teacher-salary-benefits', 'gulf-teacher-work-visa', 'certificate-attestation'],
-  oman: ['gulf-teacher-salary-benefits', 'gulf-teacher-work-visa', 'international-school-recruitment-cycle'],
+  oman: ['oman-teacher-jobs', 'gulf-teacher-work-visa', 'gulf-teacher-salary-benefits'],
   jordan: ['gulf-teacher-salary-benefits', 'gulf-teacher-work-visa', 'certificate-attestation'],
 };
 
