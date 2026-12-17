@@ -145,7 +145,15 @@
     for (var i = 0; i < list.length; i++) if (list[i].re.test(v)) return list[i].label;
     return '';
   }
+  var JOB_CATEGORIES = [
+    { re: /administrat|admissions|principal|headteacher|head\s*teacher|head\s+of|deputy|assistant\s+head|school\s+leader|director|manager|coordinator|registrar|examination\s+officer|operations|finance|human\s+resources|accountant|secretary|leadership|supervisor|رئيس\s*(?:قسم|المرحلة|سنة|المنهج)|مدير|مديرة|نائب|وكيل|منسق|قائد|قيادة|إدارة\s*مدرسية|مشرف/i, label: 'إداري' },
+    { re: /teacher|teaching|معلم|معلمة|مدرس|مدرسة|instructor|lecturer|educator|classroom|homeroom|tutor|مساعد\s*تدريس|مساعد\s*معلم|مدرب\s*تعليمي/i, label: 'تدريس' },
+    { re: /learning\s+support|pastoral|inclusion|special\s+needs|\bsen\b|\bsenco\b|counsel|intervention|therapist|psycholog|librarian|library|nurse|student\s+support|support\s+officer|football\s+coach|coach|مساعد\s*(?:دعم|تعلم)|دعم\s*التعلم|احتياجات|مرشد|أخصائي|معالج|أمين\s*مكتبة|مكتبة|ممرض|الدعم\s*الطلابي|مدرب(?!\s*تعليمي)|سلوكي/i, label: 'دعم تعليمي' }
+  ];
   function jobTypeOf(type) { return matchList(JOB_TYPES, type); }
+  function jobCategoryOf(title, type, specialty) {
+    return matchList(JOB_CATEGORIES, [title, type, specialty].join(' ')) || 'أخرى';
+  }
   function subjectOf(specialty) { return matchList(SUBJECTS, specialty); }
 
   function en(value) { return EN[clean(value)] || ''; }
@@ -202,7 +210,7 @@
     return true;
   }
 
-  var api = { clean: clean, countryOf: countryOf, cityOf: cityOf, jobTypeOf: jobTypeOf, subjectOf: subjectOf, en: en, searchNorm: searchNorm, searchMatch: searchMatch };
+  var api = { clean: clean, countryOf: countryOf, cityOf: cityOf, jobTypeOf: jobTypeOf, jobCategoryOf: jobCategoryOf, subjectOf: subjectOf, en: en, searchNorm: searchNorm, searchMatch: searchMatch };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.TGFilters = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
