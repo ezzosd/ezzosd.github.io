@@ -76,7 +76,8 @@ const EXTRA = {
 
 const translations = JSON.parse(await readFile(path.join(ROOT, 'data', 'translations.json'), 'utf8'));
 const LABELS = Object.entries(translations.labels || {}).filter(([ar, en]) => ar && en).sort((a, b) => b[0].length - a[0].length);
-const escapeRegExp = (value) => value.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\const MAP = new Map();');
+const escapeRegExp = (value) => value.replace(/[.*+?^$()|[\]\\]/g, ch => '\\' + ch);
+const MAP = new Map();
 const MAP = new Map();
 for (const [key, ar] of Object.entries(AR)) {
   const en = EN[key];
