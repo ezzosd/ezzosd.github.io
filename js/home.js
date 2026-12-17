@@ -301,16 +301,57 @@ const TG_SNAP = {};
             return cleanDescription + (cleanDescription ? '\n' : '') + JOB_META_MARKER + encoded + '-->';
         }
 
+        function tgEnglishText(value) {
+            let text = String(value == null ? '' : value);
+            if (tgLanguage !== 'en' || !text) return text;
+            const labels = (typeof TGX !== 'undefined' && TGX.labels) ? TGX.labels : {};
+            Object.keys(labels).sort((a, b) => b.length - a.length).forEach(ar => {
+                const en = labels[ar];
+                if (!ar || !en) return;
+                const escaped = ar.replace(/[.*+?^$()|[\]\\]/g, '\\        function createCard(item, isJob) {');
+                const pattern = new RegExp('(^|[^\\u0600-\\u06FF])' + escaped + '(?=$|[^\\u0600-\\u06FF])', 'g');
+                text = text.replace(pattern, (_, lead) => lead + en);
+            });
+            return text;
+        }
+
+        function tgEnglishLocation(value) {
+            const F = tgFiltersApi();
+            return String(value || '').split(/[،,]/).map(part => {
+                const clean = part.trim();
+                if (!clean) return '';
+                const country = F.countryOf(clean);
+                return (country && F.en(country)) || F.en(clean) || tgEnglishText(clean) || clean;
+            }).filter(Boolean).join(', ');
+        }
+
+        function tgEnglishType(value) {
+            const source = String(value || '').trim();
+            if (!source || !/[\u0600-\u06FF]/.test(source)) return source;
+            const labels = [];
+            if (/دوام كامل/.test(source)) labels.push('Full-time');
+            if (/دوام جزئي/.test(source)) labels.push('Part-time');
+            if (/مؤقت/.test(source)) labels.push('Temporary');
+            if (/عقد محدد المدة/.test(source)) labels.push('Fixed-term contract');
+            if (/عقد دائم/.test(source)) labels.push('Permanent contract');
+            if (/قيادة أكاديمية/.test(source)) labels.push('Academic leadership');
+            else if (/قيادة/.test(source)) labels.push('School leadership');
+            if (/إداري|إدارة/.test(source)) labels.push('School administration');
+            if (/تدريس/.test(source)) labels.push('Teaching');
+            if (/وظيفة تعليمية/.test(source)) labels.push('Teaching role');
+            return labels.length ? [...new Set(labels)].join(' · ') : tgEnglishText(source);
+        }
+
         function createCard(item, isJob) {
   const typeClass = isJob ? 'type-job' : 'type-scholarship';
   const badge = isJob ? (tgLanguage === 'en' ? 'Teaching job' : 'وظيفة تعليمية') : (tgLanguage === 'en' ? 'Scholarship' : 'منحة دراسية');
   const tgTr = (typeof TGX !== 'undefined' && TGX.get) ? (TGX.get(isJob ? 'jobs' : 'scholarships', item.id) || {}) : {};
   const title = tgLanguage === 'en' && (item.title_en || tgTr.title_en) ? (item.title_en || tgTr.title_en) : item.title;
-  const company = tgLanguage === 'en' && item.company_en ? item.company_en : item.company;
-  const location = tgLanguage === 'en' && item.location_en ? item.location_en : item.location;
+  const company = tgLanguage === 'en' ? tgEnglishText(item.company_en || item.company) : item.company;
   const meta = isJob ? getJobMeta(item.description) : {};
-  const city = tgLanguage === 'en' && meta.city_en ? meta.city_en : (meta.city || '');
-  const specialty = tgLanguage === 'en' && meta.specialty_en ? meta.specialty_en : (meta.specialty || '');
+  const location = tgLanguage === 'en' ? (item.location_en || tgEnglishLocation(isJob ? item.location : (item.country || item.location))) : item.location;
+  const city = tgLanguage === 'en' ? (meta.city_en || tgEnglishLocation(meta.city || '')) : (meta.city || '');
+  const specialty = tgLanguage === 'en' ? (meta.specialty_en || tgEnglishText(meta.specialty || '')) : (meta.specialty || '');
   const levels = tgLanguage === 'en' ? {high_school:'High school',vocational:'Vocational',bachelor:"Bachelor's",masters:"Master's",phd:'PhD',other:'Fellowship / Other'} : {high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'بكالوريوس',masters:'ماجستير',phd:'دكتوراه',other:'زمالة / أخرى'};
   const funding = tgLanguage === 'en' ? {fully_funded:'Fully funded',partially_funded:'Partially funded',tuition_only:'Tuition only',unfunded:'Unfunded',unknown:'Not specified'} : {fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'التمويل غير محدد'};
   const statuses = tgLanguage === 'en' ? {open:'Open',upcoming:'Upcoming',closed:'Closed'} : {open:'مفتوحة الآن',upcoming:'قريبًا',closed:'مغلقة'};
@@ -318,12 +359,13 @@ const TG_SNAP = {};
   const deadlineDate = item.deadline ? new Date(String(item.deadline).slice(0,10)+'T00:00:00') : null;
   const tgW = !isJob && window.tgWin ? tgWin(item.id, tgLanguage) : null;
   const effectiveStatus = !isJob ? (tgW ? tgW.state : (item.status === 'closed' || (deadlineDate && deadlineDate < today) ? 'closed' : (item.status || 'open'))) : '';
-  const eligibleCountries = !isJob && Array.isArray(item.eligible_countries) ? item.eligible_countries : [];
-  const summarySource = tgLanguage === 'en' ? (isJob ? (item.description_en || tgTr.summary_en || item.description) : (item.description_en || tgTr.summary_en || item.description || item.requirements_en || item.requirements)) : (isJob ? item.description : (item.description || item.requirements));
-  const summary = String(isJob ? stripJobMeta(summarySource) : (summarySource || '')).replace(/<!--TG_JOB_META:[\s\S]*?-->/g,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim().slice(0,165);
+  const eligibleCountries = !isJob && Array.isArray(item.eligible_countries) ? item.eligible_countries.map(country => tgLanguage === 'en' ? tgEnglishLocation(country) : country) : [];
+  const summarySource = tgLanguage === 'en' ? (isJob ? (item.description_en || tgTr.summary_en || '') : (item.description_en || tgTr.summary_en || item.requirements_en || '')) : (isJob ? item.description : (item.description || item.requirements));
+  const summaryRaw = String(isJob ? stripJobMeta(summarySource) : (summarySource || '')).replace(/<!--TG_JOB_META:[\s\S]*?-->/g,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim();
+  const summary = (tgLanguage === 'en' ? tgEnglishText(summaryRaw) : summaryRaw).slice(0,165);
   const deadlineDateText = item.deadline ? (()=>{const parts=String(item.deadline).slice(0,10).split('-').map(Number);const date=parts.length===3&&parts.every(Number.isFinite)?new Date(parts[0],parts[1]-1,parts[2]):new Date(item.deadline);return Number.isNaN(date.getTime())?String(item.deadline):new Intl.DateTimeFormat(tgLanguage==='en'?'en-US':'ar-EG',{year:'numeric',month:'short',day:'numeric'}).format(date);})() : '';
-  const deadlineText = tgW && tgW.cardDeadline ? tgW.cardDeadline : (item.deadline ? (tgLanguage === 'en' ? 'Deadline: ' : 'آخر موعد: ') + deadlineDateText : '');
-  const opportunityType = tgLanguage === 'en' && item.type_en ? item.type_en : item.type;
+  const deadlineText = tgW && tgW.cardDeadline ? (tgLanguage === 'en' ? tgEnglishText(tgW.cardDeadline) : tgW.cardDeadline) : (item.deadline ? (tgLanguage === 'en' ? 'Deadline: ' : 'آخر موعد: ') + deadlineDateText : '');
+  const opportunityType = tgLanguage === 'en' ? (item.type_en || tgEnglishType(item.type)) : item.type;
   const link = isJob ? (tgLanguage === 'en' ? '/en/job.html?id=' + encodeURIComponent(item.id) : '/job/' + encodeURIComponent(item.id) + '/') : (tgLanguage === 'en' ? '/en/scholarship.html?id=' + encodeURIComponent(item.id) : '/scholarship/' + encodeURIComponent(item.id) + '/');
   const cta = isJob ? (tgLanguage === 'en' ? 'View job details' : 'عرض تفاصيل الوظيفة') : (tgLanguage === 'en' ? 'View scholarship details' : 'عرض تفاصيل المنحة');
   const statusText = statuses[effectiveStatus] || (tgLanguage === 'en' ? 'Not specified' : 'الحالة غير محددة');
@@ -506,7 +548,7 @@ const TG_SNAP = {};
         document.getElementById('detailsModal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
 
         function tgFiltersApi() {
-            const fallback = { clean: v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim(), countryOf: () => '', cityOf: () => '', jobTypeOf: () => '', subjectOf: () => '' };
+            const fallback = { clean: v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim(), countryOf: () => '', cityOf: () => '', jobTypeOf: () => '', jobCategoryOf: () => '', subjectOf: () => '', en: () => '' };
             return (typeof window !== 'undefined' && window.TGFilters) ? window.TGFilters : fallback;
         }
         function tgListingCountry(item, F) {
@@ -514,7 +556,10 @@ const TG_SNAP = {};
         }
         function tgListingType(item, prefix, F) {
             if (prefix !== 'jobs') return F.clean(item && item.type);
-            return F.jobTypeOf(item && item.type) || F.clean(item && item.type);
+            const meta = getJobMeta(item && item.description);
+            const category = F.jobCategoryOf ? F.jobCategoryOf(item && item.title, item && item.type, meta.specialty) : (F.jobTypeOf(item && item.type) || F.clean(item && item.type));
+            if (tgLanguage === 'en') return ({ 'تدريس': 'Teaching', 'إداري': 'Administrative', 'دعم تعليمي': 'Educational support', 'أخرى': 'Other' })[category] || category;
+            return category;
         }
         function tgListingCity(city, F) { return F.cityOf(city) || F.clean(city); }
         function tgListingSubject(subject, F) { return F.subjectOf(subject); }
@@ -525,7 +570,7 @@ const TG_SNAP = {};
             const previous = select.value;
             const unique = [...new Set(values.filter(Boolean).map(v => String(v).trim()).filter(Boolean))]
                 .sort((a,b) => a.localeCompare(b, 'ar'));
-            const tgEmptyEn = {'كل الدول':'All countries','كل أنواع الوظائف':'All job types','كل المدن':'All cities','كل التخصصات':'All subjects','كل أنواع التمويل':'All funding types'};
+            const tgEmptyEn = {'كل الدول':'All countries','كل أنواع الوظائف':'All job categories','كل المدن':'All cities','كل التخصصات':'All subjects','كل أنواع التمويل':'All funding types'};
             const emptyShown = (tgLanguage === 'en' && tgEmptyEn[emptyLabel]) || emptyLabel;
             select.innerHTML = '<option value="">'+ escapeHtml(emptyShown) +'</option>' +
                 unique.map(value => '<option value="'+ escapeHtml(value) +'">'+ escapeHtml(value) +'</option>').join('');
@@ -634,7 +679,7 @@ const TG_SNAP = {};
             }
         }
         const TG_ALERT_COUNTRY = { 'الإمارات': 'ae', 'قطر': 'qa', 'السعودية': 'sa', 'مصر': 'eg', 'الكويت': 'kw', 'البحرين': 'bh', 'سلطنة عمان': 'om' };
-        const TG_ALERT_TYPE = { 'دوام كامل': 'full', 'دوام جزئي': 'part', 'عقد محدد المدة': 'temp', 'إداري': 'admin', 'تدريس': 'teach' };
+        const TG_ALERT_TYPE = { 'دوام كامل': 'full', 'دوام جزئي': 'part', 'عقد محدد المدة': 'temp', 'إداري': 'admin', 'تدريس': 'teach', 'دعم تعليمي': 'teach', 'Administrative': 'admin', 'Teaching': 'teach', 'Educational support': 'teach' };
         function tgUpdateAlertsLink() {
             const link = document.getElementById('tgAlertsLink');
             if (!link) return;
