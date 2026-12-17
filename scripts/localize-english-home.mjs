@@ -74,6 +74,9 @@ const EXTRA = {
     'Discover teaching jobs and scholarships, and use practical tools and resources to move forward academically and professionally.',
 };
 
+const translations = JSON.parse(await readFile(path.join(ROOT, 'data', 'translations.json'), 'utf8'));
+const LABELS = Object.entries(translations.labels || {}).filter(([ar, en]) => ar && en).sort((a, b) => b[0].length - a[0].length);
+const escapeRegExp = (value) => value.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\const MAP = new Map();');
 const MAP = new Map();
 for (const [key, ar] of Object.entries(AR)) {
   const en = EN[key];
@@ -87,11 +90,16 @@ const arabic = (text) => /[\u0600-\u06FF]/.test(text);
 const translate = (text) => {
   const key = text.replace(/\s+/g, ' ').trim();
   if (!key || !arabic(key)) return text;
-  const hit = MAP.get(key);
-  if (!hit) return text;
   const lead = text.match(/^\s*/)[0];
   const tail = text.match(/\s*$/)[0];
-  return lead + hit + tail;
+  const hit = MAP.get(key);
+  if (hit) return lead + hit + tail;
+  let next = key;
+  for (const [ar, en] of LABELS) {
+    const pattern = new RegExp('(^|[^\\u0600-\\u06FF])' + escapeRegExp(ar) + '(?=$|[^\\u0600-\\u06FF])', 'g');
+    next = next.replace(pattern, (_, prefix) => prefix + en);
+  }
+  return next === key ? text : lead + next + tail;
 };
 
 let html = await readFile(PAGE, 'utf8');
