@@ -315,8 +315,8 @@ const jobHubs = [
     tag: 'Teaching jobs',
     h1: 'Teaching jobs in the Gulf: ' + gulfCount.toLocaleString('en-US') + ' open posts',
     intro: 'Teaching, leadership and school-support posts in the United Arab Emirates, Qatar, Saudi Arabia, Kuwait, Oman and Bahrain, plus international schools elsewhere. Every listing is taken from the school\'s own advertisement and links to the school\'s application page.',
-    title: 'Teaching jobs in the Gulf ' + YEAR + ' – ' + gulfCount.toLocaleString('en-US') + ' open posts | TeachGrant',
-    desc: 'Browse ' + gulfCount.toLocaleString('en-US') + ' teaching jobs in the UAE, Qatar, Saudi Arabia, Kuwait, Oman and Bahrain. Each listing shows the school, the curriculum, the deadline and a link to the school\'s own application page.' + ' ' + YEAR,
+    title: 'Teaching jobs in the Gulf ' + YEAR + ' | TeachGrant',
+    desc: 'Browse ' + gulfCount.toLocaleString('en-US') + ' verified teaching and school-support jobs across the Gulf and international schools, with official school application links.',
     links: [['All jobs', '/en/jobs/'], ['UAE', '/en/jobs/uae/'], ['Qatar', '/en/jobs/qatar/'], ['Saudi Arabia', '/en/jobs/saudi-arabia/'], ['Maths', '/en/jobs/subject/math/'], ['English', '/en/jobs/subject/english/'], ['Science', '/en/jobs/subject/science/'], ['Primary', '/en/jobs/subject/primary/'], ['Leadership', '/en/jobs/subject/leadership/'], ['Scholarships', '/en/scholarships/']],
     rows: jobs,
     how: `<h2>How this page works</h2><div class="copy"><p>Each card is one advertisement. The title, school, location, curriculum and deadline come from the school's own posting; where the advert states no closing date the card says so instead of guessing one. The apply button on a listing opens the school's careers page or its official job post, never a third-party board.</p><p>Requirements differ by school and curriculum: a British-curriculum school usually asks for QTS or an equivalent and two years' experience, an American-curriculum school for state certification, an IB school for IB experience. Read the advert before applying; the listing repeats what it says and nothing more.</p></div>`,
@@ -466,7 +466,7 @@ const schHubs = [
     rel: 'en/scholarships', arUrl: SITE + '/scholarships/',
     crumb: [['Home', '/en/'], ['Scholarships', null]],
     h1: 'Scholarships and funding for study abroad: ' + scholarships.length.toLocaleString('en-US') + ' open calls',
-    intro: 'Bachelor\'s, master\'s, PhD and vocational funding from universities, governments and foundations, each checked against the funder\'s own announcement, with the closing date and the official application link.',
+    intro: 'Explore ' + scholarships.length.toLocaleString('en-US') + ' scholarships for bachelor\'s, master\'s, PhD and vocational study, each checked against the funder\'s official announcement.',
     links: [['All scholarships', '/en/scholarships/'], ["Bachelor's", '/en/scholarships/bachelor/'], ["Master's", '/en/scholarships/masters/'], ['Fully funded', '/en/scholarships/fully-funded/'], ['Teaching jobs', '/en/jobs/']],
     rows: scholarships,
     how: `<h2>How to use this list</h2><div class="copy"><p>Start with the degree you want to study, then check the country, the university and the nationality rules in the funder's own announcement. Coverage differs widely: some awards pay tuition only, others add a monthly stipend, housing, insurance or travel. The card says which level and funding type the funder states, and the listing repeats the amount only when the announcement gives one.</p><p>Deadlines move from round to round, and documents take time to prepare: transcripts, references, a language certificate where the funder asks for one. Open the funder's page before you rely on any summary, including ours.</p></div>`,
@@ -500,7 +500,7 @@ const schHubs = [
 for (const hub of schHubs) {
   const rows = hub.filter ? scholarships.filter(hub.filter) : scholarships;
   const h1 = hub.name ? hub.name + ': ' + rows.length.toLocaleString('en-US') + ' open calls' : hub.h1;
-  const title = hub.name ? hub.name + ' ' + YEAR + ' – ' + rows.length.toLocaleString('en-US') + ' open calls | TeachGrant' : 'Scholarships and funding for study abroad ' + YEAR + ' – ' + scholarships.length.toLocaleString('en-US') + ' open calls | TeachGrant';
+  const title = hub.name ? hub.name + ' ' + YEAR + ' | TeachGrant' : 'Scholarships and study funding ' + YEAR + ' | TeachGrant';
   const desc = hub.name
     ? hub.name + ' open to international students: ' + rows.length.toLocaleString('en-US') + ' calls, each checked against the funder\'s own announcement, with the closing date and the official application link.' + ' ' + YEAR
     : hub.intro + ' ' + YEAR;
