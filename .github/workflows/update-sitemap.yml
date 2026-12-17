@@ -12,6 +12,8 @@ on:
       - 'scripts/generate-static-opportunities.mjs'
       - 'scripts/merge-duplicate-jobs.mjs'
       - 'scripts/generate-listings.mjs'
+      - 'scripts/guides-links.mjs'
+      - 'scripts/localize-english-home.mjs'
       - 'scripts/prerender-lazy-blocks.mjs'
       - 'scripts/generate-english-jobs.mjs'
       - 'scripts/generate-sitemap.mjs'
@@ -58,9 +60,6 @@ jobs:
       - name: Generate English job pages
         run: node scripts/generate-english-jobs.mjs
 
-      - name: Write the English UI text into /en/
-        run: node scripts/localize-english-home.mjs
-
       - name: Build listing snapshot and pre-rendered first screen
         run: node scripts/generate-listings.mjs
 
@@ -69,6 +68,10 @@ jobs:
       # the same markup in the HTML; this runs right after the data snapshots it reads.
       - name: Pre-render the blocks that used to load from JavaScript
         run: node scripts/prerender-lazy-blocks.mjs
+
+      # Run after pre-rendering so translated card text is baked into the final English HTML.
+      - name: Write the English UI text into /en/
+        run: node scripts/localize-english-home.mjs
 
       - name: Optimise page heads (fonts, logo, favicon)
         run: node scripts/optimize-head.mjs
