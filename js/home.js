@@ -237,7 +237,13 @@ const TG_SNAP = {};
                 console.error('خطأ في تحميل الوظائف:', error);
                 throw new Error('تعذر تحميل الوظائف. تحقق من الاتصال وحاول مرة أخرى.');
             }
-            return Array.isArray(data) ? data : [];
+            if (!Array.isArray(data)) return [];
+            // Match the generated snapshot: merged duplicate records must never inflate the homepage count.
+            const response = await fetch('/data/redirects.json', { cache: 'no-store' });
+            if (!response.ok) throw new Error('تعذر التحقق من الوظائف المدمجة.');
+            const redirects = await response.json();
+            const mergedIds = new Set(Object.keys((redirects && redirects.jobs) || {}).map(String));
+            return data.filter(row => !mergedIds.has(String(row.id)));
         }
 
         async function loadScholarshipsLive() {
