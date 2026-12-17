@@ -502,7 +502,7 @@ for (const hub of schHubs) {
   const h1 = hub.name ? hub.name + ': ' + rows.length.toLocaleString('en-US') + ' open calls' : hub.h1;
   const title = hub.name ? hub.name + ' ' + YEAR + ' | TeachGrant' : 'Scholarships and study funding ' + YEAR + ' | TeachGrant';
   const desc = hub.name
-    ? hub.name + ' open to international students: ' + rows.length.toLocaleString('en-US') + ' calls, each checked against the funder\'s own announcement, with the closing date and the official application link.' + ' ' + YEAR
+    ? 'Explore ' + rows.length.toLocaleString('en-US') + ' ' + hub.name.toLowerCase() + ' for international students, with eligibility, deadlines and official application links.'
     : hub.intro + ' ' + YEAR;
   const intro = hub.name ? desc : hub.intro;
   const canonical = SITE + '/' + hub.rel + '/';
