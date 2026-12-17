@@ -101,7 +101,7 @@
     'الخبر': 'Khobar', 'الظهران': 'Dhahran', 'الدمام': 'Dammam', 'مكة المكرمة': 'Makkah',
     'المدينة المنورة': 'Madinah', 'الجبيل': 'Jubail', 'مدينة الكويت': 'Kuwait City', 'حولي': 'Hawalli',
     'الفروانية': 'Farwaniya', 'الأحمدي': 'Ahmadi', 'الجهراء': 'Jahra', 'القاهرة': 'Cairo', 'الجيزة': 'Giza',
-    'الإسكندرية': 'Alexandria', 'طنطا': 'Tanta', 'المنصورة': 'Mansoura', 'أسيوط': 'Asyut',
+    'الإسكندرية': 'Alexandria', 'طنطا': 'Tanta', 'المنصورة': 'Mansoura', 'أسيوط': 'Asyut', 'الرباط': 'Rabat', 'الدار البيضاء': 'Casablanca', 'تايوان': 'Taiwan',
     'دوام كامل': 'Full-time', 'دوام جزئي': 'Part-time', 'تدريس': 'Teaching',
     'إداري': 'Administrative', 'عقد محدد المدة': 'Fixed-term contract',
     'الحاسب الآلي': 'Computer science', 'الدراسات الاجتماعية': 'Social studies', 'الرياضيات': 'Maths',
@@ -146,7 +146,7 @@
     return '';
   }
   var JOB_CATEGORIES = [
-    { re: /administrat|admissions|principal|headteacher|head\s*teacher|head\s+of|deputy|assistant\s+head|school\s+leader|director|manager|coordinator|registrar|examination\s+officer|operations|finance|human\s+resources|accountant|secretary|leadership|supervisor|رئيس\s*(?:قسم|المرحلة|سنة|المنهج)|مدير|مديرة|نائب|وكيل|منسق|قائد|قيادة|إدارة\s*مدرسية|مشرف/i, label: 'إداري' },
+    { re: /administrat|admissions|principal|headteacher|head\s*teacher|head\s+of|deputy|assistant\s+head|school\s+leader|director|manager|coordinator|registrar|examination\s+officer|operations|finance|human\s+resources|accountant|secretary|leadership|supervisor|سكرتير|سكرتارية|محاسب|محاسبة|موارد\s*بشرية|مسؤول\s*قبول|شؤون\s*طلاب|رئيس\s*(?:قسم|المرحلة|سنة|المنهج)|مدير|مديرة|نائب|وكيل|منسق|قائد|قيادة|إدارة\s*مدرسية|مشرف/i, label: 'إداري' },
     { re: /teacher|teaching|معلم|معلمة|مدرس|مدرسة|instructor|lecturer|educator|classroom|homeroom|tutor|مساعد\s*تدريس|مساعد\s*معلم|مدرب\s*تعليمي/i, label: 'تدريس' },
     { re: /learning\s+support|pastoral|inclusion|special\s+needs|\bsen\b|\bsenco\b|counsel|intervention|therapist|psycholog|librarian|library|nurse|student\s+support|support\s+officer|football\s+coach|coach|مساعد\s*(?:دعم|تعلم)|دعم\s*التعلم|احتياجات|مرشد|أخصائي|معالج|أمين\s*مكتبة|مكتبة|ممرض|الدعم\s*الطلابي|مدرب(?!\s*تعليمي)|سلوكي/i, label: 'دعم تعليمي' }
   ];
