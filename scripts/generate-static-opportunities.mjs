@@ -49,6 +49,7 @@ const SCHOOL_INFO = await readFile(path.join(ROOT, 'data', 'schools-info.json'),
 // "no open roles right now" state, instead of a missing page. No jobs are invented for them.
 const EXTRA_SCHOOLS = await readFile(path.join(ROOT, 'data', 'schools-extra.json'), 'utf8')
   .then((raw) => JSON.parse(raw)).catch(() => ({ schools: [] }));
+const EXTRA_SLUGS = new Set((EXTRA_SCHOOLS.schools || []).map((school) => school.slug));
 const SCHOOL_SLUG_REDIRECTS = await readFile(path.join(ROOT, 'data', 'school-slug-redirects.json'), 'utf8')
   .then((raw) => JSON.parse(raw)).catch(() => ({}));
 
@@ -784,7 +785,7 @@ function renderSchool(school, lang, all) {
     '<!DOCTYPE html><html lang="' + (ar ? 'ar' : 'en') + '" dir="' + (ar ? 'rtl' : 'ltr') + '"><head>',
     GENERATED_MARKER,
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<meta name="robots" content="' + (count || schoolInfoFor(school) ? 'index,follow,max-image-preview:large' : 'noindex,follow') + '">',
+    '<meta name="robots" content="' + (count || EXTRA_SLUGS.has(school.slug) ? 'index,follow,max-image-preview:large' : 'noindex,follow') + '">',
     '<meta name="description" content="' + escapeHtml(sampleSummary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<link rel="alternate" hreflang="ar" href="' + (ar ? canonical : SITE + altPath) + '">',
@@ -812,7 +813,7 @@ function renderSchool(school, lang, all) {
     nearbyHtml,
     guidesBlock(guidesForSchool(school.isoCode)),
     '<div class="tgjoin"><div><strong>' + (ar ? 'وظائف جديدة كل يوم على تيليجرام' : 'New roles every day on Telegram') + '</strong><span>' + (ar ? 'انضم إلى قناة TeachGrant لتصلك الفرص الجديدة فور نشرها.' : 'Join the TeachGrant channel to get new opportunities as they publish.') + '</span></div><div class="tgjoin-actions"><a href="https://t.me/TeachGrant" target="_blank" rel="noopener noreferrer">' + (ar ? 'انضم إلى القناة' : 'Join the channel') + '</a></div></div>',
-    '</article></main><footer>TeachGrant — ' + (ar ? 'فرص تعليمية ومنح دراسية حول العالم' : 'teaching jobs and scholarships around the world') + '</footer>',
+    '</article></main><footer>TeachGrant — ' + (ar ? 'فرص تعليمية ومنح دراسية حول العالم · <a href="/for-schools/" style="color:inherit;text-decoration:underline">أعلن عن وظائف مدرستك</a>' : 'teaching jobs and scholarships around the world') + '</footer>',
     '<script src="/services/job-email.js?v=9" defer></script>',
     '</body></html>',
   ].join('\n');
@@ -872,7 +873,7 @@ function renderSchoolIndex(schools, lang) {
     '<article><span class="tag">' + (ar ? 'دليل المدارس' : 'School directory') + '</span>',
     '<h1>' + (ar ? 'المدارس والجهات المعلنة' : 'Schools hiring on TeachGrant') + '</h1>',
     '<p>' + escapeHtml(summary) + '</p>' + curChips + sections + '</article></main>',
-    '<footer>TeachGrant</footer></body></html>',
+    '<footer>TeachGrant' + (ar ? ' · <a href="/for-schools/" style="color:inherit;text-decoration:underline">أعلن عن وظائف مدرستك</a>' : '') + '</footer></body></html>',
   ].join('\n');
 }
 async function writeSchools(schools) {
@@ -1277,7 +1278,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     '<div class="tgjoin"><div><strong>' + (isJob ? 'وظائف جديدة كل يوم على تيليجرام' : 'منح جديدة كل يوم على تيليجرام') + '</strong><span>انضم إلى قناة TeachGrant لتصلك الفرص الجديدة فور نشرها.</span></div><div class="tgjoin-actions"><a href="https://t.me/TeachGrant" target="_blank" rel="noopener noreferrer">انضم إلى القناة</a>' + (isJob ? '<a class="tgjoin-alert" href="https://t.me/TeachBridgebot?start=j-' + encodeURIComponent(String(item.id)) + '" target="_blank" rel="noopener noreferrer">نبّهني بوظائف مشابهة</a>' : '') + '</div></div>',
     relatedMarkup,
     guidesMarkup,
-    '</article></main><footer>TeachGrant — فرص تعليمية ومنح دراسية حول العالم<p class="tg-tm" style="margin:10px 0 0;font-size:12px;line-height:1.7;opacity:.72;text-align:center">© TeachGrant. تيجي™ علامة خاصة بـ TeachGrant، وجميع حقوقها محفوظة.</p></footer>',
+    '</article></main><footer>TeachGrant — فرص تعليمية ومنح دراسية حول العالم · <a href="/for-schools/" style="color:inherit;text-decoration:underline">أعلن عن وظائف مدرستك</a><p class="tg-tm" style="margin:10px 0 0;font-size:12px;line-height:1.7;opacity:.72;text-align:center">© TeachGrant. تيجي™ علامة خاصة بـ TeachGrant، وجميع حقوقها محفوظة.</p></footer>',
     '<script>function copyLink(b){var u=location.href;function ok(){var t=b.textContent;b.textContent="تم النسخ ✓";setTimeout(function(){b.textContent=t},1800)}if(navigator.clipboard){navigator.clipboard.writeText(u).then(ok,function(){window.prompt("انسخ الرابط:",u)})}else{window.prompt("انسخ الرابط:",u)}}</script>',
     '<script>function sharePage(){var u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).catch(function(){window.prompt("انسخ الرابط:",u);});}else{window.prompt("انسخ الرابط:",u);}}</script>',
     ...(guard ? ['<script>' + GUARD_JS.replace('__NOTICE__', () => JSON.stringify(closedNotice).replace(/</g, '\\u003c')).replace('CLOSED_CSS_PLACE', () => JSON.stringify(CLOSED_CSS)) + '</script>'] : []),
