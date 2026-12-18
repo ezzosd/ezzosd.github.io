@@ -1563,6 +1563,21 @@ async function updateHubPages(rows) {
 }
 
 const [jobs, scholarships] = await Promise.all([fetchAll('jobs'), fetchAll('scholarships')]);
+
+// Hand-written descriptions (data/job-descriptions.json) replace the database text for listings
+// whose own description is too short or too close to a sibling role's. The TG_JOB_META comment is
+// carried over from the row, because the page's city, specialty, stage and salary facts come from it.
+const JOB_DESC_OVERRIDE = await readFile(path.join(ROOT, 'data', 'job-descriptions.json'), 'utf8')
+  .then((raw) => JSON.parse(raw).jobs || {}).catch(() => ({}));
+let descOverrides = 0;
+for (const row of jobs) {
+  const own = JOB_DESC_OVERRIDE[String(row.id)];
+  if (typeof own !== 'string' || !own.trim()) continue;
+  const metaTag = (/<!--TG_JOB_META:[A-Za-z0-9+/=]+-->/.exec(String(row.description || '')) || [''])[0];
+  row.description = own.trim() + (metaTag ? '\n' + metaTag : '');
+  descOverrides += 1;
+}
+if (descOverrides) console.log('Hand-written descriptions applied: ' + descOverrides + '.');
 const publicScholarships = scholarships.filter(isPublicScholarship);
 if (jobs.length < 10 || publicScholarships.length < 5) {
   fail('Supabase returned suspiciously little public content (jobs: ' + jobs.length + ', scholarships: ' + publicScholarships.length + '); no generated files were changed.');
