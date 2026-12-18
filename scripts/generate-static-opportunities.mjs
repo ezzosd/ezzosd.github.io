@@ -1484,6 +1484,89 @@ async function updateSchoolLinks(schools) {
   console.log('School links written into ' + updated + ' page(s).');
 }
 
+// ── Country hub stats, rebuilt from the same rows the page lists ─────────────
+// The "السوق بالأرقام" panel used to be hand-written, so its numbers drifted from
+// the H1 (813 in the prose against 749 in the title). The lead sentence stays
+// editorial per country; every number in it is recomputed on each build.
+const COUNTRY_LEAD = {
+  uae: 'الإمارات أكبر سوق في الموقع',
+  qatar: 'قطر سوق متوسط الحجم ومركّز في الدوحة',
+  'saudi-arabia': 'السعودية سوق متعدد المدن',
+  kuwait: 'الكويت سوق صغير ومركّز',
+  oman: 'عُمان سوق مركّز في مسقط',
+  bahrain: 'البحرين أصغر سوق تعليمي في الخليج',
+  egypt: 'مصر أكبر سوق تعليم خاص في المنطقة',
+  jordan: 'الأردن',
+  tunisia: 'تونس'
+};
+function topEntries(map, n) {
+  return [...map.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]))).slice(0, n);
+}
+function updateCountryStats(html, matches, slug) {
+  const i = html.indexOf('السوق بالأرقام');
+  if (i < 0) return html;
+  const start = html.lastIndexOf('<section', i);
+  const h2end = html.indexOf('</h2>', i);
+  const end = html.indexOf('</section>', i);
+  if (start < 0 || h2end < 0 || end < 0 || end < h2end) return html;
+  const cities = new Map(), schools = new Map(), subjects = new Map();
+  for (const row of matches) {
+    const meta = jobMeta(row.description);
+    // A location with no comma is a country on its own ("الإمارات العربية المتحدة"), not a city.
+    const parts = String(row.location || '').split(/[،,]/).map((x) => x.trim()).filter(Boolean);
+    const city = String(meta.city || (parts.length > 1 ? parts[0] : '')).trim();
+    if (city) cities.set(city, (cities.get(city) || 0) + 1);
+    const school = String(row.company || '').trim();
+    if (school) schools.set(school, (schools.get(school) || 0) + 1);
+    const specialty = String(meta.specialty || '').trim();
+    if (specialty) subjects.set(specialty, (subjects.get(specialty) || 0) + 1);
+  }
+  const fmt = (list) => list.map(([name, n]) => name + ' (' + n + ')').join('، ');
+  const lead = COUNTRY_LEAD[slug] || '';
+  const cityText = fmt(topEntries(cities, 4));
+  const schoolText = fmt(topEntries(schools, 4));
+  const subjectText = fmt(topEntries(subjects, 4));
+  const p1 = '<p>' + (lead ? lead + ': ' : '') + matches.length + ' إعلانًا مفتوحًا الآن' +
+    (cityText ? '، منها ' + cityText : '') + '.</p>';
+  const p2 = '<p>' + (schoolText ? 'أكثر المدارس التي تنشر وظائفها: ' + schoolText + '. ' : '') +
+    (subjectText ? 'وأكثر التخصصات المطلوبة: ' + subjectText + '.' : '') + '</p>';
+  return html.slice(0, start) + html.slice(start, h2end + 5) + p1 + p2 + html.slice(end);
+}
+
+// ── llms.txt / llms-full.txt stats ─────────────────────────────────────────
+// Both files carried a hand-typed snapshot (1,307 jobs) that drifted from the site
+// (1,281). The block between the markers is now rewritten on every build.
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+async function writeLlmsStats(jobs, scholarships, schools) {
+  const canon = (v) => String(v || '').replace(/الإمارات العربية المتحدة/g, 'الإمارات').replace(/سلطنة عمان|عُمان/g, 'عمان').trim();
+  const countryCounts = new Map();
+  for (const row of jobs) {
+    const country = canon(String(row.location || '').split(/[،,]/).pop());
+    if (country) countryCounts.set(country, (countryCounts.get(country) || 0) + 1);
+  }
+  const top = topEntries(countryCounts, 3).map(([name]) => name);
+  const tools = (await readdir(path.join(ROOT, 'services'), { withFileTypes: true })).filter((d) => d.isDirectory() && d.name !== 'vendor').length;
+  const guides = (await readdir(path.join(ROOT, 'guides'), { withFileTypes: true })).filter((d) => d.isDirectory()).length;
+  const now = new Date();
+  const block = '<!--TG_STATS-->\n' +
+    '## الوضع الحالي (آخر تحديث: ' + now.getDate() + ' ' + AR_MONTHS[now.getMonth()] + ' ' + now.getFullYear() + ')\n' +
+    '- ' + jobs.length.toLocaleString('en-US') + ' وظيفة تعليمية مفتوحة في ' + countryCounts.size + ' دولة ووجهة، والأعداد الأكبر في ' + top.join(' ثم ') + '.\n' +
+    '- ' + scholarships.length + ' منحة دراسية مفتوحة، بكالوريوس وماجستير ودكتوراه، ممولة كليًا أو جزئيًا.\n' +
+    '- ' + schools.length + ' صفحة مدرسة، و' + guides + ' دليلًا بمصادر رسمية، و' + tools + ' أدوات مجانية للمعلمين بدون تسجيل.\n' +
+    '<!--/TG_STATS-->';
+  let written = 0;
+  for (const file of ['llms.txt', 'llms-full.txt']) {
+    const full = path.join(ROOT, file);
+    let text;
+    try { text = await readFile(full, 'utf8'); } catch { continue; }
+    const a = text.indexOf('<!--TG_STATS-->'), b = text.indexOf('<!--/TG_STATS-->');
+    if (a < 0 || b < a) continue;
+    const next = text.slice(0, a) + block + text.slice(b + '<!--/TG_STATS-->'.length);
+    if (next !== text) { await writeFile(full, next, 'utf8'); written += 1; }
+  }
+  if (written) console.log('llms stats refreshed in ' + written + ' file(s).');
+}
+
 async function updateHubPages(rows) {
   const open = rows.filter((row) => !isExpired(row));
   const pages = [
@@ -1509,6 +1592,7 @@ async function updateHubPages(rows) {
       next = preRenderHubJobs(next, matches.slice(0, maxN), count);
     }
     if (page.country) {
+      next = updateCountryStats(next, matches, page.country.slug);
       // A list of what the page actually holds, so the country hub can win the "وظائف معلمين في X"
       // query without duplicating the JobPosting markup that belongs to each job page.
       const listItems = matches.slice(0, 30).map((row, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/job/' + encodeURIComponent(String(row.id)) + '/', name: String(row.title || '') }));
@@ -1559,5 +1643,6 @@ await writeGenerated('job', liveJobs, publicJobs);
 await writeGenerated('scholarship', liveScholarships);
 await writeSchools(schools);
 await updateHubPages(publicJobs);
+await writeLlmsStats(publicJobs, publicScholarships, schools);
 await updateSchoolLinks(schools);
 console.log('Static pages generated: ' + liveJobs.length + ' jobs, ' + liveScholarships.length + ' public scholarships and ' + schools.length + ' schools.');

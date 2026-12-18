@@ -90,6 +90,11 @@ const cardScholarship = (s2) => ({
   apply_link: s2.apply_link || '', link: s2.link || '', description: trimDescription(s2.description),
 });
 const homeJobs = jobs.filter((j) => { const d = String(j.deadline || '').slice(0, 10); return !d || d >= homeToday; }).map(cardJob);
+// Gulf first. The audience is Gulf-based, but the newest adverts are usually French-network
+// schools in Morocco and Tunisia, so a strict newest-first homepage opened on North Africa
+// every day. Order inside each group stays newest-first (Array#sort is stable).
+const GULF_RE = /الإمارات|قطر|السعودية|الكويت|البحرين|عمان/;
+homeJobs.sort((a, b) => (GULF_RE.test(String(b.location || '')) ? 1 : 0) - (GULF_RE.test(String(a.location || '')) ? 1 : 0));
 const homeScholarships = scholarships.filter((s2) => s2.is_verified === true && s2.eligibility_confirmed === true && s2.status === 'open').map(cardScholarship);
 await put('home-jobs', homeJobs);
 await put('home-scholarships', homeScholarships);

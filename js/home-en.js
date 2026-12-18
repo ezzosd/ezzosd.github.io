@@ -114,7 +114,9 @@
         }
         function pickDiverseJobs(rows, n) {
             const groups = new Map();
-            rows.slice().sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || ''))).forEach(function (r) {
+            // The snapshot is already ordered (Gulf first, newest inside each group). Re-sorting by
+            // date here would put North African adverts back at the top of the homepage.
+            rows.slice().forEach(function (r) {
                 const key = String((r && r.company) || '').trim() || ('id:' + r.id);
                 if (!groups.has(key)) groups.set(key, []);
                 groups.get(key).push(r);

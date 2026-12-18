@@ -112,6 +112,19 @@ const countryJob = (j) => {
     + (apply !== '#' ? '<a class="apply" href="' + esc(apply) + '" target="_blank" rel="noopener noreferrer">التقديم على الوظيفة ↗</a>' : '')
     + '</article>';
 };
+// ---- Country hub pagination ----
+// A country hub used to ship every matching advert in one document (749 cards on /jobs/uae/,
+// about 157,000px of scroll). The first page stays in the HTML for crawlers and first paint;
+// the remaining ids go into a JSON block and /js/hub-more.js appends 24 per click.
+const HUB_PAGE = 24;
+function countryMoreButton(total, shown, restIds) {
+  return '<div class="tg-more-wrap" style="text-align:center;margin:20px 0 6px">' +
+    '<button type="button" class="btn" id="tg-more-jobs" data-total="' + total + '" data-shown="' + shown + '">عرض المزيد (' + shown + ' من ' + total + ')</button>' +
+    '</div>' +
+    '<script type="application/json" id="tg-more-ids">' + JSON.stringify(restIds) + '</script>' +
+    '<script src="/js/hub-more.js" defer></script>';
+}
+
 const NO_COUNTRY_JOBS = '<p class="status">لا توجد حالياً إعلانات وظائف مطابقة في قاعدة البيانات. تابع الصفحة لاحقاً أو تصفح جميع الفرص من الموقع الرئيسي.</p>';
 
 const countryDirs = (await readdir(path.join(ROOT, 'jobs'), { withFileTypes: true }))
@@ -132,8 +145,13 @@ for (const slug of countryDirs) {
   // data-tg-ssr tells the page's own script that the list is already in the HTML: it skips its
   // database read (and the ~5 MB snapshot behind it) and leaves the pre-rendered list alone.
   const JOB_BOX = '<div id="jobs" class="jobs" data-tg-ssr="1">';
+  const firstPage = rows.slice(0, HUB_PAGE);
+  const restIds = rows.slice(HUB_PAGE).map((r) => String(r.id));
+  const countryInner = rows.length
+    ? firstPage.map(countryJob).join('') + (restIds.length ? countryMoreButton(rows.length, firstPage.length, restIds) : '')
+    : NO_COUNTRY_JOBS;
   let next = block(html, 'countryJobs', '<div id="jobs" class="jobs"><p class="status">جارٍ تحميل الوظائف...</p></div>',
-    rows.length ? rows.map(countryJob).join('') : NO_COUNTRY_JOBS,
+    countryInner,
     [JOB_BOX, '</div>']);
   if (next == null) { console.log('skip (no #jobs placeholder): ' + file); continue; }
   // The count line the script inserts above the list: written here so the list does not move
@@ -286,7 +304,8 @@ const TGX = {
 const enCreateCard = new Function('tgLanguage', 'window', 'tgWin', 'TGX', enScript.slice(from, to) + '; return createCard;')('en', { tgWin }, tgWin, TGX);
 const pickDiverse = (rows, n) => {
   const groups = new Map();
-  rows.slice().sort(byNewest).forEach((r) => {
+  // Snapshot order, not date order: data/home-jobs.json is already Gulf-first.
+  rows.slice().forEach((r) => {
     const key = String((r && r.company) || '').trim() || ('id:' + r.id);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(r);
@@ -303,7 +322,7 @@ const enBefore = en;
 en = block(en, 'enLatestRail', '<div class="tg-rail" id="latestJobsRail"><p class="loading-text" data-i18n="loadingShort"></p></div>',
   pickDiverse(homeJobs, HOME_CARDS).map((r) => enCreateCard(r, true)).join(''), ['<div class="tg-rail" id="latestJobsRail">', '</div>']);
 en = block(en, 'enJobsGrid', '<div class="grid-container" id="jobsGrid"><p class="loading-text">Loading...</p></div>',
-  homeJobs.slice().sort(byNewest).slice(0, HOME_CARDS).map((r) => enCreateCard(r, true)).join(''), ['<div class="grid-container" id="jobsGrid">', '</div>']);
+  homeJobs.slice(0, HOME_CARDS).map((r) => enCreateCard(r, true)).join(''), ['<div class="grid-container" id="jobsGrid">', '</div>']);
 en = block(en, 'enScholarshipsGrid', '<div class="grid-container" id="scholarshipsGrid"><p class="loading-text">Loading...</p></div>',
   homeScholarships.slice().sort(byNewest).slice(0, HOME_CARDS).map((r) => enCreateCard(r, false)).join(''), ['<div class="grid-container" id="scholarshipsGrid">', '</div>']);
 en = block(en, 'enJobsCount', '<strong id="jobsCount" class="listing-count">Loading jobs...</strong>',
