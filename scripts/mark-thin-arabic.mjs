@@ -84,8 +84,14 @@ for (const type of ['job', 'scholarship', 'school']) {
   const own = ownWordCount(pages);
   pages.forEach(async (p, i) => {});
   for (let i = 0; i < pages.length; i += 1) {
+    // Hand-added schools are left exactly as the generator wrote them: it already decides between
+    // index and noindex for them (EMPTY_SCHOOL_SLUGS), and this pass must not overrule that.
+    if (EXTRA_SCHOOLS.has(pages[i].rel)) continue;
+    // A school page the generator already marked noindex (an empty school) stays that way: the
+    // thin pass must not put it back in the index.
+    if (pages[i].rel.indexOf('/school/') === 0 && /name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(pages[i].html)) continue;
     const excluded = /data-tg-excluded=["']egypt["']/i.test(pages[i].html);
-    const thin = !EXTRA_SCHOOLS.has(pages[i].rel) && (excluded || own[i] < MIN_OWN_WORDS);
+    const thin = excluded || own[i] < MIN_OWN_WORDS;
     if (thin) blocked.add(pages[i].rel);
     const next = setRobots(pages[i].html, thin);
     if (next !== pages[i].html) {

@@ -53,6 +53,16 @@ const EXTRA_SLUGS = new Set((EXTRA_SCHOOLS.schools || []).map((school) => school
 const SCHOOL_SLUG_REDIRECTS = await readFile(path.join(ROOT, 'data', 'school-slug-redirects.json'), 'utf8')
   .then((raw) => JSON.parse(raw)).catch(() => ({}));
 
+// School pages with no open vacancy stay published as a profile but out of the index: their whole
+// content is "no jobs right now" plus a shared FAQ, which is a thin page and counts against the
+// site at review time. Drop a slug from this list once the school has a live listing again.
+const EMPTY_SCHOOL_SLUGS = new Set([
+  'al-maharat-private-school',
+  'gems-winchester-school-dubai',
+  'muscat-international-school',
+  'nadeen-school',
+]);
+
 function redirectsFor(kind) {
   const map = (REDIRECTS && (REDIRECTS[kind] || REDIRECTS[kind + 's'])) || {};
   const out = {};
@@ -785,7 +795,7 @@ function renderSchool(school, lang, all) {
     '<!DOCTYPE html><html lang="' + (ar ? 'ar' : 'en') + '" dir="' + (ar ? 'rtl' : 'ltr') + '"><head>',
     GENERATED_MARKER,
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<meta name="robots" content="' + (count || EXTRA_SLUGS.has(school.slug) ? 'index,follow,max-image-preview:large' : 'noindex,follow') + '">',
+    '<meta name="robots" content="' + ((count || EXTRA_SLUGS.has(school.slug)) && !EMPTY_SCHOOL_SLUGS.has(school.slug) ? 'index,follow,max-image-preview:large' : 'noindex,follow') + '">',
     '<meta name="description" content="' + escapeHtml(sampleSummary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<link rel="alternate" hreflang="ar" href="' + (ar ? canonical : SITE + altPath) + '">',
