@@ -71,6 +71,13 @@ function setRobots(html, noindex) {
 }
 
 const blocked = new Set();
+// Schools added by hand (data/schools-extra.json) carry a short, sourced introduction and no
+// listings yet. They answer a real search today and grow as roles are added, so they stay
+// indexable instead of being filed as thin.
+const EXTRA_SCHOOLS = new Set(
+  ((await readFile(path.join(ROOT, 'data', 'schools-extra.json'), 'utf8').then(JSON.parse).catch(() => ({}))).schools || [])
+    .map((school) => '/school/' + school.slug + '/'),
+);
 let changed = 0;
 for (const type of ['job', 'scholarship', 'school']) {
   const pages = await pagesIn(type);
@@ -78,7 +85,7 @@ for (const type of ['job', 'scholarship', 'school']) {
   pages.forEach(async (p, i) => {});
   for (let i = 0; i < pages.length; i += 1) {
     const excluded = /data-tg-excluded=["']egypt["']/i.test(pages[i].html);
-    const thin = excluded || own[i] < MIN_OWN_WORDS;
+    const thin = !EXTRA_SCHOOLS.has(pages[i].rel) && (excluded || own[i] < MIN_OWN_WORDS);
     if (thin) blocked.add(pages[i].rel);
     const next = setRobots(pages[i].html, thin);
     if (next !== pages[i].html) {

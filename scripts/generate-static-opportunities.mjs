@@ -42,6 +42,15 @@ const CLOSED_NEUTRAL = new Set(
 // (city, country, subjects, stages, pay), never from guesswork.
 const SCHOOL_INFO = await readFile(path.join(ROOT, 'data', 'schools-info.json'), 'utf8')
   .then((raw) => JSON.parse(raw)).catch(() => ({ schools: {} }));
+// School slugs that changed when accented names started folding to ASCII. Each old address keeps
+// a forwarding page so links and indexed URLs still land on the school.
+// Schools that people search for and that have no listing on the site yet. They get a real page
+// (identity, city, country, official website and what the school itself publishes) with a clear
+// "no open roles right now" state, instead of a missing page. No jobs are invented for them.
+const EXTRA_SCHOOLS = await readFile(path.join(ROOT, 'data', 'schools-extra.json'), 'utf8')
+  .then((raw) => JSON.parse(raw)).catch(() => ({ schools: [] }));
+const SCHOOL_SLUG_REDIRECTS = await readFile(path.join(ROOT, 'data', 'school-slug-redirects.json'), 'utf8')
+  .then((raw) => JSON.parse(raw)).catch(() => ({}));
 
 function redirectsFor(kind) {
   const map = (REDIRECTS && (REDIRECTS[kind] || REDIRECTS[kind + 's'])) || {};
@@ -381,21 +390,15 @@ const SCHOOL_NAME_BY_AR = {
   'مدارس ومؤسسات تعليمية': 'Schools and educational institutions',
 };
 const schoolNameEn = (school) => SCHOOL_NAME_EN[school.slug] || SCHOOL_NAME_BY_AR[school.name] || school.name;
-// ── Careers targeting (sample) ───────────────────────────────────────────────
+// ── Careers targeting ────────────────────────────────────────────────────────
 // Search Console's biggest query pattern for this site is "<school name> careers"
 // (jebel ali school careers, doha british school careers, british school muscat
-// careers…). Those searches currently land on a single job page because the school
-// page neither says "careers"/"وظائف" in its title, H1 or copy, nor answers the
-// questions a careers searcher has. The rewrite below is switched on for a review
-// sample of five schools first; when it is approved the set grows to every school.
-const CAREERS_SAMPLE = new Set([
-  'jebel-ali-school',
-  'doha-british-school',
-  'british-school-muscat',
-  'harrow-international-school-abu-dhabi',
-  'repton-bahrain',
-]);
-const isCareersSample = (school) => CAREERS_SAMPLE.has(school.slug);
+// careers…). Those searches used to land on a single job page because the school page
+// never said "careers"/"وظائف" in its title, H1 or copy, and never answered the
+// questions a careers searcher has. Approved on a five-school sample on 18 Dec 2026
+// and rolled out to every school the same day.
+const CAREERS_COPY = true;
+const isCareersSample = () => CAREERS_COPY;
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const COUNTRY_EN = { QA:'Qatar', SA:'Saudi Arabia', AE:'United Arab Emirates', KW:'Kuwait', BH:'Bahrain', OM:'Oman', EG:'Egypt', JO:'Jordan', IQ:'Iraq', MA:'Morocco', DZ:'Algeria', SD:'Sudan', TN:'Tunisia', LY:'Libya', YE:'Yemen', LB:'Lebanon', TR:'Turkey', GB:'United Kingdom', US:'United States', CA:'Canada', AU:'Australia', DE:'Germany', FR:'France', MY:'Malaysia', SG:'Singapore', CN:'China', JP:'Japan', KR:'Korea', IN:'India', PK:'Pakistan', NG:'Nigeria', KE:'Kenya' };
 // English spellings for the cities our listings use. Anything unmapped keeps the stored Arabic name.
@@ -404,11 +407,17 @@ const CITY_EN = { 'دبي':'Dubai', 'الدوحة':'Doha', 'مسقط':'Muscat', 
 const COUNTRY_AR = { QA:'قطر', SA:'السعودية', AE:'الإمارات', KW:'الكويت', BH:'البحرين', OM:'عُمان', EG:'مصر', JO:'الأردن', IQ:'العراق', MA:'المغرب', DZ:'الجزائر', SD:'السودان', TN:'تونس', LY:'ليبيا', YE:'اليمن', LB:'لبنان', TR:'تركيا', GB:'المملكة المتحدة', US:'الولايات المتحدة', CA:'كندا', AU:'أستراليا', DE:'ألمانيا', FR:'فرنسا', MY:'ماليزيا', SG:'سنغافورة', CN:'الصين', JP:'اليابان', KR:'كوريا', IN:'الهند', PK:'باكستان', NG:'نيجيريا', KE:'كينيا' };
 const SCHOOL_CSS = '.school-roles{margin:18px 0 0}.school-role{display:block;padding:14px 16px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc;margin:0 0 10px}.school-role strong{display:block;color:#102b46;line-height:1.6}.school-role span{display:block;color:#64748b;font-size:.88rem;margin-top:4px}.school-role:hover{border-color:#b8ccec;background:#fff}.school-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.school-card{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.school-card strong{display:block;color:#102b46;line-height:1.6}.school-card span{display:block;color:#64748b;font-size:.85rem;margin-top:3px}.school-card:hover{border-color:#b8ccec;background:#fff}.s-about{margin:26px 0 0}.s-about p{margin:0 0 12px;color:#354a61;line-height:1.95}.s-about .src{font-size:.86rem;color:#64748b}.s-about .src a{color:#2563eb}.s-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.s-chip{display:inline-block;padding:7px 13px;border:1px solid #dbe4ef;border-radius:999px;background:#f7f9fc;color:#18324b;font-size:.9rem;font-weight:700}.s-chip b{color:#0f9f75;font-weight:800}.s-pay{margin:12px 0 0;padding-inline-start:20px}.s-pay li{margin:0 0 8px;color:#354a61;line-height:1.8}.s-note{color:#64748b;font-size:.9rem;margin:8px 0 0}.school-card2{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 22px;padding:14px 16px;border:1px solid #e2eaf3;border-radius:14px;background:#f7f9fc}.school-card2 a{color:#1d5cc2;font-weight:800;text-decoration:underline;text-underline-offset:3px}.school-card2 span{color:#64748b;font-size:.9rem}';
 const SCHOOL_SLUGS = new Map();
+// Accented names (Lycée, École, René, Péguy…) used to lose the accented letter entirely and
+// leave a hole in the slug: /school/lyc-e-gustave-flaubert/. Fold the letter to its ASCII form
+// first so the slug reads the way the school is spelled.
+const FOLD_LATIN = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/ß/g, 'ss').replace(/[æÆ]/g, 'ae').replace(/[œŒ]/g, 'oe')
+  .replace(/[øØ]/g, 'o').replace(/[łŁ]/g, 'l').replace(/[đĐ]/g, 'd');
 // slug -> school, so a job page can show its employer's school page.
 const SCHOOL_BY_SLUG = new Map();
 // The same school arrives with small variants (a trailing acronym, an en dash instead of a hyphen),
 // so the key strips those before grouping; the display name is the variant used most often.
-const schoolKey = (name) => String(name || '').trim().replace(/\s*\([^)]*\)\s*$/, '')
+const schoolKey = (name) => FOLD_LATIN(String(name || '').trim()).replace(/\s*\([^)]*\)\s*$/, '')
   .replace(/[^a-z0-9\u0600-\u06FF]+/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 const schoolSlugFor = (name) => SCHOOL_SLUGS.get(schoolKey(name)) || '';
 // Collective labels stored as an employer name are not a school. They used to get their own
@@ -418,8 +427,10 @@ const GENERIC_EMPLOYERS = new Set([
   'مدارس ومؤسسات تعليمية', 'مدارس ومؤسسات تعليميه', 'مدارس دولية', 'مدارس دوليه', 'مدارس',
   'مدرسة دولية', 'مؤسسة تعليمية', 'جهة العمل غير محددة', 'غير محدد', 'مدارس ومؤسسات',
 ].map((name) => schoolKey(name)));
+// Accented names fold to ASCII before the slug is built, so the slug reads the way the school is
+// spelled instead of leaving a hole (/school/lyc-e-gustave-flaubert/).
 function slugifySchool(name) {
-  return String(name || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-')
+  return FOLD_LATIN(name).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '').slice(0, 72).replace(/-+$/, '');
 }
 function topKey(map) {
@@ -463,6 +474,34 @@ function buildSchools(rows) {
     school.jobs = featuredFirst(school.jobs);
     // Curricula the school's own listings state; never inferred.
     school.curricula = [...new Set(school.jobs.map((job) => String(jobMeta(job.description).curriculum || '').trim().toLowerCase()).filter(Boolean))].sort();
+  }
+  return list;
+}
+// Add the schools that have no listing yet (data/schools-extra.json). They keep their own slug and
+// identity, carry no jobs, and are marked so the page can say plainly that nothing is open.
+function withExtraSchools(list) {
+  const have = new Set(list.map((school) => school.slug));
+  for (const extra of (EXTRA_SCHOOLS.schools || [])) {
+    const slug = String(extra.slug || slugifySchool(extra.name) || '').trim();
+    if (!slug || have.has(slug)) continue;
+    have.add(slug);
+    list.push({
+      key: slug,
+      slug,
+      name: extra.name,
+      names: new Map([[extra.name, 1]]),
+      jobs: [],
+      cities: new Map(),
+      countries: new Map(),
+      isos: new Map(),
+      cityName: extra.cityAr || '',
+      countryName: extra.countryAr || '',
+      isoCode: extra.iso || '',
+      cityNameEn: extra.cityEn || '',
+      countryNameEn: extra.countryEn || '',
+      curricula: [],
+      noListings: true,
+    });
   }
   return list;
 }
@@ -562,8 +601,8 @@ function renderSchool(school, lang, all) {
   const pathBase = ar ? '/school/' : '/en/school/';
   const canonical = SITE + pathBase + school.slug + '/';
   const altPath = (ar ? '/en/school/' : '/school/') + school.slug + '/';
-  const countryEn = COUNTRY_EN[school.isoCode] || '';
-  const cityEn = school.cityName ? (CITY_EN[school.cityName] || school.cityName) : '';
+  const countryEn = school.countryNameEn || COUNTRY_EN[school.isoCode] || '';
+  const cityEn = school.cityNameEn || (school.cityName ? (CITY_EN[school.cityName] || school.cityName) : '');
   const place = ar ? [school.cityName, school.countryName].filter(Boolean).join('، ') : [cityEn, countryEn].filter(Boolean).join(', ');
   const roleWord = ar ? arJobsWord(count) : (count + (count === 1 ? ' open role' : ' open roles'));
   const countText = roleWord;
@@ -588,21 +627,23 @@ function renderSchool(school, lang, all) {
     if (!sample) return titleTag;
     if (ar) {
       const brand = ' | تيتش جرانت';
-      const cores = [
-        'وظائف ' + displayName + ' ' + CAREER_YEAR + ' – ' + arOpenPhrase,
-        'وظائف ' + displayName + ' ' + CAREER_YEAR,
-        'وظائف ' + displayName,
-      ];
+      const cores = (count
+        ? [
+          'وظائف ' + displayName + ' ' + CAREER_YEAR + ' – ' + arOpenPhrase,
+          'وظائف ' + displayName + ' ' + CAREER_YEAR,
+        ]
+        : ['وظائف ' + displayName + ' ' + CAREER_YEAR]).concat(['وظائف ' + displayName]);
       const core = cores.find((value) => value.length <= 58) || cores[cores.length - 1];
       return withBrand(core, brand);
     }
     const brand = ' | TeachGrant';
-    const cores = [
-      displayName + ' Careers & Vacancies ' + CAREER_YEAR + ' – ' + countText,
-      displayName + ' Careers ' + CAREER_YEAR + ' – ' + countText,
-      displayName + ' Careers – ' + countText,
-      displayName + ' Careers',
-    ];
+    const cores = (count
+      ? [
+        displayName + ' Careers & Vacancies ' + CAREER_YEAR + ' – ' + countText,
+        displayName + ' Careers ' + CAREER_YEAR + ' – ' + countText,
+        displayName + ' Careers – ' + countText,
+      ]
+      : [displayName + ' Careers ' + CAREER_YEAR]).concat([displayName + ' Careers']);
     const core = cores.find((value) => value.length <= 60) || cores[cores.length - 1];
     return withBrand(core, brand);
   })();
@@ -740,7 +781,7 @@ function renderSchool(school, lang, all) {
     '<!DOCTYPE html><html lang="' + (ar ? 'ar' : 'en') + '" dir="' + (ar ? 'rtl' : 'ltr') + '"><head>',
     GENERATED_MARKER,
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<meta name="robots" content="' + (count ? 'index,follow,max-image-preview:large' : 'noindex,follow') + '">',
+    '<meta name="robots" content="' + (count || schoolInfoFor(school) ? 'index,follow,max-image-preview:large' : 'noindex,follow') + '">',
     '<meta name="description" content="' + escapeHtml(sampleSummary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<link rel="alternate" hreflang="ar" href="' + (ar ? canonical : SITE + altPath) + '">',
@@ -834,7 +875,11 @@ function renderSchoolIndex(schools, lang) {
 async function writeSchools(schools) {
   const arBase = path.join(ROOT, 'school');
   const enBase = path.join(ROOT, 'en', 'school');
-  const keep = new Set(schools.map((school) => school.slug));
+  const schoolSlugs = new Set(schools.map((school) => school.slug));
+  const keep = new Set(schoolSlugs);
+  // A school whose slug changed keeps its old address alive: the old folder is written as a
+  // forwarding page instead of being pruned, so an indexed or shared link still lands.
+  for (const from of Object.keys(SCHOOL_SLUG_REDIRECTS)) if (from && !keep.has(from)) keep.add(from);
   for (const [base, lang] of [[arBase, 'ar'], [enBase, 'en']]) {
     await mkdir(base, { recursive: true });
     for (const name of await readdir(base, { withFileTypes: true })) {
@@ -849,6 +894,12 @@ async function writeSchools(schools) {
       const dir = path.join(base, school.slug);
       await mkdir(dir, { recursive: true });
       await writeFile(path.join(dir, 'index.html'), renderSchool(school, lang, schools), 'utf8');
+    }
+    for (const [from, to] of Object.entries(SCHOOL_SLUG_REDIRECTS)) {
+      if (!from || !to || from === to || !schoolSlugs.has(to) || schoolSlugs.has(from)) continue;
+      const dir = path.join(base, from);
+      await mkdir(dir, { recursive: true });
+      await writeFile(path.join(dir, 'index.html'), renderSchoolSlugRedirect((lang === 'ar' ? '/school/' : '/en/school/') + to + '/', lang === 'ar'), 'utf8');
     }
   }
   await mkdir(path.join(ROOT, 'schools'), { recursive: true });
@@ -1274,6 +1325,24 @@ function renderRedirect(kind, from, to) {
   ].join('');
 }
 
+function renderSchoolSlugRedirect(target, ar) {
+  const title = ar ? 'انتقلت هذه الصفحة' : 'This page has moved';
+  const line = ar ? 'صفحة المدرسة بقت على عنوان جديد.' : 'The school page now has a new address.';
+  return [
+    '<!doctype html><html lang="' + (ar ? 'ar' : 'en') + '" dir="' + (ar ? 'rtl' : 'ltr') + '"><head><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width,initial-scale=1">',
+    '<meta name="robots" content="noindex,follow">',
+    '<link rel="canonical" href="' + SITE + target + '">',
+    '<meta http-equiv="refresh" content="0; url=' + target + '">',
+    '<title>' + title + ' | ' + (ar ? 'تيتش جرانت' : 'TeachGrant') + '</title>',
+    '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#dcecfb,#bfe0fa);font-family:Cairo,Arial,sans-serif;color:#0a2864;text-align:center;padding:24px}h1{font-size:1.5rem;margin:0 0 8px}p{margin:0}a.b{display:inline-block;margin-top:14px;padding:11px 22px;border-radius:12px;background:#1e6fd0;color:#fff;text-decoration:none;font-weight:800}</style>',
+    '</head><body><main><h1>' + title + '</h1><p>' + line + '</p>',
+    '<a class="b" href="' + target + '">' + (ar ? 'فتح صفحة المدرسة' : 'Open the school page') + '</a>',
+    '<script>location.replace(' + JSON.stringify(target) + ');</script>',
+    '</main></body></html>',
+  ].join('');
+}
+
 async function writeGenerated(kind, rows, relatedRows = rows) {
   const base = path.join(ROOT, kind);
   await mkdir(base, { recursive: true });
@@ -1507,7 +1576,7 @@ if (EN_SCHOLARSHIP_IDS.size) console.log('Scholarships with an English page: ' +
 const merged = (jobs.length - liveJobs.length) + (publicScholarships.length - liveScholarships.length);
 if (merged) console.log('Skipping ' + merged + ' merged id(s) that have a forwarding page.');
 const publicJobs = liveJobs;
-const schools = buildSchools(publicJobs);
+const schools = withExtraSchools(buildSchools(publicJobs));
 for (const school of schools) SCHOOL_BY_SLUG.set(school.slug, school);
 await writeGenerated('job', liveJobs, publicJobs);
 await writeGenerated('scholarship', liveScholarships);
