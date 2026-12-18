@@ -21,7 +21,16 @@ const DRY = process.argv.includes('--dry');
 
 // The whole English mirror stays out of the index: it is a translation of the Arabic source, and
 // the Arabic page is the original work. English pages remain live and reachable, never indexed.
-const KEEP = [];
+// The English mirror is out of the index, with one exception: the job hubs. They carry their own
+// English copy (country and subject introductions, counts, cards from the schools' adverts) and
+// they answer the English searches this site already gets, so they are indexed while the
+// translated listing pages stay reachable-but-noindex.
+const KEEP = [
+  /^\/en\/jobs\/$/,
+  /^\/en\/jobs\/[a-z-]+\/$/,
+  /^\/en\/jobs\/subject\/$/,
+  /^\/en\/jobs\/subject\/[a-z-]+\/$/,
+];
 
 async function walk(dir, out = []) {
   let entries;

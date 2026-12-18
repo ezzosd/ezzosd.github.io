@@ -16,6 +16,7 @@ on:
       - 'scripts/localize-english-home.mjs'
       - 'scripts/prerender-lazy-blocks.mjs'
       - 'scripts/generate-english-jobs.mjs'
+      - 'scripts/generate-english-hubs.mjs'
       - 'scripts/generate-sitemap.mjs'
       - 'scripts/mark-thin-arabic.mjs'
       - 'scripts/mark-thin-english.mjs'
@@ -65,6 +66,11 @@ jobs:
 
       - name: Build listing snapshot and pre-rendered first screen
         run: node scripts/generate-listings.mjs
+
+      # English country and subject hubs (/en/jobs/<country>/, /en/jobs/subject/<subject>/): counts
+      # and cards are rebuilt from the snapshot written above, so a new country hub stays current.
+      - name: Build the English country and subject hubs
+        run: node scripts/generate-english-hubs.mjs
 
       # Country hubs, scholarship-type hubs, the guide job panels and the home counters used to
       # ship a "جارٍ تحميل..." placeholder and fill themselves from the database. They now carry

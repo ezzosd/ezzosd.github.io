@@ -350,6 +350,51 @@ const jobHubs = [
     links: [['All jobs', '/en/jobs/'], ['UAE', '/en/jobs/uae/'], ['Qatar', '/en/jobs/qatar/']],
     how: `<h2>Teaching in Saudi Arabia</h2><div class="copy"><p>Most listings are in Riyadh, Jeddah and the Eastern Province, in international schools teaching the British, American or IB curriculum. Adverts usually state the curriculum, the phase and the start date, and many ask for experience with a specific examination board.</p><p>Entry requirements, licensing and attestation differ from the UAE and Qatar; use what the advert says and the school's own careers page rather than a generic checklist.</p></div>`,
   },
+  {
+    rel: 'en/jobs/kuwait',
+    arUrl: SITE + '/jobs/kuwait/',
+    country: 'Kuwait',
+    crumb: [['Home', '/en/'], ['Teaching jobs', '/en/jobs/'], ['Kuwait', null]],
+    tag: 'Teaching jobs',
+    links: [['All jobs', '/en/jobs/'], ['UAE', '/en/jobs/uae/'], ['Qatar', '/en/jobs/qatar/'], ['Saudi Arabia', '/en/jobs/saudi-arabia/']],
+    how: `<h2>Teaching in Kuwait</h2><div class="copy"><p>Openings here are concentrated in Hawalli, with a few in Salmiya and Kuwait City, in bilingual and international schools. Adverts usually state the phase, the curriculum the school follows and the start month; where a post is a cover or a fixed-term appointment the advert says so.</p><p>Kuwait's schools generally ask for a subject degree plus a teaching qualification, and many want experience in the curriculum they teach. Read the advert for the exact requirement rather than a general checklist.</p></div>`,
+  },
+  {
+    rel: 'en/jobs/oman',
+    arUrl: SITE + '/jobs/oman/',
+    country: 'Oman',
+    crumb: [['Home', '/en/'], ['Teaching jobs', '/en/jobs/'], ['Oman', null]],
+    tag: 'Teaching jobs',
+    links: [['All jobs', '/en/jobs/'], ['UAE', '/en/jobs/uae/'], ['Qatar', '/en/jobs/qatar/'], ['Bahrain', '/en/jobs/bahrain/']],
+    how: `<h2>Teaching in Oman</h2><div class="copy"><p>Every open post on this page is in Muscat. Schools there follow the British curriculum, the IB or the national one, and the advert names which; several posts start in the next academic year and the card shows the month the advert states.</p><p>Read the advert for the qualification and the years of experience it asks for. Where the advert states no closing date, the card says so instead of guessing one.</p></div>`,
+  },
+  {
+    rel: 'en/jobs/bahrain',
+    arUrl: SITE + '/jobs/bahrain/',
+    country: 'Bahrain',
+    crumb: [['Home', '/en/'], ['Teaching jobs', '/en/jobs/'], ['Bahrain', null]],
+    tag: 'Teaching jobs',
+    links: [['All jobs', '/en/jobs/'], ['Qatar', '/en/jobs/qatar/'], ['Kuwait', '/en/jobs/kuwait/'], ['Saudi Arabia', '/en/jobs/saudi-arabia/']],
+    how: `<h2>Teaching in Bahrain</h2><div class="copy"><p>Most listings are in Manama, with a few elsewhere in the country, in international schools teaching the British or American curriculum. Adverts usually name the phase, the curriculum and the start date.</p><p>Requirements differ by school: some ask for QTS or an equivalent, others for a degree in the subject plus experience. Use the advert and the school's own careers page.</p></div>`,
+  },
+  {
+    rel: 'en/jobs/jordan',
+    arUrl: SITE + '/jobs/jordan/',
+    country: 'Jordan',
+    crumb: [['Home', '/en/'], ['Teaching jobs', '/en/jobs/'], ['Jordan', null]],
+    tag: 'Teaching jobs',
+    links: [['All jobs', '/en/jobs/'], ['Egypt', '/en/jobs/egypt/'], ['Saudi Arabia', '/en/jobs/saudi-arabia/'], ['Qatar', '/en/jobs/qatar/']],
+    how: `<h2>Teaching in Jordan</h2><div class="copy"><p>Every open post on this page is in Amman, in international and private schools. The advert states the phase, the curriculum and the deadline; where it states no deadline, the card says so instead of guessing one.</p><p>Pay and benefits are shown only when the advert itself gives a figure; nothing is estimated.</p></div>`,
+  },
+  {
+    rel: 'en/jobs/egypt',
+    arUrl: SITE + '/jobs/egypt/',
+    country: 'Egypt',
+    crumb: [['Home', '/en/'], ['Teaching jobs', '/en/jobs/'], ['Egypt', null]],
+    tag: 'Teaching jobs',
+    links: [['All jobs', '/en/jobs/'], ['Jordan', '/en/jobs/jordan/'], ['Saudi Arabia', '/en/jobs/saudi-arabia/'], ['Qatar', '/en/jobs/qatar/']],
+    how: `<h2>Teaching in Egypt</h2><div class="copy"><p>Listings are concentrated in Cairo, New Cairo and Giza, in international schools following the British, American or IB curriculum. Adverts name the curriculum and the phase, and many give a start date for the coming academic year.</p><p>Read the advert for the qualification it accepts: requirements vary between British, American and IB schools, and the listing repeats what the advert says and nothing more.</p></div>`,
+  },
 ];
 
 for (const hub of jobHubs) {
@@ -415,6 +460,7 @@ const SUBJECTS = [
   { slug: 'leadership', ar: 'jobs/subject/leadership/index.html', arUrl: SITE + '/jobs/subject/leadership/', name: 'School leadership', h1: 'School leadership jobs', copy: 'Leadership covers principal, vice-principal, head of department, head of year and coordinator posts. Adverts usually ask for a track record in a comparable school and for experience with inspection or accreditation, and often name the curriculum the school follows.' },
 ];
 
+const subjectIndex = [];
 for (const subject of SUBJECTS) {
   const arPage = await read(subject.ar).catch(() => '');
   const ids = (arPage.match(/data-tg-ids="([^"]*)"/) || [, ''])[1].split(',').map((s) => s.trim()).filter(Boolean);
@@ -458,6 +504,44 @@ for (const subject of SUBJECTS) {
   ].join('\n');
   await writePage('en/jobs/subject/' + subject.slug, html);
   console.log('wrote en/jobs/subject/' + subject.slug, rows.length, 'rows');
+  subjectIndex.push({ slug: subject.slug, name: subject.name, count: rows.length });
+}
+
+// /en/jobs/subject/ - index of the subject hubs, so the eight subject pages are one click apart.
+{
+  const rel = 'en/jobs/subject';
+  const canonical = SITE + '/' + rel + '/';
+  const total = subjectIndex.reduce((sum, s2) => sum + s2.count, 0);
+  const h1 = 'Teaching jobs by subject: ' + subjectIndex.length + ' subject hubs';
+  const desc = 'Browse teaching jobs in the Gulf by subject: maths, English, Arabic, science, early years, primary, special needs and school leadership, each page built from the schools own advertisements. ' + YEAR;
+  const html = [
+    head({
+      title: 'Teaching jobs by subject ' + YEAR + ' | TeachGrant', desc, canonical, arUrl: SITE + '/jobs/subject/',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          { '@type': 'CollectionPage', name: h1, description: desc, url: canonical, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: 'TeachGrant', url: SITE + '/' } },
+          crumbLd([['Home', '/en/'], ['Teaching jobs', '/en/jobs/'], ['By subject', '/en/jobs/subject/']]),
+        ],
+      },
+    }),
+    header(SITE + '/jobs/subject/'),
+    '<main>',
+    breadcrumb([['Home', '/en/'], ['Teaching jobs', '/en/jobs/'], ['By subject', null]]),
+    '<article>',
+    '<span class="tag">Teaching jobs</span>',
+    `<h1>${esc(h1)}</h1>`,
+    `<p class="org">${esc('Open posts grouped by the subject or role the advert names, ' + total.toLocaleString('en-US') + ' across the hubs below.')}</p>`,
+    '<div class="hublinks"><a href="/en/jobs/">All jobs</a><a href="/en/jobs/uae/">UAE</a><a href="/en/jobs/qatar/">Qatar</a><a href="/en/jobs/saudi-arabia/">Saudi Arabia</a><a href="/en/jobs/kuwait/">Kuwait</a><a href="/en/jobs/oman/">Oman</a><a href="/en/jobs/bahrain/">Bahrain</a><a href="/en/jobs/jordan/">Jordan</a><a href="/en/jobs/egypt/">Egypt</a></div>',
+    '<div class="school-grid">' + subjectIndex.map((s2) => `<a class="school-card" href="/en/jobs/subject/${s2.slug}/"><strong>${esc(s2.name)}</strong><span>${s2.count.toLocaleString('en-US')} open ${s2.count === 1 ? 'post' : 'posts'}</span></a>`).join('') + '</div>',
+    '<h2>How the subject pages are built</h2><div class="copy"><p>A post appears on a subject page when its own advert names that subject or role. The title, school, curriculum and deadline on each card are the ones the advert states; where it states no deadline the card says so, and no salary is shown unless the advert gives one.</p><p>Some posts fit two subjects, for example a head of maths that is also a leadership role, so one job can appear on more than one page. The count on each card is the number of open posts on that page today.</p></div>',
+    '</article>',
+    '</main>',
+    '<footer>TeachGrant</footer>',
+    '</body></html>',
+  ].join('\n');
+  await writePage(rel, html);
+  console.log('wrote ' + rel, subjectIndex.length, 'hubs');
 }
 
 /* ---------- /en/scholarships/ ---------- */
