@@ -41,10 +41,19 @@ for (const id of dirs) {
   pages.set(id, { file, html, stub: html.includes(STUB_MARK), merged: h1(html).includes(MERGED_H1) });
 }
 
-// 1) the "merged into another ad" stubs: follow the page they point at, then land on that job's school page
+// 1) the "merged into another ad" stubs: follow the page they point at, then land on that job's school page.
+// A page that already forwards to a live listing (the one data/redirects.json chose) is left as it is:
+// the visitor should land on the surviving ad, not on the school's page of everything.
+function liveTargetOf(html) {
+  const m = /<link rel="canonical" href="https:\/\/teachgrant\.tech\/job\/(\d+)\/"/.exec(html);
+  if (!m) return '';
+  const t = pages.get(m[1]);
+  return t && !t.merged && !t.stub ? m[1] : '';
+}
 let stubWrites = 0;
 for (const [id, p] of pages) {
   if (!p.merged || p.stub) continue;
+  if (liveTargetOf(p.html)) continue;
   let target = jobHrefs(p.html)[0] || '';
   for (let hop = 0; hop < 3 && target; hop++) {
     const t = pages.get(target.replace(/\D/g, ''));
@@ -65,7 +74,9 @@ for (const [id, p] of pages) {
   const title = h1(p.html);
   if (!title) continue;
   const parts = title.split('–');
-  const role = parts[0].trim().toLowerCase();
+  // The whole title, not just the part before the first dash: "معلم صف المرحلة الابتدائية" is shared by
+  // Key Stage 1 and Key Stage 2 ads, and merging those deleted a real vacancy.
+  const role = title.trim().toLowerCase();
   const school = schoolHref(p.html) || (parts.length > 1 ? parts[parts.length - 1].trim().toLowerCase() : title.toLowerCase());
   const key = school + '||' + role;
   if (!groups.has(key)) groups.set(key, []);
