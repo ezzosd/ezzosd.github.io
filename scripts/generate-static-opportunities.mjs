@@ -57,9 +57,6 @@ const SCHOOL_SLUG_REDIRECTS = await readFile(path.join(ROOT, 'data', 'school-slu
 // content is "no jobs right now" plus a shared FAQ, which is a thin page and counts against the
 // site at review time. Drop a slug from this list once the school has a live listing again.
 const EMPTY_SCHOOL_SLUGS = new Set([
-  'al-maharat-private-school',
-  'gems-winchester-school-dubai',
-  'muscat-international-school',
   'nadeen-school',
 ]);
 
