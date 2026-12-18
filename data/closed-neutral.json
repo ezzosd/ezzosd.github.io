@@ -1,5 +1,5 @@
 {
-  "note": "Listings closed because the advert itself disappeared (its apply page no longer exists). The stored deadline on these rows is a housekeeping date, not a date the advert stated, so the closed page must never print it.",
+  "note": "Listings closed because the advert itself disappeared, or because no official application route could be verified and the listing was withdrawn. The stored deadline on these rows is a housekeeping date, not a date the advert stated, so the closed page must never print it.",
   "jobs": [
     116,
     119,
@@ -15,6 +15,7 @@
     1058,
     1078,
     1109,
-    1300
+    1300,
+    117
   ]
 }
