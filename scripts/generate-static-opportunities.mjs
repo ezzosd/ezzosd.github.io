@@ -1060,7 +1060,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     if (expired) ov.push('انتهى موعد التقديم لهذه المنحة في ' + String(item.deadline).slice(0, 10) + '.');
     else if (W) ov.push(W.windowsText + '.'); else if (left) ov.push('آخر موعد للتقديم هو ' + left + '.');
     else ov.push('لم يُعلن الإعلان آخر موعد للتقديم، فراجع الموقع الرسمي للجهة المانحة للتأكد من الموعد.');
-    ov.push(Array.isArray(item.eligible_countries) && item.eligible_countries.length ? 'الدول المؤهلة مذكورة أدناه.' : 'لم تُحدَّد الدول المؤهلة هنا، فتحقق من شرط الجنسية في الموقع الرسمي قبل التقديم.');
+    if (Array.isArray(item.eligible_countries) && item.eligible_countries.length) ov.push('الدول المؤهلة: ' + item.eligible_countries.join('، ') + '.');
     ov.push('تتغير مواعيد المنح وشروطها بين دورة وأخرى، فاعتمد دائمًا على الموقع الرسمي للتأكد.');
   }
   const overviewHtml = '<section class="overview"><h2>نظرة عامة</h2><p>' + ov.map(escapeHtml).join(' ') + '</p></section>';
@@ -1191,9 +1191,9 @@ function renderPage(kind, item, allRows = [], opts = {}) {
         ['إمتى آخر موعد للتقديم على هذه المنحة؟', deadlineAnswer],
         ['إيه المرحلة الدراسية المستهدفة؟', item.study_level && levelNames[item.study_level] ? levelNames[item.study_level] + '.' : 'لم تُحدَّد المرحلة الدراسية في الإعلان.'],
         ['هل المنحة ممولة بالكامل؟', item.funding_type && fundNames[item.funding_type] ? fundNames[item.funding_type] + (fundingText ? ' (' + short(fundingText, 120) + ')' : '') + '.' : 'راجع تفاصيل التمويل في الإعلان الرسمي.'],
-        ['مين يقدر يقدّم على المنحة؟', Array.isArray(item.eligible_countries) && item.eligible_countries.length ? 'الدول المؤهلة: ' + item.eligible_countries.join('، ') + '.' : 'لم تُحدَّد الدول المؤهلة هنا، فتحقق من شرط الجنسية في الموقع الرسمي.'],
+        (Array.isArray(item.eligible_countries) && item.eligible_countries.length ? ['مين يقدر يقدّم على المنحة؟', 'الدول المؤهلة: ' + item.eligible_countries.join('، ') + '.'] : null),
         ['إزاي أقدّم على المنحة؟', applyAnswer],
-      ];
+      ].filter(Boolean);
   const faqHtml = '<section class="faq"><h2>أسئلة شائعة</h2>' +
     faqPairs.map(([q, a], i) => '<details open><summary>' + escapeHtml(q) + '</summary><p>' + escapeHtml(a) + '</p></details>').join('') +
     '</section>';
