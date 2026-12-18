@@ -89,7 +89,7 @@ for (const type of ['job', 'scholarship', 'school']) {
     if (EXTRA_SCHOOLS.has(pages[i].rel)) continue;
     // A school page the generator already marked noindex (an empty school) stays that way: the
     // thin pass must not put it back in the index.
-    if (pages[i].rel.indexOf('/school/') === 0 && /name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(pages[i].html)) continue;
+    if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(pages[i].html)) continue;
     const excluded = /data-tg-excluded=["']egypt["']/i.test(pages[i].html);
     const thin = excluded || own[i] < MIN_OWN_WORDS;
     if (thin) blocked.add(pages[i].rel);
