@@ -53,7 +53,14 @@ function liveTargetOf(html) {
 let stubWrites = 0;
 for (const [id, p] of pages) {
   if (!p.merged || p.stub) continue;
-  if (liveTargetOf(p.html)) continue;
+  const live = liveTargetOf(p.html);
+  if (live) {
+    // Already forwards to a surviving listing: keep that target, and mark the page as a stub so the
+    // duplicate pass below cannot group all of these "merged" pages together and collapse them.
+    await writeFile(p.file, redirectPage('/job/' + live + '/', 'الإعلان ده اتدمرج في إعلان تاني — بنحوّلك على الصفحة اللي فيها التفاصيل.'));
+    p.stub = true; stubWrites++;
+    continue;
+  }
   let target = jobHrefs(p.html)[0] || '';
   for (let hop = 0; hop < 3 && target; hop++) {
     const t = pages.get(target.replace(/\D/g, ''));
