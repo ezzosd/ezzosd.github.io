@@ -1472,78 +1472,728 @@
       "sourceLabel": "الموقع الرسمي لمدرسة جيمس وينشستر دبي",
       "sourceLabelEn": "the school's official website",
       "checked": "2026-12-18"
+    },
+    "international-schools-of-kenana": {
+      "intro": "تأسست مدارس الكنانة الدولية عام 1996. وتضم قسمًا وطنيًا مرخصًا من وزارة التربية والتعليم المصرية، وقسمًا أمريكيًا معتمدًا من Cognia، وقسمًا بريطانيًا افتُتح عام 2021 وتذكر المدرسة أنه حصل على اعتمادات من كامبريدج وأكسفورد وإدكسل. ويتبع القسم الأمريكي معايير Common Core وNGSS وISTE.",
+      "introEn": "The International Schools of Kenana were established in 1996. The group has a national division licensed by Egypt’s Ministry of Education, an American division accredited by Cognia, and a British division that opened in 2021 and lists Cambridge, Oxford and Edexcel among its approvals. The American division follows Common Core, NGSS and ISTE standards.",
+      "source": "https://alkenana-schools.org/",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "harrow-international-school-abu-dhabi": {
+      "intro": "تقع هارو الدولية أبوظبي في جزيرة السعديات، وهي ثمرة شراكة بين مدرسة هارو في المملكة المتحدة ومجموعة تعليم. يعرض موقع المدرسة رسوم مرحلة التأسيس (FS1 وFS2) حتى السنة السادسة، ويشير إلى أن السنوات من السابعة حتى الثالثة عشرة ستُضاف في أعوام دراسية لاحقة.",
+      "introEn": "Harrow International School Abu Dhabi is on Saadiyat Island and is a partnership between Harrow School in the UK and Taaleem. The school publishes fees for FS1 through Year 6 and says Years 7 to 13 will be added in later academic years.",
+      "source": "https://harrowabudhabi.ae/",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "ecole-al-jabr": {
+      "intro": "تأسست مدرسة الجبر عام 1986. وتستقبل الطلاب من أولى سنوات الحضانة حتى الصف النهائي من الثانوية في ثلاثة مواقع: الواحة وبوسكورة ودار بوعزة. تعتمدها وزارة التربية الوطنية الفرنسية، وهي شريكة للوكالة الفرنسية للتعليم في الخارج (AEFE)، ويؤدي برنامجها إلى الشهادة الإعدادية والبكالوريا الفرنسية.",
+      "introEn": "Founded in 1986, École Al Jabr serves pupils from the earliest nursery year to the final year of secondary school across three sites: Oasis, Bouskoura and Dar Bouazza. It is accredited by the French Ministry of National Education and partners with AEFE. Its programme leads to the French brevet and baccalauréat.",
+      "source": "https://ecolealjabr.com/decouvrez-al-jabr/",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "international-schools-group": {
+      "intro": "تأسست مجموعة المدارس الدولية (ISG) عام 1962، وهي شبكة تدير خمس مدارس أمريكية وبريطانية في السعودية. وتشمل مدارسها المدرسة الأمريكية والمدرسة البريطانية في الظهران، ومدرستَي المجموعة في الدمام والجبيل.",
+      "introEn": "International Schools Group (ISG) was established in 1962 and operates five American and British schools in Saudi Arabia. Its schools include American School Dhahran, British School Dhahran, ISG Dammam and ISG Jubail.",
+      "source": "https://www.isg.edu.sa/",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "ecole-francaise-internationale-de-djeddah": {
+      "intro": "تُدرّس المدرسة الفرنسية الدولية في جدة (EFID) المنهج الفرنسي من أولى سنوات الحضانة حتى السنة النهائية من الثانوية، ويؤدي هذا المسار إلى الشهادة الإعدادية الفرنسية (DNB) والبكالوريا. تعتمدها وزارة التربية الوطنية الفرنسية، وهي عضو في شبكة mlfmonde التابعة للبعثة العلمانية الفرنسية.",
+      "introEn": "École Française Internationale de Djeddah follows the French curriculum from the earliest nursery year through the final year of secondary school, leading to the DNB and French baccalauréat. It is accredited by the French Ministry of National Education and belongs to the Mission laïque française’s mlfmonde network.",
+      "source": "https://lyceefrancaisdjeddah.com/",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "the-british-international-school-abu-dhabi": {
+      "intro": "افتُتحت المدرسة البريطانية الدولية في أبوظبي عام 2009، وهي تابعة لمجموعة نورد أنجليا. تستقبل الطلاب من عمر 3 إلى 18 سنة، وتدرّس المنهج الوطني لإنجلترا وتقدم مؤهلات Cambridge IGCSE، ثم تتيح للطلاب في المرحلة العليا دبلوم البكالوريا الدولية أو الدبلوم الموسع BTEC International Level 3. وتذكر المدرسة أنها حاصلة على تقييم «متميز» من دائرة التعليم والمعرفة في أبوظبي.",
+      "introEn": "The British International School Abu Dhabi opened in 2009 and is part of Nord Anglia Education. It serves pupils aged 3 to 18, following the English National Curriculum and offering Cambridge IGCSE. Senior students can take the IB Diploma or the BTEC International Level 3 Extended Diploma. The school reports an Outstanding rating from Abu Dhabi’s Department of Education and Knowledge.",
+      "source": "https://www.nordangliaeducation.com/bis-abu-dhabi",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "gems-metropole-school": {
+      "intro": "افتُتحت مدرسة جيمس متروبول في موتور سيتي بدبي في سبتمبر 2014. وتستقبل الطلاب من السنة التأسيسية الأولى (FS1) إلى السنة الثالثة عشرة، وتبني برامجها على المنهج الوطني لإنجلترا مع تعديلات خاصة بالمدرسة.",
+      "introEn": "GEMS Metropole School opened in Motor City, Dubai, in September 2014. It serves pupils from FS1 to Year 13 and bases its programmes on an extended version of the National Curriculum for England.",
+      "source": "https://www.gemsmetropoleschool-dubai.com/en",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "raha-international-school-kcc": {
+      "intro": "افتتحت مدرسة الراحة الدولية حرمها الثاني في مدينة خليفة بأبوظبي في سبتمبر 2020. يقع الحرم في شارع المتفاني، القطاع 13، وتعرض بوابة القبول مسار البكالوريا الدولية من السنوات الابتدائية (PYP) والسنوات المتوسطة (MYP) إلى برنامج الدبلوم (DP).",
+      "introEn": "Raha International School opened its second campus in Khalifa City, Abu Dhabi, in September 2020. The campus is on Al Mutafani Street in Sector 13. Its admissions portal lists the IB Primary Years, Middle Years and Diploma Programmes.",
+      "source": "https://riskcc.openapply.com/",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "raha-international-school-gc": {
+      "intro": "يقع حرم الحدائق لمدرسة الراحة الدولية في حدائق الراحة بمدينة خليفة في أبوظبي. يستقبل الطلاب من السنة الأولى للطفولة المبكرة حتى الصف الثاني عشر ويقدم برامج البكالوريا الدولية للسنوات الابتدائية والمتوسطة والدبلوم. وتذكر مجموعة تعليم أنه معتمد من مجلس المدارس الدولية (CIS) ورابطة نيو إنجلاند للمدارس والكليات (NEASC).",
+      "introEn": "Raha International School’s Gardens Campus is in Al Raha Gardens, Khalifa City, Abu Dhabi. It serves pupils from the first year of Early Years through Grade 12 and offers the IB Primary Years, Middle Years and Diploma Programmes. Taaleem lists accreditation from CIS and NEASC.",
+      "source": "https://www.taaleem.ae/our-schools/",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "abdulla-bin-otaiba-charter-school": {
+      "intro": "مدرسة عبد الله بن عتيبة جزء من برنامج مدارس الشراكات التعليمية في أبوظبي. ويصف ملفها الرسمي دروسًا يقود فيها الطلاب البحث ويعملون على أسئلة مفتوحة، كما يذكر أن مجلس الطلبة ومجموعة «أصدقاء عبد الله بن عتيبة» وممثلين عن أولياء الأمور يشاركون في إبداء الرأي في قرارات المدرسة.",
+      "introEn": "Abdulla Bin Otaiba Charter School is part of Abu Dhabi’s Charter Schools programme. Its official profile describes student-led, open-ended research in class and says the student council, the Friends of Abdulla Bin Otaiba parent group and parent governors help inform school decisions.",
+      "source": "https://charterschools.abudhabi/w/abdulla-bin-otaiba-charter-school-1",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "india-international-school-llc": {
+      "intro": "تستخدم المدرسة الهندية الدولية في الشارقة أسلوب مونتيسوري لرياض الأطفال. وتمتد المرحلة الابتدائية من الصف الأول إلى الخامس، وتبدأ العربية الإلزامية من الصف الأول. وفي الصفوف من السادس إلى الثامن تُدرس العلوم في فروع الفيزياء والكيمياء والأحياء، وتُقسّم الدراسات الاجتماعية إلى مواد منها التاريخ والجغرافيا.",
+      "introEn": "India International School in Sharjah uses Montessori in kindergarten. Primary covers Grades 1 to 5, with compulsory Arabic from Grade 1. In Grades 6 to 8, science is divided into physics, chemistry and biology, while social studies includes separate subjects such as history and geography.",
+      "source": "https://iiss.ae/curriculum/",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "hayah-international-academy": {
+      "intro": "يقع الحرم الرئيسي لأكاديمية حياة الدولية جنوب أكاديمية الشرطة في القاهرة الجديدة. وتحمل المدرسة ترخيصين من وزارة التربية والتعليم المصرية للنظام الأمريكي والبكالوريا الدولية. وهي مخوّلة بتقديم دبلوم البكالوريا الدولية منذ يونيو 2009 وبرنامج السنوات الابتدائية منذ مايو 2019، وتذكر اعتمادَي Cognia وMSA-CESS.",
+      "introEn": "Hayah International Academy’s main campus is south of the Police Academy in New Cairo. It holds Egyptian Ministry of Education licences for the American and IB systems. It has been authorised for the IB Diploma since June 2009 and the Primary Years Programme since May 2019, and lists Cognia and MSA-CESS accreditation.",
+      "source": "https://hayahacademy.com/accreditation/",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "cairo-american-college": {
+      "intro": "بدأت كلية القاهرة الأمريكية عام 1945 باسم «مدرسة القاهرة للأطفال الأمريكيين» في فيلا مستأجرة بالمعادي. قدّمت في بدايتها تعليمًا على النمط الأمريكي مع تدريس الفرنسية والعربية، واتخذت اسم Cairo American College عام 1955. ويقع حرمها الحالي في 1 ميدان دجلة بالمعادي.",
+      "introEn": "Cairo American College started in 1945 as the Cairo School for American Children in a rented villa in Maadi. It offered an American-style education with French and Arabic instruction and adopted the name Cairo American College in 1955. Its current campus is at 1 Midan Digla, Maadi.",
+      "source": "https://www.cacegypt.org/index.php/about/cac-history",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "gems-wellington-academy-silicon-oasis": {
+      "intro": "تقدم أكاديمية جيمس ويلينغتون في واحة دبي للسيليكون المنهج البريطاني من السنة التأسيسية الأولى (FS1) إلى السنة الثالثة عشرة، وتشمل المسارات الدراسية IGCSE وA Level وBTEC. ويضم الحرم مركزًا لدعم الدمج، إلى جانب برامج للفنون الأدائية والرياضة والتعليم في الهواء الطلق.",
+      "introEn": "GEMS Wellington Academy in Dubai Silicon Oasis follows the British curriculum from FS1 through Year 13, with IGCSE, A Level and BTEC pathways. The campus has a dedicated inclusion hub and runs performing arts, sport and outdoor education programmes.",
+      "source": "https://www.gemswellingtonacademy-dso.com/en/why-wso",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "al-bayan-bilingual-school": {
+      "intro": "تأسست مدرسة البيان ثنائية اللغة في الكويت عام 1977، وتديرها شركة فوز التعليمية غير الربحية. يقع حرمها في شارع بيروت بحولي ويستقبل الطلاب من أولى سنوات الروضة حتى الصف الثاني عشر، ويعطي برنامجها العربي والإنجليزي مكانة متساوية. وتذكر المدرسة اعتماد وزارة التربية الكويتية ومجلس المدارس الدولية (CIS) ورابطة نيو إنجلاند للمدارس والكليات (NEASC).",
+      "introEn": "Al-Bayan Bilingual School was founded in Kuwait in 1977 and is run by the nonprofit FAWSEC Educational Company. Its Beirut Street campus in Hawalli serves KG1 through Grade 12, with equal emphasis on Arabic and English. It lists accreditation from Kuwait’s Ministry of Education, CIS and NEASC.",
+      "source": "https://www.bbs.edu.kw/page.content.php?id=53&menu=0",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "pace-creative-british-school-sps-llc": {
+      "intro": "تتبع مدرسة بيس البريطانية الإبداعية في عجمان مجموعة PACE. ويعرض موقعها المراحل من السنة التأسيسية الثانية (FS2) إلى السنة الثانية عشرة، وفق المنهج البريطاني في الطفولة المبكرة والابتدائية والثانوية، مع مسار يقود إلى مؤهلات GCSE وA Levels.",
+      "introEn": "PACE Creative British School in Ajman is part of the PACE Group. Its website lists FS2 through Year 12, following the British curriculum through Early Years, Primary and Secondary, with a pathway towards GCSEs and A Levels.",
+      "source": "https://pacecbs.com/",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "knowledge-gate-international-school": {
+      "intro": "تقع مدرسة بوابة المعرفة الدولية في الحيل الجنوبية بمسقط، وتستقبل الطلاب من الروضة إلى الصف الثاني عشر. وتقدم منهج كامبريدج الدولي المؤدي إلى IGCSE وA Level، أو مسار دبلوم التعليم العام العُماني ثنائي اللغة. وتذكر المدرسة ارتباطها بأكاديمية لندن للموسيقى والفنون المسرحية (LAMDA) وجائزة دوق إدنبرة الدولية للأنشطة الطلابية.",
+      "introEn": "Knowledge Gate International School is in Al Hail South, Muscat, and serves Kindergarten through Grade 12. It offers the Cambridge International pathway to IGCSE and A Level or the Omani Bilingual General Education Diploma. It also lists affiliations with LAMDA and the International Duke of Edinburgh’s Award for student activities.",
+      "source": "https://www.kgis.edu.om/",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "taaleem": {
+      "intro": "تعليم مجموعة تدير مدارس في الإمارات، وليست مدرسة بحرم واحد. وتعرض شبكة المجموعة مدارس تتبع المنهج الوطني لإنجلترا، والبكالوريا الدولية، والمنهجين الأمريكي والفرنسي. ومن مدارسها جرينفيلد الدولية في دبي وحَرَما مدرسة الراحة الدولية في أبوظبي.",
+      "introEn": "Taaleem is a UAE school operator rather than a single campus. Its network includes schools offering the English National Curriculum, International Baccalaureate, American and French curricula, including Greenfield International School in Dubai and the Raha International School campuses in Abu Dhabi.",
+      "source": "https://www.taaleem.ae/our-schools/",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "gems-school-of-research-and-innovation": {
+      "intro": "تقع مدرسة جيمس للبحث والابتكار في الحبية الرابعة بمدينة دبي الرياضية. وتقدم نسخة موسّعة من المنهج البريطاني، مع مساحات مخصصة للبحث والاستقصاء الفردي والجماعي، وتدمج شراكات مع جهات من قطاعات العمل في برنامجها التعليمي.",
+      "introEn": "GEMS School of Research and Innovation is in Al Hebiah Fourth, Dubai Sports City. It offers an enhanced British curriculum, has dedicated spaces for independent and collaborative research, and integrates industry partnerships into its teaching programme.",
+      "source": "https://gems-sri.com/",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "dubai-heights-academy": {
+      "intro": "تقع أكاديمية دبي هايتس في البرشاء جنوب بدبي وتستقبل الطلاب من FS1 إلى السنة الثالثة عشرة. تتبع المنهج الوطني لإنجلترا وتقدم في السنتين 12 و13 مسارَي A Level وBTEC. وتذكر الأكاديمية أنها حصلت على تقييم «جيد جدًا» من هيئة المعرفة والتنمية البشرية، وطوّرت برنامجًا للذكاء الاصطناعي بالتعاون مع معهد ماساتشوستس للتكنولوجيا (MIT).",
+      "introEn": "Dubai Heights Academy is in Al Barsha South, Dubai, and serves pupils from FS1 through Year 13. It follows the National Curriculum for England and offers A Level and BTEC in Years 12 and 13. The academy reports a Very Good KHDA rating and an AI curriculum developed with MIT.",
+      "source": "https://www.dubaiheightsacademy.com/",
+      "sourceLabel": "المصدر الرسمي",
+      "sourceLabelEn": "official source",
+      "checked": "2026-12-18"
+    },
+    "groupe-scolaire-rene-descartes": {
+      "intro": "تقع مدرسة رينيه ديكارت في حي النصر بأريانة في تونس، وتتبع البرنامج الفرنسي من الصف الأول من الحضانة حتى السنة النهائية من الثانوية. ويذكر موقعها اعتماد هذا المسار ضمن شبكة الوكالة الفرنسية للتعليم في الخارج (AEFE)، مع تعزيز الإنجليزية في الابتدائي ضمن برنامج PARLE وتدريس العربية أيضًا.",
+      "introEn": "René Descartes Ennasr is in Ariana, Tunisia. It follows the French programme from Petite Section through the final year of secondary school. The school lists recognition within the AEFE network, strengthened English instruction in primary through the PARLE programme, and Arabic teaching.",
+      "source": "https://gsrdtunis.com/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "dubai-school-nad-al-sheba": {
+      "intro": "يتبع حرم مدارس دبي في ند الشبا المنهج الأمريكي المستند إلى معايير ولاية نيويورك، مع تطبيق معايير وزارة التربية والتعليم الإماراتية في العربية والتربية الإسلامية. وتذكر سياسة القبول أن الصف التاسع يُضاف في العام الدراسي 2026–2027، ثم يضاف صف كل عام حتى الصف الثاني عشر.",
+      "introEn": "Dubai Schools Nad Al Sheba follows an American curriculum based on New York State standards, with UAE Ministry of Education standards for Arabic and Islamic Studies. Its admissions policy says Grade 9 is added in 2026–2027, with one additional grade opening each year through Grade 12.",
+      "source": "https://dubaischools-nas.ae/wp-content/uploads/2026/02/ADM-012_Dubai-Schools-Admissions-Policy_VF.pdf",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "our-own-english-high-school-sharjah": {
+      "intro": "تأسست مدرسة Our Own English High School في الشارقة عام 1982، وانضمت إلى مجموعة جيمس عام 2003. وافتُتح حرم البنين في مويلح التجارية عام 2007. المدرسة تابعة للمجلس المركزي للتعليم الثانوي الهندي (CBSE)، وتُعد الطلاب لامتحانات المجلس في الصفين العاشر والثاني عشر.",
+      "introEn": "Our Own English High School in Sharjah was established in 1982 and joined GEMS in 2003. Its boys’ campus in Muwaileh Commercial opened in 2007. The school is affiliated with India’s Central Board of Secondary Education (CBSE) and prepares students for board examinations in Grades 10 and 12.",
+      "source": "https://www.gemsourownenglishboys-sharjah.com/About-Us/School-History",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "el-alsson-british-american-international-schools": {
+      "intro": "تأسست مدرسة الألسن عام 1982 مدرسةً إنجليزية خاصة مرخصة من وزارة التربية والتعليم المصرية. وأضافت المسار البريطاني الدولي عام 1992 والمسار الأمريكي عام 2006. وانتقلت إلى حرم نيو جيزة عام 2017، وتذكر المدرسة أن القسم الأمريكي مخوّل بتقديم دبلوم البكالوريا الدولية.",
+      "introEn": "El Alsson began in 1982 as a private English school licensed by Egypt’s Ministry of Education. It added the international British track in 1992 and the American section in 2006. It moved to its NEWGIZA campus in 2017, and the school says its American section is authorised to offer the IB Diploma.",
+      "source": "https://www.alsson.com/about/the-story-of-el-alsson",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "pace-international-school-llc-sp": {
+      "intro": "تأسست مدرسة PACE الدولية في الشارقة عام 2016 بحسب المجموعة المشغلة. تستخدم أسلوبًا مستلهمًا من مونتيسوري في الطفولة المبكرة، وتدرّس العربية مادة إلزامية في الابتدائي وفق قواعد وزارة التربية والتعليم، وتُعد الطلاب في الصفين التاسع والعاشر لاختبار المرحلة الثانوية التابع للمجلس الهندي (CBSE).",
+      "introEn": "PACE International School in Sharjah was established in 2016, according to its operator. It uses a Montessori-inspired approach in the early years, teaches compulsory Arabic in primary under Ministry of Education rules, and prepares Years 9 and 10 pupils for India’s CBSE secondary examination.",
+      "source": "https://pacesharjah.com/curriculum/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "the-english-school-kuwait": {
+      "intro": "بدأت المدرسة الإنجليزية في الكويت عام 1953 تحت رعاية السفارة البريطانية، عندما أسستها مجموعة من الأهالي في منطقة الشويخ باسم «مدرسة الشويخ». وتذكر المدرسة أنها بدأت بتسعة أطفال، وأنها كانت أول مدرسة تحضيرية في الكويت تتبع المنهج البريطاني.",
+      "introEn": "The English School Kuwait began in 1953 under the auspices of the British Embassy. A group of parents set it up in Shuwaikh, where it was known as Shuwaikh School and opened with nine pupils. The school says it was Kuwait’s first British-curriculum preparatory school.",
+      "source": "https://tes.edu.kw/history/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "sherborne-school-jeddah": {
+      "intro": "تقع مدرسة شيربورن جدة في شارع الكيال بحي الروضة. ويعرض موقعها برنامجًا من مرحلة ما قبل المدرسة حتى السنة الثامنة، يتبع منهجًا بريطانيًا موسعًا يضم التربية الإسلامية، ويمهد لمؤهلات IGCSE وA Level.",
+      "introEn": "Sherborne School Jeddah is on Al Kayal Street in Al Rawdah. Its website describes a programme from pre-school through Year 8, using an enriched UK curriculum that incorporates Islamic Studies and prepares pupils for later IGCSE and A Level pathways.",
+      "source": "https://www.sherbornejeddah.org/best-of-british-education-jeddah",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "isp-middle-east": {
+      "intro": "هذه صفحة مجموعة International Schools Partnership في الشرق الأوسط وشمال أفريقيا، وليست صفحة حرم بعينه. ومن المدارس التي يسردها دليل المجموعة نبراس الدولية ومدرسة ستار في الطوار بدبي، ومدرسة بارك هاوس الإنجليزية في قطر، والأكاديمية الأمريكية في الدار البيضاء.",
+      "introEn": "This page covers International Schools Partnership’s Middle East and North Africa network, rather than a single campus. Schools listed in the operator’s directory include Nibras International School and Star International School Al Twar in Dubai, Park House English School in Qatar, and American Academy Casablanca.",
+      "source": "https://internationalschoolspartnership.com/find-a-school/middle-east-north-africa/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "ranches-primary-school": {
+      "intro": "افتُتحت مدرسة رانشز الابتدائية عام 2015 داخل مجتمع المرابع العربية 2 بدبي. وتتبع المنهج البريطاني في التعليم الابتدائي. وتشير المدرسة إلى أن تقرير التفتيش لعام 2022–2023 قيّم التطور الشخصي والاجتماعي للطلاب والشراكة مع الأسرة والمجتمع بدرجة «متميز».",
+      "introEn": "Ranches Primary School opened in 2015 in Arabian Ranches 2, Dubai. It follows a British primary curriculum. The school reports that its 2022–2023 inspection rated pupils’ personal and social development and its partnerships with parents and the community Outstanding.",
+      "source": "https://www.rpsdubai.com/about-us/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "dubai-schools-al-khawaneej": {
+      "intro": "يتبع حرم مدارس دبي في الخوانيج منهجًا أمريكيًا يستند إلى معايير إدارة التعليم في ولاية نيويورك (NYSED) ويؤدي إلى الدبلوم الأمريكي للمرحلة الثانوية. افتُتح في سبتمبر 2021 ضمن المرحلة الأولى من مشروع مدارس دبي، وتديره مجموعة تعليم.",
+      "introEn": "Dubai Schools Al Khawaneej follows an American curriculum based on New York State Education Department standards, leading to a US high school diploma. It opened in September 2021 as part of the first phase of the Dubai Schools project and is operated by Taaleem.",
+      "source": "https://www.dubaischools-alkhawaneej.ae/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "al-danah-charter-school": {
+      "intro": "مدرسة الدانة جزء من برنامج الشراكات التعليمية في أبوظبي. ويذكر ملفها التعليمي الروضة والصفوف الابتدائية، ويدرس الطلاب مهارات القراءة والكتابة بالعربية والإنجليزية، إلى جانب العلوم والتكنولوجيا والهندسة والفنون والرياضيات.",
+      "introEn": "Al Danah Charter School is part of Abu Dhabi’s Charter Schools programme. Its school profile describes kindergarten and primary grades, literacy teaching in Arabic and English, and lessons in science, technology, engineering, arts and mathematics.",
+      "source": "https://charterschools.abudhabi/ar/w/al-danah-charter-school-1",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "nibras-international-school": {
+      "intro": "افتُتحت مدرسة نبراس الدولية في مجمع دبي للاستثمار عام 2005، وتقدم تعليمًا وفق المنهج الأمريكي. وفي عام 2017 انضمت إلى مجموعة International Schools Partnership وحصلت على اعتماد رابطة نيو إنجلاند للمدارس والكليات (NEASC)، بحسب السجل المنشور على موقع المدرسة.",
+      "introEn": "Nibras International School opened in Dubai Investment Park in 2005 and provides an American education. It joined International Schools Partnership and gained New England Association of Schools and Colleges accreditation in 2017, according to the school’s published history.",
+      "source": "https://www.nisdubai.ae/our-school/why-choose-us",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "gems-wesgreen-international-school": {
+      "intro": "تأسست مدرسة ويسجرين الدولية عام 1991 في الشارقة، وهي معتمدة من مجلس المدارس الدولية (CIS). وتجمع بين إطار الطفولة المبكرة والمنهج البريطاني وبرامج كامبريدج. وتضم قسمين منفصلين للبنين والبنات في السنوات 7 إلى 13، وتشمل مؤهلات المرحلة الثانوية Cambridge IGCSE وAS وA Level.",
+      "introEn": "Wesgreen International School was established in Sharjah in 1991 and is accredited by the Council of International Schools. It combines the Early Years framework, the British National Curriculum and Cambridge programmes. Boys and girls have separate secondary sections in Years 7 to 13, with Cambridge IGCSE, AS and A Level qualifications.",
+      "source": "https://www.wesgreeninternationalschool-sharjah.com/en/About-Us/Our-School",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "lycee-leon-l-africain": {
+      "intro": "افتُتح حرم ثانوية ليون الإفريقي الفرنسية في الرباط خلال العام الدراسي 2021–2022. يقع في حي السويسي وتصل طاقته إلى 900 طالب بحسب المدرسة، التي تعرض الحرم ضمن مؤسساتها ذات الاعتماد الفرنسي في شبكة AEFE.",
+      "introEn": "Lycée Français Léon l’Africain opened its Rabat campus in the 2021–2022 school year. It is in the Souissi neighbourhood and has a capacity of up to 900 pupils according to the school, which lists the campus as recognised within the French AEFE network.",
+      "source": "https://www.leonafricain.ma/nos-etablissements/rabat/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "the-british-school-al-khubairat": {
+      "intro": "تأسست المدرسة البريطانية الخبيرات في أبوظبي عام 1968. ودعمها الشيخ زايد بن سلطان آل نهيان بمنحها أرضًا وبالمرسوم الأميري رقم 5 لسنة 1971. وهي مدرسة نهارية مختلطة غير ربحية تتبع المنهج البريطاني وتعمل تحت رعاية السفير البريطاني لدى الإمارات.",
+      "introEn": "The British School Al Khubairat was founded in Abu Dhabi in 1968. Sheikh Zayed bin Sultan Al Nahyan supported it with a land grant and Amiri Decree No. 5 of 1971. It is a co-educational, nonprofit British day school under the patronage of the British Ambassador to the UAE.",
+      "source": "https://www.britishschool.sch.ae/about-bsak/our-heritage",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "gems-wellington-international-school": {
+      "intro": "تجمع مدرسة جيمس ويلينغتون الدولية في دبي بين المنهج البريطاني وبرامج البكالوريا الدولية. وتذكر المدرسة أن جهاز الرقابة المدرسية في دبي (DSIB) يصنفها بدرجة «متميز» منذ عام 2009.",
+      "introEn": "GEMS Wellington International School in Dubai combines a British curriculum with International Baccalaureate programmes. The school reports an Outstanding rating from the Dubai Schools Inspection Bureau since 2009.",
+      "source": "https://www.wellingtoninternationalschool.com/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "star-international-school-al-twar": {
+      "intro": "بدأت مدرسة ستار الدولية في الطوار بدبي عام 2005 بتقديم المنهج الوطني لإنجلترا للطلاب من 3 إلى 11 سنة. وانتقلت إلى حرم ثانوي جديد عام 2022، وهو العام الذي انضمت فيه إلى مجموعة International Schools Partnership.",
+      "introEn": "Star International School Al Twar opened in Dubai in 2005, offering the National Curriculum for England to pupils aged 3 to 11. It moved to a new secondary campus in 2022 and joined International Schools Partnership that same year.",
+      "source": "https://www.starintlschoolaltwar.com/our-school/why-choose-us",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "repton-al-barsha": {
+      "intro": "افتُتحت ريبتون البرشاء في دبي عام 2013 تحت اسم فورمارك، وكانت مدرسة تحضيرية بريطانية. وأعلنت توسعها في المرحلة الثانوية عام 2019، ثم اتخذت اسم ريبتون البرشاء. ويعرض موقع المدرسة اليوم مراحل دراسية للأعمار من 3 إلى 18 سنة.",
+      "introEn": "Repton Al Barsha opened in Dubai in 2013 as Foremarke, a British preparatory school. It announced its expansion into secondary education in 2019 and later adopted its current name. The school’s website now lists an age range of 3 to 18.",
+      "source": "https://www.reptonalbarsha.org/school-news/foremarke-school-dubai-is-now-repton-school-al-barsha/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "swiss-international-school": {
+      "intro": "افتُتحت المدرسة السويسرية الدولية في قطر عام 2017، وبدأت بنحو 300 طالب من مرحلة ما قبل الروضة حتى الصف الثامن. وتوسّعت بعد ذلك لتقدّم برنامج دبلوم البكالوريا الدولية بحسب تاريخ المدرسة المنشور.",
+      "introEn": "Swiss International School in Qatar opened in 2017 with around 300 pupils from pre-kindergarten to Grade 8. According to its school history, it went on to offer the International Baccalaureate Diploma Programme.",
+      "source": "https://www.sisq.qa/our-histroy",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "international-community-school-al-danah-campus": {
+      "intro": "حرم الدانة التابع لمدارس المجتمع الدولية في أبوظبي يقدم المنهج البريطاني من السنة التأسيسية الأولى (FS1) إلى السنة الثالثة عشرة. ويذكر الحرم على موقعه حصوله على اعتماد المدارس البريطانية في الخارج (BSO).",
+      "introEn": "International Community School’s Al Danah campus in Abu Dhabi offers the British curriculum from FS1 to Year 13. The campus lists British Schools Overseas accreditation on its website.",
+      "source": "https://aldanah.icschools.ae/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "the-hamilton-international-school": {
+      "intro": "افتُتحت مدرسة هاميلتون الدولية في قطر عام 2019 ضمن مجموعة International Schools Partnership، واستقبلت أولًا طلاب الروضة والابتدائي ثم أضافت المرحلة المتوسطة عام 2020. يستند منهجها إلى معايير أمريكية. وتذكر المدرسة أنها حصلت عام 2024 على تخويل تقديم دبلوم البكالوريا الدولية، والاعتماد المدرسي الوطني القطري (QNSA)، واعتماد NEASC.",
+      "introEn": "The Hamilton International School opened in Qatar in 2019 as part of International Schools Partnership, initially serving Kindergarten and Primary before adding Middle School in 2020. Its curriculum is underpinned by American standards. It reports receiving IB Diploma authorisation and QNSA and NEASC accreditation in 2024.",
+      "source": "https://www.hamiltoninternationalschool.qa/our-school/why-choose-us",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "pace-british-school-sharjah": {
+      "intro": "مدرسة PACE البريطانية في الشارقة تتبع مجموعة PACE وتقدم المنهج البريطاني. ويعرض موقعها برنامج «مدرسة الغابة» الذي يستخدم الحديقة المدرسية للتعلّم العملي واستكشاف الطبيعة.",
+      "introEn": "PACE British School in Sharjah is part of the PACE group and follows the British curriculum. Its Forest School programme uses the school garden for hands-on learning and exploration of the natural environment.",
+      "source": "https://pacebritish.com/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "gems-founders-school-al-mizhar": {
+      "intro": "تقع جيمس فاوندزر في المزهر بدبي، وتتبع مجموعة جيمس للتعليم. ويغطي برنامجها المنهج الوطني لإنجلترا من مرحلة التأسيس حتى السنة الثالثة عشرة.",
+      "introEn": "GEMS Founders School Al Mizhar is in Dubai and is part of GEMS Education. It follows the National Curriculum for England from Foundation Stage through Year 13.",
+      "source": "https://www.gemsfoundersschool-mizhar.com/en/About-Us/Our-School",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "oxford-english-school": {
+      "intro": "تقع مدرسة أكسفورد الإنجليزية في الغرافة بالدوحة، وتدرّس المنهج الوطني لإنجلترا من الطفولة المبكرة إلى السنة السادسة لأعمار 3 إلى 11 عامًا. وتذكر المدرسة أن صفوف السنوات الرابعة والخامسة والسادسة منفصلة للبنين والبنات.",
+      "introEn": "Oxford English School in Al Gharrafa, Doha, follows the English National Curriculum from Early Years through Year 6 for children aged 3 to 11. The school says boys and girls are taught separately in Years 4, 5 and 6.",
+      "source": "https://oxfordschoolqatar.com/about-us/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "cambridge-international-school-dubai": {
+      "intro": "تتبع مدرسة كامبريدج الدولية بدبي مجموعة جيمس وتقدم المنهج البريطاني. يضم القسم الابتدائي الروضة حتى السنة السادسة، ويغطي القسم الثانوي السنوات 7 إلى 13. وتُعد المدرسة طلابها لامتحانات IGCSE وAS وA Level.",
+      "introEn": "Cambridge International School Dubai is a GEMS school offering the British curriculum. Its Primary section runs from Kindergarten to Year 6 and Secondary spans Years 7 to 13. The school prepares pupils for IGCSE, AS and A Level examinations.",
+      "source": "https://www.gemscis-dubai.com/About-Us/Our-School",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "ecole-francaise-internationale-de-casablanca": {
+      "intro": "تربط المدرسة الفرنسية الدولية في الدار البيضاء برنامجها الدراسي بتعليم الفرنسية والإنجليزية والعربية. ويذكر موقع المدرسة أنها تبدأ إعداد الطلاب لشهادات اللغة الدولية من نهاية المرحلة الابتدائية، ومنها شهادات كامبريدج وآيلتس.",
+      "introEn": "École Française Internationale de Casablanca complements its curriculum with French, English and Arabic instruction. The school says pupils begin preparing for international language qualifications, including Cambridge and IELTS, from the end of primary.",
+      "source": "https://eficasablanca.org/cursus/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "lycee-francais-leon-l-africain-de-bourgogne": {
+      "intro": "افتُتح حرم ثانوية ليون الإفريقي في حي بورغون بالدار البيضاء عام 2002، وهو أول حرم للمؤسسة. وتذكر المدرسة أن اعتمادها في شبكة التعليم الفرنسي في الخارج يعود إلى عام 2007، وتعرض قوائم كتب للمرحلتين الإعدادية والثانوية بمساريها العام والتقني.",
+      "introEn": "Lycée Français Léon l’Africain opened its first campus in Bourgogne, Casablanca, in 2002. The school dates its recognition in the French overseas education network to 2007 and publishes book lists for lower secondary and both general and technological upper-secondary tracks.",
+      "source": "https://www.leonafricain.ma/nos-etablissements/casablanca/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "lycee-francais-sophie-germain": {
+      "intro": "تقع ثانوية صوفي جيرمان الفرنسية في حي الرياض بالرباط. وتعتمدها وزارة التربية الفرنسية، وهي ضمن شبكة الوكالة الفرنسية للتعليم في الخارج (AEFE). ويضم الحرم ورشة تصنيع رقمي (FabLab) ومسبحًا.",
+      "introEn": "Lycée Français Sophie Germain is in Hay Riad, Rabat. It is accredited by the French Ministry of Education and belongs to the AEFE network. The campus includes a digital fabrication lab and a swimming pool.",
+      "source": "https://www.lfgermain.com/a-propos-de-nous/a-propos-de-notre-ecole",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "lycee-gustave-flaubert": {
+      "intro": "تقع ثانوية غوستاف فلوبير في المرسى بتونس، وهي جزء من شبكة الوكالة الفرنسية للتعليم في الخارج (AEFE). وتذكر المدرسة أن سكان المرسى عرفوها لفترة طويلة باسم «ثانوية كايو»، نسبةً إلى عائلة Cailloux.",
+      "introEn": "Lycée Gustave Flaubert in La Marsa, Tunisia, belongs to the AEFE network of French schools abroad. The school says it was long known locally as Lycée Cailloux, after the Cailloux family.",
+      "source": "https://lgf.tn/le-mot-du-proviseur/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "charles-peguy-graines-d-elite-prive": {
+      "intro": "تأسست مدرسة شارل بيغي في الدار البيضاء عام 2012 وبدأت بمرحلتي الروضة والابتدائي. ويصف موقعها برنامجها الحالي بأنه منهج مغربي ثلاثي اللغات: العربية والفرنسية والإنجليزية.",
+      "introEn": "Charles Péguy in Casablanca was founded in 2012, initially serving Kindergarten and Primary. Its website describes a trilingual Moroccan curriculum taught through Arabic, French and English.",
+      "source": "https://www.charlespeguy.ma/en/our-school/why-choose-us",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "king-s-school-the-crown": {
+      "intro": "تقدم مدرسة كينغز ذا كراون في مصر المنهج البريطاني. ويقسّم موقعها المسار الدراسي إلى قسم تحضيري يبدأ من Reception ويستمر حتى السنة السادسة، وقسم ثانوي يغطي السنوات 7 إلى 13.",
+      "introEn": "King’s School The Crown in Egypt follows the British curriculum. The school describes two stages: Prep School from Reception to Year 6 and Senior School from Year 7 to Year 13.",
+      "source": "https://www.kingsschoolegypt.com/education-learning/the-british-curriculum",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "trillium-montessori-house": {
+      "intro": "تأسست حضانة تريليوم مونتيسوري في مصر عام 2011. وتذكر المنصة المصرية للتعليم أنها تعمل في سبعة مواقع وتقدّم تعليمًا لمرحلة ما قبل المدرسة وفق أسلوب مونتيسوري، مع أنشطة تراعي مستوى كل طفل وطريقته في التعلم.",
+      "introEn": "Trillium Montessori House was founded in Egypt in 2011. Egypt Education Platform says it operates in seven locations and provides Montessori preschool education adapted to each child’s stage and way of learning.",
+      "source": "https://egypteducationplatform.com/our-streams/trillium/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "cairo-english-school": {
+      "intro": "افتُتحت مدرسة القاهرة الإنجليزية في القاهرة الجديدة عام 2006 وبدأت بنحو 130 طالبًا. يبدأ المنهج بإطار EYFS ثم المنهج الوطني لإنجلترا وصولًا إلى IGCSE. وتذكر المدرسة تخويلها لتقديم البكالوريا الدولية وعضويتها في مجلس المدارس الدولية (CIS) والمدارس البريطانية في الشرق الأوسط (BSME).",
+      "introEn": "Cairo English School opened in New Cairo in 2006 with around 130 pupils. Its curriculum starts with EYFS and follows the English National Curriculum through to IGCSE. The school lists International Baccalaureate authorisation and membership of CIS and British Schools in the Middle East.",
+      "source": "https://www.cesegypt.com/page.cfm?p=449",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "american-school-of-marrakesh": {
+      "intro": "افتُتحت المدرسة الأمريكية في مراكش في سبتمبر 1995، وخرّجت أول دفعة عام 2008. وهي معتمدة من رابطة الولايات الوسطى للمدارس والكليات، وتتيح في الثانوية مسار دبلوم البكالوريا الدولية أو شهادات مقررات البكالوريا الدولية و/أو شهادة الثانوية الأمريكية.",
+      "introEn": "The American School of Marrakesh opened in September 1995 and graduated its first class in 2008. It is accredited by the Middle States Association and offers high school pathways to the IB Diploma, IB course certificates and/or a US High School Diploma.",
+      "source": "https://asm.ac.ma/wp-content/uploads/2025/11/School-Profile-2025-2026.pdf",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "groupe-scolaire-atlas": {
+      "intro": "مجموعة أطلس التعليمية مؤسسة خاصة افتُتحت عام 1997. تعرض صفحتها التعريفية مواقع مقراتها في الرباط، ومنها موقع في شارع محمد السادس بحي السويسي.",
+      "introEn": "Groupe Scolaire Atlas is a private education group that opened in 1997. Its published list of campuses includes a site on Avenue Mohammed VI in the Souissi district of Rabat.",
+      "source": "https://www.gsatlas.ma/gsa-enchiffre",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "american-international-school-riyadh": {
+      "intro": "المدرسة الأمريكية الدولية بالرياض مدرسة مستقلة مختلطة غير ربحية تستقبل الطلاب من مرحلة ما قبل الروضة إلى الصف الثاني عشر. ويستند برنامجها الأمريكي إلى معايير AERO وCommon Core ومعايير تعليمية أمريكية أخرى، وتقدم دبلوم البكالوريا الدولية للصفين الحادي عشر والثاني عشر.",
+      "introEn": "The American International School Riyadh is an independent, nonprofit, co-educational school serving Pre-Kindergarten through Grade 12. Its American curriculum draws on AERO, Common Core and other US education standards. It offers the IB Diploma Programme in Grades 11 and 12.",
+      "source": "https://www.aisr.org/about",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "education-city-high-school": {
+      "intro": "تجمع المدرسة الثانوية للمدينة التعليمية في قطر ثلاثة مسارات مدرسية: أكاديمية قطر الدوحة وأكاديمية قطر السدرة للصفين 11 و12، وأكاديمية قطر للعلوم والتكنولوجيا للصفوف 9 إلى 12. وتقدم الدوحة دبلوم البكالوريا الدولية، بينما تضيف السدرة البرنامج المرتبط بالمسار المهني (IBCP).",
+      "introEn": "Education City High School brings together Qatar Academy Doha and Qatar Academy Sidra for Grades 11 and 12, and Qatar Academy of Science and Technology for Grades 9 to 12. Doha offers the IB Diploma; Sidra also offers the IB Career-related Programme.",
+      "source": "https://qad.edu.qa/learning-at-qad/ec-high-school/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "american-school-of-doha": {
+      "intro": "افتُتحت المدرسة الأمريكية في الدوحة عام 1988 باسم المدرسة الأمريكية الدولية، وبدأت بالصفوف من الأول إلى الخامس في فيلا صغيرة. وفي 1990 انتقلت إلى حرم مصمم للمدرسة ووسعت التدريس حتى الصف الثامن، ثم حصلت عام 1994 على اعتماد رابطة نيو إنجلاند للمدارس والكليات (NEASC).",
+      "introEn": "The American School of Doha opened in 1988 as the American International School, teaching Grades 1 to 5 in a small villa. It moved to a purpose-built campus and expanded through Grade 8 in 1990, then gained NEASC accreditation in 1994.",
+      "source": "https://www.asd.sch.qa/our-story",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "gems-world-academy-abu-dhabi": {
+      "intro": "بدأت أكاديمية جيمس العالمية في أبوظبي عملها عام 2011. وانتقلت إلى حرم في جزيرة الريم عام 2022، ووسعت الدراسة حينها من FS1 إلى السنة الحادية عشرة. وتصف المدرسة برنامجها بأنه قائم على نهج البكالوريا الدولية في التعلم بالاستقصاء.",
+      "introEn": "GEMS World Academy Abu Dhabi has operated since 2011. It moved to Al Reem Island in 2022, when it expanded provision from FS1 to Year 11. The school describes its teaching as shaped by the International Baccalaureate’s inquiry-based approach.",
+      "source": "https://www.gemsworldacademy-abudhabi.com/en/about-us",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "gems-firstpoint-school-the-villa-dubai": {
+      "intro": "تقع مدرسة جيمس فيرست بوينت في مجتمع ذا فيلا بدبي لاند. وتتبع المنهج الوطني لإنجلترا، وتذكر المدرسة أن تقييمها في تفتيش المدارس البريطانية في الخارج (BSO) عام 2022 كان «متميزًا».",
+      "introEn": "GEMS FirstPoint School is in The Villa, Dubailand. It follows the National Curriculum for England and reports an Outstanding result in its 2022 British Schools Overseas inspection.",
+      "source": "https://www.gemsfirstpointschool-dubai.com/en/about-us",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "epg-salwa-school": {
+      "intro": "مدرسة السلوى في الكويت إحدى مدارس EPG. ويذكر موقع المجموعة أن طلاب السنة السادسة في هذا الفرع يتبعون السنة الأخيرة من المرحلة الأساسية الثانية (KS2) في المنهج الوطني لإنجلترا.",
+      "introEn": "Salwa School is part of EPG in Kuwait. The group’s school profile says Year 6 pupils at this campus follow the final year of Key Stage 2 in the National Curriculum for England.",
+      "source": "https://www.epg.edu.kw/ourschools/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "newton-international-school-d-ring": {
+      "intro": "حرم الطريق الدائري الرابع لمدرسة نيوتن الدولية أحد فروع مجموعة نيوتن في قطر. وتذكر صفحة الحرم أنه يستقبل الطلاب من السنة التأسيسية الأولى (FS1) إلى السنة الثامنة ويعمل بالمنهج الوطني لإنجلترا.",
+      "introEn": "Newton International School D-Ring is part of the Newton Group in Qatar. Its campus profile lists provision from Foundation Stage 1 through Year 8 and the National Curriculum for England.",
+      "source": "https://newtonschools.sch.qa/campuses/newton-international-school-d-ring/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "sek-international-school-qatar": {
+      "intro": "تستقبل مدرسة SEK الدولية في قطر الطلاب من 3 إلى 18 عامًا وتقدم سلسلة برامج البكالوريا الدولية. وهي إحدى مدارس مجموعة SEK التعليمية، ويذكر موقعها حصولها على اعتماد رابطة نيو إنجلاند للمدارس والكليات (NEASC).",
+      "introEn": "SEK International School Qatar serves pupils aged 3 to 18 and offers the International Baccalaureate continuum. It is part of the SEK Education Group and lists New England Association of Schools and Colleges accreditation.",
+      "source": "https://sek.qa/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "al-khor-international-school": {
+      "intro": "تقع مدرسة الخور الدولية داخل مجمع الخور السكني على بُعد نحو 40 كيلومترًا شمال الدوحة. وهي مملوكة لقطر للطاقة للغاز الطبيعي المسال، وأُسست أساسًا لأبناء موظفيها. وتعرض المدرسة ثلاثة مسارات: البريطاني من الطفولة المبكرة إلى المرحلة الثانوية العليا، ومسار CBSE الهندي، ومنهج وزارة التربية والتعليم والتعليم العالي القطرية.",
+      "introEn": "Al Khor International School is in Al Khor Community, around 40 kilometres north of Doha. It is owned by QatarEnergy LNG and was founded primarily for employees’ children. It lists three pathways: British from Early Years to Sixth Form, Indian CBSE and the Qatar Ministry of Education and Higher Education curriculum.",
+      "source": "https://www.akis.sch.qa/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "amman-baccalaureate-school": {
+      "intro": "مدرسة البكالوريا في عمّان مدرسة خاصة في الأردن. وتدرجها منظمة البكالوريا الدولية ضمن مدارسها منذ سبتمبر 1981، وتذكر أنها تقدم برنامج السنوات الابتدائية، وبرنامج السنوات المتوسطة، والدبلوم والبرنامج المرتبط بالمسار المهني.",
+      "introEn": "Amman Baccalaureate School is a private school in Jordan. The International Baccalaureate lists it as an IB school since September 1981, offering the Primary Years, Middle Years, Diploma and Career-related Programmes.",
+      "source": "https://www.ibo.org/en/school/000195",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "etqan-global-academy": {
+      "intro": "تقدّم أكاديمية إتقان العالمية في الدوحة برنامجًا ثنائي اللغة يجمع برامج البكالوريا الدولية مع العربية والقيم الإسلامية. وتذكر صفحة المدرسة لدى نورد أنجليا أن برامج البكالوريا الدولية تغطي الأعمار من 3 إلى 15 عامًا، ثم ينتقل الطلاب إلى مسار دبلوم الثانوية الأمريكية.",
+      "introEn": "Etqan Global Academy in Doha offers bilingual instruction, combining International Baccalaureate programmes with Arabic and Islamic values. Its Nord Anglia profile says the IB programmes cover ages 3 to 15, followed by an American High School Diploma pathway.",
+      "source": "https://www.nordangliaeducation.com/ega-doha",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "gems-american-academy-qatar": {
+      "intro": "تأسست أكاديمية جيمس الأمريكية في قطر عام 2014. وتتبع المنهج الأمريكي من مرحلة ما قبل الروضة إلى الصف الثاني عشر، وتذكر على موقعها حصولها على اعتماد رابطة نيو إنجلاند للمدارس والكليات (NEASC).",
+      "introEn": "GEMS American Academy Qatar was founded in 2014. It follows an American curriculum from Pre-Kindergarten through Grade 12 and reports accreditation from the New England Association of Schools and Colleges.",
+      "source": "https://www.gemsamericanacademy-qatar.com/en",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "newton-international-academy-barwa-city": {
+      "intro": "أكاديمية نيوتن الدولية في مدينة بروة جزء من مجموعة مدارس نيوتن في قطر. وتعرض صفحة المنهج التابعة لهذا الحرم برنامج المجموعة القائم على المنهج الوطني لإنجلترا من الطفولة المبكرة إلى السنة الثالثة عشرة، مع تكييفه للسياق المحلي في الدوحة.",
+      "introEn": "Newton International Academy Barwa City is part of the Newton school group in Qatar. The campus curriculum page describes the group’s National Curriculum for England from Early Years through Year 13, adapted to the Doha setting.",
+      "source": "https://newtonschools.sch.qa/campuses/newton-international-academy-barwa-city/curriculum-nia-barwa-city/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "lycee-libanais-francophone-prive-meydan": {
+      "intro": "يقدّم الليسيه اللبناني الفرنكوفوني الخاص في ميدان بدبي تعليمًا يتبع توجيهات السلطات التعليمية المحلية والفرنسية بحسب المرحلة. ويذكر موقعه أن الاعتراف ضمن شبكة التعليم الفرنسي في الخارج يغطي من Petite Section في الحضانة حتى السنة النهائية من الثانوية.",
+      "introEn": "Lycée Libanais Francophone Privé Meydan in Dubai follows local and French education guidance as applicable by stage. Its website lists recognition within the French overseas education network from Petite Section through the final year of secondary school.",
+      "source": "https://llfpm.com/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "american-school-of-creative-science-ascs-nad-al-sheba": {
+      "intro": "يقع حرم المدرسة الأمريكية للعلوم الإبداعية في ند الشبا 2 بدبي، وتتولى مجموعة BEAM إدارته. ويتبع المنهج الأمريكي القائم على معايير California Common Core وNGSS للعلوم، ويقدم برنامجًا لتلاوة القرآن وحفظه.",
+      "introEn": "The American School of Creative Science campus in Nad Al Sheba 2, Dubai, is part of BEAM. It follows California Common Core and the Next Generation Science Standards, and offers a Qur’an recitation and memorisation programme.",
+      "source": "https://ascs.sch.ae/dubai-nad-al-sheba/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "international-school-of-creative-science-iscs-muweilah": {
+      "intro": "تتبع مدرسة العلوم الإبداعية الدولية في مويلح بالشارقة مجموعة BEAM. وتجمع بين المنهج الوطني لإنجلترا ومنهج وزارة التربية والتعليم الإماراتية في العربية والتربية الإسلامية والدراسات الاجتماعية والتربية الأخلاقية. وتعلن أيضًا برنامجًا لحفظ القرآن.",
+      "introEn": "The International School of Creative Science in Muwaileh, Sharjah, is part of BEAM. It combines the National Curriculum for England with UAE Ministry of Education subjects in Arabic, Islamic Education, Social Studies and Moral Education. The school also runs a Qur’an memorisation programme.",
+      "source": "https://iscs.sch.ae/sharjah-muwaileh/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "jumeirah-college-dubai": {
+      "intro": "تُدرِّس كلية جميرا في دبي المنهج الوطني لإنجلترا من السنة السابعة إلى السنة الثالثة عشرة. وتذكر المدرسة أنها مسجّلة لدى جهة التعليم البريطانية وتعمل مركزًا لامتحانات مجالس الاختبارات البريطانية المعنية.",
+      "introEn": "Jumeirah College Dubai follows the National Curriculum for England from Year 7 to Year 13. The school reports registration with the UK education department and status as an examination centre for the relevant UK exam boards.",
+      "source": "https://www.gemsjc.com/About-Us/Our-School",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "autism-intervention-specialists": {
+      "intro": "Autism Intervention Specialists مركز لخدمات تحليل السلوك التطبيقي في دبي، وليس مدرسة ذات منهج مدرسي. ويذكر الموقع أن قيادة الفريق تتولى تصميم البرامج والإشراف عليها ومراجعة بيانات التقدم.",
+      "introEn": "Autism Intervention Specialists is an applied behaviour analysis provider in Dubai, rather than a school with a classroom curriculum. Its clinical leadership oversees programme design, supervision and review of progress data.",
+      "source": "https://www.aisdubai.com/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "step-by-step-centre": {
+      "intro": "مركز Step By Step في الدوحة يقدم تعليمًا متخصصًا وخطط تدخل علاجي لذوي الاحتياجات التعليمية الخاصة من عمر 3 إلى 25 عامًا. وتضم خدماته تعليمًا في مجموعات صغيرة وصفوف كاملة، إلى جانب جلسات علاج فردية وجماعية.",
+      "introEn": "Step By Step Centre in Doha provides specialist teaching and therapeutic intervention plans for people aged 3 to 25 with special educational needs. It offers small-group and whole-class teaching alongside individual and group therapy.",
+      "source": "https://stepbystepqatar.com/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "gems-school-management-gems-adrak-global-school": {
+      "intro": "جيمس أدراك جلوبال مدرسة قيد الإعداد في بركاء بسلطنة عُمان. وبحسب إعلان مجموعة جيمس لتعيين المدير المؤسس، من المقرر افتتاحها في سبتمبر 2027 بمنهج بريطاني وتوسّع تدريجي في المراحل من FS1 إلى السنة الثالثة عشرة.",
+      "introEn": "GEMS Adrak Global School is a planned school in Barka, Oman. Its operator’s founding principal announcement gives a planned opening in September 2027 and describes British-curriculum provision expanding in stages from FS1 through Year 13.",
+      "source": "https://careers.gemseducation.com/en/oman/jobs/founding-principal-5502329/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "the-british-school-of-bahrain": {
+      "intro": "تعمل المدرسة البريطانية في البحرين من حرم واحد في الهملة. ويقسّم موقعها المدرسة إلى قسم للطفولة المبكرة والسنوات الابتدائية الأولى، وقسم للسنوات الابتدائية التالية، وقسم للطلاب الأكبر. ويدير كل قسم رئيس مستقل تحت إشراف قيادة المدرسة.",
+      "introEn": "The British School of Bahrain operates on one campus in Hamala. The school is divided into Infant, Junior and Senior sections, each with its own Head of School under the wider school leadership.",
+      "source": "https://www.britishschoolbahrain.com/our-school/about-us",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "gems-winchester-school-abu-dhabi": {
+      "intro": "افتُتحت مدرسة جيمس وينشستر في أبوظبي عام 2013. وتتبع المنهج الوطني لإنجلترا، وتقدّم إطار السنوات التأسيسية المبكرة (EYFS) لطلاب السنة التأسيسية الثانية وفق صفحة المناهج الرسمية.",
+      "introEn": "GEMS Winchester School Abu Dhabi opened in 2013. It follows the National Curriculum for England and uses the Early Years Foundation Stage framework in Foundation Stage 2, according to its curriculum page.",
+      "source": "https://www.gemswinchesterschool-abudhabi.com/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "dubai-american-academy": {
+      "intro": "تتبع أكاديمية دبي الأمريكية مجموعة جيمس، وتجمع بين المنهج الأمريكي وبرنامج البكالوريا الدولية. وتذكر الأكاديمية حصولها على تقييم «متميز» من هيئة المعرفة والتنمية البشرية في دبي منذ 2011.",
+      "introEn": "Dubai American Academy is part of GEMS and combines an American curriculum with International Baccalaureate provision. It reports an Outstanding rating from Dubai’s Knowledge and Human Development Authority since 2011.",
+      "source": "https://www.gemsaa-dubai.com/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "gems-metropole-school-al-waha": {
+      "intro": "حرم الواحة لمدرسة جيمس متروبول مدرسة بريطانية. تعرض صفحة المدرسة برنامجًا من السنة التأسيسية الأولى FS1 إلى السنة العاشرة، يستند إلى المنهج الوطني لإنجلترا. وهذا حرم الواحة، وليس حرم موتور سيتي.",
+      "introEn": "GEMS Metropole School Al Waha is a British school. Its website lists FS1 through Year 10 and a curriculum based on the National Curriculum for England. This is the Al Waha campus, distinct from Motor City.",
+      "source": "https://www.gemsmetropoleschool-alwaha.com/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "gems-founders-school": {
+      "intro": "افتُتحت مدرسة جيمس فاوندزر في دبي في سبتمبر 2016 واستقبلت في البداية طلابًا من FS1 إلى السنة الثامنة. وتوسعت لاحقًا حتى السنة الثالثة عشرة. وتبني المدرسة برنامجها على المنهج الوطني لإنجلترا.",
+      "introEn": "GEMS Founders School Dubai opened in September 2016, initially taking pupils from FS1 through Year 8. It later expanded through Year 13 and bases its programme on the National Curriculum for England.",
+      "source": "https://www.gemsfoundersschool-dubai.com/en/Our-School/About-Us",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "cognita-middle-east": {
+      "intro": "كوجنيتا جهة مشغّلة للمدارس، وليست مدرسة بحرم واحد. ومن المدارس التي تعرضها المجموعة في دبي مدرسة رويال غرامر سكول غيلدفورد في تلال الغاف، التي تقدم المنهج البريطاني ضمن شراكة بين كوجنيتا والمدرسة الأم في المملكة المتحدة، ومدرسة هورايزن الإنجليزية في الصفا.",
+      "introEn": "Cognita is a school operator, not a single campus. Its Dubai schools include Royal Grammar School Guildford Dubai in Tilal Al Ghaf, a British-curriculum partnership with the UK school, and Horizon English School in Al Safa.",
+      "source": "https://www.cognita.com/school/royal-grammar-school-guildford-dubai/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "dubai-british-foundation": {
+      "intro": "تأسست دبي بريتيش فاونديشن عام 2014 في منطقة جزر جميرا، وهي مرحلة التأسيس التابعة لمدرسة دبي البريطانية في جميرا بارك. تستقبل الأطفال من سنتين ونصف إلى خمس سنوات وتتبع إطار السنوات التأسيسية المبكرة الإنجليزي (EYFS). ويذكر موقعها اعتماد BSME وتقييم «متميز» من PENTA.",
+      "introEn": "Dubai British Foundation was founded in 2014 in Jumeirah Islands and is the foundation school for Dubai British School Jumeirah Park. It follows England’s Early Years Foundation Stage for children aged two and a half to five and lists BSME accreditation and an Outstanding PENTA inspection rating.",
+      "source": "https://www.dubaibritishschools.com/our-british-schools/jumeirah-park-foundation",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "asq-international": {
+      "intro": "ASQ International وكالة للتوظيف في التعليم الدولي، وليست مدرسة أو حرمًا تعليميًا. وتذكر الوكالة أن لها مكتبين في المملكة المتحدة وجنوب أفريقيا، وتعرض فرص العمل في قطر ضمن خدماتها للتوظيف الدولي.",
+      "introEn": "ASQ International is an international education recruitment agency, not a school campus. It lists offices in the UK and South Africa and covers teaching opportunities in Qatar through its international recruitment service.",
+      "source": "https://asq-international.com/our-story/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "our-own-english-high-school-dubai": {
+      "intro": "تتبع مدرسة Our Own English High School في دبي مجموعة جيمس، ويستند منهجها الهندي إلى إطار المجلس الوطني للبحث والتدريب التربوي في نيودلهي. لغة التدريس الرئيسية الإنجليزية، وتبدأ العربية من الصف الأول. ويؤدي البرنامج إلى امتحانَي المجلس المركزي للتعليم الثانوي (CBSE) في الصفين العاشر والثاني عشر.",
+      "introEn": "GEMS Our Own English High School Dubai follows an Indian curriculum developed by the National Council of Educational Research and Training in New Delhi. English is the main language of instruction; Arabic starts in Grade 1. Pupils take CBSE examinations in Grades 10 and 12.",
+      "source": "https://www.gemsoo-dubai.com/Curriculum/Curriculum-Overview",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "gems-education": {
+      "intro": "تأسست مجموعة جيمس للتعليم في الإمارات عام 1959. وهي تدير شبكة مدارس خاصة من الروضة حتى الصف الثاني عشر أو السنة الثالثة عشرة بحسب النظام التعليمي، وتقدم مدارسها مناهج مختلفة؛ لذلك لا تشير هذه الصفحة إلى حرم واحد.",
+      "introEn": "GEMS Education was founded in the UAE in 1959. It operates a network of private schools from Kindergarten through Grade 12 or Year 13, depending on the education system, and offers different curricula across its schools. This page covers the operator, not one campus.",
+      "source": "https://www.gemseducation.com/en/We-Are-GEMS/Our-Company",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "delhi-private-school-dubai": {
+      "intro": "افتُتحت مدرسة دلهي الخاصة بدبي عام 2003، وهي مدرسة خاصة مختلطة تستقبل الطلاب من KG1 إلى الصف الثاني عشر. وتذكر المدرسة أن وزارة التربية والتعليم الإماراتية تعترف بها وأنها تابعة للمجلس المركزي للتعليم الثانوي الهندي (CBSE)، مع تكييف المنهج وفق متطلبات الإمارات.",
+      "introEn": "Delhi Private School Dubai opened in 2003 as a private co-educational school serving KG1 through Grade 12. It reports recognition by the UAE Ministry of Education and affiliation with India’s Central Board of Secondary Education (CBSE), adapting its curriculum to UAE requirements.",
+      "source": "https://website.dpsdubai.com/our-school/",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "our-own-english-high-school": {
+      "intro": "تأسست مدرسة Our Own English High School في العين عام 1992 وتتبع مجموعة جيمس. يتبع الطلاب منهج CBSE في الصفوف من الأول إلى الرابع، وتذكر المدرسة مسارين من الصف الخامس: مسار CBSE الهندي ومسار كامبريدج البريطاني. وهذا فرع العين، وليس فرع دبي أو الشارقة.",
+      "introEn": "Our Own English High School Al Ain was established in 1992 and is part of GEMS. Pupils follow CBSE in Grades 1 to 4; the school describes Indian CBSE and British Cambridge pathways from Grade 5. This is the Al Ain school, distinct from the Dubai and Sharjah schools.",
+      "source": "https://www.gemsoo-alain.com/Why-Us",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
+    },
+    "gems-united-indian-school": {
+      "intro": "تقع مدرسة جيمس المتحدة الهندية في شارع 42 بمنطقة بني ياس غرب في أبوظبي. ويستند برنامجها إلى منهج المجلس المركزي للتعليم الثانوي الهندي (CBSE)، الذي وضعه المجلس الوطني للبحث والتدريب التربوي في نيودلهي.",
+      "introEn": "GEMS United Indian School is on 42nd Street in Baniyas West, Abu Dhabi. It follows the Indian Central Board of Secondary Education curriculum, developed by the National Council of Educational Research and Training in New Delhi.",
+      "source": "https://www.gemsunitedindianschool-abudhabi.com/Curriculum/Curriculum-Overview",
+      "sourceLabel": "الصفحة الرسمية",
+      "sourceLabelEn": "official page",
+      "checked": "2026-12-18"
     }
   },
-  "noSource": {
-    "harrow-international-school-abu-dhabi": "لا يوجد موقع رسمي متاح (502)",
-    "the-british-international-school-abu-dhabi": "صفحة المدرسة الرسمية لا تُرجع محتوى",
-    "raha-international-school-kcc": "لا يوجد موقع رسمي متاح",
-    "raha-international-school-gc": "لا يوجد موقع رسمي متاح",
-    "abdulla-bin-otaiba-charter-school": "صفحة دليل مدارس أبوظبي لا تُرجع محتوى",
-    "gems-metropole-school": "الموقع تسويقي فقط بدون حقائق",
-    "gems-metropole-school-motor-city": "الموقع تسويقي فقط بدون حقائق",
-    "gems-wellington-academy-silicon-oasis": "صفحات الموقع لا تُرجع محتوى",
-    "al-bayan-bilingual-school": "الصفحة الرئيسية فقط بدون صفحة تعريفية",
-    "hayah-international-academy": "لا توجد حقائق تعريفية على الموقع",
-    "kgis-oman": "صفحة التعريف لا تُرجع محتوى",
-    "nibras-international-school": "لم يُعثر على صفحة تعريفية",
-    "gems-school-of-research-and-innovation": "الموقع تسويقي فقط بدون حقائق",
-    "star-al-qusais": "لا يوجد موقع رسمي مطابق",
-    "knowledge-gate-international-school": "صفحة التعريف لا تُرجع محتوى",
-    "taaleem": "مجموعة تعليمية وليست مدرسة، ولا صفحة تعريفية مناسبة",
-    "the-hamilton-international-school": "صفحة التعريف لا تُرجع محتوى",
-    "dubai-heights-academy": "الموقع تسويقي فقط بدون حقائق",
-    "mubarak-bin-mohammed-cycle-2-3-charter-school": "صفحة الدليل لا تُرجع محتوى",
-    "our-own-english-high-school-sharjah": "المصدر المتاح لمدرسة البنات وليس البنين — لا نستخدمه",
-    "isp-middle-east": "جهة إدارية وليست مدرسة",
-    "sherborne-school-jeddah": "صفحات الموقع لا تُرجع محتوى تعريفيًا",
-    "repton-al-barsha": "الموقع تسويقي فقط بدون حقائق تعريفية",
-    "ranches-primary-school": "صفحة التعريف لا تُرجع محتوى",
-    "gems-founders-school-al-mizhar": "صفحة مكررة لنفس المدرسة المسجلة باسم GEMS Founders Mizhar",
-    "dubai-schools-al-khawaneej": "الموقع لا يُرجع محتوى تعريفيًا",
-    "al-danah-charter-school": "صفحة الدليل لا تُرجع محتوى",
-    "gems-wesgreen-international-school": "صفحة التعريف لا تُرجع محتوى",
-    "the-british-school-al-khubairat": "صفحة التعريف تعرض العنوان فقط",
-    "gems-american-academy-qatar": "صفحة التعريف لا تُرجع محتوى",
-    "gems-wellington-international-school": "صفحة التعريف لا تُرجع محتوى",
-    "swiss-international-school": "لم يُعثر على الموقع الرسمي الصحيح",
-    "international-schools-partnership-limited": "جهة إدارية وليست مدرسة",
-    "international-community-school-al-danah-campus": "صفحة التعريف نص تجريبي (lorem ipsum)",
-    "star-international-school-al-twar": "صفحة التعريف لا تُرجع محتوى",
-    "dubai-school-nad-al-sheba": "لم يُعثر على صفحة تعريفية",
-    "lyc-e-libanais-francophone-priv-meydan": "صفحة التعريف لا تُرجع محتوى",
-    "mubarak-bin-mohammed-cycle-2-charter-school": "صفحة الدليل لا تُرجع محتوى",
-    "pace-british-school-sharjah": "مكرر لنفس مدرسة PACE المسجلة باسم آخر",
-    "oxford-english-school": "صفحة التعريف لا تُرجع محتوى",
-    "united-school-international": "مكرر لنفس مدرسة United School International – The Pearl",
-    "repton-bahrain": "لا يوجد موقع رسمي متاح",
-    "cambridge-international-school-dubai": "صفحة التعريف لا تُرجع محتوى",
-    "gems-firstpoint-school-the-villa-dubai": "مكرر لنفس مدرسة GEMS FirstPoint – The Villa",
-    "gems-metropole-school-al-waha": "الموقع تسويقي فقط بدون حقائق",
-    "wesgreen-international-school-sharjah": "صفحة التعريف لا تُرجع محتوى",
-    "sek-international-school-qatar": "صفحة التعريف لا تُرجع محتوى",
-    "dubai-american-academy": "مكرر لنفس مدرسة GEMS Dubai American Academy المسجلة باسم gems-dubai-american-academy",
-    "delhi-private-school-dubai": "مكرر لنفس مدرسة دلهي الخاصة في دبي المسجلة باسم delhi-private-school",
-    "the-millennium-school-gems": "مكرر لنفس مدرسة الألفية في دبي المسجلة باسم the-millennium-school-dubai",
-    "gems-founders-school": "مكرر لنفس مدرسة جيمس فاوندرز – دبي المسجلة باسم gems-founders-school-dubai",
-    "jumeirah-college-dubai": "مكرر لنفس كلية جميرا المسجلة باسم jumeirah-college",
-    "durham-school-for-girls": "مكرر لنفس مدرسة دورهام للبنات في الدوحة المسجلة باسم durham-school-for-girls-doha",
-    "gems-wesgreen-international-school-sharjah": "مكرر لنفس مدرسة Wesgreen المسجلة باسم wesgreen-international-school-sharjah",
-    "the-british-school-of-bahrain": "مكرر لنفس المدرسة المسجلة باسم british-school-of-bahrain",
-    "international-school-of-creative-science-iscs-muweilah": "مكرر لنفس المدرسة المسجلة باسم iscs-muweilah",
-    "gems-education": "جهة إدارية (مجموعة تعليمية) وليست مدرسة، ولا صفحة تعريفية مناسبة",
-    "taaleem-holdings": "جهة إدارية (مجموعة تعليمية) وليست مدرسة، ولا صفحة تعريفية مناسبة",
-    "cognita-middle-east": "جهة إدارية (مجموعة تعليمية) وليست مدرسة، ولا صفحة تعريفية مناسبة",
-    "dubai-british-foundation": "مؤسسة تعليمية خيرية وليست مدرسة",
-    "asq-international": "جهة اعتماد وليست مدرسة",
-    "step-by-step-centre": "مركز تأهيل وليس مدرسة",
-    "autism-intervention-specialists": "مركز تدخل وليس مدرسة",
-    "etqan-global-academy": "مكرر لنفس المدرسة المسجلة باسم etqan-global-academy-ega-doha",
-    "our-own-english-high-school-dubai": "مكرر لنفس المدرسة المسجلة باسم gems-our-own-english-high-school-dubai",
-    "our-own-english-high-school": "اسم غير محدد؛ المدرسة مسجلة باسم gems-our-own-english-high-school-dubai (دبي) وباسم our-own-english-high-school-sharjah (الشارقة)",
-    "amman-baccalaureate-school": "الموقع الرسمي تحت الصيانة عند الفحص ولم تُتح صفحة تعريفية",
-    "gems-school-management-gems-adrak-global-school": "مدرسة جديدة قيد التأسيس في بركاء بعُمان، ولا توجد صفحة تعريفية رسمية لها عند الفحص",
-    "seer-bani-yas-charter-school": "لا توجد صفحة تعريفية رسمية على موقع هيئة التعليم أو الجهة المشغلة عند الفحص؛ المصادر المتاحة أدلة تجارية وإعلانات وظائف فقط",
-    "rabdan-charter-school": "لا توجد صفحة تعريفية رسمية على موقع هيئة التعليم أو الجهة المشغلة عند الفحص؛ المصادر المتاحة أدلة تجارية وإعلانات وظائف فقط"
-  }
+  "noSource": [
+    "gems-metropole-school-motor-city",
+    "kgis-oman",
+    "star-al-qusais",
+    "mubarak-bin-mohammed-cycle-2-3-charter-school",
+    "international-schools-partnership-limited",
+    "lyc-e-libanais-francophone-priv-meydan",
+    "mubarak-bin-mohammed-cycle-2-charter-school",
+    "united-school-international",
+    "repton-bahrain",
+    "wesgreen-international-school-sharjah",
+    "the-millennium-school-gems",
+    "durham-school-for-girls",
+    "gems-wesgreen-international-school-sharjah",
+    "taaleem-holdings",
+    "seer-bani-yas-charter-school",
+    "rabdan-charter-school"
+  ]
 }

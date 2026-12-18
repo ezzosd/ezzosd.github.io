@@ -38,8 +38,7 @@ const CLOSED_NEUTRAL = new Set(
 );
 // Hand-checked facts about individual schools, written only from what the school itself
 // publishes (its own site) and stored in data/schools-info.json. A school without an entry
-// still gets a page: its introduction is then built from what its own listings state
-// (city, country, subjects, stages, pay), never from guesswork.
+// still gets a page with the vacancy directory, but no invented school profile.
 const SCHOOL_INFO = await readFile(path.join(ROOT, 'data', 'schools-info.json'), 'utf8')
   .then((raw) => JSON.parse(raw)).catch(() => ({ schools: {} }));
 // School slugs that changed when accented names started folding to ASCII. Each old address keeps
@@ -54,7 +53,7 @@ const SCHOOL_SLUG_REDIRECTS = await readFile(path.join(ROOT, 'data', 'school-slu
   .then((raw) => JSON.parse(raw)).catch(() => ({}));
 
 // School pages with no open vacancy stay published as a profile but out of the index: their whole
-// content is "no jobs right now" plus a shared FAQ, which is a thin page and counts against the
+// content may be thin without any roles, which counts against the
 // site at review time. Drop a slug from this list once the school has a live listing again.
 const EMPTY_SCHOOL_SLUGS = new Set([
   'nadeen-school',
@@ -680,46 +679,19 @@ function renderSchool(school, lang, all) {
     '<a href="' + (ar ? '/#jobs' : '/en/jobs/') + '">' + (ar ? 'كل الوظائف على TeachGrant' : 'All jobs on TeachGrant') + '</a>',
   ].filter(Boolean).join(' · ');
   const emptyNote = count ? '' : '<p>' + (ar ? 'لا توجد وظائف مفتوحة في هذه المدرسة الآن. تُضاف الوظائف الجديدة أولًا بأول.' : 'No roles are open at this school right now. New listings appear here first.') + '</p>';
-  // ── What this page says about the school itself ──────────────────────────
-  // Two sources, in this order: facts the school publishes about itself (data/schools-info.json,
-  // each with its source link), then a paragraph assembled strictly from what the school's own
-  // listings state. Nothing here is inferred.
+  // Keep sourced profiles separate from listing facts already shown on this page.
   const info = schoolInfoFor(school);
   const subjects = schoolSubjects(school);
   const stages = schoolStages(school);
   const payLines = schoolPayLines(school);
   const nearby = nearbySchools(school, all);
-  const curriculumNames = (school.curricula || []).map((value) => (ar ? curriculumAr(value) : (CUR_EN[value] || value))).filter(Boolean);
-  const aboutParas = [];
-  const writtenIntro = info ? (ar ? info.intro : (info.introEn || '')) : '';
-  if (writtenIntro) aboutParas.push(writtenIntro);
-  const subjectNames = subjects.slice(0, 5).map((entry) => entry.label);
-  if (ar) {
-    const latinName = /^[A-Za-z]/.test(school.name);
-    const first = (latinName ? 'مدرسة ' : '') + school.name + (place ? ' في ' + place : '') + '.';
-    const roles = count
-      ? 'تعلن المدرسة عن ' + arJobsWord(count) + ' على TeachGrant' + (subjectNames.length ? '، في مواد منها: ' + subjectNames.join('، ') : '') + '.'
-      : 'لا توجد وظائف مفتوحة لديها الآن على TeachGrant، وتُضاف إعلاناتها الجديدة إلى هذه الصفحة أولًا بأول.';
-    const parts = [first, roles];
-    if (curriculumNames.length) parts.push('وتذكر إعلاناتها المناهج التالية: ' + curriculumNames.join('، ') + '.');
-    if (stages.length) parts.push('وتشمل المراحل المذكورة في إعلاناتها: ' + stages.join('، ') + '.');
-    parts.push('تُنشر تفاصيل كل وظيفة مع تاريخ الإغلاق المعلن ورابط التقديم الرسمي لدى المدرسة.');
-    aboutParas.push(parts.join(' '));
-  } else {
-    const first = displayName + (place ? ' is a school in ' + place + '.' : '.');
-    const roles = count
-      ? 'It currently lists ' + countText + ' on TeachGrant.'
-      : 'It has no open roles on TeachGrant right now; new listings appear here first.';
-    const parts = [first, roles];
-    if (curriculumNames.length) parts.push('Its own listings name these curricula: ' + curriculumNames.join(', ') + '.');
-    if (stages.length) parts.push('Stages named in its listings: ' + stages.join(', ') + '.');
-    parts.push('Each role is shown with its stated closing date and the school\'s own application link.');
-    aboutParas.push(parts.join(' '));
-  }
+  const writtenIntro = info ? (ar ? info.intro : info.introEn) : '';
   const sourceLine = info && info.source
     ? '<p class="src">' + (ar ? 'المصدر: ' : 'Source: ') + '<a href="' + escapeHtml(info.source) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml((ar ? info.sourceLabel : (info.sourceLabelEn || info.sourceLabel)) || (ar ? 'الموقع الرسمي للمدرسة' : 'the school\'s own website')) + '</a>' + (info.checked ? ' · ' + (ar ? 'تم التحقق ' : 'checked ') + escapeHtml(info.checked) : '') + '</p>'
     : '';
-  const aboutHtml = '<section class="s-about"><h2>' + (ar ? 'عن المدرسة' : 'About the school') + '</h2>' + aboutParas.map((text) => '<p>' + escapeHtml(text) + '</p>').join('') + sourceLine + '</section>';
+  const aboutHtml = writtenIntro
+    ? '<section class="s-about"><h2>' + (ar ? 'عن المدرسة' : 'About the school') + '</h2><p>' + escapeHtml(writtenIntro) + '</p>' + sourceLine + '</section>'
+    : '';
   const chipsHtml = ar && (subjects.length || stages.length)
     ? '<h2>' + (ar ? 'المواد والمراحل' : 'Subjects and stages') + '</h2><div class="s-chips">' +
       subjects.map((entry) => '<span class="s-chip">' + escapeHtml(entry.label) + ' <b>' + entry.count + '</b></span>').join('') +
@@ -730,26 +702,6 @@ function renderSchool(school, lang, all) {
       payLines.map((line) => '<li><a href="' + (ar ? '/job/' : '/en/job/') + encodeURIComponent(line.id) + '/">' + escapeHtml(line.title) + '</a> — ' + escapeHtml(line.pay) + '</li>').join('') +
       '</ul><p class="s-note">' + (ar ? 'الرواتب أعلاه كما وردت في الإعلانات نفسها، ولم تُقدَّر أو تُحوَّل.' : 'Pay figures are quoted from the adverts themselves; nothing is estimated or converted.') + '</p>'
     : '';
-  // ── Careers sample: the questions a "<school> careers" searcher actually has ──
-  const faqItems = !sample ? [] : (ar ? [
-    ['كيف أتقدم لوظائف ' + displayName + '؟', 'كل وظيفة في القائمة أعلاه لها صفحتها الخاصة، وفيها تاريخ الإغلاق المعلن ورابط التقديم الرسمي لدى المدرسة. TeachGrant لا تستقبل السير الذاتية ولا تطلب أي رسوم مقابل التقديم.'],
-    ['كم وظيفة مفتوحة في ' + displayName + ' الآن؟', count ? arOpenPhrase + ' بحسب آخر تحديث للصفحة؛ تُضاف الوظائف الجديدة وتُخفى المنتهية تلقائيًا مع كل تحديث.' : 'لا توجد وظائف مفتوحة حاليًا، وتُضاف إعلانات المدرسة الجديدة إلى هذه الصفحة أولًا بأول.'],
-    ['ما التخصصات والمراحل التي توظف فيها ' + displayName + '؟', subjects.length
-      ? 'تذكر إعلانات المدرسة الحالية هذه المواد: ' + subjects.slice(0, 6).map((entry) => entry.label).join('، ') + (stages.length ? '، والمراحل: ' + stages.join('، ') : '') + '.'
-      : 'تذكر كل وظيفة مادتها ومرحلتها في صفحتها.'],
-  ] : [
-    ['How do I apply for a job at ' + displayName + '?', 'Every role above has its own page with the closing date the advert states and the school\'s own application link. TeachGrant does not collect CVs and charges no application fee.'],
-    ['How many roles are open at ' + displayName + ' right now?', count ? countText.charAt(0).toUpperCase() + countText.slice(1) + ' as of the last update. New adverts are added and closed ones are removed automatically.' : 'No roles are open right now; the school\'s new adverts appear on this page first.'],
-    ['Which subjects and stages is ' + displayName + ' hiring for?', 'Each advert above names its own subject and stage, and the list on this page shows every role open at the school right now.'],
-  ]);
-  const faqHtml = faqItems.length
-    ? '<section class="faq"><h2>' + escapeHtml(ar ? 'أسئلة شائعة عن وظائف ' + displayName : displayName + ' careers: common questions') + '</h2>' +
-      faqItems.map((entry) => '<details><summary>' + escapeHtml(entry[0]) + '</summary><p>' + escapeHtml(entry[1]) + '</p></details>').join('') + '</section>'
-    : '';
-  const faqSchema = faqItems.length ? {
-    '@context': 'https://schema.org', '@type': 'FAQPage',
-    mainEntity: faqItems.map((entry) => ({ '@type': 'Question', name: entry[0], acceptedAnswer: { '@type': 'Answer', text: entry[1] } })),
-  } : null;
   const nearbyHtml = nearby.length
     ? '<h2>' + (ar ? 'مدارس أخرى في نفس المدينة أو الدولة' : 'Other schools in the same city or country') + '</h2><div class="school-grid">' +
       nearby.map((other) => {
@@ -787,7 +739,7 @@ function renderSchool(school, lang, all) {
       { '@type': 'ListItem', position: 3, name: displayName, item: canonical },
     ],
   };
-  const jsonLd = schemaScript(orgSchema) + schemaScript(listSchema) + schemaScript(crumbSchema) + (faqSchema ? schemaScript(faqSchema) : '');
+  const jsonLd = schemaScript(orgSchema) + schemaScript(listSchema) + schemaScript(crumbSchema);
   return [
     '<!DOCTYPE html><html lang="' + (ar ? 'ar' : 'en') + '" dir="' + (ar ? 'rtl' : 'ltr') + '"><head>',
     GENERATED_MARKER,
@@ -816,7 +768,6 @@ function renderSchool(school, lang, all) {
     '<h2>' + (ar ? 'الوظائف المفتوحة' : 'Open roles') + '</h2>' + emptyNote +
       (rolesHtml ? '<div class="school-roles">' + rolesHtml + '</div>' : ''),
     '<p>' + moreLinks + '</p>',
-    faqHtml,
     nearbyHtml,
     guidesBlock(guidesForSchool(school.isoCode)),
     '<div class="tgjoin"><div><strong>' + (ar ? 'وظائف جديدة كل يوم على تيليجرام' : 'New roles every day on Telegram') + '</strong><span>' + (ar ? 'انضم إلى قناة TeachGrant لتصلك الفرص الجديدة فور نشرها.' : 'Join the TeachGrant channel to get new opportunities as they publish.') + '</span></div><div class="tgjoin-actions"><a href="https://t.me/TeachGrant" target="_blank" rel="noopener noreferrer">' + (ar ? 'انضم إلى القناة' : 'Join the channel') + '</a></div></div>',
