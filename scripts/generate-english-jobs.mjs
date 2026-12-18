@@ -386,6 +386,11 @@ const seoTitle = (() => {
     '<div class="org">' + (schoolSlug
       ? '<a href="/en/school/' + schoolSlug + '/" style="color:#2563eb;text-decoration:underline">' + escapeHtml(en.company || 'Employer') + '</a>'
       : escapeHtml(en.company || 'Employer not listed')) + '</div>',
+    // Careers sample: the English job page used to name the school with no path to its careers
+    // page. The anchor now carries the phrase people search ("<school> careers").
+    CAREERS_SAMPLE.has(schoolSlug)
+      ? '<p style="margin:-8px 0 18px;padding:11px 14px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc;font-size:.95rem">All open roles at this school: <a href="/en/school/' + schoolSlug + '/" style="color:#1d5cc2;font-weight:800;text-decoration:underline">' + escapeHtml(en.company || 'this school') + ' careers →</a></p>'
+      : '',
     updatedHtml,
     '<div class="actions">' +
       '<a class="act" href="https://wa.me/?text=' + encodeURIComponent(fullTitle + ' ' + canonical) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
@@ -417,6 +422,14 @@ const [jobs, translations, redirects, schoolSlugs] = await Promise.all([
 ]);
 const mergedJobs = new Set(Object.keys((redirects && redirects.jobs) || {}).map((id) => String(id).trim()));
 const slugMap = schoolSlugs.map || {};
+// Careers sample (same five schools as scripts/generate-static-opportunities.mjs).
+const CAREERS_SAMPLE = new Set([
+  'jebel-ali-school',
+  'doha-british-school',
+  'british-school-muscat',
+  'harrow-international-school-abu-dhabi',
+  'repton-bahrain',
+]);
 
 const live = jobs.filter((row) => !isExpired(row)).filter((row) => !mergedJobs.has(String(row.id)));
 if (live.length < 10) fail('Supabase returned suspiciously few open jobs (' + live.length + '); no English pages were written.');
