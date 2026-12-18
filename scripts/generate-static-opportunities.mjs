@@ -119,7 +119,7 @@ function isExpired(item) {
 function isPublicScholarship(item) {
   return item.is_verified === true &&
     item.eligibility_confirmed === true &&
-    item.status === 'open';
+    (item.status === 'open' || item.status === 'upcoming');
 }
 
 function short(v, n) { const t = plainText(v); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t.replace(/[.،。]+$/, ''); }
@@ -1020,7 +1020,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     if (item.funding_type && fundNames[item.funding_type]) ov.push('نوع التمويل: ' + fundNames[item.funding_type] + (fundingText ? ' (' + short(fundingText, 130) + ')' : '') + '.');
     else if (fundingText) ov.push('التمويل: ' + short(fundingText, 150) + '.');
     if (expired) ov.push('انتهى موعد التقديم لهذه المنحة في ' + String(item.deadline).slice(0, 10) + '.');
-    else if (W) ov.push(W.windowsText + '.'); else if (left) ov.push('آخر موعد للتقديم هو ' + left + '.');
+    else if (W) ov.push(W.windowsText + '.'); else if (left) ov.push((item.status === 'upcoming' ? 'لم يفتح باب التقديم بعد، وآخر موعد للتقديم هو ' : 'آخر موعد للتقديم هو ') + left + '.');
     else ov.push('لم يُعلن الإعلان آخر موعد للتقديم، فراجع الموقع الرسمي للجهة المانحة للتأكد من الموعد.');
     if (Array.isArray(item.eligible_countries) && item.eligible_countries.length) ov.push('الدول المؤهلة: ' + item.eligible_countries.join('، ') + '.');
     ov.push('تتغير مواعيد المنح وشروطها بين دورة وأخرى، فاعتمد دائمًا على الموقع الرسمي للتأكد.');
@@ -1132,7 +1132,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   const deadlineAnswer = expired
     ? (neutralClosed ? 'أُزيل الإعلان من موقع جهة العمل، ولم يعد التقديم متاحًا.' : 'انتهى التقديم في ' + String(item.deadline).slice(0, 10) + '.')
     : (item.deadline
-      ? 'آخر موعد للتقديم هو ' + (left || String(item.deadline).slice(0, 10)) + '.'
+      ? (item.status === 'upcoming' ? 'لم يفتح باب التقديم بعد، وآخر موعد للتقديم هو ' : 'آخر موعد للتقديم هو ') + (left || String(item.deadline).slice(0, 10)) + '.'
       : 'لم يُعلن الإعلان آخر موعد للتقديم، فراجع الصفحة الرسمية للجهة.');
   const placeAnswer = location && location !== 'غير محددة' ? location + '.' : 'لم يُحدَّد مكان العمل في الإعلان، فراجع الإعلان الرسمي.';
   const applyAnswer = expired
