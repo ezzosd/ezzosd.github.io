@@ -146,6 +146,7 @@
   }
   function showFrame(n, turn, blur) {
     var p = flyPool(), k = FLY[n], fy = FLYY[n];
+    if (!k) return;
     for (var j = 0; j < p.length; j++) p[j].style.visibility = ('f' + (j + 1) === k) ? 'visible' : 'hidden';
     var cur = p[parseInt(k.charAt(1), 10) - 1];
     cur.style.transform = 'perspective(600px) rotateY(' + (turn || 0).toFixed(1) + 'deg) translateY(' + fy.toFixed(1) + 'px) scale(' + (1 - fy * 0.004) + ',' + (1 + fy * 0.006) + ')';
@@ -203,7 +204,8 @@
   }
   // continuous flight: one curved path through the safe zone, with depth, banking and pitch
   function flyAround() {
-    if (reduce || parked || flying || root.classList.contains('open') || document.hidden) return;
+    if (reduce || parked || flying || guideOn || document.hidden) return;
+    if (root.classList.contains('open')) closeBubble();
     if (!startFlap()) return;
     flying = true; root.classList.remove('idle');
     var vw = innerWidth, vh = innerHeight, r = root.getBoundingClientRect();
@@ -227,12 +229,13 @@
       var dx = x - hx, dy = y - hy;
       var vx = Math.cos(a) * rx * 2 * Math.PI / DUR * wnd;
       var vy = Math.cos(a * 2 + 0.9) * ry * 4 * Math.PI / DUR * wnd;
-      var s = 0.78 + 0.34 * z;
+      var small = vw <= 600, far = small ? 0.80 : 0.78, near = small ? 1.50 : 1.15;
+      var s = far + (near - far) * z;
       var bank = Math.max(-17, Math.min(17, -vx * 150));
       var pitch = Math.max(-11, Math.min(11, vy * 110));
       var turn = Math.max(-26, Math.min(26, vx * 150));
       root.style.transform = 'perspective(720px) translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0) rotateZ(' + bank.toFixed(1) + 'deg) rotateX(' + pitch.toFixed(1) + 'deg) scale(' + s.toFixed(3) + ')';
-      if (sh) { sh.style.transform = 'translateY(' + (14 - 9 * z).toFixed(1) + 'px) scale(' + (0.5 + 0.6 * z).toFixed(2) + ')'; sh.style.opacity = (0.1 + 0.2 * z).toFixed(2); }
+      if (sh) { sh.style.transform = 'translateY(' + (14 - 9 * z).toFixed(1) + 'px) scale(' + (0.5 + 0.6 * z).toFixed(2) + ')'; sh.style.opacity = ((small ? 0.14 : 0.1) + (small ? 0.3 : 0.2) * z).toFixed(2); }
       var climb = Math.max(0, Math.min(1, 0.5 - vy * 60));
       flapPhase += dt / 1000 * (8 + 5 * climb);
       var fi = Math.floor(flapPhase) % FLY.length;
@@ -243,6 +246,22 @@
     flyRaf = requestAnimationFrame(frame);
   }
   if (!reduce) setInterval(function () { if (Math.random() < 0.45) flyAround(); }, 20000);
+  // flights the visitor is sure to see: one shortly after load, one when the jobs section first comes into view
+  if (!reduce) {
+    setTimeout(function () { flyAround(); }, 2000);
+    var seenJobs = false;
+    var watchJobs = function () {
+      var sec = document.querySelector('#jobs') || document.querySelector('#latest');
+      if (!sec || !window.IntersectionObserver) return;
+      var io = new IntersectionObserver(function (es) {
+        for (var i = 0; i < es.length; i++) {
+          if (es[i].isIntersecting && !seenJobs) { seenJobs = true; io.disconnect(); setTimeout(flyAround, 700); }
+        }
+      }, { threshold: 0.25 });
+      io.observe(sec);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchJobs); else watchJobs();
+  }
 
   // feathers + flutter away on tap, then come back
   function feathers() {
