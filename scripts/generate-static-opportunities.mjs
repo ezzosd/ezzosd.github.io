@@ -11,6 +11,13 @@ const { tgWin } = createRequire(import.meta.url)('../tg-windows.js');
 import { englishScholarship } from './lib/english-scholarship.mjs';
 import { guidesBlock, guidesForJob, guidesForSchool, GUIDES_CSS } from './guides-links.mjs';
 
+// The date the employer posted each job, read from the advert itself and kept in
+// data/posted-dates.json (id -> YYYY-MM-DD). JobPosting.datePosted must be that date,
+// not the date the listing was added to the site.
+import { readFileSync } from 'node:fs';
+let POSTED_DATES = {};
+try { POSTED_DATES = JSON.parse(readFileSync(new URL('../data/posted-dates.json', import.meta.url))); } catch {}
+
 // Filled in below from the same rows: a scholarship that has an English page at
 // /en/scholarship/<id>/ gets the reciprocal hreflang and an English nav link that points at it.
 let EN_SCHOLARSHIP_IDS = new Set();
@@ -1043,7 +1050,9 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   }
   if (isJob && !expired) {
     if (item.deadline) schema.validThrough = String(item.deadline).slice(0, 10);
-    if (item.created_at) schema.datePosted = String(item.created_at).slice(0, 10);
+    const sourceDate = POSTED_DATES[String(item.id)] || '';
+    if (sourceDate) schema.datePosted = sourceDate;
+    else if (item.created_at) schema.datePosted = String(item.created_at).slice(0, 10);
     if (apply) schema.directApply = true;
     if (meta.remote === true) schema.jobLocationType = 'TELECOMMUTE';
     else if (location || meta.city) {
