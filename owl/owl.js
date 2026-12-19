@@ -32,9 +32,9 @@
   var css = '' +
     '#tg-owl{position:fixed;left:10px;bottom:70px;z-index:9990;width:62px;direction:ltr;-webkit-tap-highlight-color:transparent}' +
     '#tg-owl .o-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;position:relative;outline-offset:4px}' +
-    '#tg-owl .o-img{display:block;width:100%;height:auto;}#tg-owl .o-rig{position:relative;filter:drop-shadow(0 6px 8px rgba(10,40,100,.28)) drop-shadow(0 0 1px rgba(255,255,255,.6));transform-origin:50% 90%;will-change:transform;transition:transform .25s}#tg-owl .o-br{position:relative;transform-origin:50% 95%}#tg-owl .o-head{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;transform-origin:50% 43%;-webkit-mask-image:linear-gradient(to bottom,#000 42%,transparent 48%);mask-image:linear-gradient(to bottom,#000 42%,transparent 48%)}#tg-owl .o-br>.o-img{-webkit-mask-image:linear-gradient(to bottom,transparent 38%,#000 46%);mask-image:linear-gradient(to bottom,transparent 38%,#000 46%)}#tg-owl .o-head img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}#tg-owl .o-head .h2{opacity:0}#tg-owl .o-lid{position:absolute;top:25%;width:10%;height:10%;border-radius:50%;background:radial-gradient(ellipse at 50% 25%,#f7f2ee,#e6ded7);border-bottom:2px solid #23396a;transform:scaleY(0);transform-origin:50% 0;opacity:0}#tg-owl .o-lid.l{left:35.4%}#tg-owl .o-lid.r{left:55.2%}#tg-owl.flapping .o-rig{visibility:hidden}' +
+    '#tg-owl .o-img{display:block;width:100%;height:auto;}#tg-owl .o-rig{position:relative;filter:drop-shadow(0 6px 8px rgba(10,40,100,.28)) drop-shadow(0 0 1px rgba(255,255,255,.6));transform-origin:50% 90%;will-change:transform;transition:transform .11s linear}#tg-owl .o-br{position:relative;transform-origin:50% 95%}#tg-owl .o-head{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;transform-origin:50% 43%;-webkit-mask-image:linear-gradient(to bottom,#000 42%,transparent 48%);mask-image:linear-gradient(to bottom,#000 42%,transparent 48%)}#tg-owl .o-br>.o-img{-webkit-mask-image:linear-gradient(to bottom,transparent 38%,#000 46%);mask-image:linear-gradient(to bottom,transparent 38%,#000 46%)}#tg-owl .o-head img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}#tg-owl .o-head .h2{opacity:0}#tg-owl .o-lid{position:absolute;top:25%;width:10%;height:10%;border-radius:50%;background:radial-gradient(ellipse at 50% 25%,#f7f2ee,#e6ded7);border-bottom:2px solid #23396a;transform:scaleY(0);transform-origin:50% 0;opacity:0}#tg-owl .o-lid.l{left:35.4%}#tg-owl .o-lid.r{left:55.2%}#tg-owl.flapping .o-rig{visibility:hidden}' +
     '#tg-owl.idle .o-rig{animation:tgBob 3.2s ease-in-out infinite}' +
-    '#tg-owl .o-btn:hover .o-rig{transform:scale(1.1) rotate(-4deg)}' +
+    '#tg-owl .o-btn:hover{transform:scale(1.08)}' +
     '#tg-owl .o-shadow{position:absolute;left:18%;right:18%;bottom:-4px;height:7px;border-radius:50%;background:rgba(10,40,100,.18);filter:blur(3px)}' +
     '#tg-owl .o-bubble{position:absolute;bottom:calc(100% + 8px);left:0;width:230px;max-width:calc(100vw - 28px);background:#fff;color:#0a2864;border:1px solid #cfe0f5;border-radius:16px 16px 16px 4px;box-shadow:0 10px 30px rgba(10,40,100,.22);padding:12px 12px 10px;font:600 .88rem/1.6 Cairo,Arial,sans-serif;display:none;direction:' + (en ? 'ltr' : 'rtl') + ';text-align:' + (en ? 'left' : 'right') + '}' +
     '#tg-owl.open .o-bubble{display:block;animation:tgPop .25s ease-out}' +
@@ -58,7 +58,7 @@
     '@media(max-width:600px){#tg-owl{width:44px;left:6px;bottom:64px}#tg-owl .o-bubble{width:210px}}' +
     '@media(min-width:769px){#tg-owl{width:82px;left:18px;bottom:78px}#tg-owl .o-bubble{width:260px}}' +
     '@media print{#tg-owl{display:none}}' +
-    '@media(prefers-reduced-motion:reduce){#tg-owl.idle .o-rig{animation:none}#tg-owl .o-btn:hover .o-rig{transform:none}}' +
+    '@media(prefers-reduced-motion:reduce){#tg-owl.idle .o-rig{animation:none}#tg-owl .o-btn:hover{transform:none}}' +
     '.tg-owl-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#64748b;padding:18px 8px;width:100%;grid-column:1/-1}.tg-owl-empty img{width:110px;height:auto}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -74,27 +74,45 @@
   var VIEWS = [[0, 'y000'], [20, 'y020'], [40, 'y040'], [90, 'y090'], [180, 'y180'], [270, 'y270'], [320, 'y320'], [340, 'y340']];
   var vOk = true, loaded = {};
   function loadView(k, cb) { if (loaded[k]) return cb && cb(); var i = new Image(); i.onload = function () { loaded[k] = 1; cb && cb(); }; i.onerror = function () { vOk = false; }; i.src = base + k + '.webp'; }
-  var yaw = 0, yawT = 0, yawRaf = 0, shown1 = '', shown2 = '', dragging = false;
+  var yaw = 0, yawT = 0, yawRaf = 0, shown1 = '', dragging = false, tilt = 0, breath = '';
   function norm(a) { a = a % 360; return a < 0 ? a + 360 : a; }
+  function angDiff(a, b) { var d = norm(a - b); return d > 180 ? d - 360 : d; }
+  // nearest pre-rendered view to this angle, plus how far the drawing still has to turn
+  function nearestView(a) {
+    var bi = 0, bd = 1e9, i, d;
+    for (i = 0; i < VIEWS.length; i++) { d = Math.abs(angDiff(a, VIEWS[i][0])); if (d < bd) { bd = d; bi = i; } }
+    return { i: bi, delta: angDiff(a, VIEWS[bi][0]) };
+  }
+  function composeRig() { rig.style.transform = tilt ? 'perspective(900px) rotateY(' + tilt.toFixed(2) + 'deg)' : ''; }
+  function composeBr() { br.style.transform = breath; }
   function render() {
-    var a = norm(yaw), i = VIEWS.length - 1;
-    for (var n = 0; n < VIEWS.length; n++) if (VIEWS[n][0] > a) { i = n - 1; break; }
-    var v1 = VIEWS[i], v2 = VIEWS[(i + 1) % VIEWS.length], span = norm(v2[0] - v1[0]) || 360, w = (a - v1[0]) / span;
-    if (w < 0) w += 1;
-    // One view at a time: cross-fading two different angles showed two owls at once (front + back).
-    var near = w < 0.5 ? v1 : v2;
-    if (!loaded[near[1]]) { loadView(near[1]); near = loaded[v1[1]] ? v1 : (loaded[v2[1]] ? v2 : null); }
-    if (!near) return;
-    if (shown1 !== near[1]) { img.src = base + near[1] + '.webp'; shown1 = near[1]; }
-    img2.style.opacity = '0';
-    if (h1.getAttribute('src') !== img.getAttribute('src')) h1.src = img.getAttribute('src');
-    h2.style.opacity = '0';
+    var a = norm(yaw), n = nearestView(a), key = VIEWS[n.i][1];
+    // the closest drawing takes a small real 3D turn, so the angle keeps moving between frames
+    tilt = Math.max(-28, Math.min(28, -n.delta * 0.9));
+    if (!loaded[key]) { loadView(key, render); if (!shown1) return; composeBr(); composeRig(); return; }
+    if (shown1 !== key) {
+      // swap drawings under a short dissolve instead of a hard cut (body and head together)
+      if (shown1 && !reduce) {
+        var oldSrc = base + shown1 + '.webp';
+        var fade = 'opacity ' + (Math.abs(n.delta) > 30 ? '75ms' : '60ms') + ' linear';
+        img2.src = oldSrc; h2.src = oldSrc;
+        img2.style.transition = h2.style.transition = 'none';
+        img2.style.opacity = h2.style.opacity = '1';
+        void img2.offsetWidth;
+        img2.style.transition = h2.style.transition = fade;
+        img2.style.opacity = h2.style.opacity = '0';
+      }
+      img.src = base + key + '.webp';
+      h1.src = img.src;
+      shown1 = key;
+    }
+    composeBr(); composeRig();
   }
   function step() {
     yawRaf = 0;
     var d = yawT - yaw;
-    if (Math.abs(d) < 0.4) { yaw = yawT; render(); return; }
-    yaw += d * 0.16; render(); yawRaf = requestAnimationFrame(step);
+    if (Math.abs(d) < 0.35) { yaw = yawT; render(); return; }
+    yaw += d * 0.18; render(); yawRaf = requestAnimationFrame(step);
   }
   function setYaw(a, instant) {
     yawT = a; if (reduce && !dragging) { yaw = a; render(); return; }
@@ -102,7 +120,7 @@
     if (!yawRaf) yawRaf = requestAnimationFrame(step);
   }
   function snapHome() { var k = Math.round(yaw / 360); yaw = yaw - k * 360; yawT = 0; setYaw(0); }
-  loadView('y000', function () { render(); setTimeout(function () { var go=function(){ VIEWS.forEach(function (v) { loadView(v[1]); }); }; if (window.requestIdleCallback) requestIdleCallback(go,{timeout:6000}); else go(); }, 3500); });
+  loadView('y000', function () { render(); VIEWS.forEach(function (v) { loadView(v[1], render); }); });
   // mood poses map to turn angles
   function pose(k) {
     if (dragging) return;
@@ -117,26 +135,31 @@
     (function nx() { if (i >= seq.length) return; setYaw(seq[i++]); later(nx, 200); })();
   }
   function spin() { if (reduce || dragging) return; yaw = norm(yaw); if (yaw > 180) yaw -= 360; yawT = yaw + 360; setYaw(yawT); later(function () { snapHome(); }, 1300); }
-  var FLYY = [0, -2, -4, -1, 1, 2], FLY = ['f1', 'f2', 'f3', 'f4', 'f3', 'f2'], flyOk = true, flapT = null, flapI = 0, pool = null;
+  var FLYY = [0, -2, -4, -1, 1, 2], FLY = ['f1', 'f2', 'f3', 'f4', 'f3', 'f2'], flyOk = true, flapPhase = 0, flapI = -1, pool = null, flyRaf = 0;
   // one image per flap frame, shown one at a time (a hard cut, never two frames on top of each other)
   function flyPool() {
     if (pool) return pool;
     pool = ['f1', 'f2', 'f3', 'f4'].map(function (k) { var i = document.createElement('img'); i.className = 'o-fly'; i.alt = ''; i.setAttribute('aria-hidden', 'true'); i.decoding = 'async'; i.style.visibility = 'hidden'; i.onerror = function () { flyOk = false; }; i.src = base + k + '.webp'; btn.appendChild(i); return i; });
     return pool;
   }
-  function showFrame(n) {
-    var p = flyPool(), k = FLY[n], fy = FLYY[n], ry = 12 * Math.sin(Date.now() / 330);
+  function showFrame(n, turn, blur) {
+    var p = flyPool(), k = FLY[n], fy = FLYY[n];
     for (var j = 0; j < p.length; j++) p[j].style.visibility = ('f' + (j + 1) === k) ? 'visible' : 'hidden';
     var cur = p[parseInt(k.charAt(1), 10) - 1];
-    cur.style.transform = 'perspective(380px) rotateY(' + ry.toFixed(1) + 'deg) translateY(' + fy + 'px) scale(' + (1 - fy * 0.004) + ',' + (1 + fy * 0.006) + ')';
+    cur.style.transform = 'perspective(600px) rotateY(' + (turn || 0).toFixed(1) + 'deg) translateY(' + fy.toFixed(1) + 'px) scale(' + (1 - fy * 0.004) + ',' + (1 + fy * 0.006) + ')';
+    cur.style.filter = (blur || 0) > 0.05 ? 'drop-shadow(0 8px 8px rgba(10,40,100,.28)) blur(' + blur.toFixed(2) + 'px)' : '';
   }
   if (!reduce) setTimeout(function(){ if (window.requestIdleCallback) requestIdleCallback(flyPool,{timeout:8000}); else flyPool(); }, 7000);
   function startFlap() {
-    if (reduce || !flyOk || flapT) return;
-    flyPool(); flapI = 0; showFrame(0); root.classList.add('flapping');
-    flapT = setInterval(function () { flapI = (flapI + 1) % FLY.length; showFrame(flapI); }, 100);
+    if (reduce || !flyOk) return false;
+    flyPool(); flapPhase = 0; flapI = -1; root.classList.add('flapping'); return true;
   }
-  function stopFlap() { root.classList.remove('flapping'); if (flapT) { clearInterval(flapT); flapT = null; } if (pool) pool.forEach(function (i) { i.style.visibility = 'hidden'; }); snapHome(); }
+  function stopFlap() { root.classList.remove('flapping'); if (pool) pool.forEach(function (i) { i.style.visibility = 'hidden'; }); snapHome(); }
+  function stopFlight() {
+    if (flyRaf) { cancelAnimationFrame(flyRaf); flyRaf = 0; }
+    root.style.transform = '';
+    var s2 = root.querySelector('.o-shadow'); if (s2) { s2.style.transform = ''; s2.style.opacity = ''; }
+  }
   // 3D helper: perspective + tilt toward travel direction + scale for depth
   function tf(x, y, rot, sc, ry) { return 'perspective(520px) translate3d(' + x + 'px,' + y + 'px,0) rotateZ(' + rot + 'deg) rotateY(' + ((ry || 0) * 0.5) + 'deg) scale(' + sc + ')'; }
   function waHref() {
@@ -170,35 +193,52 @@
     root.getAnimations().forEach(function (x) { x.cancel(); });
     root.style.visibility = 'visible'; root.style.opacity = '1';
     root.classList.remove('open'); bub.classList.remove('guide');
-    flying = false; root.classList.remove('gone'); root.classList.add('idle'); stopFlap();
+    flying = false; root.classList.remove('gone'); root.classList.add('idle'); stopFlight(); stopFlap();
   };
   window.tgOwlUnpark = function () { parked = false; };
-  function pathPoints() {
-    // cruise low along the bottom of the page, away from content and the bottom-right WhatsApp button
-    var r = root.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, pts = [];
-    var minY = Math.round(vh * 0.62), maxY = Math.max(minY + 10, vh - 150);
-    for (var i = 0; i < 4; i++) {
-      var tx = rand(10, Math.max(60, vw * 0.55 - r.width)), ty = rand(minY, maxY);
-      pts.push([tx - r.left, ty - r.top]);
-    }
-    pts.push([0, 0]);
-    return pts;
+  function endFlight() {
+    flying = false; stopFlight(); root.classList.add('idle'); stopFlap();
   }
+  // continuous flight: one curved path through the safe zone, with depth, banking and pitch
   function flyAround() {
     if (reduce || parked || flying || root.classList.contains('open') || document.hidden) return;
-    flying = true; root.classList.remove('idle'); startFlap();
-    var pts = pathPoints(), kf = [{ transform: tf(0, 0, 0, 1, 0), offset: 0 }], prev = 0, n = pts.length;
-    pts.forEach(function (p, i) {
-      var dir = p[0] > prev ? 1 : -1, depth = 1 + Math.sin(i * 1.7) * 0.12;
-      var wobble = Math.sin(i * 2.3) * 16 + rand(-8, 8);
-      kf.push({ transform: tf(p[0], p[1] + wobble, dir * 7, depth, dir * 22), offset: (i + 1) / n });
-      prev = p[0];
-    });
-    kf[kf.length - 1].transform = tf(0, 0, 0, 1, 0);
-    var a = root.animate(kf, { duration: 9000, easing: 'ease-in-out' });
-    var sh = root.querySelector('.o-shadow');
-    if (sh) sh.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: .25, transform: 'translateY(14px) scale(.55)', offset: .3 }, { opacity: .25, transform: 'translateY(14px) scale(.55)', offset: .8 }, { opacity: 1, transform: 'scale(1)' }], { duration: 9000 });
-    a.onfinish = a.oncancel = function () { flying = false; root.classList.add('idle'); stopFlap(); };
+    if (!startFlap()) return;
+    flying = true; root.classList.remove('idle');
+    var vw = innerWidth, vh = innerHeight, r = root.getBoundingClientRect();
+    var hx = r.left, hy = r.top;
+    var maxX = Math.max(30, Math.min(vw * 0.58, vw - r.width - 18));
+    var minY = Math.round(vh * 0.58), maxY = Math.max(minY + 20, vh - 140);
+    var cx = maxX / 2, cy = (minY + maxY) / 2;
+    var rx = Math.max(12, (maxX - 14) / 2), ry = Math.max(10, (maxY - minY) / 2);
+    var DUR = 11000, t0 = performance.now(), last = t0, sh = root.querySelector('.o-shadow');
+    function frame(now) {
+      if (!flying) return;
+      var p = (now - t0) / DUR;
+      if (p >= 1) { endFlight(); return; }
+      var dt = Math.min(64, now - last); last = now;
+      var a = p * Math.PI * 2;
+      var wnd = Math.min(1, p / 0.08) * Math.min(1, (1 - p) / 0.08);
+      wnd = wnd * wnd * (3 - 2 * wnd);
+      var z = 0.5 - 0.5 * Math.cos(a);                    // 0 far, 1 near
+      var x = hx + wnd * ((cx - hx) + rx * Math.sin(a));
+      var y = hy + wnd * ((cy - hy) + ry * Math.sin(a * 2 + 0.9));
+      var dx = x - hx, dy = y - hy;
+      var vx = Math.cos(a) * rx * 2 * Math.PI / DUR * wnd;
+      var vy = Math.cos(a * 2 + 0.9) * ry * 4 * Math.PI / DUR * wnd;
+      var s = 0.78 + 0.34 * z;
+      var bank = Math.max(-17, Math.min(17, -vx * 150));
+      var pitch = Math.max(-11, Math.min(11, vy * 110));
+      var turn = Math.max(-26, Math.min(26, vx * 150));
+      root.style.transform = 'perspective(720px) translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0) rotateZ(' + bank.toFixed(1) + 'deg) rotateX(' + pitch.toFixed(1) + 'deg) scale(' + s.toFixed(3) + ')';
+      if (sh) { sh.style.transform = 'translateY(' + (14 - 9 * z).toFixed(1) + 'px) scale(' + (0.5 + 0.6 * z).toFixed(2) + ')'; sh.style.opacity = (0.1 + 0.2 * z).toFixed(2); }
+      var climb = Math.max(0, Math.min(1, 0.5 - vy * 60));
+      flapPhase += dt / 1000 * (8 + 5 * climb);
+      var fi = Math.floor(flapPhase) % FLY.length;
+      flapI = fi;
+      showFrame(fi, turn, (1 - z) * 0.8);
+      flyRaf = requestAnimationFrame(frame);
+    }
+    flyRaf = requestAnimationFrame(frame);
   }
   if (!reduce) setInterval(function () { if (Math.random() < 0.45) flyAround(); }, 20000);
 
@@ -214,6 +254,7 @@
   function flutterAway() {
     if (flying && root.classList.contains('gone')) return;
     root.getAnimations().forEach(function (x) { x.cancel(); });
+    stopFlight();
     root.classList.remove('open', 'idle'); flying = true; root.classList.add('gone');
     pose('t4');
     if (reduce) { root.style.opacity = '0'; later(comeBack, 1500); return; }
@@ -270,7 +311,7 @@
     if (now - lastF < 33) return; lastF = now;
     if (hidden || flying || document.hidden) return;
     var t = (now - t0) / 1000, s = Math.sin(t * 6.283 / 3.4);
-    br.style.transform = 'scale(' + (1 - 0.012 * s).toFixed(4) + ',' + (1 + 0.026 * s).toFixed(4) + ')';
+    breath = 'scale(' + (1 - 0.012 * s).toFixed(4) + ',' + (1 + 0.026 * s).toFixed(4) + ')'; composeBr();
     var ang = 3.2 * Math.sin(t * 0.8) + 1.8 * Math.sin(t * 1.9 + 1), dy = -1.2 * Math.sin(t * 6.283 / 3.4 - 0.9);
     head.style.transform = 'translate(' + (1.2 * Math.sin(t * 0.8 + 0.5)).toFixed(2) + 'px,' + dy.toFixed(2) + 'px) rotate(' + ang.toFixed(2) + 'deg)';
     if (!frontish()) { lids(0); return; }
@@ -288,8 +329,9 @@
   addEventListener('scroll', function () {
     if (flying || reduce) return;
     var dy = scrollY - lastY; lastY = scrollY;
-    rig.style.transform = 'rotate(' + Math.max(-14, Math.min(14, dy * 0.3)) + 'deg)';
-    clearTimeout(tiltT); tiltT = setTimeout(function () { rig.style.transform = ''; }, 250);
+    var lean = Math.max(-14, Math.min(14, dy * 0.3));
+    rig.style.transform = 'perspective(900px) rotateY(' + tilt.toFixed(2) + 'deg) rotate(' + lean + 'deg)';
+    clearTimeout(tiltT); tiltT = setTimeout(function () { composeRig(); }, 250);
     if (!scrollTipShown && scrollY > innerHeight * 0.9 && !root.classList.contains('open')) {
       scrollTipShown = true; openBubble(T.scrollTip, 't4');
       later(function () { if (!root.matches(':hover')) closeBubble(); }, 5000);
