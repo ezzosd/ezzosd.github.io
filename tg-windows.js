@@ -23,8 +23,8 @@
     ar: 'طريقة التقديم: قدّم أولًا على برنامج ماجستير تدريس العربية لغير الناطقين بها (TAFL) في الجامعة الأمريكية بالقاهرة قبل موعد الزمالة بأسبوعين على الأقل، ثم املأ طلب الزمالة الإلكتروني داخل نافذة التقديم. الدورة الثانية لخريف 2027 تفتح في 6 أبريل وتغلق في 6 مايو 2027.',
     en: 'How to apply: apply first to the MA in Teaching Arabic as a Foreign Language (TAFL) at the American University in Cairo at least two weeks before the fellowship deadline, then submit the online fellowship application inside the window. The second Fall 2027 cycle opens 6 April and closes 6 May 2027.'
   }, 181: {
-    ar: 'طريقة التقديم: التقديم إلكتروني عبر بوابة EDU_MIG الرسمية. نافذة المنح للعام 2027 تفتح في 15 ديسمبر 2026 وتغلق في 15 فبراير 2027، ثم تُفتح نافذة للطلاب غير الممولين من 1 أبريل إلى 31 مايو 2027.',
-    en: 'How to apply: applications are submitted online through the official EDU_MIG portal. The 2027 scholarship window opens 15 December 2026 and closes 15 February 2027, followed by a self-funded window from 1 April to 31 May 2027.'
+    ar: 'طريقة التقديم: التقديم إلكتروني عبر بوابة EDU_MIG الرسمية. نافذة المنح للعام 2027 تفتح في 15 ديسمبر 2026 وتغلق في 15 فبراير 2027، ثم تُفتح نافذة للطلاب غير الممولين في ربيع 2027؛ وصفحة البرنامج تذكر تاريخين مختلفين لبدايتها، فراجع صفحة البرنامج الرسمية للتأكد من الموعد.',
+    en: 'How to apply: applications are submitted online through the official EDU_MIG portal. The 2027 scholarship window opens 15 December 2026 and closes 15 February 2027, followed by a self-funded window in spring 2027; the programme page gives two different start dates for it, so check the official programme page for that date.'
   }, 182: {
     ar: 'طريقة التقديم: التقديم مجاني وإلكتروني عبر الموقع الرسمي لبرنامج GLOBED. مواعيد نافذة دورة 2027-2029 معلنة على الموقع بشكل تقريبي (منتصف يناير إلى منتصف فبراير 2027)، فراجع صفحة التقديم الرسمية للتأكد قبل الإرسال.',
     en: 'How to apply: applications are free and submitted online through the official GLOBED website. The 2027-2029 window dates are announced as approximate (mid-January to mid-February 2027), so check the official admission page before submitting.'
