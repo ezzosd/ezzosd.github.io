@@ -1138,6 +1138,20 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   const updatedHtml = updatedLabel
     ? '<p class="updated">آخر تحديث: <time datetime="' + updatedIso + '">' + updatedLabel + '</time></p>'
     : '';
+  // The date this listing was added to the site. Reader label only: datePosted is separate and unchanged.
+  const sourceIso = POSTED_DATES[String(item.id)] || '';
+  const sourceAge = /^\d{4}-\d{2}-\d{2}$/.test(sourceIso) && /^\d{4}-\d{2}-\d{2}$/.test(updatedIso)
+    ? Math.max(0, Math.round((Date.parse(new Date().toISOString().slice(0, 10) + 'T12:00:00Z') - Date.parse(sourceIso + 'T12:00:00Z')) / 86400000))
+    : null;
+  const sourceAgeLabel = sourceAge === null ? ''
+    : sourceAge === 0 ? 'اليوم'
+      : sourceAge === 1 ? 'منذ يوم'
+        : sourceAge === 2 ? 'منذ يومين'
+          : sourceAge <= 10 ? 'منذ ' + sourceAge + ' أيام'
+            : 'منذ ' + sourceAge + ' يومًا';
+  const addedHtml = updatedLabel
+    ? '<p class="updated">أُضيفت إلى الموقع في <time datetime="' + updatedIso + '">' + updatedLabel + '</time>' + (sourceAgeLabel ? ' · على المصدر: ' + sourceAgeLabel : '') + '</p>'
+    : '';
   const deadlineAnswer = expired
     ? (neutralClosed ? 'أُزيل الإعلان من موقع جهة العمل، ولم يعد التقديم متاحًا.' : 'انتهى التقديم في ' + String(item.deadline).slice(0, 10) + '.')
     : (item.deadline
@@ -1227,6 +1241,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
       ? '<a href="/school/' + schoolSlugFor(company) + '/" style="color:#2563eb;text-decoration:underline">' + escapeHtml(company) + '</a>'
       : escapeHtml(company)) + '</div>',
     updatedHtml,
+    addedHtml,
     ...(expired ? [closedNotice] : []),
     employerCard,
     '<div class="actions"><button type="button" onclick="sharePage()">مشاركة</button>' +
