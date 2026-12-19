@@ -303,6 +303,18 @@ const seoTitle = (() => {
   const updatedHtml = updatedLabel
     ? '<p class="updated">Last updated: <time datetime="' + updatedIso + '">' + updatedLabel + '</time></p>'
     : '';
+  // The date this listing was added to the site. Reader label only: datePosted is separate and unchanged.
+  const sourceIso = POSTED_DATES[String(row.id)] || '';
+  const sourceAge = /^\d{4}-\d{2}-\d{2}$/.test(sourceIso) && /^\d{4}-\d{2}-\d{2}$/.test(updatedIso)
+    ? Math.max(0, Math.round((Date.parse(new Date().toISOString().slice(0, 10) + 'T12:00:00Z') - Date.parse(sourceIso + 'T12:00:00Z')) / 86400000))
+    : null;
+  const sourceAgeLabel = sourceAge === null ? ''
+    : sourceAge === 0 ? 'today'
+      : sourceAge === 1 ? '1 day ago'
+        : sourceAge + ' days ago';
+  const addedHtml = updatedLabel
+    ? '<p class="updated">Added to the site on <time datetime="' + updatedIso + '">' + updatedLabel + '</time>' + (sourceAgeLabel ? ' · On the source: ' + sourceAgeLabel : '') + '</p>'
+    : '';
   const deadlineAnswer = expired
     ? 'Applications for this listing have closed.'
     : (row.deadline
@@ -397,6 +409,7 @@ const seoTitle = (() => {
       ? '<p style="margin:-8px 0 18px;padding:11px 14px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc;font-size:.95rem">All open roles at this school: <a href="/en/school/' + schoolSlug + '/" style="color:#1d5cc2;font-weight:800;text-decoration:underline">' + escapeHtml(en.company || 'this school') + ' careers →</a></p>'
       : '',
     updatedHtml,
+    addedHtml,
     '<div class="actions">' +
       '<a class="act" href="https://wa.me/?text=' + encodeURIComponent(fullTitle + ' ' + canonical) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
       '<a class="act" href="https://t.me/share/url?url=' + encodeURIComponent(canonical) + '&text=' + encodeURIComponent(fullTitle) + '" target="_blank" rel="noopener noreferrer">Telegram</a>' +
