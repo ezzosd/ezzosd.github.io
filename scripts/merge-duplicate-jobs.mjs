@@ -1,0 +1,122 @@
+// Consolidates job pages that repeat the same school + role, and turns the "merged into another
+// ad" stubs into redirects. No page is deleted: every old URL keeps a small page that sends the
+// visitor (and a crawler following the canonical) to the one page that carries the content.
+// Idempotent: a page that is already a redirect is left alone.
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const JOBS = path.join(ROOT, 'job');
+const STUB_MARK = 'data-tg-merged';
+const MERGED_H1 = 'مدمجة في إعلان آخر';
+
+function words(html) {
+  const m = /<main[\s\S]*?<\/main>/.exec(html) || /<article[\s\S]*?<\/article>/.exec(html);
+  const body = (m ? m[0] : html).replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ');
+  return (body.match(/[\u0600-\u06FF]+|[A-Za-z]+|\d+/g) || []).length;
+}
+function h1(html) { const m = /<h1>([\s\S]*?)<\/h1>/.exec(html); return m ? m[1].replace(/\s+/g, ' ').trim() : ''; }
+function schoolHref(html) { const m = /href="(\/school\/[^"]+\/)"/.exec(html); return m ? m[1] : ''; }
+function jobHrefs(html) { return [...html.matchAll(/href="(\/job\/\d+\/)"/g)].map(m => m[1]); }
+
+function redirectPage(target, label) {
+  return '<!doctype html><html lang="ar" dir="rtl" ' + STUB_MARK + '="1"><head><meta charset="utf-8">' +
+    '<title>' + label + '</title>' +
+    '<link rel="canonical" href="https://teachgrant.tech' + target + '">' +
+    '<meta name="robots" content="noindex,follow">' +
+    '<meta http-equiv="refresh" content="0;url=' + target + '">' +
+    '<script>location.replace(' + JSON.stringify(target) + ');</script>' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '</head><body style="font:16px/1.8 Cairo,system-ui,sans-serif;padding:40px;text-align:center;color:#102B46">' +
+    '<p>' + label + '</p><p><a href="' + target + '">افتح الصفحة الجديدة</a></p>' +
+    '</body></html>\n';
+}
+
+const dirs = (await readdir(JOBS, { withFileTypes: true })).filter(d => d.isDirectory()).map(d => d.name);
+const pages = new Map();
+for (const id of dirs) {
+  const file = path.join(JOBS, id, 'index.html');
+  let html; try { html = await readFile(file, 'utf8'); } catch { continue; }
+  pages.set(id, { file, html, stub: html.includes(STUB_MARK), merged: h1(html).includes(MERGED_H1) });
+}
+
+// 1) the "merged into another ad" stubs: follow the page they point at, then land on that job's school page.
+// A page that already forwards to a live listing (the one data/redirects.json chose) is left as it is:
+// the visitor should land on the surviving ad, not on the school's page of everything.
+function liveTargetOf(html) {
+  const m = /<link rel="canonical" href="https:\/\/teachgrant\.tech\/job\/(\d+)\/"/.exec(html);
+  if (!m) return '';
+  const t = pages.get(m[1]);
+  return t && !t.merged && !t.stub ? m[1] : '';
+}
+let stubWrites = 0;
+for (const [id, p] of pages) {
+  if (!p.merged || p.stub) continue;
+  const live = liveTargetOf(p.html);
+  if (live) {
+    // Already forwards to a surviving listing: keep that target, and mark the page as a stub so the
+    // duplicate pass below cannot group all of these "merged" pages together and collapse them.
+    await writeFile(p.file, redirectPage('/job/' + live + '/', 'الإعلان ده اتدمرج في إعلان تاني — بنحوّلك على الصفحة اللي فيها التفاصيل.'));
+    p.stub = true; stubWrites++;
+    continue;
+  }
+  let target = jobHrefs(p.html)[0] || '';
+  for (let hop = 0; hop < 3 && target; hop++) {
+    const t = pages.get(target.replace(/\D/g, ''));
+    if (!t || !t.merged) break;
+    target = jobHrefs(t.html).find(h => h !== target) || '';
+  }
+  const tPage = target ? pages.get(target.replace(/\D/g, '')) : null;
+  const school = tPage ? schoolHref(tPage.html) : '';
+  const dest = school || target || '/jobs/';
+  await writeFile(p.file, redirectPage(dest, 'الإعلان ده اتدمرج في إعلان تاني — بنحوّلك على الصفحة اللي فيها التفاصيل.'));
+  p.stub = true; stubWrites++;
+}
+
+// 2) duplicate school + role pairs: keep the fullest page, redirect the rest to it
+const groups = new Map();
+for (const [id, p] of pages) {
+  if (p.stub) continue;
+  const title = h1(p.html);
+  if (!title) continue;
+  const parts = title.split('–');
+  // The whole title, not just the part before the first dash: "معلم صف المرحلة الابتدائية" is shared by
+  // Key Stage 1 and Key Stage 2 ads, and merging those deleted a real vacancy.
+  const role = title.trim().toLowerCase();
+  const school = schoolHref(p.html) || (parts.length > 1 ? parts[parts.length - 1].trim().toLowerCase() : title.toLowerCase());
+  const key = school + '||' + role;
+  if (!groups.has(key)) groups.set(key, []);
+  groups.get(key).push({ id, words: words(p.html) });
+}
+let dupWrites = 0, groupsTouched = 0;
+for (const [, list] of groups) {
+  if (list.length < 2) continue;
+  list.sort((a, b) => b.words - a.words || Number(a.id) - Number(b.id));
+  const keep = list[0];
+  groupsTouched++;
+  for (const item of list.slice(1)) {
+    const p = pages.get(item.id);
+    if (p.stub) continue;
+    await writeFile(p.file, redirectPage('/job/' + keep.id + '/', 'نفس الإعلان موجود في صفحة واحدة — بنحوّلك عليها.'));
+    p.stub = true; dupWrites++;
+  }
+}
+// Persist job-to-job merges so snapshots and the sitemap never link to redirect stubs.
+const redirectsPath = path.join(ROOT, 'data', 'redirects.json');
+const redirects = await readFile(redirectsPath, 'utf8').then((raw) => JSON.parse(raw)).catch(() => ({}));
+redirects.jobs = redirects.jobs || {};
+let redirectsAdded = 0;
+for (const id of dirs) {
+  const file = path.join(JOBS, id, 'index.html');
+  let html; try { html = await readFile(file, 'utf8'); } catch { continue; }
+  if (!html.includes(STUB_MARK)) continue;
+  const target = (html.match(/<link rel="canonical" href="https:\/\/teachgrant\.tech\/job\/(\d+)\/"/i) || [])[1];
+  if (target && target !== id && redirects.jobs[id] !== target) {
+    redirects.jobs[id] = target;
+    redirectsAdded++;
+  }
+}
+if (redirectsAdded) await writeFile(redirectsPath, JSON.stringify(redirects, null, 2) + '\n', 'utf8');
+console.log('merge-duplicate-jobs: ' + stubWrites + ' merged stubs redirected, ' + dupWrites +
+  ' duplicates redirected across ' + groupsTouched + ' groups; ' + redirectsAdded + ' redirect map entries saved.');

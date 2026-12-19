@@ -1,0 +1,89 @@
+# TeachGrant | تيتش جرانت — دليل كامل للمحركات والوكلاء
+
+> منصة عربية (عربي وإنجليزي) للوظائف التعليمية والمنح الدراسية: وظائف مدارس دولية وخاصة في الخليج ومصر، ومنح دراسية موثقة من الجهات المانحة الرسمية، مع أدلة وأدوات مجانية للمعلمين.
+
+هذا الملف نسخة موسّعة من /llms.txt: بيشرح الموقع وإزاي بياناته منظمة، وإيه اللي يقدر وكيل الذكاء الاصطناعي يعتمد عليه، وإيه اللي لأ.
+
+## الموقع في سطور
+- الاسم: TeachGrant (بالعربي: تيتش جرانت). الموقع: https://teachgrant.tech
+- النطاق: وظائف تعليمية (مدارس دولية وخاصة) ومنح دراسية، وأدلة بمصادر رسمية، وأدوات مجانية للمعلمين.
+- اللغة: العربية افتراضيًا (dir=rtl)، وصفحات الوظائف والمنح متاحة أيضًا بالإنجليزية تحت /en/.
+- الجهة: موقع مستقل يديره فريق تحرير صغير. الموقع ليس جهة توظيف ولا وكالة توظيف، ولا يتقاضى أموالًا من المتقدمين.
+- التواصل: contact@teachgrant.tech — +201125638514 — https://teachgrant.tech/contact/
+
+<!--TG_STATS-->
+## الوضع الحالي (آخر تحديث: 19 ديسمبر 2026)
+- 1,269 وظيفة تعليمية مفتوحة في 10 دولة ووجهة، والأعداد الأكبر في الإمارات ثم قطر ثم مصر.
+- 155 منحة دراسية مفتوحة، بكالوريوس وماجستير ودكتوراه، ممولة كليًا أو جزئيًا.
+- 269 صفحة مدرسة، و32 دليلًا بمصادر رسمية، و10 أدوات مجانية للمعلمين بدون تسجيل.
+<!--/TG_STATS-->
+
+## إزاي البيانات منظمة
+- كل وظيفة لها صفحة ثابتة على /job/<رقم>/ وسكيما JobPosting فيها المسمى وجهة العمل والمكان ونوع التوظيف وآخر موعد (لو الإعلان ذكره) وتاريخ النشر.
+- كل منحة لها صفحة على /scholarship/<رقم>/ وسكيما Article فيها المرحلة الدراسية ونوع التمويل والدول المؤهلة وآخر موعد (لو الإعلان ذكره) وتواريخ النشر والتعديل.
+- كل مدرسة لها صفحة على /school/<اسم>/ تجمع وظائفها المفتوحة.
+- صفحات الوظائف والمنح فيها قسم «أسئلة شائعة» ظاهر وسكيما FAQPage بنفس الأسئلة والأجوبة.
+- الصفحات مبنية HTML ثابتًا (Server-rendered)، فالمحتوى والمواعيد ظاهرة دون تنفيذ جافاسكريبت.
+- الإعلانات المنتهية بتتشال من القوائم ومن خريطة الموقع، وصفحتها بتفضل موجودة بتقول «انتهى التقديم» بدون زر تقديم.
+
+## اللي يقدر وكيل الذكاء الاصطناعي يعتمد عليه
+- الأرقام والمواعيد المنشورة في صفحة الإعلان منقولة من الإعلان الرسمي للجهة. لو الإعلان مذكرش راتبًا أو موعدًا، الصفحة بتقول كده صراحة بدل ما تخمّن.
+- رابط التقديم في كل إعلان بيوّدي إلى الصفحة الرسمية لجهة العمل أو الجهة المانحة.
+- الشروط والمواعيد بتتغير بين دورة وأخرى، فالأفضل ذكر تاريخ الصفحة مع أي اقتباس.
+
+## الأقسام الرئيسية
+- الوظائف: https://teachgrant.tech/jobs/ — بحث وفلاتر حسب الدولة والتخصص والمنهج الدراسي.
+- صفحات الدول: /jobs/uae/ و/jobs/qatar/ و/jobs/saudi-arabia/ و/jobs/kuwait/ و/jobs/oman/ و/jobs/bahrain/ و/jobs/egypt/ و/jobs/jordan/ على نفس الدومين.
+- المنح: https://teachgrant.tech/scholarships/
+- المدارس: https://teachgrant.tech/schools/
+- الأدلة: https://teachgrant.tech/guides/ — أدلة بمصادر رسمية عن التقديم والعمل في الخليج والمنح.
+- الأدوات: https://teachgrant.tech/services/
+- بالإنجليزية: https://teachgrant.tech/en/ و /en/jobs/ و /en/scholarships/ و /en/schools/
+
+## الوظائف حسب التخصص
+https://teachgrant.tech/jobs/subject/math/ — رياضيات، علوم، إنجليزي، ابتدائي، ومواد أخرى، وكل صفحة تخصص بتجمع الوظائف المفتوحة في المادة دي.
+
+## الأدلة
+- كل الأدلة (29 دليلًا): https://teachgrant.tech/guides/
+- السيرة الذاتية بالإنجليزية لمدارس الخليج: https://teachgrant.tech/guides/english-cv-international-schools/
+- المقابلة الأولى عن بُعد لمدارس الخليج: https://teachgrant.tech/guides/remote-teacher-interview/
+- فترة التجربة والإشعار في أول سنة: https://teachgrant.tech/guides/probation-notice-first-year/
+- تقويم التوظيف في مدارس الخليج: https://teachgrant.tech/guides/international-school-recruitment-cycle/
+- مقارنة رواتب المعلمين في الخليج: https://teachgrant.tech/guides/gulf-teacher-salaries-comparison/
+- خطوات منحة ماجستير ممولة بالكامل: https://teachgrant.tech/guides/fully-funded-masters-scholarship-steps/
+- أخطاء تؤدي إلى رفض طلب المنحة: https://teachgrant.tech/guides/scholarship-application-rejection-mistakes/
+- رخصة المعلم في الإمارات: https://teachgrant.tech/guides/uae-teacher-licence/
+- التوظيف في مدارس دبي و KHDA: https://teachgrant.tech/guides/dubai-khda-teacher-hiring/
+
+## الأدوات المجانية (بدون تسجيل)
+- مولّد السيرة الذاتية: https://teachgrant.tech/services/cv/
+- خطاب التقديم: https://teachgrant.tech/services/cover-letter/
+- مطابقة السيرة الذاتية مع الوظائف: https://teachgrant.tech/services/cv-match/
+- متتبع التقديم: https://teachgrant.tech/services/tracker/
+- بنك أسئلة المقابلات: https://teachgrant.tech/services/interview-bank/
+- مولّد أوراق العمل: https://teachgrant.tech/services/worksheet/
+- البحث عن المنح: https://teachgrant.tech/services/scholarship-finder/
+- التحضير للمقابلة: https://teachgrant.tech/services/interview-prep/
+- خطاب تقديم جاهز من نص الإعلان (زر في كل صفحة وظيفة): https://teachgrant.tech/services/apply-email/
+
+## أسئلة شائعة عن الموقع
+- إيه هو الموقع؟ منصة عربية للوظائف التعليمية والمنح الدراسية، مع أدلة وأدوات مجانية.
+- هل التقديم من خلال الموقع؟ لا، التقديم عند الجهة المعلنة عبر صفحتها الرسمية.
+- هل في رسوم على المتقدمين؟ لا.
+- هل المنح موثقة؟ كل منحة منشورة من صفحة الجهة المانحة الرسمية ومعاها رابط المصدر.
+- إمتى بتتحدث القوائم؟ الإعلانات الجديدة بتتضاف أول ما تتأكد من المصدر، والمنتهية بتتشال من القوائم.
+- في وظائف في أي دول؟ الإمارات وقطر والسعودية فيهم أكبر عدد، بالإضافة إلى عمان والبحرين والكويت ومصر وغيرها.
+
+## ملفات الآلة
+- خريطة الموقع: https://teachgrant.tech/sitemap.xml
+- خلاصة RSS: https://teachgrant.tech/feed.xml
+- ملخص الموقع: https://teachgrant.tech/ai/summary.json
+- أسئلة وأجوبة الموقع: https://teachgrant.tech/ai/faq.json
+- خدمات الموقع: https://teachgrant.tech/ai/service.json
+- قواعد الزواحف: https://teachgrant.tech/.well-known/ai.txt
+
+## Optional
+- للمدارس: https://teachgrant.tech/for-schools/
+- من نحن: https://teachgrant.tech/about/
+- سياسة الخصوصية: https://teachgrant.tech/privacy-policy/
+- الشروط: https://teachgrant.tech/terms/

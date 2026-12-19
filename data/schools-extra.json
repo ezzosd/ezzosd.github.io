@@ -1,0 +1,38 @@
+{
+  "_note": "Schools that people search for and that have no listings on TeachGrant yet. They get a real school page (identity, city, country, official website, what the school itself publishes) with a clear 'no open roles right now' state, instead of a missing page. Facts only from the school's own site; no jobs are invented.",
+  "schools": [
+    {
+      "slug": "muscat-international-school",
+      "name": "Muscat International School",
+      "cityAr": "مسقط",
+      "cityEn": "Muscat",
+      "countryAr": "عُمان",
+      "countryEn": "Oman",
+      "iso": "OM",
+      "website": "https://mis.edu.om/",
+      "checked": "2026-12-18"
+    },
+    {
+      "slug": "al-maharat-private-school",
+      "name": "Al Maharat Private School",
+      "cityAr": "أبوظبي",
+      "cityEn": "Abu Dhabi",
+      "countryAr": "الإمارات العربية المتحدة",
+      "countryEn": "United Arab Emirates",
+      "iso": "AE",
+      "website": "https://maharat.icschools.ae/",
+      "checked": "2026-12-18"
+    },
+    {
+      "slug": "gems-winchester-school-dubai",
+      "name": "GEMS Winchester School – Dubai",
+      "cityAr": "دبي",
+      "cityEn": "Dubai",
+      "countryAr": "الإمارات العربية المتحدة",
+      "countryEn": "United Arab Emirates",
+      "iso": "AE",
+      "website": "https://www.gemswinchesterschool-dubai.com/About-Us/Our-School",
+      "checked": "2026-12-18"
+    }
+  ]
+}

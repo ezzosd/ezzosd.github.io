@@ -1,0 +1,64 @@
+{
+  "name": "TeachGrant",
+  "url": "https://teachgrant.tech/",
+  "description": "خدمات مجانية للمعلمين والباحثين عن منح: أدوات سيرة ذاتية وتقديم ومقابلات، ومولّد أوراق عمل، وبحث عن المنح.",
+  "in_language": "ar",
+  "services": [
+    {
+      "name": "مولّد السيرة الذاتية",
+      "url": "https://teachgrant.tech/services/cv/",
+      "audience": "المعلمون المتقدمون لوظائف مدارس",
+      "description": "بناء سيرة ذاتية بقوالب متعددة ونسخة متوافقة مع أنظمة ATS، وإعادة ترتيب الأقسام وإخفاؤها.",
+      "free": true,
+      "signup_required": false
+    },
+    {
+      "name": "مولّد خطاب التقديم",
+      "url": "https://teachgrant.tech/services/cover-letter/",
+      "audience": "المعلمون",
+      "description": "ثلاث نسخ من خطاب التقديم (رسمي، ودي، قائم على الإنجازات) مع تعبئة تلقائية من السيرة الذاتية.",
+      "free": true,
+      "signup_required": false
+    },
+    {
+      "name": "مطابقة السيرة الذاتية مع الوظائف",
+      "url": "https://teachgrant.tech/services/cv-match/",
+      "audience": "المعلمون",
+      "description": "رفع السيرة الذاتية لاستخراج أقرب خمس وظائف منشورة على الموقع، مع بيان الفجوات في الملف.",
+      "free": true,
+      "signup_required": false
+    },
+    {
+      "name": "متتبع التقديم",
+      "url": "https://teachgrant.tech/services/tracker/",
+      "audience": "المعلمون",
+      "description": "تسجيل الوظائف المتقدم لها ومتابعتها مع تذكير بعد أسبوع، وتصدير CSV. البيانات محفوظة على جهاز الزائر.",
+      "free": true,
+      "signup_required": false
+    },
+    {
+      "name": "بنك أسئلة المقابلات",
+      "url": "https://teachgrant.tech/services/interview-bank/",
+      "audience": "المعلمون",
+      "description": "أسئلة مقابلات حسب الدولة والمنهج الدراسي مع إجابات نموذجية.",
+      "free": true,
+      "signup_required": false
+    },
+    {
+      "name": "مولّد أوراق العمل",
+      "url": "https://teachgrant.tech/services/worksheet/",
+      "audience": "المعلمون",
+      "description": "توليد ورقة عمل قابلة للطباعة ومفتاح إجابات منفصل حسب المادة والصف والموضوع ومستوى الصعوبة.",
+      "free": true,
+      "signup_required": false
+    },
+    {
+      "name": "البحث عن المنح",
+      "url": "https://teachgrant.tech/services/scholarship-finder/",
+      "audience": "الباحثون عن منح دراسية",
+      "description": "فلترة المنح حسب الدولة ومستوى الدراسة والتمويل والموعد النهائي ولغة الدراسة.",
+      "free": true,
+      "signup_required": false
+    }
+  ]
+}

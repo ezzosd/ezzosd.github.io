@@ -1,0 +1,160 @@
+name: Update sitemap
+
+# Rebuilds the job / scholarship detail URLs in sitemap.xml from Supabase.
+# Generated detail pages and sitemap.xml are committed. Source records and admin data are never changed.
+
+on:
+  # Rebuild when the publishing logic changes. Generated output paths are deliberately
+  # excluded so the workflow's own commit cannot trigger another rebuild.
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/generate-static-opportunities.mjs'
+      - 'scripts/merge-duplicate-jobs.mjs'
+      - 'scripts/generate-listings.mjs'
+      - 'scripts/guides-links.mjs'
+      - 'scripts/localize-english-home.mjs'
+      - 'scripts/prerender-lazy-blocks.mjs'
+      - 'scripts/generate-english-jobs.mjs'
+      - 'scripts/generate-english-hubs.mjs'
+      - 'scripts/inject-telegram-channel.mjs'
+      - 'scripts/generate-sitemap.mjs'
+      - 'scripts/mark-thin-arabic.mjs'
+      - 'scripts/mark-thin-english.mjs'
+      - 'scripts/inject-job-insights.mjs'
+      - 'data/translations.json'
+  schedule:
+    # Four times a day, timed for Cairo: 06:07, 12:07, 18:07 and 23:07 (UTC+2 in winter).
+    # GitHub cron runs in UTC only, so in Cairo's summer time (UTC+3) these land an hour later.
+    # Minutes are :07 rather than :00 because GitHub's own docs name the top of the hour as the
+    # busiest moment, when scheduled runs are delayed or dropped (six runs in five days on
+    # 5 Dec 2026). Fewer, batched runs also keep the Pages deployment queue from backing up.
+    # worker/refresh still dispatches this workflow when listings actually change.
+    - cron: '7 4,10,16,21 * * *'
+  workflow_dispatch:       # lets you run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-sitemap
+  cancel-in-progress: false
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate static opportunity pages
+        run: node scripts/generate-static-opportunities.mjs
+
+      - name: Merge duplicate job pages and redirect the merged stubs
+        run: node scripts/merge-duplicate-jobs.mjs
+
+      - name: Add the written insight paragraph to job pages
+        run: node scripts/inject-job-insights.mjs
+
+      - name: Generate English scholarship pages
+        run: node scripts/generate-english-scholarships.mjs
+
+      - name: Generate English job pages
+        run: node scripts/generate-english-jobs.mjs
+
+      - name: Build listing snapshot and pre-rendered first screen
+        run: node scripts/generate-listings.mjs
+
+      # English country and subject hubs (/en/jobs/<country>/, /en/jobs/subject/<subject>/): counts
+      # and cards are rebuilt from the snapshot written above, so a new country hub stays current.
+      # The scholarships channel link lives in every footer and in a small block on job and
+      # scholarship pages; the generators rebuild those pages, so this runs after them.
+      - name: Add the Telegram channel link
+        run: node scripts/inject-telegram-channel.mjs
+
+      - name: Build the English country and subject hubs
+        run: node scripts/generate-english-hubs.mjs
+
+      # Country hubs, scholarship-type hubs, the guide job panels and the home counters used to
+      # ship a "جارٍ تحميل..." placeholder and fill themselves from the database. They now carry
+      # the same markup in the HTML; this runs right after the data snapshots it reads.
+      - name: Pre-render the blocks that used to load from JavaScript
+        run: node scripts/prerender-lazy-blocks.mjs
+
+      # Run after pre-rendering so translated card text is baked into the final English HTML.
+      - name: Write the English UI text into /en/
+        run: node scripts/localize-english-home.mjs
+
+      - name: Optimise page heads (fonts, logo, favicon)
+        run: node scripts/optimize-head.mjs
+
+      # Must run after every other generator: it rewrites the site-level Organization/WebSite
+      # JSON-LD block on all pages, and nothing after it may replace a page head.
+      - name: Write the site Organization/WebSite schema into every page
+        run: node scripts/inject-site-schema.mjs
+
+      # Keep the index to pages that carry their own text: the translated /en/ mirror and thin
+      # listing pages stay reachable but leave the index and the sitemap.
+      - name: Mark thin English pages and filter the sitemap
+        run: node scripts/mark-thin-english.mjs
+
+      - name: Mark thin Arabic listing pages and filter the sitemap
+        run: node scripts/mark-thin-arabic.mjs
+
+      # Runs last, after the thin passes have written their noindex tags: the sitemap is built
+      # from each page's own robots meta, so this order keeps it accurate in a single run.
+      - name: Generate sitemap.xml
+        run: node scripts/generate-sitemap.mjs
+
+      - name: Generate the RSS feed of new listings
+        run: node scripts/generate-feed.mjs
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: refresh listings, pages and sitemap"
+          # Another push can land between our checkout and this push: a person,
+          # the worker, or a scheduled run. When the push is rejected, take the
+          # newest main, regenerate from live data and try again, instead of
+          # failing the whole run on a race.
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected on attempt $attempt; taking the newest main and regenerating."
+            sleep $((attempt * 10))
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/generate-static-opportunities.mjs
+            node scripts/merge-duplicate-jobs.mjs
+            node scripts/inject-job-insights.mjs
+            node scripts/generate-english-scholarships.mjs
+            node scripts/generate-english-jobs.mjs
+            node scripts/generate-listings.mjs
+            node scripts/prerender-lazy-blocks.mjs
+            node scripts/localize-english-home.mjs
+            node scripts/optimize-head.mjs
+            node scripts/inject-site-schema.mjs
+            node scripts/mark-thin-english.mjs
+            node scripts/mark-thin-arabic.mjs
+            node scripts/generate-sitemap.mjs
+            node scripts/generate-feed.mjs
+            git add -A
+            if git diff --cached --quiet; then
+              echo "Nothing left to commit after taking the newest main."
+              exit 0
+            fi
+            git commit -m "chore: refresh listings, pages and sitemap"
+          done
+          echo "Push was still rejected after 5 attempts."
+          exit 1
