@@ -50,7 +50,9 @@
     '#tg-owl .o-btn{transition:transform .2s}#tg-owl.hop .o-btn{animation:tgHop .5s ease-out}#tg-owl.wave .o-btn{animation:tgWave 1.2s ease-in-out 2}' +
     '@keyframes tgHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}70%{transform:translateY(0)}85%{transform:translateY(-4px)}}@keyframes tgWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}' +
     '#tg-owl.gone .o-btn{pointer-events:none}' +
-    '#tg-owl .o-bubble.guide{max-height:62vh;overflow:auto}#tg-owl .o-chips{display:flex;flex-wrap:wrap;gap:6px}#tg-owl .o-chips button,#tg-owl .o-act button.gd{border:1px solid #cfe0f5;background:#eef4fc;color:#0a2864;border-radius:18px;padding:7px 12px;font:700 .82rem Cairo,Arial,sans-serif;cursor:pointer}#tg-owl .o-chips button:hover{background:#dcebfb}#tg-owl .o-act button.gd.gold{background:#ffcd3c;border-color:#ffcd3c;border-radius:10px;padding:8px 10px;font-weight:800;font-size:.88rem}' +
+    '#tg-owl .o-bubble.guide{max-height:calc(100vh - 200px);overflow:hidden;display:flex;flex-direction:column}#tg-owl .o-bubble.guide .o-act{overflow:auto;flex:1 1 auto;min-height:0}#tg-owl .o-chips{display:flex;flex-wrap:wrap;gap:6px}#tg-owl .o-chips button,#tg-owl .o-act button.gd{border:1px solid #cfe0f5;background:#eef4fc;color:#0a2864;border-radius:18px;padding:7px 12px;font:700 .82rem Cairo,Arial,sans-serif;cursor:pointer}#tg-owl .o-chips button:hover{background:#dcebfb}#tg-owl .o-act button.gd.gold{background:#ffcd3c;border-color:#ffcd3c;border-radius:10px;padding:8px 10px;font-weight:800;font-size:.88rem}' +
+    '#tg-owl .o-bubble.guide .o-msg{flex:0 0 auto}#tg-owl .o-cmp{display:none}#tg-owl .o-bubble.guide .o-cmp{display:flex;flex:0 0 auto;margin-top:8px;padding:8px 0 2px;background:#fff;border-top:1px solid #e6eef8}#tg-owl .o-jl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '#tg-owl .o-memrow{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}#tg-owl .o-memrow span{display:inline-flex;align-items:center;gap:4px;background:#eef4fc;border:1px solid #cfe0f5;border-radius:12px;padding:1px 8px;font:700 .72rem Cairo,Arial;color:#0a2864}#tg-owl .o-memrow i{font-style:normal;cursor:pointer;color:#8aa0bb;font-size:13px;line-height:1}#tg-owl .o-say{font:600 .86rem/1.75 Cairo,Arial;margin:0 0 8px}#tg-owl .o-res{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}' +
     '#tg-owl .o-gin{display:flex;gap:6px;margin-top:8px}#tg-owl .o-gin[hidden]{display:none}#tg-owl .o-gin input{flex:1;min-width:0;border:1px solid #cfe0f5;border-radius:10px;padding:7px 10px;font:600 .85rem Cairo,Arial,sans-serif;direction:inherit}#tg-owl .o-gin button{border:0;border-radius:10px;background:#1e6fd0;color:#fff;padding:0 14px;font:800 .85rem Cairo,Arial,sans-serif;cursor:pointer}' +
     '#tg-owl .o-act a.o-jl{display:block;text-align:start;padding:8px 10px;border-radius:10px;background:#f4f8fd;border:1px solid #e1ecf8;color:#0a2864;text-decoration:none;font-weight:700;font-size:.82rem;line-height:1.5}#tg-owl .o-act a.o-jl:hover{background:#e6f0fb}#tg-owl .o-act a.o-jl small{display:block;color:#5b6f8f;font-weight:600;font-size:.74rem}#tg-owl .o-lnk{background:none;border:0;color:#1e6fd0;font:700 .8rem Cairo,Arial,sans-serif;cursor:pointer;padding:4px 2px;margin-top:2px}' +
     '@keyframes tgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}' +
@@ -63,7 +65,7 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var root = document.createElement('div'); root.id = 'tg-owl'; root.className = 'idle';
-  root.innerHTML = '<div class="o-bubble" role="dialog" aria-label="' + T.dlg + '" aria-live="polite"><button type="button" class="o-x" aria-label="' + T.close + '">×</button><p class="o-msg"></p><div class="o-act"></div></div>' +
+  root.innerHTML = '<div class="o-bubble" role="dialog" aria-label="' + T.dlg + '" aria-live="polite"><button type="button" class="o-x" aria-label="' + T.close + '">×</button><p class="o-msg"></p><div class="o-act"></div><div class="o-gin o-cmp"><input type="text" maxlength="140" aria-label="' + T.g.ph + '"><button type="button" data-g="send">' + T.g.go + '</button></div></div>' +
     '<button type="button" class="o-btn" aria-label="' + T.aria + '"><div class="o-rig"><div class="o-br"><img class="o-img" alt="" width="200" height="246" decoding="async"><img class="o-img o-img2" alt="" aria-hidden="true" decoding="async"><div class="o-head" aria-hidden="true"><img class="h1" alt="" decoding="async"><img class="h2" alt="" decoding="async"><i class="o-lid l"></i><i class="o-lid r"></i></div></div></div><span class="o-shadow"></span></button>';
   document.body.appendChild(root);
   var img = root.querySelector('.o-img'), img2 = root.querySelector('.o-img2'), btn = root.querySelector('.o-btn'), bub = root.querySelector('.o-bubble'),
@@ -431,76 +433,427 @@
     }, 700);
   });
 
-  // ---- v5: guide mode. Ask subject, then country, then show matching jobs from the live listings ----
-  var SUPA = 'https://dutpuwqybdzhjbiwrvcc.supabase.co/rest/v1/jobs?select=id,title,company,location,type,description&order=created_at.desc&limit=500';
-  var SKEY = 'sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk', jobsData = null, gSubj = null, gSubjLabel = '';
-  var SYN = {
-    math: ['رياضيات', 'math'], sci: ['علوم', 'science', 'فيزياء', 'كيمياء', 'احياء', 'physics', 'chemistry', 'biology'],
-    eng: ['انجليزي', 'english', 'esl', 'efl', 'ielts'], ara: ['عربيه', 'عربي', 'arabic', 'اسلاميه', 'islamic'],
-    pri: ['ابتدائي', 'صفوف', 'primary', 'homeroom', 'kg', 'رياض', 'طفوله', 'eyfs', 'kindergarten', 'early years'], cs: ['حاسب', 'كمبيوتر', 'computer', 'تكنولوجيا', 'coding', 'programming']
-  };
-  function gn(x) { return String(x || '').toLowerCase().replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]*>/g, ' ').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي'); }
-  var COUNTRIES = [['الإمارات', ['الامارات', 'dubai', 'uae', 'دبي', 'ابوظبي', 'الشارقه']], ['قطر', ['قطر', 'qatar', 'الدوحه']], ['السعودية', ['السعوديه', 'saudi', 'الرياض', 'جده']], ['عمان', ['سلطنه عمان', 'oman', 'مسقط']], ['البحرين', ['البحرين', 'bahrain', 'المنامه']], ['الكويت', ['الكويت', 'kuwait']], ['مصر', ['مصر', 'egypt', 'القاهره']], ['الأردن', ['الاردن', 'jordan']]];
-  function subjMatch(j) {
-    if (!gSubj) return true;
-    var t = gn(j.title + ' ' + (j.type || ''));
-    return gSubj.some(function (w) { return new RegExp('(^|[^\\u0600-\\u06FFa-z0-9])(ال)?' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(t); });
+  // ---- v6: the guide. One conversation that remembers the visitor (subject, country, level, intent) ----
+  var SUPA = 'https://dutpuwqybdzhjbiwrvcc.supabase.co/rest/v1';
+  var SKEY = 'sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk';
+  var HOOD = { apikey: SKEY, Authorization: 'Bearer ' + SKEY };
+  var GX = { jobs: null, sch: null, busy: 0, q: [] };
+  GX.st = { subj: null, country: null, level: null, degree: null, scy: null, sfield: null, intent: 'jobs' };
+  try { var gsv = JSON.parse(sessionStorage.getItem('tg_guide') || 'null'); if (gsv && gsv.st) GX.st = gsv.st; } catch (e) {}
+  function gsave() { try { sessionStorage.setItem('tg_guide', JSON.stringify({ st: GX.st })); } catch (e) {} }
+
+  var SUBJ = [
+    { k: 'math', ar: 'رياضيات', w: ['رياضيات', 'رياضه بحته', 'ماث', 'حساب', 'math', 'mathematics', 'maths'] },
+    { k: 'sci', ar: 'علوم', w: ['علوم', 'فيزياء', 'كيمياء', 'احياء', 'science', 'physics', 'chemistry', 'biology'] },
+    { k: 'eng', ar: 'لغة إنجليزية', w: ['انجليزي', 'انجليزيه', 'لغة انجليزية', 'english', 'esl', 'efl', 'ielts'] },
+    { k: 'ara', ar: 'لغة عربية', w: ['عربي', 'عربيه', 'لغة عربية', 'arabic'] },
+    { k: 'isl', ar: 'تربية إسلامية', w: ['اسلاميه', 'اسلامي', 'دين', 'قران', 'islamic', 'religion'] },
+    { k: 'soc', ar: 'دراسات اجتماعية', w: ['اجتماعيات', 'دراسات اجتماعية', 'تاريخ', 'جغرافيا', 'social studies', 'history', 'geography'] },
+    { k: 'cs', ar: 'حاسوب', w: ['حاسوب', 'كمبيوتر', 'تكنولوجيا', 'computer', 'ict', 'computing', 'coding', 'technology'] },
+    { k: 'pri', ar: 'صف ابتدائي', w: ['صف ابتدائي', 'هوم رووم', 'homeroom', 'elementary'] },
+    { k: 'kg', ar: 'رياض أطفال', w: ['رياض اطفال', 'روضه', 'كي جي', 'kindergarten', 'early years', 'eyfs', 'nursery'] },
+    { k: 'fre', ar: 'لغة فرنسية', w: ['فرنسي', 'فرنسيه', 'french'] },
+    { k: 'art', ar: 'فنون', w: ['فنون', 'فن ', 'art', 'design'] },
+    { k: 'pe', ar: 'تربية رياضية', w: ['تربية رياضيه', 'رياضه بدنيه', 'بدنيه', 'physical education', ' pe '] },
+    { k: 'mus', ar: 'موسيقى', w: ['موسيقى', 'موسيقي', 'music'] },
+    { k: 'sen', ar: 'تربية خاصة', w: ['تربية خاصه', 'احتياجات خاصه', 'special needs', 'special education', ' sen '] },
+    { k: 'lib', ar: 'أمين مكتبة', w: ['مكتبه', 'مكتبات', 'librarian', 'library'] },
+    { k: 'lead', ar: 'قيادة مدرسية', w: ['مدير', 'وكيل', 'قياده', 'رئيس قسم', 'principal', 'head of', 'coordinator'] }
+  ];
+  var CTY = [
+    { k: 'ae', ar: 'الإمارات', w: ['الامارات', 'امارات', 'دبي', 'ابوظبي', 'الشارقه', 'عجمان', 'uae', 'dubai', 'abu dhabi', 'sharjah'] },
+    { k: 'qa', ar: 'قطر', w: ['قطر', 'الدوحه', 'الوكره', 'qatar', 'doha'] },
+    { k: 'sa', ar: 'السعودية', w: ['السعوديه', 'الرياض', 'جده', 'الدمام', 'مكه', 'saudi', 'riyadh', 'jeddah'] },
+    { k: 'kw', ar: 'الكويت', w: ['الكويت', 'kuwait'] },
+    { k: 'om', ar: 'عمان', w: ['سلطنه عمان', 'مسقط', 'oman', 'muscat'] },
+    { k: 'bh', ar: 'البحرين', w: ['البحرين', 'المنامه', 'bahrain', 'manama'] },
+    { k: 'eg', ar: 'مصر', w: ['مصر', 'القاهره', 'الجيزه', 'الاسكندريه', 'egypt', 'cairo'] },
+    { k: 'jo', ar: 'الأردن', w: ['الاردن', 'amman', 'jordan'] },
+    { k: 'ma', ar: 'المغرب', w: ['المغرب', 'الرباط', 'الدار البيضاء', 'morocco', 'rabat', 'casablanca'] }
+  ];
+  var LVL = [
+    { k: 'kg', ar: 'رياض أطفال', w: ['رياض اطفال', 'روضه', 'kindergarten', 'early years', 'eyfs'] },
+    { k: 'pri', ar: 'ابتدائي', w: ['ابتدائي', 'primary', 'elementary', 'homeroom'] },
+    { k: 'mid', ar: 'إعدادي', w: ['اعدادي', 'متوسط', 'middle', 'preparatory'] },
+    { k: 'sec', ar: 'ثانوي', w: ['ثانوي', 'secondary', 'high school'] }
+  ];
+  var DEG = [
+    { k: 'b', ar: 'بكالوريوس', w: ['بكالوريوس', 'بachelor', 'undergraduate'] },
+    { k: 'm', ar: 'ماجستير', w: ['ماجستير', 'master', 'msc'] },
+    { k: 'p', ar: 'دكتوراه', w: ['دكتوراه', 'phd', 'doctorate'] }
+  ];
+  var SCY = [
+    { k: 'uk', ar: 'بريطانيا', w: ['بريطانيا', 'المملكه المتحده', 'لندن', 'uk', 'united kingdom', 'britain', 'england'] },
+    { k: 'us', ar: 'أمريكا', w: ['امريكا', 'الولايات المتحده', 'usa', 'united states', 'america'] },
+    { k: 'ca', ar: 'كندا', w: ['كندا', 'canada'] },
+    { k: 'de', ar: 'ألمانيا', w: ['المانيا', 'germany', 'daad'] },
+    { k: 'tr', ar: 'تركيا', w: ['تركيا', 'turkiye', 'turkey'] },
+    { k: 'cn', ar: 'الصين', w: ['الصين', 'china'] },
+    { k: 'au', ar: 'أستراليا', w: ['استراليا', 'australia'] },
+    { k: 'nl', ar: 'هولندا', w: ['هولندا', 'netherlands', 'holland'] },
+    { k: 'se', ar: 'السويد', w: ['السويد', 'sweden'] },
+    { k: 'fr', ar: 'فرنسا', w: ['فرنسا', 'france'] },
+    { k: 'jp', ar: 'اليابان', w: ['اليابان', 'japan'] },
+    { k: 'kr', ar: 'كوريا', w: ['كوريا', 'korea'] },
+    { k: 'my', ar: 'ماليزيا', w: ['ماليزيا', 'malaysia'] },
+    { k: 'eu', ar: 'أوروبا', w: ['اوروبا', 'europe'] }
+  ];
+  function byKey(list, k) { for (var i = 0; i < list.length; i++) if (list[i].k === k) return list[i]; return null; }
+
+  function gnorm(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[^\w\u0600-\u06FF ]+/g, ' ')
+      .replace(/\s+/g, ' ').trim();
   }
-  function ctyMatch(j, c) { if (!c) return true; var l = gn(j.location); return c[1].some(function (w) { return l.indexOf(w) > -1; }); }
-  function cname(c) { return en && T.g.cn[c[0]] ? T.g.cn[c[0]] : c[0]; }
-  function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
-  function gset(q, html) { guideOn = true; msg.textContent = q; act.innerHTML = html; bub.classList.add('guide'); root.classList.add('open'); }
-  function gchips(items) { return '<div class="o-chips">' + items.join('') + '</div>'; }
-  function chip(label, data) { return '<button type="button" data-g="' + esc(data) + '">' + esc(label) + '</button>'; }
-  function gLoad(cb) {
-    if (jobsData) return cb(true);
-    gset(T.g.load, '');
-    var done = false, to = setTimeout(function () { if (!done) { done = true; cb(false); } }, 9000);
-    fetch(SUPA, { headers: { apikey: SKEY, Authorization: 'Bearer ' + SKEY } }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (done) return; done = true; clearTimeout(to); jobsData = d || []; cb(true); }).catch(function () { if (!done) { done = true; clearTimeout(to); cb(false); } });
+  function hit(hay, w) {
+    if (!w || !hay) return false;
+    w = w.trim();
+    if (/^[a-z0-9 ]+$/.test(w) && w.length <= 3) return new RegExp('(^|[^a-z])' + w + '([^a-z]|$)').test(hay);
+    return hay.indexOf(w) > -1;
   }
-  function gStep1() {
-    gSubj = null; pose('t4');
-    var list = T.g.subj.map(function (s) { return chip(s[0], 's:' + s[1] + ':' + s[0]); });
-    list.push(chip(T.g.any, 's:any:' + T.g.any)); list.push(chip(T.g.other, 'other'));
-    gset(T.g.q1, gchips(list) + '<div class="o-gin" hidden><input type="text" maxlength="40" placeholder="' + esc(T.g.ph) + '" aria-label="' + esc(T.g.ph) + '"><button type="button" data-g="otherGo">' + T.g.go + '</button></div>');
+  function detect(text) {
+    var t = ' ' + gnorm(text) + ' ', out = { subj: null, country: null, level: null, degree: null, scy: null, intent: null };
+    SUBJ.forEach(function (s) { if (!out.subj && s.w.some(function (w) { return hit(t, w); })) out.subj = s.k; });
+    LVL.forEach(function (l) { if (!out.level && l.w.some(function (w) { return hit(t, w); })) out.level = l.k; });
+    CTY.forEach(function (c) { if (!out.country && c.w.some(function (w) { return hit(t, w); })) out.country = c.k; });
+    SCY.forEach(function (c) { if (!out.scy && c.w.some(function (w) { return hit(t, w); })) out.scy = c.k; });
+    DEG.forEach(function (d) { if (!out.degree && d.w.some(function (w) { return hit(t, w); })) out.degree = d.k; });
+    if (/(منح|بعث|scholar)/.test(t)) out.intent = 'sch';
+    else if (/(وظاي|وظيف|شغل|job|vacanc|تدريس)/.test(t)) out.intent = 'jobs';
+    return out;
   }
-  function gStep2() {
-    var subjJobs = jobsData.filter(subjMatch), cs = [];
-    COUNTRIES.forEach(function (c, i) { var n = subjJobs.filter(function (j) { return ctyMatch(j, c); }).length; if (n) cs.push([n, i]); });
-    cs.sort(function (a, b) { return b[0] - a[0]; });
-    var list = cs.slice(0, 6).map(function (x) { return chip(cname(COUNTRIES[x[1]]) + ' (' + x[0] + ')', 'c:' + x[1]); });
-    list.push(chip(T.g.anyC + ' (' + subjJobs.length + ')', 'c:-1'));
-    gset(T.g.q2, gchips(list) + '<button type="button" class="o-lnk" data-g="again">' + T.g.back + '</button>');
-    pose('t4');
+
+  function gfetch(which, cb) {
+    if (GX[which]) return cb(GX[which]);
+    if (GX.busy === which) { GX.q.push(cb); return; }
+    GX.busy = which; GX.q = [cb];
+    var url = which === 'jobs'
+      ? SUPA + '/jobs?select=id,title,company,location,type,deadline&limit=2000'
+      : SUPA + '/scholarships?select=id,title,country,location,type,deadline&limit=600';
+    fetch(url, { headers: HOOD })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { GX[which] = d || []; })
+      .catch(function () { GX[which] = []; })
+      .then(function () {
+        GX.busy = 0;
+        var q = GX.q || []; GX.q = [];
+        q.forEach(function (f) { try { f(GX[which]); } catch (e) {} });
+      });
   }
-  function gResult(ci) {
-    var c = ci >= 0 ? COUNTRIES[ci] : null, arr = jobsData.filter(function (j) { return subjMatch(j) && ctyMatch(j, c); }), n = arr.length;
-    if (!n) { gset(T.g.none, '<button type="button" class="gd gold" data-g="again">' + T.g.again + '</button>'); pose('t3'); return; }
-    var h = arr.slice(0, 3).map(function (j) {
-      return '<a class="o-jl" href="/job/' + encodeURIComponent(j.id) + '/">' + esc(String(j.title || '').slice(0, 90)) + '<small>' + esc(String(j.company || '').slice(0, 50)) + (j.location ? ' · ' + esc(j.location) : '') + '</small></a>';
-    }).join('');
+  function todayStr() { var d = new Date(); return d.toISOString().slice(0, 10); }
+  function isOpen(x) { return !x.deadline || String(x.deadline) >= todayStr(); }
+
+  function jobMatch(j) {
+    var t = gnorm(j.title + ' ' + (j.type || '')), loc = gnorm(j.location);
+    var s = GX.st.subj && byKey(SUBJ, GX.st.subj), l = GX.st.level && byKey(LVL, GX.st.level), c = GX.st.country && byKey(CTY, GX.st.country);
+    if (s && !s.w.some(function (w) { return hit(t, w); })) return false;
+    if (l && !l.w.some(function (w) { return hit(t, w); })) return false;
+    if (c && !c.w.some(function (w) { return hit(loc, w); })) return false;
+    return true;
+  }
+  function schMatch(s) {
+    var t = gnorm(s.title + ' ' + (s.type || '') + ' ' + (s.country || '') + ' ' + (s.location || ''));
+    var d = GX.st.degree && byKey(DEG, GX.st.degree), c = GX.st.scy && byKey(SCY, GX.st.scy), f = GX.st.sfield && byKey(SUBJ, GX.st.sfield);
+    if (d && !d.w.some(function (w) { return hit(t, w); })) return false;
+    if (c && !c.w.some(function (w) { return hit(t, w); })) return false;
+    if (f && !f.w.some(function (w) { return hit(t, w); })) return false;
+    return true;
+  }
+  function jobMatchNoLevel(j) {
+    var t = gnorm(j.title + ' ' + (j.type || '')), loc = gnorm(j.location);
+    var s = GX.st.subj && byKey(SUBJ, GX.st.subj), c = GX.st.country && byKey(CTY, GX.st.country);
+    if (s && !s.w.some(function (w) { return hit(t, w); })) return false;
+    if (c && !c.w.some(function (w) { return hit(loc, w); })) return false;
+    return true;
+  }
+  function countJobsBy(field) {
+    var out = {};
+    (GX.jobs || []).forEach(function (j) {
+      if (!isOpen(j) || !jobMatch(j)) return;
+      var keys = [];
+      if (field === 'country') CTY.forEach(function (c) { if (c.w.some(function (w) { return hit(gnorm(j.location), w); })) keys.push(c.k); });
+      if (field === 'subj') SUBJ.forEach(function (s) { if (s.w.some(function (w) { return hit(gnorm(j.title + ' ' + (j.type || '')), w); })) keys.push(s.k); });
+      keys.forEach(function (k) { out[k] = (out[k] || 0) + 1; });
+    });
+    return out;
+  }
+
+  function jobsUrl() {
     var qs = [];
-    if (gSubj) { qs.push('t=' + encodeURIComponent(gSubj.join(','))); qs.push('tl=' + encodeURIComponent(gSubjLabel)); }
-    if (c) qs.push('loc=' + encodeURIComponent(c[1].join(',')));
-    h += '<a class="gold" href="/jobs/' + (qs.length ? '?' + qs.join('&') : '') + '" style="display:block;text-align:center;padding:8px 10px;border-radius:10px;background:#ffcd3c;color:#0a2864;font-weight:800;text-decoration:none;margin-top:4px">' + T.g.all.replace('%n', n) + '</a><button type="button" class="o-lnk" data-g="again">' + T.g.again + '</button>';
-    gset(n === 1 ? T.g.res1 : T.g.res.replace('%n', n), h);
-    if (!reduce) { root.classList.add('hop'); later(function () { root.classList.remove('hop'); }, 600); spin(); }
+    var s = GX.st.subj && byKey(SUBJ, GX.st.subj), c = GX.st.country && byKey(CTY, GX.st.country), l = GX.st.level && byKey(LVL, GX.st.level);
+    if (s) { qs.push('t=' + encodeURIComponent(s.w.slice(0, 3).join(','))); qs.push('tl=' + encodeURIComponent(s.ar)); }
+    if (l) { qs.push('t=' + encodeURIComponent(l.w.slice(0, 2).join(','))); qs.push('tl=' + encodeURIComponent((s ? s.ar + ' ' : '') + l.ar)); }
+    if (c) qs.push('loc=' + encodeURIComponent(c.w.join(',')));
+    return '/jobs/' + (qs.length ? '?' + qs.join('&') : '');
   }
-  function gStart() {
-    gLoad(function (ok) {
-      if (!ok) { gset(T.g.err, '<a class="gold" href="' + T.jobsUrl + '" style="display:block;text-align:center;padding:8px 10px;border-radius:10px;background:#ffcd3c;color:#0a2864;font-weight:800;text-decoration:none">' + T.jobs + '</a>'); return; }
-      gStep1();
+  function schUrl() {
+    var qs = [];
+    var c = GX.st.scy && byKey(SCY, GX.st.scy), d = GX.st.degree && byKey(DEG, GX.st.degree);
+    if (c) qs.push('loc=' + encodeURIComponent(c.w.join(',')));
+    if (d) qs.push('t=' + encodeURIComponent(d.w.join(',')));
+    return '/scholarships/' + (qs.length ? '?' + qs.join('&') : '');
+  }
+  function memItems() {
+    var m = [];
+    if (GX.st.intent === 'sch') {
+      if (GX.st.sfield) m.push(['sfield', byKey(SUBJ, GX.st.sfield).ar]);
+      if (GX.st.degree) m.push(['degree', byKey(DEG, GX.st.degree).ar]);
+      if (GX.st.scy) m.push(['scy', byKey(SCY, GX.st.scy).ar]);
+      return m;
+    }
+    if (GX.st.subj) m.push(['subj', byKey(SUBJ, GX.st.subj).ar]);
+    if (GX.st.level) m.push(['level', byKey(LVL, GX.st.level).ar]);
+    if (GX.st.country) m.push(['country', byKey(CTY, GX.st.country).ar]);
+    return m;
+  }
+
+  // the reply: a sentence that shows what it remembers, three listings, and what it can do next
+  function guideReply(text, opts) {
+    var d = detect(text || '');
+    var st = GX.st, changed = {};
+    if (d.intent && d.intent !== st.intent) {
+      st.intent = d.intent;
+      changed.intent = 1;
+      // a job subject is not a scholarship field: only carry it over when this message says it
+      if (d.intent === 'sch') st.sfield = d.subj || null;
+    }
+    if (d.subj) {
+      if (d.subj !== st.subj) { st.subj = d.subj; changed.subj = 1; }
+      if (st.intent === 'sch') st.sfield = d.subj;
+    }
+    if (d.country && d.country !== st.country) { st.country = d.country; changed.country = 1; }
+    if (d.level && d.level !== st.level) { st.level = d.level; changed.level = 1; }
+    if (d.degree && d.degree !== st.degree) { st.degree = d.degree; changed.degree = 1; }
+    if (d.scy && d.scy !== st.scy) { st.scy = d.scy; changed.scy = 1; }
+    if (opts && opts.force) changed[opts.force] = 1;
+    gsave();
+    var R = { say: '', items: [], chips: [], more: '', moreLabel: '', ask: false, q: text, listAll: !!(opts && opts.listAll) };
+    if (st.intent === 'sch') return replySch(R, changed, d);
+    return replyJobs(R, changed, d);
+  }
+
+  function replyJobs(R, changed, d) {
+    var st = GX.st, s = st.subj && byKey(SUBJ, st.subj), c = st.country && byKey(CTY, st.country), l = st.level && byKey(LVL, st.level);
+    var all = (GX.jobs || []).filter(function (j) { return isOpen(j) && jobMatch(j); });
+    var n = all.length;
+    if (!GX.jobs || !GX.jobs.length) {
+      R.say = 'تعذّر تحميل الوظائف دلوقتي. تقدر تشوف كل الوظائف على صفحة الوظائف.';
+      R.chips = [chip('كل الوظائف', 'jobs')];
+      R.more = '/jobs/'; R.moreLabel = 'صفحة الوظائف';
+      return R;
+    }
+    if (!st.subj && !st.country) {
+      R.say = 'أهلًا! أنا تيجي. قوللي بتدرّس إيه وأنا أدوّر لك على وظائف مفتوحة على الموقع.';
+      R.chips = subjChips(6);
+      return R;
+    }
+    if (!st.subj) {
+      R.say = c.ar + ' عندها ' + n + ' وظيفة تعليمية مفتوحة. أي مادة تدرّس؟';
+      R.chips = subjChips(6);
+      R.more = jobsUrl(); R.moreLabel = 'عرض كل ' + n + ' وظيفة في ' + c.ar;
+      return R;
+    }
+    if (!st.country && R.listAll) {
+      R.say = s.ar + ' — عندي ' + n + ' وظيفة مفتوحة في كل الدول. أحدثها:';
+      R.items = all.slice(0, 2).map(function (j) {
+        return { url: '/job/' + encodeURIComponent(j.id) + '/', title: String(j.title || '').slice(0, 90), sub: String(j.company || '').slice(0, 46) + (j.location ? ' · ' + j.location : '') };
+      });
+      R.more = jobsUrl(); R.moreLabel = 'عرض كل ' + n + ' وظيفة';
+      R.chips = [chip('دولة محددة', 'c:none'), chip('منح في نفس المجال', 'sch')];
+      return R;
+    }
+    if (!st.country) {
+      var cc = countJobsBy('country'), order = Object.keys(cc).sort(function (a, b) { return cc[b] - cc[a]; }).slice(0, 4);
+      R.say = s.ar + ' — تمام. عندي ' + n + ' وظيفة ' + s.ar + ' مفتوحة في ' + order.length + ' دول. تحب فين؟';
+      R.chips = order.map(function (k) { return chip(byKey(CTY, k).ar + ' (' + cc[k] + ')', 'c:' + k); });
+      R.chips.push(chip('كل الدول', 'c:any'));
+      if (l) R.say = s.ar + ' ' + l.ar + ' — عندي ' + n + ' وظيفة مفتوحة. تحب في أي دولة؟';
+      return R;
+    }
+    if (!n) {
+      var cc2 = countJobsBy('country'), alt = Object.keys(cc2).sort(function (a, b) { return cc2[b] - cc2[a]; })[0];
+      var withoutLevel = 0;
+      if (l) withoutLevel = (GX.jobs || []).filter(function (j) { return isOpen(j) && jobMatchNoLevel(j); }).length;
+      R.say = 'مفيش ' + s.ar + (l ? ' ' + l.ar : '') + ' في ' + c.ar + ' حاليًا.';
+      if (l && withoutLevel) R.say += ' بس فيه ' + withoutLevel + ' وظيفة ' + s.ar + ' في ' + c.ar + ' من غير شرط المرحلة.';
+      else if (alt) R.say += ' أقرب حاجة: ' + byKey(CTY, alt).ar + ' وفيها ' + cc2[alt] + ' وظيفة ' + s.ar + '.';
+      R.chips = [];
+      if (l && withoutLevel) R.chips.push(chip('شيل شرط المرحلة', 'l:none'));
+      if (alt) R.chips.push(chip(byKey(CTY, alt).ar, 'c:' + alt));
+      R.chips.push(chip('غيّر المادة', 's:none'));
+      return R;
+    }
+    var lead;
+    if (changed.country && !changed.subj) lead = 'تمام، ' + c.ar + '. عندي ' + n + ' وظيفة ' + s.ar + (l ? ' ' + l.ar : '') + ' هناك.';
+    else if (changed.subj && !changed.country) lead = s.ar + ' في ' + c.ar + ': ' + n + ' وظيفة مفتوحة.';
+    else if (changed.level && l) lead = l.ar + ' بس في ' + c.ar + ': ' + n + ' وظيفة ' + s.ar + '.';
+    else lead = s.ar + ' في ' + c.ar + ': ' + n + ' وظيفة مفتوحة.';
+    R.say = lead + ' أحدثها:';
+    R.items = all.slice(0, 2).map(function (j) {
+      return { url: '/job/' + encodeURIComponent(j.id) + '/', title: String(j.title || '').slice(0, 90), sub: String(j.company || '').slice(0, 46) + (j.location ? ' · ' + j.location : '') };
+    });
+    R.more = jobsUrl(); R.moreLabel = 'عرض كل ' + n + ' وظيفة';
+    var chipsOut = [];
+    if (!l) chipsOut.push(chip('المرحلة الابتدائية', 'l:pri'));
+    chipsOut.push(chip('منح في نفس المجال', 'sch'));
+    chipsOut.push(chip('دولة تانية', 'c:none'));
+    R.chips = chipsOut;
+    return R;
+  }
+
+  function replySch(R, changed, d) {
+    var st = GX.st, dg = st.degree && byKey(DEG, st.degree), cy = st.scy && byKey(SCY, st.scy), s = st.sfield && byKey(SUBJ, st.sfield);
+    var all = (GX.sch || []).filter(function (x) { return isOpen(x) && schMatch(x); });
+    var n = all.length;
+    var where = cy ? ' في ' + cy.ar : '';
+    var what = (dg ? dg.ar : 'منح') + (s ? ' ' + s.ar : '');
+    if (!n) {
+      R.say = 'مفيش ' + what + where + ' مفتوحة دلوقتي.';
+      R.chips = [chip('كل المنح', 'sch:any'), chip('ابحث عن وظائف', 'jobs')];
+      return R;
+    }
+    R.say = what + where + ': ' + n + ' منحة مفتوحة. أقرب المواعيد:';
+    var sorted = all.slice().sort(function (a, b) { return String(a.deadline || '9999').localeCompare(String(b.deadline || '9999')); });
+    R.items = sorted.slice(0, 3).map(function (x) {
+      return { url: '/scholarship/' + encodeURIComponent(x.id) + '/', title: String(x.title || '').slice(0, 90), sub: [x.country || x.location, x.deadline ? 'آخر موعد ' + x.deadline : ''].filter(Boolean).join(' · ') };
+    });
+    R.more = schUrl(); R.moreLabel = 'عرض كل ' + n + ' منحة';
+    var ch = [];
+    if (!dg) ch.push(chip('ماجستير', 'dg:m'));
+    if (!cy) ch.push(chip('بريطانيا', 'sc:uk'), chip('أمريكا', 'sc:us'));
+    ch.push(chip('ارجع للوظائف', 'jobs'));
+    R.chips = ch;
+    return R;
+  }
+
+  function subjChips(n) {
+    var cc = countJobsBy('subj'), order = Object.keys(cc).sort(function (a, b) { return cc[b] - cc[a]; }).slice(0, n);
+    return order.map(function (k) { return chip(byKey(SUBJ, k).ar + ' (' + cc[k] + ')', 's:' + k); });
+  }
+
+  // ---- v6: guide UI inside the bubble ----
+  var GS = en
+    ? { ph: 'Type your subject or your question…', load: 'One moment, checking the latest listings…', ai: 'One moment…' }
+    : { ph: 'اكتب تخصصك أو سؤالك…', load: 'لحظة، براجع أحدث الوظائف…', ai: 'لحظة…' };
+
+  function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function chip(label, data) { return '<button type="button" data-g="' + esc(data) + '">' + esc(label) + '</button>'; }
+
+  function gview(R) {
+    guideOn = true;
+    var mem = memItems();
+    msg.innerHTML = mem.length ? '<span class="o-memrow">' + mem.map(function (m) {
+      return '<span>' + esc(m[1]) + '<i data-g="rm:' + m[0] + '" role="button" aria-label="إزالة">×</i></span>';
+    }).join('') + '</span>' : '';
+    var h = '<p class="o-say">' + esc(R.say || '') + '</p>';
+    if (R.items && R.items.length) {
+      h += '<div class="o-res">' + R.items.map(function (it) {
+        return '<a class="o-jl" href="' + it.url + '">' + esc(it.title) + '<small>' + esc(it.sub) + '</small></a>';
+      }).join('') + '</div>';
+    }
+    if (R.more) h += '<a class="gold" href="' + R.more + '">' + esc(R.moreLabel) + '</a>';
+    if (R.chips && R.chips.length) h += '<div class="o-chips">' + R.chips.join('') + '</div>';
+    act.innerHTML = h;
+    bub.classList.add('guide'); root.classList.add('open');
+    act.style.overflowAnchor = 'none'; act.scrollTop = 0; requestAnimationFrame(function () { act.scrollTop = 0; });
+  }
+
+  function needsSch(text) {
+    var d = detect(text || '');
+    return (d.intent || GX.st.intent) === 'sch';
+  }
+  function gsend(text, opts) {
+    var q = String(text || '').trim();
+    var isQ = /[?؟]/.test(q) || /^(كيف|هل|ايه|ما |ماذا|لماذا|ليه|ليش|امتى|متى|فين|أي|اي |where|how|what|when|why|can |do |is )/.test(q);
+    var d = detect(q);
+    var filterish = d.subj || d.country || d.level || d.degree || d.scy || d.intent;
+    if (isQ && !filterish && q) {
+      gview({ say: GS.ai, chips: [] });
+      askAI(q, function (ans) {
+        var R = guideReply('');
+        R.say = ans || R.say;
+        R.items = ans ? [] : R.items;
+        if (ans) R.chips = [chip('وظائف ' + (GX.st.subj ? byKey(SUBJ, GX.st.subj).ar : 'تعليمية'), 'jobs'), chip('منح', 'sch')];
+        gview(R);
+      });
+      return;
+    }
+    gview({ say: GS.load, chips: [] });
+    gfetch('jobs', function () {
+      if (needsSch(q)) gfetch('sch', function () { gview(guideReply(q, opts)); pose('t4'); });
+      else { gview(guideReply(q, opts)); pose('t4'); }
     });
   }
+
+  function askAI(text, cb) {
+    var mem = memItems().map(function (m) { return m[1]; }).join('، ');
+    var ctx = (en ? 'Visitor context in this chat on TeachGrant: ' : 'سياق الزائر في هذه المحادثة على تيتش جرانت: ') +
+      (mem ? (en ? 'looking for ' + mem + '. ' : 'يبحث عن ' + mem + '. ') : (en ? 'no filters yet. ' : 'لم يحدد تخصصه بعد. '));
+    fetch('https://tegy-chat.ezzoabdo17.workers.dev/api/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: ctx + (en ? 'Their question now: ' : 'سؤاله الآن: ') + text, lang: en ? 'en' : 'ar' })
+    }).then(function (r) { return r.json(); })
+      .then(function (d) { cb(d && d.reply ? String(d.reply) : ''); })
+      .catch(function () { cb(''); });
+  }
+
+  root.querySelector('.o-cmp input').setAttribute('placeholder', GS.ph);
+
+  function gStart() {
+    if (GX.jobs) { gview(guideReply('')); pose('t4'); return; }
+    gview({ say: GS.load, chips: [] });
+    gfetch('jobs', function () { gview(guideReply('')); pose('t4'); });
+  }
+
+  function gact(d) {
+    if (d === 'send') { var inp = root.querySelector('.o-cmp input'); var v = inp && inp.value.trim(); if (v) { inp.value = ''; gsend(v); } return; }
+    if (d.indexOf('s:') === 0) { GX.st.subj = d.slice(2); gsave(); gsend(byKey(SUBJ, GX.st.subj) ? byKey(SUBJ, GX.st.subj).ar : '', { force: 'subj' }); return; }
+    if (d.indexOf('c:') === 0) { GX.st.country = d.slice(2); gsave(); gsend(byKey(CTY, GX.st.country) ? byKey(CTY, GX.st.country).ar : '', { force: 'country' }); return; }
+    if (d === 'l:none') { GX.st.level = null; gsave(); gsend('', { force: 'level' }); return; }
+    if (d.indexOf('l:') === 0) { GX.st.level = d.slice(2); gsave(); gsend(byKey(LVL, GX.st.level).ar, { force: 'level' }); return; }
+    if (d.indexOf('dg:') === 0) { GX.st.degree = d.slice(3); gsave(); gsend(byKey(DEG, GX.st.degree).ar, { force: 'degree' }); return; }
+    if (d.indexOf('sc:') === 0) { GX.st.scy = d.slice(3); gsave(); gsend(byKey(SCY, GX.st.scy).ar, { force: 'scy' }); return; }
+    if (d === 'sch') { GX.st.intent = 'sch'; GX.st.sfield = null; gsave(); gsend('منح', { force: 'intent' }); return; }
+    if (d === 'jobs') { GX.st.intent = 'jobs'; gsave(); gsend('وظائف', { force: 'intent' }); return; }
+    if (d === 's:none') { GX.st.subj = null; gsave(); gsend('', { force: 'subj' }); return; }
+    if (d === 'c:none') { GX.st.country = null; gsave(); gsend(''); return; }
+    if (d === 'c:any') { GX.st.country = null; gsave(); gsend('', { listAll: true }); return; }
+    if (d === 'sch:any') { GX.st.degree = null; GX.st.scy = null; gsave(); gsend('منح'); return; }
+    if (d.indexOf('rm:') === 0) {
+      var k = d.slice(3);
+      if (k === 'subj') GX.st.subj = null; else if (k === 'level') GX.st.level = null;
+      else if (k === 'country') GX.st.country = null; else if (k === 'degree') GX.st.degree = null;
+      else if (k === 'scy') GX.st.scy = null;
+      else if (k === 'sfield') GX.st.sfield = null;
+      gsave(); gsend(''); return;
+    }
+    if (d === 'again') { GX.st = { subj: null, country: null, level: null, degree: null, scy: null, intent: 'jobs' }; gsave(); gview(guideReply('')); return; }
+    if (d === 'start') { gStart(); return; }
+  }
+
   act.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-g]'); if (!b) return;
-    var d = b.getAttribute('data-g');
-    if (d === 'start') gStart();
-    else if (d.indexOf('s:') === 0) { var p = d.split(':'); gSubj = p[1] === 'any' ? null : SYN[p[1]]; gSubjLabel = gSubj ? p.slice(2).join(':') : ''; gStep2(); }
-    else if (d === 'other') { var box = act.querySelector('.o-gin'); box.hidden = false; box.querySelector('input').focus(); }
-    else if (d === 'otherGo') { var inp = act.querySelector('.o-gin input'), v = gn(inp.value).trim(); if (v.length < 2) return; gSubj = [v]; gSubjLabel = inp.value.trim(); gStep2(); }
-    else if (d.indexOf('c:') === 0) gResult(parseInt(d.slice(2), 10));
-    else if (d === 'again') gStep1();
+    e.preventDefault();
+    gact(b.getAttribute('data-g'));
   });
-  act.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); var b = act.querySelector('[data-g=otherGo]'); if (b) b.click(); } });
+  var cmp = root.querySelector('.o-cmp');
+  cmp.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-g]'); if (b) { e.preventDefault(); gact(b.getAttribute('data-g')); } });
+  cmp.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); var v = e.target.value.trim(); if (v) { e.target.value = ''; gsend(v); } }
+  });
+
+  // the chat panel (tegy-chat.js) uses the same brain, so both surfaces remember the same visitor
+  window.TGGuide = {
+    state: GX.st,
+    reply: function (text, cb) {
+      gfetch('jobs', function () {
+        if (needsSch(text)) gfetch('sch', function () { cb(guideReply(text)); });
+        else cb(guideReply(text));
+      });
+    },
+    askAI: askAI
+  };
+
 })();
