@@ -78,6 +78,14 @@ const EXTRA_SCHOOLS = new Set(
   ((await readFile(path.join(ROOT, 'data', 'schools-extra.json'), 'utf8').then(JSON.parse).catch(() => ({}))).schools || [])
     .map((school) => '/school/' + school.slug + '/'),
 );
+// Job pages someone has decided must stay indexable even though their own text is short: live
+// adverts with a real deadline whose whole description is a few lines. Kept in one data file so a
+// refresh cannot flip them back, and so the decision is visible instead of buried in a run log.
+const ALLOW_JOBS = new Set(
+  await readFile(path.join(ROOT, 'data', 'index-allow-jobs.json'), 'utf8')
+    .then((raw) => (JSON.parse(raw).jobs || []).map((id) => String(id).trim()))
+    .catch(() => []),
+);
 let changed = 0;
 for (const type of ['job', 'scholarship', 'school']) {
   const pages = await pagesIn(type);
@@ -87,6 +95,24 @@ for (const type of ['job', 'scholarship', 'school']) {
     // Hand-added schools are left exactly as the generator wrote them: it already decides between
     // index and noindex for them (EMPTY_SCHOOL_SLUGS), and this pass must not overrule that.
     if (EXTRA_SCHOOLS.has(pages[i].rel)) continue;
+    // Job pages are re-measured on every run. The generator alone decides the noindex state of a
+    // page that is not a live advert (expired, closed, or a merged stub): those carry no
+    // JobPosting and are left exactly as generated. Everything else is measured here, so a page
+    // that grows past the line comes back into the index instead of being stuck for good, and the
+    // pages listed in data/index-allow-jobs.json stay in regardless of their word count.
+    if (type === 'job') {
+      if (!/"@type"\s*:\s*"JobPosting"/.test(pages[i].html)) continue;
+      const jobId = pages[i].rel.split('/')[2];
+      const excluded = /data-tg-excluded=["']egypt["']/i.test(pages[i].html);
+      const thin = ALLOW_JOBS.has(jobId) ? false : (excluded || own[i] < MIN_OWN_WORDS);
+      if (thin) blocked.add(pages[i].rel);
+      const next = setRobots(pages[i].html, thin);
+      if (next !== pages[i].html) {
+        changed += 1;
+        if (!DRY) await writeFile(pages[i].file, next, 'utf8');
+      }
+      continue;
+    }
     // A school page the generator already marked noindex (an empty school) stays that way: the
     // thin pass must not put it back in the index.
     if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(pages[i].html)) continue;
