@@ -121,7 +121,8 @@ function renderEnglish(row, en, related) {
   const source = safeUrl(row.verification_url);
   const country = en.country || en.location;
   // "other" in the row usually means the provider's own wording is better: use the written type.
-  const level = (row.study_level && row.study_level !== 'other' ? LEVEL_EN[row.study_level] : '') || en.type || LEVEL_EN[row.study_level] || '';
+  const levelParts = String(row.study_level || '').split(',').map((k) => k.trim()).filter(Boolean);
+  const level = (levelParts.length && !levelParts.includes('other') ? levelParts.map((k) => LEVEL_EN[k] || k).join(' and ') : '') || en.type || LEVEL_EN[row.study_level] || '';
   const fundingType = FUNDING_EN[row.funding_type] || '';
   const status = expired ? 'Closed' : (W ? W.status : 'Open now');
   const whenLabel = W ? 'Application windows' : 'Deadline';
@@ -339,13 +340,13 @@ for (const entry of ready) {
   if (!/^\d+$/.test(id)) fail('Invalid scholarship id encountered; refusing to generate a path.');
   // Same study level first, then same country. A row whose level is "other" is not a level
   // signal, or every mixed-level programme would be listed next to every other one.
-  const levelOf = (row) => (row.study_level && row.study_level !== 'other' ? row.study_level : '');
+  const levelOf = (row) => (row.study_level && row.study_level !== 'other' ? row.study_level.split(',').map((k) => k.trim()).filter(Boolean) : []);
   const countryOf = (en) => en.country || en.location || '';
   const related = ready
     .filter((candidate) => String(candidate.row.id) !== id)
     .map((candidate) => ({
       ...candidate,
-      score: (levelOf(candidate.row) && levelOf(candidate.row) === levelOf(entry.row) ? 2 : 0) +
+      score: (levelOf(candidate.row).some((k) => levelOf(entry.row).includes(k)) ? 2 : 0) +
         (countryOf(candidate.en) && countryOf(candidate.en) === countryOf(entry.en) ? 1 : 0),
     }))
     .filter((candidate) => candidate.score > 0)

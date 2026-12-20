@@ -355,6 +355,10 @@ const TG_SNAP = {};
   const city = tgLanguage === 'en' ? (meta.city_en || tgEnglishLocation(meta.city || '')) : (meta.city || '');
   const specialty = tgLanguage === 'en' ? (meta.specialty_en || tgEnglishText(meta.specialty || '')) : (meta.specialty || '');
   const levels = tgLanguage === 'en' ? {high_school:'High school',vocational:'Vocational',bachelor:"Bachelor's",masters:"Master's",phd:'PhD',other:'Fellowship / Other'} : {high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'بكالوريوس',masters:'ماجستير',phd:'دكتوراه',other:'زمالة / أخرى'};
+  // A programme open to more than one level stores them comma-separated ("bachelor,masters") so it
+  // appears under both choices; the card names every level it accepts.
+  const levelKeys = (v) => String(v || '').split(',').map((k) => k.trim()).filter(Boolean);
+  const levelLabel = (v) => levelKeys(v).map((k) => levels[k] || k).join(tgLanguage === 'en' ? ' and ' : ' و');
   const funding = tgLanguage === 'en' ? {fully_funded:'Fully funded',partially_funded:'Partially funded',tuition_only:'Tuition only',unfunded:'Unfunded',unknown:'Not specified'} : {fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'التمويل غير محدد'};
   const statuses = tgLanguage === 'en' ? {open:'Open',upcoming:'Upcoming',closed:'Closed'} : {open:'مفتوحة الآن',upcoming:'قريبًا',closed:'مغلقة'};
   const today = new Date(); today.setHours(0,0,0,0);
@@ -380,7 +384,7 @@ const TG_SNAP = {};
       <span><i class="fas fa-globe" aria-hidden="true"></i> ${escapeHtml(location || (tgLanguage === 'en' ? 'Not specified' : 'غير محدد'))}</span>
       ${isJob && city ? `<span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${escapeHtml(city)}</span>` : ''}
       ${isJob && specialty ? `<span><i class="fas fa-book" aria-hidden="true"></i> ${escapeHtml(specialty)}</span>` : ''}
-      ${!isJob && item.study_level ? `<span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ${escapeHtml(levels[item.study_level] || item.study_level)}</span>` : ''}
+      ${!isJob && item.study_level ? `<span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ${escapeHtml(levelLabel(item.study_level))}</span>` : ''}
       ${!isJob && item.funding_type ? `<span><i class="fas fa-coins" aria-hidden="true"></i> ${escapeHtml(funding[item.funding_type] || item.funding_type)}</span>` : ''}
       ${!isJob && eligibleCountries.length ? `<span><i class="fas fa-users" aria-hidden="true"></i> ${tgLanguage === 'en' ? 'Eligible: ' : 'المؤهلون: '}${escapeHtml(eligibleCountries.slice(0,3).join(tgLanguage === 'en' ? ', ' : '، '))}${eligibleCountries.length > 3 ? (tgLanguage === 'en' ? ' +' + (eligibleCountries.length-3) : ' +' + (eligibleCountries.length-3)) : ''}</span>` : ''}
       ${item.type ? `<span><i class="fas fa-clock" aria-hidden="true"></i> ${escapeHtml(opportunityType)}</span>` : ''}
@@ -682,7 +686,7 @@ const TG_SNAP = {};
                 if (country && tgListingCountry(item, F) !== country) return false;
                 if (type && tgListingType(item, prefix, F) !== type) return false;
                 if (prefix === 'scholarships') {
-                    if (scholarshipLevel && item.study_level !== scholarshipLevel) return false;
+                    if (scholarshipLevel && !levelKeys(item.study_level).includes(scholarshipLevel)) return false;
                     if (scholarshipFunding && item.funding_type !== scholarshipFunding) return false;
                     const tgWf = window.tgWin ? tgWin(item.id, 'ar') : null;
                     const effectiveStatus = tgWf ? tgWf.state : (item.status === 'closed' || (item.deadline && new Date(String(item.deadline).slice(0,10) + 'T00:00:00') < today) ? 'closed' : (item.status || 'open'));

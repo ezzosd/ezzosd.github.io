@@ -127,7 +127,7 @@ for (const row of scholRaw) {
     id,
     title,
     country: oneLine(tr.country_en || COUNTRY_EN[row.country] || row.country || ''),
-    level: LEVEL_EN[row.study_level] || '',
+    level: String(row.study_level || '').split(',').map((k) => k.trim()).filter(Boolean).map((k) => LEVEL_EN[k] || k).join(' and '),
     levelKey: row.study_level || '',
     funding: FUNDING_EN[row.funding_type] || '',
     fundingKey: row.funding_type || '',
