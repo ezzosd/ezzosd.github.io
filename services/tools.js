@@ -1,5 +1,5 @@
 /* TeachGrant tools: CV builder, cover letters, scholarship finder, interview prep.
-   Runs fully in the browser. No AI, no tracking. Data stays on the device (localStorage). */
+   Form data is stored locally where applicable. Optional AI features send selected text to TeachGrant's AI service for processing. */
 (function () {
 'use strict';
 var LANG = document.documentElement.lang === 'en' ? 'en' : 'ar';
@@ -57,7 +57,7 @@ var AI_ENABLED = true; /* set to false to hide both AI buttons */
 var AI_URL = 'https://tegy-chat.ezzoabdo17.workers.dev/api/ai';
 var AI_TXT = {
   ar: { btn: 'اكتب بالذكاء الاصطناعي', busy: 'جارٍ الكتابة…', note: 'اسمك وبريدك الإلكتروني ورقم هاتفك تبقى على جهازك ولا تُرسل إلى الذكاء الاصطناعي، ولا نحفظ ما تكتبه على خوادمنا. الكتابة تعتمد على Google Gemini، فتجنّب إدخال بيانات حساسة في الحقول.', fail: 'تعذّر توليد النص الآن.', need: 'اكتب بعض البيانات أولًا.' },
-  en: { btn: 'Write with AI', busy: 'Writing…', note: 'Your name, email and phone number stay on your device and are never sent to the AI, and we do not store what you type on our servers. The writing relies on Google Gemini, so avoid entering sensitive data in the fields.', fail: 'Could not generate text right now.', need: 'Enter some details first.' }
+  en: { btn: 'Write with AI', busy: 'Writing…', note: 'When you choose an AI feature, the relevant text you entered (such as your summary, skills, experience or letter details) is sent to TeachGrant's AI service and processed using Google Gemini. Your name, email and phone fields are not included in the CV-writing request. Do not include sensitive or confidential information.', fail: 'Could not generate text right now.', need: 'Enter some details first.' }
 };
 function aiCall(payload, btn, onText, onErr) {
   var U = AI_TXT[LANG], old = btn.textContent; btn.disabled = true; btn.textContent = U.busy;
