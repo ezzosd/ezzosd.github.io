@@ -306,15 +306,24 @@
     }, reduce ? 0 : 1600);
   }
   btn.addEventListener('click', function () {
-    if (guideOn) return;
+    muted = false;
+    // a tap on Tiji opens the smarter guide; a second tap closes it
+    if (root.classList.contains('open') && (guideOn || bub.classList.contains('guide'))) {
+      guideOn = false; closeBubble(); return;
+    }
+    if (window.TGGuide && window.TGGuide.reply) {
+      root.classList.remove('open'); bub.classList.remove('guide');
+      if (window.tegyChat && window.tegyChat.isOpen()) window.tegyChat.close();
+      gsend('');
+      return;
+    }
     if (window.tegyChat) {
-      muted = false;
       if (window.tegyChat.isOpen()) { window.tegyChat.close(); return; }
       root.classList.remove('open'); bub.classList.remove('guide');
       window.tegyChat.open();
       return;
     }
-    if (!root.classList.contains('open')) { muted = false; openBubble(T.hello, 't4', true); return; }
+    if (!root.classList.contains('open')) { openBubble(T.hello, 't4', true); return; }
     flutterAway();
   });
 
