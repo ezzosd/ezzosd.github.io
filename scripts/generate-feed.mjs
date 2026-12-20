@@ -73,10 +73,9 @@ const merged = [
   .sort((a, b) => String(b.row.created_at || '').localeCompare(String(a.row.created_at || '')))
   .slice(0, MAX_ITEMS);
 
-// Derived from the newest item rather than the build clock: a run that brings no
-// new listing must leave feed.xml byte-identical.
-const newest = merged.find(({ row }) => row.created_at);
-const lastBuild = newest ? new Date(newest.row.created_at).toUTCString() : null;
+// The build clock, not the newest item: a feed whose lastBuildDate sat two days behind the
+// site read as stale to every reader and answer engine that checks it.
+const lastBuild = new Date().toUTCString();
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',

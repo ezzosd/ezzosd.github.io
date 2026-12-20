@@ -62,7 +62,17 @@ await mkdir(path.join(ROOT, 'data'), { recursive: true });
 const put = (name, rows) => writeFile(path.join(ROOT, 'data', name + '.json'), JSON.stringify({ rows }));
 await put('jobs', jobs);
 await put('scholarships', scholarships);
-await put('settings', settings.map((r) => ({ key: r.key, value: r.value })));
+// The settings table still carries pre-rebrand handles: the old Facebook profile, an X handle that
+// no longer exists, a LinkedIn group and an Instagram account the site does not use. The build
+// writes the live set instead, so a stale row can never reach a page.
+const SETTINGS_FIX = {
+  fb: 'https://www.facebook.com/teachgrant.tech',
+  tw: 'https://x.com/Teachgrn',
+};
+const SETTINGS_DROP = new Set(['li', 'ig']);
+await put('settings', settings
+  .filter((r) => r && r.key && !SETTINGS_DROP.has(String(r.key)))
+  .map((r) => ({ key: r.key, value: SETTINGS_FIX[String(r.key)] || r.value })));
 
 // ---- Slim homepage snapshot ----
 // The homepage only needs the open rows and the short card text; shipping the full table made the

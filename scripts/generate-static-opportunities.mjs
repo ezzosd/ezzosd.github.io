@@ -14,7 +14,7 @@ import { guidesBlock, guidesForJob, guidesForSchool, GUIDES_CSS } from './guides
 // The date the employer posted each job, read from the advert itself and kept in
 // data/posted-dates.json (id -> YYYY-MM-DD). JobPosting.datePosted must be that date,
 // not the date the listing was added to the site.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 let POSTED_DATES = {};
 try { POSTED_DATES = JSON.parse(readFileSync(new URL('../data/posted-dates.json', import.meta.url))); } catch {}
 
@@ -129,20 +129,7 @@ function isPublicScholarship(item) {
     (item.status === 'open' || item.status === 'upcoming');
 }
 
-// Shortens to at most n characters. It prefers to stop at the end of a clause (a full stop,
-// semicolon or comma) and never leaves a bracket open, so "(مدة التمويل 3…)." cannot happen.
-// Only when no clause end is close enough does it fall back to cutting between words.
-function short(v, n) {
-  const t = plainText(v);
-  if (t.length <= n) return t.replace(/[.،。]+$/, '');
-  let cut = t.slice(0, n);
-  const open = cut.lastIndexOf('(');
-  if (open > n * 0.4 && open > cut.lastIndexOf(')')) cut = cut.slice(0, open);
-  const stops = ['. ', '؛', '; ', '،', ', ', ' — '].map((s) => cut.lastIndexOf(s));
-  const stop = Math.max(...stops);
-  if (stop > n * 0.5) return cut.slice(0, stop).replace(/[\s.،؛;,:\-–—]+$/, '');
-  return cut.replace(/\s+\S*$/, '').replace(/[\s.،؛;,:\-–—]+$/, '') + '…';
-}
+function short(v, n) { const t = plainText(v); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t.replace(/[.،。]+$/, ''); }
 // Cuts only between words: a half word plus an ellipsis reads as a broken title.
 // Document titles never end in half a word and never carry an ellipsis. The school name is what
 // tells two ads for the same role apart, so it is kept whole and the role is what gets shortened.
@@ -791,7 +778,9 @@ function renderSchool(school, lang, all) {
     : '';
   const orgSchema = {
     '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: displayName, url: canonical,
-    ...(place ? {
+    // Written whenever the country is known, so a school page without a city still tells search
+    // engines where the school is.
+    ...(place || school.isoCode || school.countryName ? {
       address: {
         '@type': 'PostalAddress',
         ...(school.cityName ? { addressLocality: ar ? school.cityName : cityEn } : {}),
@@ -823,7 +812,7 @@ function renderSchool(school, lang, all) {
     GENERATED_MARKER,
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
     '<meta name="robots" content="' + ((count || EXTRA_SLUGS.has(school.slug)) && !EMPTY_SCHOOL_SLUGS.has(school.slug) ? 'index,follow,max-image-preview:large' : 'noindex,follow') + '">',
-    '<meta name="description" content="' + escapeHtml(sampleSummary) + '">',
+    '<meta name="description" content="' + escapeHtml(short(sampleSummary, 155)) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<link rel="alternate" hreflang="ar" href="' + (ar ? canonical : SITE + altPath) + '">',
     '<link rel="alternate" hreflang="en" href="' + (ar ? SITE + altPath : canonical) + '">',
@@ -900,6 +889,7 @@ function renderSchoolIndex(schools, lang) {
     '<link rel="alternate" hreflang="ar" href="' + (ar ? canonical : SITE + altPath) + '">',
     '<link rel="alternate" hreflang="en" href="' + (ar ? SITE + altPath : canonical) + '">',
     '<meta property="og:title" content="' + escapeHtml(titleTag) + '"><meta property="og:description" content="' + escapeHtml(summary) + '"><meta property="og:url" content="' + canonical + '">',
+    '<meta property="og:image" content="' + SITE + '/owl/og.png?v=2">',
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
     '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
     '<title>' + escapeHtml(titleTag) + '</title>',
@@ -1001,14 +991,9 @@ function renderPage(kind, item, allRows = [], opts = {}) {
       summary += separator + part;
       continue;
     }
-    // Stop at the end of a clause when one is near; otherwise cut between words and add an
-    // ellipsis, so a snippet never looks like it simply ran out mid-sentence.
-    const fragment = part.slice(0, remaining - 1);
-    const clauseEnd = Math.max(fragment.lastIndexOf('. '), fragment.lastIndexOf('؛'), fragment.lastIndexOf('،'), fragment.lastIndexOf('; '));
+    const fragment = part.slice(0, remaining);
     const boundary = fragment.lastIndexOf(' ');
-    let shortened;
-    if (clauseEnd > 40) shortened = fragment.slice(0, clauseEnd).replace(/[\s.،؛;,:\-–—]+$/, '');
-    else shortened = (boundary > 35 ? fragment.slice(0, boundary) : fragment).replace(/[\s.،؛;,:\-–—]+$/, '') + '…';
+    const shortened = (boundary > 35 ? fragment.slice(0, boundary) : fragment).trim();
     if (shortened) summary += separator + shortened;
     break;
   }
@@ -1659,7 +1644,8 @@ async function writeLlmsStats(jobs, scholarships, schools) {
     if (country) countryCounts.set(country, (countryCounts.get(country) || 0) + 1);
   }
   const top = topEntries(countryCounts, 3).map(([name]) => name);
-  const tools = (await readdir(path.join(ROOT, 'services'), { withFileTypes: true })).filter((d) => d.isDirectory() && d.name !== 'vendor').length;
+  const tools = (await readdir(path.join(ROOT, 'services'), { withFileTypes: true }))
+    .filter((d) => d.isDirectory() && d.name !== 'vendor' && existsSync(path.join(ROOT, 'services', d.name, 'index.html'))).length;
   const guides = (await readdir(path.join(ROOT, 'guides'), { withFileTypes: true })).filter((d) => d.isDirectory()).length;
   const now = new Date();
   const block = '<!--TG_STATS-->\n' +

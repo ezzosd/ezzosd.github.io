@@ -75,10 +75,13 @@ function transform(html, rel = '') {
     if (/from\((["'])scholarships\1\)/.test(s)) pre.push('<link rel="preload" href="/data/scholarships.json" as="fetch" crossorigin data-tg-preload>');
     if (pre.length) s = s.replace('</head>', pre.join('') + '</head>');
   }
-  // 4. ad loading policy + banner slots (see /tg-ads.js); legal, contact, about and admin pages carry no ads
+  // 4. ad loading policy + banner slots (see /tg-ads.js); legal, contact, about and admin pages carry no ads.
+  // The script is deferred: it only needs the document, and a blocking request in <head> cost every
+  // page a round trip before the first paint.
+  s = s.replace(/<script src="\/tg-ads\.js"><\/script>/g, '<script src="/tg-ads.js" defer></script>');
   if (!s.includes('/tg-ads.js') && !/<meta http-equiv="refresh"/i.test(s)) {
     const m = /<meta charset[^>]*>/i.exec(s) || /<head[^>]*>/i.exec(s);
-    if (m) s = s.slice(0, m.index + m[0].length) + '<script src="/tg-ads.js"></script>' + s.slice(m.index + m[0].length);
+    if (m) s = s.slice(0, m.index + m[0].length) + '<script src="/tg-ads.js" defer></script>' + s.slice(m.index + m[0].length);
   }
   // 5. AdSense site verification (the account is not approved yet, so no ad units and no reserved space)
   if (!s.includes(ADSENSE_CLIENT) && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {

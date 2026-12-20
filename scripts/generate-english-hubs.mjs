@@ -180,7 +180,7 @@ function head({ title, desc, canonical, arUrl, jsonLd, ogTitle }) {
 <head>
 <meta charset="utf-8"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#102B46">
 <script>(function(){if(!("serviceWorker" in navigator))return;if(location.protocol!=="https:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")return;window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){});});})();</script>
-<script src="/tg-ads.js"></script>
+<script src="/tg-ads.js" defer></script>
 <link rel="preload" href="/fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style id="tg-font">${fontCss}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
