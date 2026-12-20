@@ -1,5 +1,5 @@
 /* TeachGrant tools: CV builder, cover letters, scholarship finder, interview prep.
-   Form data is stored locally where applicable. Optional AI features send selected text to TeachGrant's AI service for processing. */
+   Form data is stored locally where applicable. Optional AI features send selected text to TeachGrant AI service for processing. */
 (function () {
 'use strict';
 var LANG = document.documentElement.lang === 'en' ? 'en' : 'ar';
