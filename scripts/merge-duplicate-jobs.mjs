@@ -10,6 +10,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const JOBS = path.join(ROOT, 'job');
 const STUB_MARK = 'data-tg-merged';
 const MERGED_H1 = 'مدمجة في إعلان آخر';
+// The text on every forwarding page. Plain Arabic: it is a document title, shown in the browser tab.
+const STUB_LABEL = 'تم دمج هذا الإعلان في إعلان آخر. جارٍ تحويلك إلى صفحة التفاصيل.';
+const STUB_TITLE = STUB_LABEL + ' | تيتش جرانت';
 
 function words(html) {
   const m = /<main[\s\S]*?<\/main>/.exec(html) || /<article[\s\S]*?<\/article>/.exec(html);
@@ -22,7 +25,7 @@ function jobHrefs(html) { return [...html.matchAll(/href="(\/job\/\d+\/)"/g)].ma
 
 function redirectPage(target, label) {
   return '<!doctype html><html lang="ar" dir="rtl" ' + STUB_MARK + '="1"><head><meta charset="utf-8">' +
-    '<title>' + label + '</title>' +
+    '<title>' + label + (label === STUB_LABEL ? ' | تيتش جرانت' : '') + '</title>' +
     '<link rel="canonical" href="https://teachgrant.tech' + target + '">' +
     '<meta name="robots" content="noindex,follow">' +
     '<meta http-equiv="refresh" content="0;url=' + target + '">' +
@@ -41,6 +44,9 @@ for (const id of dirs) {
   pages.set(id, { file, html, stub: html.includes(STUB_MARK), merged: h1(html).includes(MERGED_H1) });
 }
 
+// A listing whose advert is gone renders as the "no longer available" page (canonical /jobs/).
+function isGonePage(html) { return /<title>هذا الإعلان لم يعد متاحًا/.test(html); }
+
 // 1) the "merged into another ad" stubs: follow the page they point at, then land on that job's school page.
 // A page that already forwards to a live listing (the one data/redirects.json chose) is left as it is:
 // the visitor should land on the surviving ad, not on the school's page of everything.
@@ -57,7 +63,7 @@ for (const [id, p] of pages) {
   if (live) {
     // Already forwards to a surviving listing: keep that target, and mark the page as a stub so the
     // duplicate pass below cannot group all of these "merged" pages together and collapse them.
-    await writeFile(p.file, redirectPage('/job/' + live + '/', 'الإعلان ده اتدمرج في إعلان تاني — بنحوّلك على الصفحة اللي فيها التفاصيل.'));
+    await writeFile(p.file, redirectPage('/job/' + live + '/', STUB_LABEL));
     p.stub = true; stubWrites++;
     continue;
   }
@@ -70,7 +76,7 @@ for (const [id, p] of pages) {
   const tPage = target ? pages.get(target.replace(/\D/g, '')) : null;
   const school = tPage ? schoolHref(tPage.html) : '';
   const dest = school || target || '/jobs/';
-  await writeFile(p.file, redirectPage(dest, 'الإعلان ده اتدمرج في إعلان تاني — بنحوّلك على الصفحة اللي فيها التفاصيل.'));
+  await writeFile(p.file, redirectPage(dest, STUB_LABEL));
   p.stub = true; stubWrites++;
 }
 
@@ -78,6 +84,9 @@ for (const [id, p] of pages) {
 const groups = new Map();
 for (const [id, p] of pages) {
   if (p.stub) continue;
+  // A closed listing renders the shared "no longer available" page. Those pages are not duplicates
+  // of each other, and grouping them would forward one dead page to another.
+  if (isGonePage(p.html)) continue;
   const title = h1(p.html);
   if (!title) continue;
   const parts = title.split('–');
@@ -102,6 +111,21 @@ for (const [, list] of groups) {
     p.stub = true; dupWrites++;
   }
 }
+// 3) Repair the forwarding pages that already exist: one wording everywhere, and never forward to a
+//    page that is missing, is itself a forwarding page, or has become the "no longer available" one.
+//    A dead target lands on the jobs hub, which always exists.
+let stubRepairs = 0;
+for (const [id, p] of pages) {
+  if (!p.stub) continue;
+  const target = (/<link rel="canonical" href="https:\/\/teachgrant\.tech(\/job\/\d+\/|\/jobs\/)"/.exec(p.html) || [])[1] || '';
+  const targetId = (target.match(/\/job\/(\d+)\//) || [])[1] || '';
+  const targetPage = targetId ? pages.get(targetId) : null;
+  const live = Boolean(targetPage) && !targetPage.stub && !isGonePage(targetPage.html);
+  const dest = live ? '/job/' + targetId + '/' : '/jobs/';
+  const html = redirectPage(dest, STUB_LABEL);
+  if (html !== p.html) { await writeFile(p.file, html); p.html = html; stubRepairs++; }
+}
+
 // Persist job-to-job merges so snapshots and the sitemap never link to redirect stubs.
 const redirectsPath = path.join(ROOT, 'data', 'redirects.json');
 const redirects = await readFile(redirectsPath, 'utf8').then((raw) => JSON.parse(raw)).catch(() => ({}));
@@ -117,6 +141,14 @@ for (const id of dirs) {
     redirectsAdded++;
   }
 }
-if (redirectsAdded) await writeFile(redirectsPath, JSON.stringify(redirects, null, 2) + '\n', 'utf8');
+// An entry whose survivor is gone (deleted row, or the listing closed on our side) is dropped: a
+// forwarder must never be generated towards a page that does not exist.
+let redirectsDropped = 0;
+for (const [from, to] of Object.entries(redirects.jobs)) {
+  const target = pages.get(String(to).trim());
+  if (!target || target.stub || isGonePage(target.html)) { delete redirects.jobs[from]; redirectsDropped++; }
+}
+if (redirectsAdded || redirectsDropped) await writeFile(redirectsPath, JSON.stringify(redirects, null, 2) + '\n', 'utf8');
 console.log('merge-duplicate-jobs: ' + stubWrites + ' merged stubs redirected, ' + dupWrites +
-  ' duplicates redirected across ' + groupsTouched + ' groups; ' + redirectsAdded + ' redirect map entries saved.');
+  ' duplicates redirected across ' + groupsTouched + ' groups; ' + redirectsAdded + ' redirect map entries saved, ' +
+  redirectsDropped + ' dead entries dropped, ' + stubRepairs + ' forwarding pages repaired.');

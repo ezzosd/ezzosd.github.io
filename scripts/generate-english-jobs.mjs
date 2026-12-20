@@ -444,7 +444,11 @@ const slugMap = schoolSlugs.map || {};
 // it off if it ever needs to be reverted.
 const CAREERS_COPY = true;
 
-const live = jobs.filter((row) => !isExpired(row)).filter((row) => !mergedJobs.has(String(row.id)));
+// A listing closed on our side (its advert disappeared) has no English page either, so the Arabic
+// page's language switch never points at a 404.
+const live = jobs.filter((row) => !isExpired(row))
+  .filter((row) => !mergedJobs.has(String(row.id)))
+  .filter((row) => !CLOSED_NEUTRAL.has(String(row.id)));
 if (live.length < 10) fail('Supabase returned suspiciously few open jobs (' + live.length + '); no English pages were written.');
 
 const ready = [];

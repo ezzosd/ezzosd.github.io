@@ -129,26 +129,15 @@ function isPublicScholarship(item) {
     (item.status === 'open' || item.status === 'upcoming');
 }
 
-// Shortens to at most n characters. It prefers to stop at the end of a clause (a full stop,
-// semicolon or comma) and never leaves a bracket open, so "(مدة التمويل 3…)." cannot happen.
-// Only when no clause end is close enough does it fall back to cutting between words.
-function short(v, n) {
-  const t = plainText(v);
-  if (t.length <= n) return t.replace(/[.،。]+$/, '');
-  let cut = t.slice(0, n);
-  const open = cut.lastIndexOf('(');
-  if (open > n * 0.4 && open > cut.lastIndexOf(')')) cut = cut.slice(0, open);
-  const stops = ['. ', '؛', '; ', '،', ', ', ' — '].map((s) => cut.lastIndexOf(s));
-  const stop = Math.max(...stops);
-  if (stop > n * 0.5) return cut.slice(0, stop).replace(/[\s.،؛;,:\-–—]+$/, '');
-  return cut.replace(/\s+\S*$/, '').replace(/[\s.،؛;,:\-–—]+$/, '') + '…';
-}
+function short(v, n) { const t = plainText(v); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t.replace(/[.،。]+$/, ''); }
 // Cuts only between words: a half word plus an ellipsis reads as a broken title.
-// Document titles never end in half a word and never carry an ellipsis. The employer is dropped
-// whole before the job title is shortened, a trailing school name is treated as one unit that is
-// never cut in the middle, and only whole words ever come off the title.
+// Document titles never end in half a word and never carry an ellipsis. The school name is what
+// tells two ads for the same role apart, so it is kept whole and the role is what gets shortened.
 const BRAND_SUFFIX = ' | تيتش جرانت';
 const DOC_TITLE_MAX = 60;
+// A title may run past DOC_TITLE_MAX rather than lose the school name; this is the ceiling for
+// the part before the brand suffix.
+const DOC_TITLE_OVERFLOW = 65;
 const DANGLING = new Set(['at', 'in', 'on', 'for', 'of', 'and', 'the', 'a', 'an', 'to', 'with', 'by', 'from', 'as', 'or', '&', '·', '–', '-', '—', '|', ',', '،', 'و', 'في', 'من', 'على', 'إلى', 'عن', 'مع', 'بـ', 'لـ', 'ب']);
 function trimConnectors(text) {
   const words = String(text || '').trim().split(' ').filter(Boolean);
@@ -174,25 +163,54 @@ function dropTrailingWords(text, max) {
   }
   return trimConnectors(kept.join(' ') || words[0] || '');
 }
-function fitDocTitle(title, employer) {
-  const budget = DOC_TITLE_MAX - BRAND_SUFFIX.length;
+// Shortens only the role: a bracketed aside goes first, then whole words from the end.
+function shortenRole(role, room) {
+  const r = String(role || '').trim();
+  if (r.length <= room) return r;
+  const noParen = r.replace(/\s*\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  if (noParen && noParen.length <= room) return trimConnectors(noParen);
+  if (noParen) return dropTrailingWords(noParen, room) || trimConnectors(noParen);
+  return dropTrailingWords(r, room) || r;
+}
+function fitDocTitle(title, employer, opts = {}) {
+  const budget = (opts.max || DOC_TITLE_MAX) - BRAND_SUFFIX.length;
+  // Room to keep the whole role next to a long school name: a title that shows only a two-word role
+  // for five different posts at one school is worse than a title that runs a little long.
+  const ceiling = budget + 30;
   const t = String(title == null ? '' : title).replace(/\s+/g, ' ').trim();
   const e = String(employer == null ? '' : employer).replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
   if (!t) return e;
-  const withEmployer = e ? t + ' | ' + e : t;
-  if (withEmployer.length <= budget) return withEmployer;
-  if (t.length <= budget) return t;
-  // The meaning lives in the title; the school name is a detail. A trailing Latin segment (the
-  // school name or an English echo of the role) is dropped whole before a single Arabic word is
-  // given up, and it is never cut in the middle.
+  const join = (role, emp) => (role ? (emp ? role + ' | ' + emp : role) : emp);
+  if (join(t, e).length <= budget) return join(t, e);
+  // A trailing Latin segment (an English echo of the role or the school's short code) is a detail:
+  // drop it whole, so the Arabic role is what gets measured and shortened.
   const parts = t.split(/\s+[–—-]\s+/);
-  while (parts.length > 1 && /[A-Za-z]/.test(parts[parts.length - 1]) && !/[\u0600-\u06FF]/.test(parts[parts.length - 1])) parts.pop();
-  const head = parts.join(' – ');
-  if (head !== t) {
-    if (head.length <= budget) return head;
-    return dropTrailingWords(head, budget) || head;
+  const trimmed = [...parts];
+  while (trimmed.length > 1 && /[A-Za-z]/.test(trimmed[trimmed.length - 1]) && !/[\u0600-\u06FF]/.test(trimmed[trimmed.length - 1])) trimmed.pop();
+  // Most titles carry the school name after a dash ("معلم اللغة العربية – مدرسة دبي البريطانية – جميرا").
+  // That part goes: the employer is appended in its place, so the title does not say the school twice
+  // and the role keeps its words.
+  // Only when an employer name will be appended in its place. A scholarship title keeps its own
+  // wording: the university name inside it is what tells two similar programs apart.
+  const SCHOOL_WORD = /(مدرسة|أكاديمية|كلية|جامعة|معهد|School|Academy|College|University|Institute)/i;
+  let roleHead = trimmed.join(' – ');
+  if (e) {
+    for (let i = 1; i < trimmed.length; i += 1) {
+      if (SCHOOL_WORD.test(trimmed[i])) { roleHead = trimmed.slice(0, i).join(' – '); break; }
+    }
   }
-  return dropTrailingWords(t, budget) || t;
+  const head = roleHead || t;
+  // The school name is never dropped to make room: two ads for the same role from two schools are
+  // exactly the pair whose titles must differ. The role gives up words instead.
+  if (e) {
+    const full = join(head, e);
+    if (full.length <= ceiling) return full;
+    const room = ceiling - (e.length + 3);
+    if (room >= 12) return join(shortenRole(head, room), e);
+    return join(shortenRole(head, 14), e);
+  }
+  if (head.length <= ceiling) return head;
+  return dropTrailingWords(head, ceiling) || head;
 }
 // Arabic counted noun for roles: 1 وظيفة واحدة, 2 وظيفتان, 3-10 وظائف, 11+ وظيفة.
 function arJobsWord(n) {
@@ -967,14 +985,9 @@ function renderPage(kind, item, allRows = [], opts = {}) {
       summary += separator + part;
       continue;
     }
-    // Stop at the end of a clause when one is near; otherwise cut between words and add an
-    // ellipsis, so a snippet never looks like it simply ran out mid-sentence.
-    const fragment = part.slice(0, remaining - 1);
-    const clauseEnd = Math.max(fragment.lastIndexOf('. '), fragment.lastIndexOf('؛'), fragment.lastIndexOf('،'), fragment.lastIndexOf('; '));
+    const fragment = part.slice(0, remaining);
     const boundary = fragment.lastIndexOf(' ');
-    let shortened;
-    if (clauseEnd > 40) shortened = fragment.slice(0, clauseEnd).replace(/[\s.،؛;,:\-–—]+$/, '');
-    else shortened = (boundary > 35 ? fragment.slice(0, boundary) : fragment).replace(/[\s.،؛;,:\-–—]+$/, '') + '…';
+    const shortened = (boundary > 35 ? fragment.slice(0, boundary) : fragment).trim();
     if (shortened) summary += separator + shortened;
     break;
   }
@@ -982,12 +995,12 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     ? 'تفاصيل الوظيفة التعليمية وشروط التقديم عبر TeachGrant.'
     : 'تفاصيل المنحة الدراسية وشروط التقديم عبر TeachGrant.';
   // Titles are never cut mid-word. The heading and the share preview carry the whole title; the
-  // document title shortens only at a word boundary, and drops the employer before it would have
-  // to cut the job title itself, because half an employer name reads worse than none.
+  // document title shortens at a word boundary, and shortens the role rather than the school name.
   const employer = isJob ? String(item.company || '').replace(/\s+/g, ' ').trim() : '';
-  // The H1 keeps the whole title; the document title stays inside 60 characters including the
-  // brand suffix.
-  const seoTitle = fitDocTitle(title, employer);
+  // The H1 keeps the whole title. Job titles stay near 60 characters including the brand suffix;
+  // a scholarship title carries the university inside it, so it gets a little more room before
+  // the word-boundary cut (that is what keeps two universities with a shared prefix apart).
+  const seoTitle = fitDocTitle(title, employer, isJob ? {} : { max: 78 });
   const meta = isJob ? (opts.meta || jobMeta(item.description)) : {};
   // A job page points at its employer's school page: one clear link, with how many roles
   // that school has open right now.
@@ -1000,8 +1013,18 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   const apply = safeUrl(item.apply_link || item.link);
   const source = isJob ? safeUrl(meta.source) : safeUrl(item.verification_url);
   const W = isJob ? null : tgWin(item.id, 'ar', todayCairo());
-  const expired = isExpired(item) || Boolean(opts.closedByRemoval);
-  const neutralClosed = CLOSED_NEUTRAL.has(String(item.id)) || Boolean(opts.closedByRemoval);
+  // A listing closed on our side is closed even when the stored deadline is empty: the advert is
+  // gone from the employer's site, so the page must not keep an apply button or a JobPosting.
+  // The list is jobs only: a scholarship can share a number with a closed job, and must not inherit it.
+  const neutralClosed = (isJob && CLOSED_NEUTRAL.has(String(item.id))) || Boolean(opts.closedByRemoval);
+  const expired = isExpired(item) || neutralClosed;
+  // Where the apply button really goes: a third-party job board (TES and the like) is the advert's
+  // page, not the employer's website, so the label must not call it official.
+  const JOB_BOARD_HOSTS = ['tes.com', 'indeed.com', 'bayt.com', 'gulftalent.com', 'linkedin.com', 'naukrigulf.com', 'tanqeeb.com', 'glassdoor.com', 'jooble.org', 'bayt.com'];
+  const applyHost = (() => { try { return new URL(apply).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } })();
+  const applyOnBoard = Boolean(applyHost) && JOB_BOARD_HOSTS.some((host) => applyHost === host || applyHost.endsWith('.' + host));
+  const applyLabel = W ? W.applyLabel : (applyOnBoard ? 'التقديم عبر صفحة الإعلان ↗' : 'التقديم عبر الموقع الرسمي ↗');
+  const applyLabelPlain = String(applyLabel).replace(/\s*↗\s*$/, '');
   const facts = isJob
     ? [
         ['الدولة', location], ['المدينة', meta.city || 'غير محددة'], ['التخصص', meta.specialty || 'غير محدد'],
@@ -1203,7 +1226,9 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   const applyAnswer = expired
     ? 'أُغلق التقديم على هذا الإعلان.'
     : apply
-      ? 'التقديم من خلال الصفحة الرسمية للجهة عبر زر «' + (W ? W.applyLabel : 'التقديم عبر الموقع الرسمي') + '» في هذه الصفحة. الموقع لا يطلب أي رسوم.'
+      ? (applyOnBoard
+        ? 'التقديم من خلال صفحة الإعلان على منصة التوظيف عبر زر «' + applyLabelPlain + '» في هذه الصفحة. الموقع لا يطلب أي رسوم.'
+        : 'التقديم من خلال الصفحة الرسمية للجهة عبر زر «' + applyLabelPlain + '» في هذه الصفحة. الموقع لا يطلب أي رسوم.')
       : 'لم يُضف رابط التقديم بعد، فراجع الإعلان الرسمي للجهة.';
   const salaryText = salaryLabel(meta);
   const faqPairs = isJob
@@ -1233,11 +1258,11 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   const crumbs = {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'TeachGrant','item':SITE + '/'},{'@type':'ListItem','position':2,'name':isJob ? 'الوظائف' : 'المنح الدراسية','item':SITE + (isJob ? '/jobs/' : '/scholarships/')},{'@type':'ListItem','position':3,'name':title,'item':canonical}]};
   const jsonLd = schemaScript(schema) + schemaScript(crumbs) + schemaScript(faqSchema);
   const enStaticPage = !isJob && EN_SCHOLARSHIP_IDS.has(String(item.id));
-  // A job with English text gets a real page at /en/job/<id>/ from generate-english-jobs.mjs.
-  // generate-english-jobs.mjs only writes pages for open jobs, so an expired or removed job has
-  // no /en/job/<id>/ page and must not link to one.
-  const enJobPage = isJob && !expired && Boolean(englishTitle(item));
+  // A job with English text gets a real page at /en/job/<id>/ from generate-english-jobs.mjs, but
+  // only while it is open: a closed listing has no English page, so the switch must not offer one.
+  const enJobPage = isJob && Boolean(englishTitle(item)) && !expired;
   const enPath = enStaticPage ? '/en/scholarship/' + id + '/' : enJobPage ? '/en/job/' + id + '/' : (isJob ? '/en/job.html?id=' + id : '/en/scholarship.html?id=' + id);
+  const enLink = (enStaticPage || enJobPage) ? '<a href="' + enPath + '" lang="en" hreflang="en">English</a>' : '';
   const backPath = isJob ? '/#jobs' : '/#scholarships';
   const dl = String(item.deadline || '').slice(0, 10);
   // Date guard: if the page is opened after its deadline (before the next daily rebuild), close it in the browser.
@@ -1278,7 +1303,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
     '<title>' + escapeHtml(seoTitle + ' | تيتش جرانت') + '</title>',
     '<style>' + CSS_ALL + (expired ? CLOSED_CSS : '') + '</style>' + jsonLd + '</head><body>',
-    '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + backPath + '">' + (isJob ? 'جميع الوظائف' : 'جميع المنح') + '</a><a href="' + enPath + '" lang="en" hreflang="en">English</a></nav></header>',
+    '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + backPath + '">' + (isJob ? 'جميع الوظائف' : 'جميع المنح') + '</a>' + enLink + '</nav></header>',
     '<main><div class="crumb"><a href="/">الرئيسية</a><span>‹</span><a href="' + backPath + '">' + (isJob ? 'الوظائف' : 'المنح') + '</a><span>‹</span><span>التفاصيل</span></div>',
     '<article id="content"' + (guard ? ' data-deadline="' + dl + '"' : '') + '><span class="tag">' + (isJob ? 'وظيفة تعليمية' : 'منحة دراسية') + '</span>' + (isFeaturedItem(item, isJob) ? FEATURED_BADGE : ''),
     '<h1>' + escapeHtml(title) + '</h1><div class="org">' + (isJob && schoolSlugFor(item)
@@ -1298,7 +1323,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     '<div class="facts">' + factsHtml + '</div>' + hubLinksHtml + overviewHtml + content + extra,
     (source ? '<a class="source" href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">' + (isJob ? 'عرض المصدر الأصلي للإعلان' : 'عرض المصدر الرسمي للتحقق') + ' ↗</a>' : ''),
     adMarkup(),
-    (expired ? '' : apply ? '<a class="apply" href="' + escapeHtml(apply) + '" target="_blank" rel="noopener noreferrer">' + (W ? W.applyLabel : 'التقديم عبر الموقع الرسمي ↗') + '</a>' : '<p>لم يتم إضافة رابط التقديم بعد.</p>'),
+    (expired ? '' : apply ? '<a class="apply" href="' + escapeHtml(apply) + '" target="_blank" rel="noopener noreferrer">' + applyLabel + '</a>' : '<p>لم يتم إضافة رابط التقديم بعد.</p>'),
     (expired ? '' : '<p class="notemp">TeachGrant ليست جهة توظيف. التقديم يتم لدى المدرسة أو الجهة المعلنة عبر صفحتها الرسمية، ولا تدفع مالًا مقابل وظيفة أو منحة. <a href="/contact/">تواصل معنا</a></p>'),
     faqHtml,
     '<div class="tgjoin"><div><strong>' + (isJob ? 'وظائف جديدة كل يوم على تيليجرام' : 'منح جديدة كل يوم على تيليجرام') + '</strong><span>انضم إلى قناة TeachGrant لتصلك الفرص الجديدة فور نشرها.</span></div><div class="tgjoin-actions"><a href="https://t.me/TeachGrant" target="_blank" rel="noopener noreferrer">انضم إلى القناة</a>' + (isJob ? '<a class="tgjoin-alert" href="https://t.me/TeachBridgebot?start=j-' + encodeURIComponent(String(item.id)) + '" target="_blank" rel="noopener noreferrer">نبّهني بوظائف مشابهة</a>' : '') + '</div></div>',
