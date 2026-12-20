@@ -48,7 +48,7 @@ client.from("jobs").select("*").or("deadline.is.null,deadline.gte."+new Date().t
  var total=rows.length;rows=rows.slice(0,MAX);
  if(!rows.length){box.innerHTML='<p class="muted">لا توجد حاليًا وظائف منشورة مطابقة. تابع الصفحة لاحقًا أو تصفح كل الوظائف.</p>';return}
  box.innerHTML='<p class="muted">'+total+' وظيفة مطابقة حاليًا</p>'+rows.map(function(j){var m=meta(j.description);return '<article class="job"><h3><a href="/job/'+encodeURIComponent(j.id)+'/">'+esc(j.title||"")+'</a></h3><p>'+esc(j.company||"")+'</p><p>'+esc(j.location||"")+(m.city?" - "+esc(m.city):"")+'</p></article>'}).join("")+'<a class="btn" href="/jobs/">عرض كل الوظائف</a>';
-}).catch(function(e){console.error(e);box.innerHTML='<p class="muted">تعذر تحميل الوظائف الآن.</p><a class="btn" href="/jobs/">تصفح الوظائف</a>'});
+}).catch(function(e){console.error(e);if(box.querySelector('article.job'))return;box.innerHTML='<p class="muted">تعذر تحميل الوظائف الآن.</p><a class="btn" href="/jobs/">تصفح الوظائف</a>'});
 })();
 </script>
 

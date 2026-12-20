@@ -770,8 +770,10 @@ const TG_SNAP = {};
             const requestId = ++publicRenderRequestId;
             tgUpdateAlertsLink();
             if (!publicDataRequests.jobs || !publicDataRequests.scholarships || !publicDataRequests.socials) {
-                if (!jobsData.length) jobsGrid.innerHTML = '<p class="loading-text">جاري تحميل الوظائف...</p>';
-                if (!scholarshipsData.length) scholarshipsGrid.innerHTML = '<p class="loading-text">جاري تحميل المنح...</p>';
+                // The cards are already in the HTML (<!--TG_SSR:jobsGrid-->). A loading line may only
+                // replace an empty grid, never the server-rendered one.
+                if (!jobsData.length && !jobsGrid.querySelector('.card')) jobsGrid.innerHTML = '<p class="loading-text">جاري تحميل الوظائف...</p>';
+                if (!scholarshipsData.length && !scholarshipsGrid.querySelector('.card')) scholarshipsGrid.innerHTML = '<p class="loading-text">جاري تحميل المنح...</p>';
             }
 
             try {
@@ -787,7 +789,7 @@ const TG_SNAP = {};
                 } else {
                     jobsData = [];
                     console.error('TeachGrant jobs load failed:', jobsResult.reason);
-                    document.getElementById('jobsCount').textContent = 'تعذر تحميل الوظائف';
+                    if (!jobsGrid.querySelector('.card')) document.getElementById('jobsCount').textContent = 'تعذر تحميل الوظائف';
                 }
 
                 if (scholarshipsResult.status === 'fulfilled') {
@@ -795,7 +797,7 @@ const TG_SNAP = {};
                 } else {
                     scholarshipsData = [];
                     console.error('TeachGrant scholarships load failed:', scholarshipsResult.reason);
-                    document.getElementById('scholarshipsCount').textContent = 'تعذر تحميل المنح';
+                    if (!scholarshipsGrid.querySelector('.card')) document.getElementById('scholarshipsCount').textContent = 'تعذر تحميل المنح';
                 }
 
                 if (socialsResult.status === 'rejected') {
@@ -827,9 +829,9 @@ const TG_SNAP = {};
                         tgMore(jobsGrid, fJobs.length, 'jobs'); document.getElementById('jobsCount').textContent = tgLanguage === 'en' ? 'Showing ' + jobsGrid.querySelectorAll('.card').length + ' of ' + jobsData.length + ' jobs' : 'عرض ' + jobsGrid.querySelectorAll('.card').length + ' من أصل ' + jobsData.length + ' ' + tgArUnit(jobsData.length, 'وظيفة', 'وظائف');
                     } catch (jobsRenderError) {
                         console.error('TeachGrant jobs rendering error:', jobsRenderError);
-                        jobsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض الوظائف. يرجى تحديث الصفحة.</p>';
+                        if (!jobsGrid.querySelector('.card')) jobsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض الوظائف. يرجى تحديث الصفحة.</p>';
                     }
-                } else {
+                } else if (!jobsGrid.querySelector('.card')) {
                     jobsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر تحميل الوظائف حاليًا. أعد تحميل الصفحة للمحاولة مجددًا.</p>';
                 }
 
@@ -850,9 +852,9 @@ const TG_SNAP = {};
                         tgMore(scholarshipsGrid, fScholarships.length, 'scholarships'); document.getElementById('scholarshipsCount').textContent = tgLanguage === 'en' ? 'Showing ' + scholarshipsGrid.querySelectorAll('.card').length + ' of ' + scholarshipsData.length + ' scholarships' : 'عرض ' + scholarshipsGrid.querySelectorAll('.card').length + ' من أصل ' + scholarshipsData.length + ' ' + tgArUnit(scholarshipsData.length, 'منحة', 'منح');
                     } catch (scholarshipsRenderError) {
                         console.error('TeachGrant scholarships rendering error:', scholarshipsRenderError);
-                        scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض المنح. يرجى تحديث الصفحة.</p>';
+                        if (!scholarshipsGrid.querySelector('.card')) scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض المنح. يرجى تحديث الصفحة.</p>';
                     }
-                } else {
+                } else if (!scholarshipsGrid.querySelector('.card')) {
                     scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر تحميل المنح حاليًا. أعد تحميل الصفحة للمحاولة مجددًا.</p>';
                 }
 
@@ -866,8 +868,8 @@ const TG_SNAP = {};
                 bindCardEvents();
             } catch (renderError) {
                 console.error('TeachGrant page rendering failed:', renderError);
-                jobsGrid.innerHTML = '<p class="loading-text" role="alert">حدث خطأ أثناء عرض الوظائف: ' + escapeHtml(renderError.message || renderError) + '</p>';
-                scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">حدث خطأ أثناء عرض المنح: ' + escapeHtml(renderError.message || renderError) + '</p>';
+                if (!jobsGrid.querySelector('.card')) jobsGrid.innerHTML = '<p class="loading-text" role="alert">حدث خطأ أثناء عرض الوظائف: ' + escapeHtml(renderError.message || renderError) + '</p>';
+                if (!scholarshipsGrid.querySelector('.card')) scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">حدث خطأ أثناء عرض المنح: ' + escapeHtml(renderError.message || renderError) + '</p>';
             }
         }
 

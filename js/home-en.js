@@ -601,8 +601,10 @@ async function loadJobsLive() {
                 return;
             }
             const requestId = ++publicRenderRequestId;
-            jobsGrid.innerHTML = '<p class="loading-text">Loading jobs...</p>';
-            scholarshipsGrid.innerHTML = '<p class="loading-text">Loading scholarships...</p>';
+            // The cards are already in the HTML (<!--TG_SSR:jobsGrid-->). A loading line may only
+            // replace an empty grid, never the server-rendered one.
+            if (!jobsGrid.querySelector('.card')) jobsGrid.innerHTML = '<p class="loading-text">Loading jobs...</p>';
+            if (!scholarshipsGrid.querySelector('.card')) scholarshipsGrid.innerHTML = '<p class="loading-text">Loading scholarships...</p>';
 
             try {
                 const [jobsResult, scholarshipsResult, socialsResult] = await Promise.allSettled([
@@ -655,10 +657,10 @@ async function loadJobsLive() {
                         tgMore(jobsGrid, fJobs.length, 'jobs'); document.getElementById('jobsCount').textContent = tgLanguage === 'en' ? 'Showing ' + jobsGrid.querySelectorAll('.card').length + ' of ' + jobsData.length + ' jobs' : 'عرض ' + jobsGrid.querySelectorAll('.card').length + ' من أصل ' + jobsData.length + ' ' + tgArUnit(jobsData.length, 'وظيفة', 'وظائف');
                     } catch (jobsRenderError) {
                         console.error('TeachGrant jobs rendering error:', jobsRenderError);
-                        jobsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض الوظائف. يرجى تحديث الصفحة.</p>';
+                        if (!jobsGrid.querySelector('.card')) jobsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض الوظائف. يرجى تحديث الصفحة.</p>';
                     }
                 } else {
-                    jobsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر تحميل الوظائف حاليًا. أعد تحميل الصفحة للمحاولة مجددًا.</p>';
+                    if (!jobsGrid.querySelector('.card')) jobsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر تحميل الوظائف حاليًا. أعد تحميل الصفحة للمحاولة مجددًا.</p>';
                 }
 
                 if (scholarshipsResult.status === 'fulfilled') {
@@ -678,10 +680,10 @@ async function loadJobsLive() {
                         tgMore(scholarshipsGrid, fScholarships.length, 'scholarships'); document.getElementById('scholarshipsCount').textContent = tgLanguage === 'en' ? 'Showing ' + scholarshipsGrid.querySelectorAll('.card').length + ' of ' + scholarshipsData.length + ' scholarships' : 'عرض ' + scholarshipsGrid.querySelectorAll('.card').length + ' من أصل ' + scholarshipsData.length + ' ' + tgArUnit(scholarshipsData.length, 'منحة', 'منح');
                     } catch (scholarshipsRenderError) {
                         console.error('TeachGrant scholarships rendering error:', scholarshipsRenderError);
-                        scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض المنح. يرجى تحديث الصفحة.</p>';
+                        if (!scholarshipsGrid.querySelector('.card')) scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض المنح. يرجى تحديث الصفحة.</p>';
                     }
                 } else {
-                    scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر تحميل المنح حاليًا. أعد تحميل الصفحة للمحاولة مجددًا.</p>';
+                    if (!scholarshipsGrid.querySelector('.card')) scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر تحميل المنح حاليًا. أعد تحميل الصفحة للمحاولة مجددًا.</p>';
                 }
 
                 updatePlatformStats();
@@ -694,8 +696,8 @@ async function loadJobsLive() {
                 bindCardEvents();
             } catch (renderError) {
                 console.error('TeachGrant page rendering failed:', renderError);
-                jobsGrid.innerHTML = '<p class="loading-text" role="alert">حدث خطأ أثناء عرض الوظائف: ' + escapeHtml(renderError.message || renderError) + '</p>';
-                scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">حدث خطأ أثناء عرض المنح: ' + escapeHtml(renderError.message || renderError) + '</p>';
+                if (!jobsGrid.querySelector('.card')) jobsGrid.innerHTML = '<p class="loading-text" role="alert">حدث خطأ أثناء عرض الوظائف: ' + escapeHtml(renderError.message || renderError) + '</p>';
+                if (!scholarshipsGrid.querySelector('.card')) scholarshipsGrid.innerHTML = '<p class="loading-text" role="alert">حدث خطأ أثناء عرض المنح: ' + escapeHtml(renderError.message || renderError) + '</p>';
             }
         }
 
