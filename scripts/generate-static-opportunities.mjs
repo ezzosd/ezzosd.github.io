@@ -129,7 +129,20 @@ function isPublicScholarship(item) {
     (item.status === 'open' || item.status === 'upcoming');
 }
 
-function short(v, n) { const t = plainText(v); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t.replace(/[.،。]+$/, ''); }
+// Shortens to at most n characters. It prefers to stop at the end of a clause (a full stop,
+// semicolon or comma) and never leaves a bracket open, so "(مدة التمويل 3…)." cannot happen.
+// Only when no clause end is close enough does it fall back to cutting between words.
+function short(v, n) {
+  const t = plainText(v);
+  if (t.length <= n) return t.replace(/[.،。]+$/, '');
+  let cut = t.slice(0, n);
+  const open = cut.lastIndexOf('(');
+  if (open > n * 0.4 && open > cut.lastIndexOf(')')) cut = cut.slice(0, open);
+  const stops = ['. ', '؛', '; ', '،', ', ', ' — '].map((s) => cut.lastIndexOf(s));
+  const stop = Math.max(...stops);
+  if (stop > n * 0.5) return cut.slice(0, stop).replace(/[\s.،؛;,:\-–—]+$/, '');
+  return cut.replace(/\s+\S*$/, '').replace(/[\s.،؛;,:\-–—]+$/, '') + '…';
+}
 // Cuts only between words: a half word plus an ellipsis reads as a broken title.
 // Document titles never end in half a word and never carry an ellipsis. The employer is dropped
 // whole before the job title is shortened, a trailing school name is treated as one unit that is
@@ -954,9 +967,14 @@ function renderPage(kind, item, allRows = [], opts = {}) {
       summary += separator + part;
       continue;
     }
-    const fragment = part.slice(0, remaining);
+    // Stop at the end of a clause when one is near; otherwise cut between words and add an
+    // ellipsis, so a snippet never looks like it simply ran out mid-sentence.
+    const fragment = part.slice(0, remaining - 1);
+    const clauseEnd = Math.max(fragment.lastIndexOf('. '), fragment.lastIndexOf('؛'), fragment.lastIndexOf('،'), fragment.lastIndexOf('; '));
     const boundary = fragment.lastIndexOf(' ');
-    const shortened = (boundary > 35 ? fragment.slice(0, boundary) : fragment).trim();
+    let shortened;
+    if (clauseEnd > 40) shortened = fragment.slice(0, clauseEnd).replace(/[\s.،؛;,:\-–—]+$/, '');
+    else shortened = (boundary > 35 ? fragment.slice(0, boundary) : fragment).replace(/[\s.،؛;,:\-–—]+$/, '') + '…';
     if (shortened) summary += separator + shortened;
     break;
   }
@@ -1216,7 +1234,9 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   const jsonLd = schemaScript(schema) + schemaScript(crumbs) + schemaScript(faqSchema);
   const enStaticPage = !isJob && EN_SCHOLARSHIP_IDS.has(String(item.id));
   // A job with English text gets a real page at /en/job/<id>/ from generate-english-jobs.mjs.
-  const enJobPage = isJob && Boolean(englishTitle(item));
+  // generate-english-jobs.mjs only writes pages for open jobs, so an expired or removed job has
+  // no /en/job/<id>/ page and must not link to one.
+  const enJobPage = isJob && !expired && Boolean(englishTitle(item));
   const enPath = enStaticPage ? '/en/scholarship/' + id + '/' : enJobPage ? '/en/job/' + id + '/' : (isJob ? '/en/job.html?id=' + id : '/en/scholarship.html?id=' + id);
   const backPath = isJob ? '/#jobs' : '/#scholarships';
   const dl = String(item.deadline || '').slice(0, 10);
