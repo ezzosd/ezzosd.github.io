@@ -436,7 +436,24 @@ const SCHOOL_BY_SLUG = new Map();
 // so the key strips those before grouping; the display name is the variant used most often.
 const schoolKey = (name) => FOLD_LATIN(String(name || '').trim()).replace(/\s*\([^)]*\)\s*$/, '')
   .replace(/[^a-z0-9\u0600-\u06FF]+/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
-const schoolSlugFor = (name) => SCHOOL_SLUGS.get(schoolKey(name)) || '';
+const VERIFIED_IIS_SHARJAH = new Map([
+  ['202', '149'],
+  ['203', '150'],
+]);
+function schoolKeyForJob(job) {
+  const key = schoolKey(job.company);
+  if (key !== 'india international school' || !String(job.location || '').includes('الشارقة') || isoCountry(job.location) !== 'AE') return key;
+  const postingId = VERIFIED_IIS_SHARJAH.get(String(job.id));
+  if (!postingId) return key;
+  try {
+    const url = new URL(job.apply_link || job.link);
+    if (url.protocol === 'https:' && url.hostname === 'paceeducation.com' &&
+        url.pathname === '/careers/index.php' && url.searchParams.get('page') === 'job' &&
+        url.searchParams.get('id') === postingId) return 'india international school llc';
+  } catch { /* Unknown source: keep the existing grouping. */ }
+  return key;
+}
+const schoolSlugFor = (job) => SCHOOL_SLUGS.get(schoolKeyForJob(job)) || '';
 // Collective labels stored as an employer name are not a school. They used to get their own
 // directory page ("/school/school-2/", titled "مدارس ومؤسسات تعليمية"), which is a placeholder,
 // so their listings stay on the job pages without a school page behind them.
@@ -460,7 +477,7 @@ function buildSchools(rows) {
   for (const job of rows) {
     const name = String(job.company || '').trim().replace(/\s+/g, ' ');
     if (!name) continue;
-    const key = schoolKey(name);
+    const key = schoolKeyForJob(job);
     if (GENERIC_EMPLOYERS.has(key)) continue;
     let school = map.get(key);
     if (!school) { school = { key, name, names: new Map(), jobs: [], cities: new Map(), countries: new Map(), isos: new Map() }; map.set(key, school); }
@@ -693,11 +710,18 @@ function renderSchool(school, lang, all) {
   const payLines = schoolPayLines(school);
   const nearby = nearbySchools(school, all);
   const writtenIntro = info ? (ar ? info.intro : info.introEn) : '';
-  const sourceLine = info && info.source
-    ? '<p class="src">' + (ar ? 'المصدر: ' : 'Source: ') + '<a href="' + escapeHtml(info.source) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml((ar ? info.sourceLabel : (info.sourceLabelEn || info.sourceLabel)) || (ar ? 'الموقع الرسمي للمدرسة' : 'the school\'s own website')) + '</a>' + (info.checked ? ' · ' + (ar ? 'تم التحقق ' : 'checked ') + escapeHtml(info.checked) : '') + '</p>'
+  const officialSources = info && info.source ? [
+    { url: info.source, label: (ar ? info.sourceLabel : (info.sourceLabelEn || info.sourceLabel)) || (ar ? 'الموقع الرسمي للمدرسة' : "the school's own website") },
+    ...(ar && Array.isArray(info.sources) ? info.sources : []),
+  ].filter((entry) => entry && safeUrl(entry.url) && entry.label) : [];
+  const sourceLine = officialSources.length
+    ? '<p class="src">' + (ar ? (officialSources.length > 1 ? 'المصادر: ' : 'المصدر: ') : 'Source: ') +
+      officialSources.map(({ url, label }) => '<a href="' + escapeHtml(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(label) + '</a>').join(' · ') +
+      (info.checked ? ' · ' + (ar ? 'تم التحقق ' : 'checked ') + escapeHtml(info.checked) : '') + '</p>'
     : '';
   const aboutHtml = writtenIntro
-    ? '<section class="s-about"><h2>' + (ar ? 'عن المدرسة' : 'About the school') + '</h2><p>' + escapeHtml(writtenIntro) + '</p>' + sourceLine + '</section>'
+    ? '<section class="s-about"><h2>' + (ar ? 'عن المدرسة' : 'About the school') + '</h2>' +
+      String(writtenIntro).trim().split(/\n[ \t]*\n/).map((paragraph) => '<p>' + escapeHtml(paragraph.trim()) + '</p>').join('') + sourceLine + '</section>'
     : '';
   const chipsHtml = ar && (subjects.length || stages.length)
     ? '<h2>' + (ar ? 'المواد والمراحل' : 'Subjects and stages') + '</h2><div class="s-chips">' +
@@ -949,7 +973,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   const meta = isJob ? (opts.meta || jobMeta(item.description)) : {};
   // A job page points at its employer's school page: one clear link, with how many roles
   // that school has open right now.
-  const employerSlug = isJob ? schoolSlugFor(company) : '';
+  const employerSlug = isJob ? schoolSlugFor(item) : '';
   const employerSchool = employerSlug ? SCHOOL_BY_SLUG.get(employerSlug) : null;
   const employerOpen = employerSchool ? employerSchool.jobs.filter((job) => !isExpired(job)).length : 0;
   const employerCard = employerSchool
@@ -1203,7 +1227,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   const neutralLinks = (() => {
     if (!neutralClosed) return '';
     const out = [];
-    const slug = isJob ? schoolSlugFor(company) : '';
+    const slug = isJob ? schoolSlugFor(item) : '';
     if (slug) out.push('<a href="/school/' + slug + '/">صفحة المدرسة</a>');
     const iso = isoCountry(item.location);
     const page = iso ? SCHOOL_COUNTRY_PAGE[iso] : '';
@@ -1237,8 +1261,8 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + backPath + '">' + (isJob ? 'جميع الوظائف' : 'جميع المنح') + '</a><a href="' + enPath + '" lang="en" hreflang="en">English</a></nav></header>',
     '<main><div class="crumb"><a href="/">الرئيسية</a><span>‹</span><a href="' + backPath + '">' + (isJob ? 'الوظائف' : 'المنح') + '</a><span>‹</span><span>التفاصيل</span></div>',
     '<article id="content"' + (guard ? ' data-deadline="' + dl + '"' : '') + '><span class="tag">' + (isJob ? 'وظيفة تعليمية' : 'منحة دراسية') + '</span>' + (isFeaturedItem(item, isJob) ? FEATURED_BADGE : ''),
-    '<h1>' + escapeHtml(title) + '</h1><div class="org">' + (isJob && schoolSlugFor(company)
-      ? '<a href="/school/' + schoolSlugFor(company) + '/" style="color:#2563eb;text-decoration:underline">' + escapeHtml(company) + '</a>'
+    '<h1>' + escapeHtml(title) + '</h1><div class="org">' + (isJob && schoolSlugFor(item)
+      ? '<a href="/school/' + schoolSlugFor(item) + '/" style="color:#2563eb;text-decoration:underline">' + escapeHtml(company) + '</a>'
       : escapeHtml(company)) + '</div>',
     updatedHtml,
     addedHtml,
