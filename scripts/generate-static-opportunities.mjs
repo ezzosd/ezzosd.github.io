@@ -364,8 +364,11 @@ const COUNTRY_ISO = [['الإمارات','AE'],['قطر','QA'],['السعودي�
 const AR_MARKS = /[\u064B-\u0652\u0670\u0640]/g;
 function plainArabic(v) { return String(v || '').replace(AR_MARKS, ''); }
 function isoCountry(text) {
-  const t = plainArabic(text);
-  for (const [name, code] of COUNTRY_ISO) if (t.includes(plainArabic(name))) return code;
+  // Match the country component, not the full location: "عمّان، الأردن" contains
+  // the city name "عمان", which must never be mistaken for the country of Oman.
+  const parts = String(text || '').split(/[،,]/).map((part) => plainArabic(part).trim()).filter(Boolean);
+  const country = parts.length > 1 ? parts[parts.length - 1] : (parts[0] || '');
+  for (const [name, code] of COUNTRY_ISO) if (country === plainArabic(name)) return code;
   return '';
 }
 // Employment type only when the listing's own text says it (type field, title, description, requirements).
