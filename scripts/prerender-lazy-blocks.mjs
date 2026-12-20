@@ -218,6 +218,36 @@ for (const slug of typeDirs) {
 // ---- Guides: the "related jobs" panel ----
 // Same rows, same markup and same data-tg-ids the guide's own script writes, so the script
 // finds the list already there and leaves it alone.
+//
+// A guide that is about one country shows that country's adverts only. It used to match on the
+// guide's keywords, and "الرياض" (Riyadh) matched inside "الرياضيات" (mathematics), so the Saudi
+// licence guide listed maths jobs from Morocco, Tunisia, Egypt and Jordan. Guides with no country
+// keep the keyword match, now on whole words so a keyword cannot match inside a longer one.
+const GUIDE_COUNTRY = {
+  'apply-uae-schools': 'uae',
+  'uae-teacher-licence': 'uae',
+  'uae-public-schools-teaching': 'uae',
+  'switching-schools-uae': 'uae',
+  'dubai-khda-teacher-hiring': 'uae',
+  'qatar-teacher-licence': 'qatar',
+  'qatar-teacher-jobs': 'qatar',
+  'saudi-teacher-licence': 'saudi-arabia',
+  'saudi-teacher-jobs': 'saudi-arabia',
+  'saudi-work-conditions-egyptian-teachers': 'saudi-arabia',
+  'bahrain-teacher-jobs': 'bahrain',
+  'kuwait-teacher-jobs': 'kuwait',
+  'oman-teacher-jobs': 'oman',
+};
+// The country hubs already carry the aliases their own scripts match on; reuse them so a guide
+// and its country page can never disagree about what "قطر" or "الإمارات" covers.
+const countryAliases = {};
+for (const slug of countryDirs) {
+  const hub = await readFile(path.join(ROOT, 'jobs', slug, 'index.html'), 'utf8').catch(() => null);
+  const m = hub && /const aliases=(\[[^\]]*\])/.exec(hub);
+  if (m) countryAliases[slug] = JSON.parse(m[1]).map((a) => String(a).trim().toLocaleLowerCase('ar'));
+}
+const kwHit = (text, kw) => new RegExp('(^|[^\\p{L}\\p{N}])' + kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}\\p{N}])', 'u').test(text);
+
 const guideDirs = (await readdir(path.join(ROOT, 'guides'), { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name);
 let guideRows = 0;
 for (const slug of guideDirs) {
@@ -226,13 +256,17 @@ for (const slug of guideDirs) {
   if (!html) continue;
   if (!html.includes('<!--TG_SSR:jobs-->') && !html.includes('<div id="tg-jobs"><p class="muted">جارٍ تحميل الوظائف...</p></div>')) continue;
   const kwMatch = /var KW=(\[[^\]]*\]),MAX=(\d+)/.exec(html);
-  if (!kwMatch) continue;
-  const KW = JSON.parse(kwMatch[1]).map((k) => String(k).toLowerCase());
-  const MAX = Number(kwMatch[2]);
+  const KW = kwMatch ? JSON.parse(kwMatch[1]).map((k) => String(k).toLowerCase()) : [];
+  const MAX = kwMatch ? Number(kwMatch[2]) : 8;
+  const aliases = countryAliases[GUIDE_COUNTRY[slug] || ''] || [];
   const matched = jobs.filter(isOpen).sort(byNewest).filter((j) => {
+    if (aliases.length) {
+      const loc = String(j.location || '').toLocaleLowerCase('ar');
+      return aliases.some((a) => loc.includes(a));
+    }
     const m = meta(j.description);
     const t = [j.title, m.specialty, m.stage, j.location, m.city].join(' ').toLowerCase();
-    return !KW.length || KW.some((k) => t.includes(k));
+    return !KW.length || KW.some((k) => kwHit(t, k));
   });
   const rows = matched.slice(0, MAX);
   guideRows += rows.length;
