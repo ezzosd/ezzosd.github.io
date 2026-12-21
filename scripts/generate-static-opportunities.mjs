@@ -10,6 +10,7 @@ import { createRequire } from 'node:module';
 const { tgWin } = createRequire(import.meta.url)('../tg-windows.js');
 import { englishScholarship } from './lib/english-scholarship.mjs';
 import { guidesBlock, guidesForJob, guidesForSchool, GUIDES_CSS } from './guides-links.mjs';
+import { isoCountry } from './lib/country-iso.mjs';
 
 // The date the employer posted each job, read from the advert itself and kept in
 // data/posted-dates.json (id -> YYYY-MM-DD). JobPosting.datePosted must be that date,
@@ -382,17 +383,10 @@ function adMarkup() {
 }
 
 
-const COUNTRY_ISO = [['الإمارات','AE'],['قطر','QA'],['السعودية','SA'],['المملكة العربية السعودية','SA'],['عمان','OM'],['سلطنة عمان','OM'],['البحرين','BH'],['الكويت','KW'],['مصر','EG'],['الأردن','JO'],['العراق','IQ'],['لبنان','LB'],['المغرب','MA'],['تونس','TN'],['الجزائر','DZ'],['ليبيا','LY'],['السودان','SD'],['اليمن','YE'],['تركيا','TR'],['بريطانيا','GB'],['المملكة المتحدة','GB'],['الولايات المتحدة','US'],['أمريكا','US'],['كندا','CA'],['أستراليا','AU'],['ألمانيا','DE'],['فرنسا','FR'],['ماليزيا','MY'],['سنغافورة','SG'],['الصين','CN'],['اليابان','JP'],['كوريا','KR'],['الهند','IN'],['باكستان','PK'],['نيجيريا','NG'],['كينيا','KE'],['UAE','AE'],['Qatar','QA'],['Saudi','SA'],['Oman','OM'],['Bahrain','BH'],['Kuwait','KW'],['Egypt','EG'],['Jordan','JO'],['UK','GB'],['United Kingdom','GB'],['China','CN'],['Malaysia','MY']];
+// The country a listing is in, read from the place text the advert writes. The aliases live in
+// scripts/lib/country-iso.mjs so the English job pages read the same place text the same way.
 const AR_MARKS = /[\u064B-\u0652\u0670\u0640]/g;
 function plainArabic(v) { return String(v || '').replace(AR_MARKS, ''); }
-function isoCountry(text) {
-  // Match the country component, not the full location: "عمّان، الأردن" contains
-  // the city name "عمان", which must never be mistaken for the country of Oman.
-  const parts = String(text || '').split(/[،,]/).map((part) => plainArabic(part).trim()).filter(Boolean);
-  const country = parts.length > 1 ? parts[parts.length - 1] : (parts[0] || '');
-  for (const [name, code] of COUNTRY_ISO) if (country === plainArabic(name)) return code;
-  return '';
-}
 // Employment type only when the listing's own text says it (type field, title, description, requirements).
 function employmentType(text) {
   const t = String(text || '');
@@ -423,12 +417,43 @@ const REGION_BY_CITY = {
   'مدينة الكويت': 'العاصمة', 'حولي': 'حولي', 'السالمية': 'حولي', 'الفروانية': 'الفروانية', 'الجهراء': 'الجهراء', 'الأحمدي': 'الأحمدي',
   'المنامة': 'العاصمة', 'المحرق': 'المحرق', 'الرفاع': 'الجنوبية', 'مدينة عيسى': 'الجنوبية',
   'مسقط': 'مسقط', 'صلالة': 'ظفار', 'بركاء': 'جنوب الباطنة', 'صحار': 'شمال الباطنة', 'نزوى': 'الداخلية',
-  'القاهرة': 'القاهرة', 'الجيزة': 'الجيزة', 'الإسكندرية': 'الإسكندرية'
+  'القاهرة': 'القاهرة', 'الجيزة': 'الجيزة', 'الإسكندرية': 'الإسكندرية',
+  // Cities whose first-level region is fixed and well documented, so a listing that names the city
+  // only still carries the region Google expects. Country-level listings stay without one.
+  'القاهرة الجديدة': 'القاهرة', '6 أكتوبر': 'الجيزة',
+  'الدار البيضاء': 'الدار البيضاء-سطات', 'الرباط': 'الرباط-سلا-القنيطرة', 'مراكش': 'مراكش-آسفي',
+  'عمّان': 'محافظة العاصمة', 'عمان': 'محافظة العاصمة',
+  'تونس': 'تونس', 'المرسى': 'تونس',
+  'ثول': 'منطقة مكة المكرمة', 'الجبيل': 'المنطقة الشرقية',
+  'اللؤلؤة': 'الدوحة', 'حمالة': 'الشمالية', 'سلوى': 'حولي'
 };
 // A postal code is used only when the listing itself writes one; a PO box is not a postal code.
 function postalCodeFrom(text) {
   const m = String(text || '').match(/(?:الرمز\s*البريدي|postal\s*code|zip\s*code|zip)\s*[:\-]?\s*([0-9]{4,6})/i);
   return m ? m[1] : '';
+}
+
+// The postal address a job page prints in its JobPosting. Every part comes from the advert's own
+// place text: the country, the city, and the first-level region when the advert names one (a
+// three-part place such as «٦ أكتوبر، الجيزة، مصر» carries the governorate in the middle). Nothing
+// is invented, so a listing that names the country only gets an address with the country only,
+// which is what Google requires, instead of no jobLocation at all.
+function jobPostalAddress(location, meta, extraText) {
+  const iso = isoCountry(location);
+  if (!iso) return null;
+  const parts = String(location || '').split(/[،,]/).map((part) => part.trim()).filter(Boolean);
+  const city = jobCity(meta, location);
+  const address = { '@type': 'PostalAddress', addressCountry: iso };
+  if (city) address.addressLocality = city;
+  // The middle part of a three-part place is the region the advert itself states; otherwise the
+  // city's own first-level region from the table above.
+  const middle = parts.length >= 3 ? parts[parts.length - 2] : '';
+  const region = String(meta.addressRegion || '').trim() || middle || REGION_BY_CITY[plainArabic(city)] || '';
+  if (region) address.addressRegion = region;
+  const postal = meta.postalCode || postalCodeFrom([location, meta.city, extraText].join(' '));
+  if (postal) address.postalCode = String(postal).trim();
+  if (meta.streetAddress) address.streetAddress = String(meta.streetAddress).trim();
+  return address;
 }
 
 // ── School pages: /school/<slug>/ and /en/school/<slug>/ ──────────────────
@@ -1129,20 +1154,15 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     if (sourceDate) schema.datePosted = sourceDate;
     else if (item.created_at) schema.datePosted = String(item.created_at).slice(0, 10);
     if (apply) schema.directApply = true;
-    if (meta.remote === true) schema.jobLocationType = 'TELECOMMUTE';
-    else if (location || meta.city) {
-      const iso = isoCountry(location);
-      if (iso) {
-        const city = jobCity(meta, location);
-        const address = {'@type':'PostalAddress','addressCountry':iso};
-        if (city) address.addressLocality = city;
-        const region = meta.addressRegion || REGION_BY_CITY[plainArabic(city)] || (iso === 'AE' && EMIRATE_CITIES.includes(plainArabic(city)) ? city : '');
-        if (region) address.addressRegion = region;
-        const postal = meta.postalCode || postalCodeFrom([item.location, descriptionRaw, requirements].join(' '));
-        if (postal) address.postalCode = String(postal).trim();
-        if (meta.streetAddress) address.streetAddress = String(meta.streetAddress).trim();
-        schema.jobLocation = {'@type':'Place','address':address};
-      }
+    if (meta.remote === true && isoCountry(location)) {
+      // A work-from-home advert needs both properties: Google rejects TELECOMMUTE on its own.
+      schema.jobLocationType = 'TELECOMMUTE';
+      schema.applicantLocationRequirements = {'@type': 'Country', name: COUNTRY_EN[isoCountry(location)] || isoCountry(location)};
+    } else {
+      // Every open listing carries a jobLocation: Google Jobs requires the field, and a listing
+      // without it drops out of the job results entirely.
+      const address = jobPostalAddress(location, meta, [descriptionRaw, requirements].join(' '));
+      if (address) schema.jobLocation = {'@type':'Place','address':address};
     }
     const et = employmentType([item.type, title, plainText(descriptionRaw), plainText(requirements)].join(' '));
     if (et) schema.employmentType = et;

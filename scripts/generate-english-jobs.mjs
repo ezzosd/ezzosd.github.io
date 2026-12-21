@@ -13,6 +13,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { isoCountry } from './lib/country-iso.mjs';
 
 const { tgWin } = createRequire(import.meta.url)('../tg-windows.js');
 const TGFilters = createRequire(import.meta.url)('../tg-filters.js');
@@ -361,10 +362,12 @@ const seoTitle = (() => {
   if (en.jobType === 'Full-time') schema.employmentType = 'FULL_TIME';
   else if (en.jobType === 'Part-time') schema.employmentType = 'PART_TIME';
   else if (en.jobType === 'Fixed-term contract') schema.employmentType = 'CONTRACTOR';
-  const iso = { UAE: 'AE', Qatar: 'QA', Kuwait: 'KW', 'Saudi Arabia': 'SA', Bahrain: 'BH', Oman: 'OM', Egypt: 'EG', Jordan: 'JO', Morocco: 'MA' }[en.country];
-  if (iso || en.city) {
-    const address = { '@type': 'PostalAddress' };
-    if (iso) address.addressCountry = iso;
+  // The country comes from the advert's own place text when the English fields do not name one, and
+  // a JobPosting is never written without an addressCountry: Google drops a posting that has a
+  // place with no country, so the address is skipped rather than half-filled.
+  const iso = { UAE: 'AE', Qatar: 'QA', Kuwait: 'KW', 'Saudi Arabia': 'SA', Bahrain: 'BH', Oman: 'OM', Egypt: 'EG', Jordan: 'JO', Morocco: 'MA' }[en.country] || isoCountry(row.location);
+  if (iso) {
+    const address = { '@type': 'PostalAddress', addressCountry: iso };
     if (en.city) address.addressLocality = en.city;
     schema.jobLocation = { '@type': 'Place', address };
   }

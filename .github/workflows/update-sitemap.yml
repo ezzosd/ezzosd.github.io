@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/generate-static-opportunities.mjs'
+      - 'scripts/lib/country-iso.mjs'
       - 'scripts/merge-duplicate-jobs.mjs'
       - 'scripts/generate-listings.mjs'
       - 'scripts/guides-links.mjs'
