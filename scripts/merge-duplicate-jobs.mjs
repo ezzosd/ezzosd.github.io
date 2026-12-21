@@ -148,7 +148,21 @@ for (const [from, to] of Object.entries(redirects.jobs)) {
   const target = pages.get(String(to).trim());
   if (!target || target.stub || isGonePage(target.html)) { delete redirects.jobs[from]; redirectsDropped++; }
 }
-if (redirectsAdded || redirectsDropped) await writeFile(redirectsPath, JSON.stringify(redirects, null, 2) + '\n', 'utf8');
+// Scholarships follow the same rule. The loop above only knows job pages, so scholarship targets are
+// read here: an entry whose target is missing, a merged stub or the "no longer available" page is
+// dropped too. Two such entries (38 -> 15, 55 -> 143) sat in the map pointing at 404s on 21 Dec 2026.
+let scholarshipDropped = 0;
+if (redirects.scholarships) {
+  for (const [from, to] of Object.entries(redirects.scholarships)) {
+    let html = '';
+    try { html = await readFile(path.join(ROOT, 'scholarship', String(to).trim(), 'index.html'), 'utf8'); } catch { html = ''; }
+    const usable = html && !/http-equiv="refresh"/i.test(html) &&
+      !html.includes('لم تعد متاحة') && !html.includes('مدمجة في منحة أخرى');
+    if (!usable) { delete redirects.scholarships[from]; scholarshipDropped++; }
+  }
+}
+if (redirectsAdded || redirectsDropped || scholarshipDropped) await writeFile(redirectsPath, JSON.stringify(redirects, null, 2) + '\n', 'utf8');
 console.log('merge-duplicate-jobs: ' + stubWrites + ' merged stubs redirected, ' + dupWrites +
   ' duplicates redirected across ' + groupsTouched + ' groups; ' + redirectsAdded + ' redirect map entries saved, ' +
-  redirectsDropped + ' dead entries dropped, ' + stubRepairs + ' forwarding pages repaired.');
+  redirectsDropped + ' dead job entries and ' + scholarshipDropped + ' dead scholarship entries dropped, ' +
+  stubRepairs + ' forwarding pages repaired.');
