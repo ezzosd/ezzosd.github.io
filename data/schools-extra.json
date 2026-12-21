@@ -33,6 +33,17 @@
       "iso": "AE",
       "website": "https://www.gemswinchesterschool-dubai.com/About-Us/Our-School",
       "checked": "2026-12-18"
+    },
+    {
+      "slug": "yasmina-british-academy",
+      "name": "Yasmina British Academy",
+      "cityAr": "أبوظبي",
+      "cityEn": "Abu Dhabi",
+      "countryAr": "الإمارات العربية المتحدة",
+      "countryEn": "United Arab Emirates",
+      "iso": "AE",
+      "website": "https://www.yasminabritishacademy.ae/",
+      "checked": "2026-12-19"
     }
   ]
 }

@@ -24,6 +24,7 @@ on:
       - 'scripts/mark-thin-english.mjs'
       - 'scripts/inject-job-insights.mjs'
       - 'data/translations.json'
+      - 'data/schools-extra.json'
   schedule:
     # Four times a day, timed for Cairo: 06:07, 12:07, 18:07 and 23:07 (UTC+2 in winter).
     # GitHub cron runs in UTC only, so in Cairo's summer time (UTC+3) these land an hour later.
