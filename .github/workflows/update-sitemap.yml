@@ -112,6 +112,14 @@ jobs:
       - name: Generate the RSS feed of new listings
         run: node scripts/generate-feed.mjs
 
+      # Guard (added 21 Dec 2026): on 18 Dec a single merge run retargeted 97 forwarding pages at one
+      # job page, and an earlier one collapsed Key Stage 1 into Key Stage 2. Both shipped before anyone
+      # saw them. This compares data/redirects.json with the reviewed baseline data/redirects.approved.json
+      # and fails the run here, before the commit and before the deploy, when the change is not a small
+      # sane addition. Rules and the approval step are documented in scripts/check-redirects.mjs.
+      - name: Check the redirect map against the approved baseline
+        run: node scripts/check-redirects.mjs
+
       - name: Commit if changed
         run: |
           if git diff --quiet; then
@@ -149,6 +157,9 @@ jobs:
             node scripts/mark-thin-arabic.mjs
             node scripts/generate-sitemap.mjs
             node scripts/generate-feed.mjs
+            # Same guard as before the commit: the regenerated map after taking the newest main
+            # must pass too, or this run stops without pushing.
+            node scripts/check-redirects.mjs
             git add -A
             if git diff --cached --quiet; then
               echo "Nothing left to commit after taking the newest main."
