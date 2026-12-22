@@ -471,6 +471,7 @@ const COUNTRY_HUB_REF = {
   JO: { slug: 'jordan', label: 'الأردن' },
   TN: { slug: 'tunisia', label: 'تونس' },
   EG: { slug: 'egypt', label: 'مصر' },
+  MA: { slug: 'morocco', label: 'المغرب' },
 };
 const SCHOOL_NAME_EN = {
   'asq-international': 'ASQ International',
@@ -1046,16 +1047,22 @@ function renderPage(kind, item, allRows = [], opts = {}) {
       : body;
     const clauseEnd = withoutLead.search(/[.؟!]\s/);
     const firstClauseRaw = clauseEnd > 0 ? withoutLead.slice(0, clauseEnd + 1) : withoutLead;
-    const clause = firstClauseRaw.length >= 40 && !(cleanText(company) && firstClauseRaw.includes(cleanText(company))) ? firstClauseRaw : '';
-    let out = '';
-    for (const part of [lead, closing]) {
-      if (!part) continue;
-      const next = out ? out + ' ' + part : part;
-      if (next.length <= 165) out = next;
+    const clause = firstClauseRaw.length >= 40 && !firstClauseRaw.includes('آخر موعد للتقديم') && !(cleanText(company) && firstClauseRaw.includes(cleanText(company))) ? firstClauseRaw : '';
+    // The snippet always opens with the role, the school and the place. When that lead is longer
+    // than the snippet it is cut at a word boundary; the closing date is never allowed to take its
+    // place at the front, and it always sits at the end.
+    const LIMIT = 165;
+    const tail = closing ? ' ' + closing : '';
+    let out = lead;
+    if (out.length + tail.length > LIMIT) {
+      const budget = LIMIT - tail.length;
+      const cut = out.slice(0, Math.max(budget - 1, 0));
+      const boundary = cut.lastIndexOf(' ');
+      out = (boundary > 80 ? cut.slice(0, boundary) : cut).replace(/[\s،,.:;–-]+$/, '') + '.';
     }
     // The advert's own words fill what is left, shortened at a word boundary so the snippet never
     // stops inside a word; a fragment shorter than 40 characters says too little to earn its place.
-    const room = 165 - out.length - 1;
+    const room = LIMIT - out.length - tail.length - 1;
     if (clause && room >= 40) {
       let piece = clause;
       if (piece.length > room) {
@@ -1066,6 +1073,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
       piece = piece.replace(/[\s،,.:;–-]+$/, '');
       if (piece.length >= 40) out = out + ' ' + piece + '.';
     }
+    if (tail && out.length + tail.length <= LIMIT) out = out + tail;
     return out || 'تفاصيل الوظيفة التعليمية وشروط التقديم عبر TeachGrant.';
   })();
   const summaryParts = [title, location !== 'غير محددة' ? location : '', plainText(descriptionRaw), plainText(requirements), fundingText]
@@ -1555,7 +1563,7 @@ function countPhrase(n) {
   // Non-breaking space: the count and its noun wrap as one unit instead of splitting a heading.
   return arJobsWord(n).replace(' ', '\u00A0').replace('لا\u00A0وظائف مفتوحة', 'لا وظائف مفتوحة');
 }
-const HUB_COUNTRY = { QA: { slug: 'qatar', label: 'قطر', heading: 'وظائف معلمين في قطر 2027' }, AE: { slug: 'uae', label: 'الإمارات', heading: 'وظائف معلمين في الإمارات 2027' }, SA: { slug: 'saudi-arabia', label: 'السعودية', heading: 'وظائف معلمين في السعودية 2027' }, KW: { slug: 'kuwait', label: 'الكويت', heading: 'وظائف معلمين في الكويت 2027' }, OM: { slug: 'oman', label: 'عُمان', heading: 'وظائف معلمين في عُمان 2027' }, BH: { slug: 'bahrain', label: 'البحرين', heading: 'وظائف معلمين في البحرين 2027' }, JO: { slug: 'jordan', label: 'الأردن', heading: 'وظائف معلمين في الأردن 2027' }, TN: { slug: 'tunisia', label: 'تونس', heading: 'وظائف معلمين في تونس 2027' } };
+const HUB_COUNTRY = { QA: { slug: 'qatar', label: 'قطر', heading: 'وظائف معلمين في قطر 2027' }, AE: { slug: 'uae', label: 'الإمارات', heading: 'وظائف معلمين في الإمارات 2027' }, SA: { slug: 'saudi-arabia', label: 'السعودية', heading: 'وظائف معلمين في السعودية 2027' }, KW: { slug: 'kuwait', label: 'الكويت', heading: 'وظائف معلمين في الكويت 2027' }, OM: { slug: 'oman', label: 'عُمان', heading: 'وظائف معلمين في عُمان 2027' }, BH: { slug: 'bahrain', label: 'البحرين', heading: 'وظائف معلمين في البحرين 2027' }, JO: { slug: 'jordan', label: 'الأردن', heading: 'وظائف معلمين في الأردن 2027' }, TN: { slug: 'tunisia', label: 'تونس', heading: 'وظائف معلمين في تونس 2027' }, MA: { slug: 'morocco', label: 'المغرب', heading: 'وظائف معلمين في المغرب 2027' } };
 // Subject hubs, matched against the listing's own specialty text. A value that reads as a
 // qualification rather than a subject is skipped instead of being forced into a bucket.
 const HUB_SUBJECTS = [
@@ -1691,7 +1699,8 @@ const COUNTRY_LEAD = {
   bahrain: 'البحرين أصغر سوق تعليمي في الخليج',
   egypt: 'مصر أكبر سوق تعليم خاص في المنطقة',
   jordan: 'الأردن',
-  tunisia: 'تونس'
+  tunisia: 'تونس',
+  morocco: 'المغرب سوق المدارس الفرنسية والبريطانية'
 };
 function topEntries(map, n) {
   return [...map.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]))).slice(0, n);
