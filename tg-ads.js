@@ -21,7 +21,9 @@
   };
   var vw = Math.min(w.screen && w.screen.width || 9999, w.innerWidth || 9999), unit = vw < 768 ? UNITS.s : (vw < 900 ? UNITS.m : UNITS.l);
   var path = location.pathname.replace(/^\/en(?=\/)/, '') || '/';
-  var noAds = /^\/(admin|privacy-policy|terms|contact|about|404\.html|job\.html|scholarship\.html)(\/|$)/.test(path) || path === '/';
+  /* Job pages carry no ad: the network served affiliate creatives (AliExpress) there and the owner
+     asked for the affiliate link to go (22 Dec 2026). The listing and hub pages keep their ads. */
+  var noAds = /^\/(admin|job|privacy-policy|terms|contact|about|404\.html|scholarship\.html)(\/|$)/.test(path) || path === '/';
   var admin = false; try { admin = sessionStorage.getItem('tb_admin_mode') === '1'; } catch (e) {}
   function consentOk() { return w.TG_CONSENT_OK === true; }
   function adBox(slot) { return (slot.closest && slot.closest('.teachgrant-desktop-ad, .teachgrant-side-ad, .tg-page-ad, .tg-mid-ad')) || slot; }

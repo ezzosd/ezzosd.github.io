@@ -215,8 +215,13 @@ for (const slug of guideSlugs) {
 }
 const guideHubUrl = '  <url><loc>' + SITE + '/guides/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
 
-const listedJobs = openJobs.filter((j) => hasPage(jobPages)(j.id));
-const listedScholarships = publicScholarships.filter((s) => hasPage(scholarshipPages)(s.id));
+// A detail page is listed only when the page itself is indexable: the thin-content pass writes
+// noindex into a page it keeps out of the index, and an expired or thin advert must leave the
+// sitemap with it (job 1263 was listed while its own page said noindex).
+const indexableJobIds = new Set(await indexableDirs('job'));
+const indexableScholarshipIds = new Set(await indexableDirs('scholarship'));
+const listedJobs = openJobs.filter((j) => hasPage(jobPages)(j.id) && indexableJobIds.has(String(j.id)));
+const listedScholarships = publicScholarships.filter((s) => hasPage(scholarshipPages)(s.id) && indexableScholarshipIds.has(String(s.id)));
 const newIdCount = listedJobs.length + listedScholarships.length + enScholarships.length + enJobs.length;
 if (newIdCount === 0) fail('Supabase returned no jobs and no scholarships; leaving sitemap.xml untouched.');
 if (oldIdCount >= 20 && newIdCount < oldIdCount * 0.5) {
@@ -263,6 +268,41 @@ const scholarshipBlocks = [
   ...listedScholarships.map((s) => entry('scholarship', s, '0.8', enScholarshipSet.has(String(s.id)) ? SITE + '/en/scholarship/' + String(s.id) + '/' : '')),
   ...listedScholarships.filter((s) => enScholarshipSet.has(String(s.id))).map((s) => englishEntry('scholarship', String(s.id), SITE + '/en/scholarship/' + String(s.id) + '/', '0.7')),
 ];
+
+// One source for every place the same number is printed: the Arabic home, the English home and the
+// sitemaps all take the count from the list the sitemaps actually carry, so the three can no longer
+// drift apart (they read 1,278 / 1,247 / 1,279 on 22 Dec 2026).
+const fmtCount = (n) => Number(n).toLocaleString('en-US');
+const homeCountries = new Set();
+for (const row of listedJobs) {
+  const place = String(row.location || '').split(/[،,]/).pop().trim();
+  if (place) homeCountries.add(place);
+}
+async function writeHomeCounts() {
+  const jobN = listedJobs.length, schN = listedScholarships.length, countryN = homeCountries.size;
+  const writes = [];
+  const arFile = path.join(ROOT, 'index.html');
+  const enFile = path.join(ROOT, 'en', 'index.html');
+  let ar = await readFile(arFile, 'utf8');
+  const arNext = ar
+    .replace(/<!--TG_SSR:tgStatJobs-->[\s\S]*?<!--\/TG_SSR:tgStatJobs-->/, '<!--TG_SSR:tgStatJobs-->' + fmtCount(jobN) + '<!--/TG_SSR:tgStatJobs-->')
+    .replace(/<!--TG_SSR:tgStatScholarships-->[\s\S]*?<!--\/TG_SSR:tgStatScholarships-->/, '<!--TG_SSR:tgStatScholarships-->' + fmtCount(schN) + '<!--/TG_SSR:tgStatScholarships-->')
+    .replace(/<!--TG_SSR:tgStatCountries-->[\s\S]*?<!--\/TG_SSR:tgStatCountries-->/, '<!--TG_SSR:tgStatCountries-->' + fmtCount(countryN) + '<!--/TG_SSR:tgStatCountries-->')
+    .replace(/(عرض \d+ من أصل )[\d,]+( وظيفة)/, '$1' + fmtCount(jobN) + '$2')
+    .replace(/(عرض \d+ من أصل )[\d,]+( منحة)/, '$1' + fmtCount(schN) + '$2');
+  if (arNext !== ar) writes.push([arFile, arNext]);
+  let en = await readFile(enFile, 'utf8');
+  const enNext = en
+    .replace(/(<strong id="tgStatJobs">)[\s\S]*?(<\/strong>)/, '$1' + fmtCount(jobN) + '$2')
+    .replace(/(<strong id="tgStatScholarships">)[\s\S]*?(<\/strong>)/, '$1' + fmtCount(schN) + '$2')
+    .replace(/(<strong id="tgStatCountries">)[\s\S]*?(<\/strong>)/, '$1' + fmtCount(countryN) + '$2')
+    .replace(/(Showing \d+ of )[\d,]+( jobs)/, '$1' + fmtCount(jobN) + '$2')
+    .replace(/(Showing \d+ of )[\d,]+( scholarships)/, '$1' + fmtCount(schN) + '$2');
+  if (enNext !== en) writes.push([enFile, enNext]);
+  for (const [file, html] of writes) await writeFile(file, html, 'utf8');
+  console.log('Home counters: ' + fmtCount(jobN) + ' jobs, ' + fmtCount(schN) + ' scholarships, ' + countryN + ' countries (' + writes.length + ' file(s) updated).');
+}
+await writeHomeCounts();
 
 const childFile = (blocks) => header + '\n' + blocks.join('\n') + '\n</urlset>\n';
 const children = {

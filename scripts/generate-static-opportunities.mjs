@@ -1430,7 +1430,9 @@ function renderPage(kind, item, allRows = [], opts = {}) {
       '<button type="button" onclick="window.print()">طباعة</button></div>',
     '<div class="facts">' + factsHtml + '</div>' + hubLinksHtml + overviewHtml + content + extra,
     (source ? '<a class="source" href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">' + (isJob ? 'عرض المصدر الأصلي للإعلان' : 'عرض المصدر الرسمي للتحقق') + ' ↗</a>' : ''),
-    adMarkup(),
+    // Job pages carry no ad: the ad network served affiliate creatives (AliExpress) inside them and
+    // the owner asked for the affiliate link to go (22 Dec 2026). Scholarship pages keep the slot.
+    isJob ? '' : adMarkup(),
     (expired ? '' : apply ? '<a class="apply" href="' + escapeHtml(apply) + '" target="_blank" rel="noopener noreferrer">' + applyLabel + '</a>' : '<p>لم يتم إضافة رابط التقديم بعد.</p>'),
     (expired ? '' : '<p class="notemp">TeachGrant ليست جهة توظيف. التقديم يتم لدى المدرسة أو الجهة المعلنة عبر صفحتها الرسمية، ولا تدفع مالًا مقابل وظيفة أو منحة. <a href="/contact/">تواصل معنا</a></p>'),
     faqHtml,
