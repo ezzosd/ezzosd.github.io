@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const { tgWin } = createRequire(import.meta.url)('../tg-windows.js');
 import { englishScholarship } from './lib/english-scholarship.mjs';
+import { scholarship73Detail } from './lib/scholarship-73-detail.mjs';
 import { guidesBlock, guidesForJob, guidesForSchool, GUIDES_CSS } from './guides-links.mjs';
 import { isoCountry } from './lib/country-iso.mjs';
 
@@ -1533,7 +1534,7 @@ async function writeGenerated(kind, rows, relatedRows = rows) {
         await writeFile(oldFile, renderGone(kind), 'utf8');
         continue;
       }
-      const openRows = rows.filter((row) => !isExpired(row));
+      const openRows = relatedRows.filter((row) => !isExpired(row));
       await writeFile(oldFile, renderPage(kind, stale, openRows, { closedByRemoval: true, meta: stale.meta }), 'utf8');
     } catch { /* Keep unknown folders untouched. */ }
   }
@@ -1838,7 +1839,8 @@ const jobRedirects = redirectsFor('job');
 const scholarshipRedirects = redirectsFor('scholarship');
 const liveJobs = jobs.filter((row) => !archivedJobIds.has(String(row.id)) && !jobRedirects[String(row.id)]);
 const liveScholarships = publicScholarships.filter((row) => !scholarshipRedirects[String(row.id)]);
-EN_SCHOLARSHIP_IDS = new Set(liveScholarships.filter((row) => englishScholarship(row, TRANSLATIONS)).map((row) => String(row.id)));
+const detailScholarships = [...liveScholarships, ...(scholarshipRedirects['73'] ? [] : await scholarship73Detail(scholarships, todayCairo()))];
+EN_SCHOLARSHIP_IDS = new Set(detailScholarships.filter((row) => englishScholarship(row, TRANSLATIONS)).map((row) => String(row.id)));
 if (EN_SCHOLARSHIP_IDS.size) console.log('Scholarships with an English page: ' + EN_SCHOLARSHIP_IDS.size + '.');
 const merged = (jobs.length - liveJobs.length) + (publicScholarships.length - liveScholarships.length);
 if (merged) console.log('Skipping ' + merged + ' merged id(s) that have a forwarding page.');
@@ -1846,7 +1848,7 @@ const publicJobs = liveJobs;
 const schools = withExtraSchools(buildSchools(publicJobs));
 for (const school of schools) SCHOOL_BY_SLUG.set(school.slug, school);
 await writeGenerated('job', liveJobs, publicJobs);
-await writeGenerated('scholarship', liveScholarships);
+await writeGenerated('scholarship', detailScholarships, liveScholarships);
 await writeSchools(schools);
 await updateHubPages(publicJobs);
 await writeLlmsStats(publicJobs, publicScholarships, schools);
