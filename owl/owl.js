@@ -688,7 +688,7 @@
     }
     if (!st.country && R.listAll) {
       R.say = s.ar + ' — عندي ' + n + ' وظيفة مفتوحة في كل الدول. أحدثها:';
-      R.items = all.slice(0, 2).map(function (j) {
+      R.items = all.slice(0, 3).map(function (j) {
         return { url: '/job/' + encodeURIComponent(j.id) + '/', title: String(j.title || '').slice(0, 90), sub: String(j.company || '').slice(0, 46) + (j.location ? ' · ' + j.location : '') };
       });
       R.more = jobsUrl(); R.moreLabel = 'عرض كل ' + n + ' وظيفة';
@@ -722,7 +722,7 @@
     else if (changed.level && l) lead = l.ar + ' بس في ' + c.ar + ': ' + n + ' وظيفة ' + s.ar + '.';
     else lead = s.ar + ' في ' + c.ar + ': ' + n + ' وظيفة مفتوحة.';
     R.say = lead + ' أحدثها:';
-    R.items = all.slice(0, 2).map(function (j) {
+    R.items = all.slice(0, 3).map(function (j) {
       return { url: '/job/' + encodeURIComponent(j.id) + '/', title: String(j.title || '').slice(0, 90), sub: String(j.company || '').slice(0, 46) + (j.location ? ' · ' + j.location : '') };
     });
     R.more = jobsUrl(); R.moreLabel = 'عرض كل ' + n + ' وظيفة';
