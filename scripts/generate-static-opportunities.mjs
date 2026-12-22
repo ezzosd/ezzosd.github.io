@@ -470,6 +470,7 @@ const COUNTRY_HUB_REF = {
   BH: { slug: 'bahrain', label: 'البحرين' },
   JO: { slug: 'jordan', label: 'الأردن' },
   TN: { slug: 'tunisia', label: 'تونس' },
+  EG: { slug: 'egypt', label: 'مصر' },
 };
 const SCHOOL_NAME_EN = {
   'asq-international': 'ASQ International',
