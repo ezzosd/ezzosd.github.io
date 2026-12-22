@@ -3,6 +3,9 @@
   'use strict';
   if (window.__tgOwl) return;
   window.__tgOwl = true;
+  // Start the owl only after the page has loaded and the browser is idle: the character is
+  // decorative and its animation loop was competing with the first paint on mobile.
+  function tgOwlBoot() {
   var path = location.pathname;
   var en = /^\/en(\/|$)/.test(path) || document.documentElement.lang === 'en';
   var T = en ? {
@@ -884,4 +887,11 @@
     askAI: askAI
   };
 
+  }
+  function tgOwlSchedule() {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(tgOwlBoot, { timeout: 800 });
+    else window.setTimeout(tgOwlBoot, 0);
+  }
+  if (document.readyState === 'complete') tgOwlSchedule();
+  else window.addEventListener('load', tgOwlSchedule, { once: true });
 })();
