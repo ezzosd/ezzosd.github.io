@@ -458,6 +458,19 @@ function jobPostalAddress(location, meta, extraText) {
 
 // ── School pages: /school/<slug>/ and /en/school/<slug>/ ──────────────────
 const SCHOOL_COUNTRY_PAGE = { QA: 'qatar', SA: 'saudi-arabia', AE: 'uae' };
+// Every country that has a hub page, so a job page can always point at its own country hub.
+// The hubs rank at position 10-18 for the "teaching jobs in <country>" queries and, before this,
+// no job page linked to them, so the only pages Google crawls every day passed them nothing.
+const COUNTRY_HUB_REF = {
+  QA: { slug: 'qatar', label: 'قطر' },
+  AE: { slug: 'uae', label: 'الإمارات' },
+  SA: { slug: 'saudi-arabia', label: 'السعودية' },
+  KW: { slug: 'kuwait', label: 'الكويت' },
+  OM: { slug: 'oman', label: 'عُمان' },
+  BH: { slug: 'bahrain', label: 'البحرين' },
+  JO: { slug: 'jordan', label: 'الأردن' },
+  TN: { slug: 'tunisia', label: 'تونس' },
+};
 const SCHOOL_NAME_EN = {
   'asq-international': 'ASQ International',
   'isp-middle-east': 'ISP Middle East',
@@ -1008,24 +1021,71 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   const fundingText = isJob ? '' : plainText(item.funding);
   // Lead with the actual opportunity title and location, then add factual source text.
   // This keeps search snippets identifiable even when the source description is long.
+  const cleanText = (value) => String(value || '').replace(/\s+/g, ' ').trim();
+  // Job snippets are built from whole sentences. The previous builder joined the title, the place
+  // and the advert text and cut the result at 155 characters, so most job pages ended their snippet
+  // mid-sentence with no closing date and no reason to click. This version states the role, the
+  // school and the place, then the closing date the advert actually gave, then the first whole
+  // clause of the advert, shortened at a word boundary. A part that does not fit is dropped whole,
+  // and so is a clause that only repeats the school name the lead already gave.
+  const jobSummary = (() => {
+    const jobPlace = location !== 'غير محددة'
+      ? cleanText(location).split('،').map((part) => part.trim()).filter((part, i, all) => part && all.indexOf(part) === i).join('، ')
+      : '';
+    const lead = cleanText(title) + ' في ' + cleanText(company) + (jobPlace ? ' — ' + jobPlace : '') + '.';
+    const dl = String(item.deadline || '').slice(0, 10);
+    // Only a closing date the advert really gave goes into the snippet. A listing with no date
+    // says nothing here, so that room goes to the advert's own first clause instead.
+    const closing = /^\d{4}-\d{2}-\d{2}$/.test(dl) && !isExpired(item)
+      ? 'آخر موعد للتقديم: ' + dl + '.'
+      : '';
+    const body = cleanText(plainText(descriptionRaw));
+    const withoutLead = body.startsWith(cleanText(title))
+      ? body.slice(cleanText(title).length).replace(/^[\s—–\-:،.]+/, '')
+      : body;
+    const clauseEnd = withoutLead.search(/[.؟!]\s/);
+    const firstClauseRaw = clauseEnd > 0 ? withoutLead.slice(0, clauseEnd + 1) : withoutLead;
+    const clause = firstClauseRaw.length >= 40 && !(cleanText(company) && firstClauseRaw.includes(cleanText(company))) ? firstClauseRaw : '';
+    let out = '';
+    for (const part of [lead, closing]) {
+      if (!part) continue;
+      const next = out ? out + ' ' + part : part;
+      if (next.length <= 165) out = next;
+    }
+    // The advert's own words fill what is left, shortened at a word boundary so the snippet never
+    // stops inside a word; a fragment shorter than 40 characters says too little to earn its place.
+    const room = 165 - out.length - 1;
+    if (clause && room >= 40) {
+      let piece = clause;
+      if (piece.length > room) {
+        const cut = piece.slice(0, room);
+        const boundary = cut.lastIndexOf(' ');
+        piece = boundary > 35 ? cut.slice(0, boundary) : '';
+      }
+      piece = piece.replace(/[\s،,.:;–-]+$/, '');
+      if (piece.length >= 40) out = out + ' ' + piece + '.';
+    }
+    return out || 'تفاصيل الوظيفة التعليمية وشروط التقديم عبر TeachGrant.';
+  })();
   const summaryParts = [title, location !== 'غير محددة' ? location : '', plainText(descriptionRaw), plainText(requirements), fundingText]
     .map((part) => String(part || '').replace(/\s+/g, ' ').trim())
     .filter((part, index, all) => part && all.indexOf(part) === index);
-  let summary = '';
+  let scholarshipSummary = '';
   for (const part of summaryParts) {
-    const separator = summary ? ' — ' : '';
-    const remaining = 155 - summary.length - separator.length;
+    const separator = scholarshipSummary ? ' — ' : '';
+    const remaining = 155 - scholarshipSummary.length - separator.length;
     if (remaining <= 0) break;
     if (part.length <= remaining) {
-      summary += separator + part;
+      scholarshipSummary += separator + part;
       continue;
     }
     const fragment = part.slice(0, remaining);
     const boundary = fragment.lastIndexOf(' ');
     const shortened = (boundary > 35 ? fragment.slice(0, boundary) : fragment).trim();
-    if (shortened) summary += separator + shortened;
+    if (shortened) scholarshipSummary += separator + shortened;
     break;
   }
+  let summary = isJob ? jobSummary : scholarshipSummary;
   if (!summary) summary = isJob
     ? 'تفاصيل الوظيفة التعليمية وشروط التقديم عبر TeachGrant.'
     : 'تفاصيل المنحة الدراسية وشروط التقديم عبر TeachGrant.';
@@ -1215,6 +1275,15 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   const relatedMarkup = relatedRows.length
     ? '<section class="related"><h2>' + (isJob ? 'وظائف مشابهة قد تهمك' : 'منح مشابهة قد تهمك') + '</h2><div class="related-list">' + relatedRows.join('') + '</div></section>'
     : '';
+  // One link from every open job page to its country hub, in the same block style as the related
+  // listings so nothing about the page's look changes. The job pages are the pages Google crawls
+  // daily; the country hubs are the ones that need the push.
+  const countryHubMarkup = (() => {
+    if (!isJob || expired) return '';
+    const hub = COUNTRY_HUB_REF[isoCountry(item.location)];
+    if (!hub) return '';
+    return '<section class="related"><h2>وظائف حسب الدولة</h2><div class="related-list"><a class="related-item" href="/jobs/' + hub.slug + '/"><strong>وظائف معلمين في ' + escapeHtml(hub.label) + ' 2027</strong><span>كل الوظائف التعليمية المفتوحة في ' + escapeHtml(hub.label) + ' على تيتش جرانت</span></a></div></section>';
+  })();
   // Related guides, picked from this advert's country and subject, so the guide cluster is
   // reachable from the job pages a crawler already visits every day.
   const guidesMarkup = isJob && !expired
@@ -1358,6 +1427,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     faqHtml,
     '<div class="tgjoin"><div><strong>' + (isJob ? 'وظائف جديدة كل يوم على تيليجرام' : 'منح جديدة كل يوم على تيليجرام') + '</strong><span>انضم إلى قناة TeachGrant لتصلك الفرص الجديدة فور نشرها.</span></div><div class="tgjoin-actions"><a href="https://t.me/TeachGrant" target="_blank" rel="noopener noreferrer">انضم إلى القناة</a>' + (isJob ? '<a class="tgjoin-alert" href="https://t.me/TeachBridgebot?start=j-' + encodeURIComponent(String(item.id)) + '" target="_blank" rel="noopener noreferrer">نبّهني بوظائف مشابهة</a>' : '') + '</div></div>',
     relatedMarkup,
+    countryHubMarkup,
     guidesMarkup,
     '</article></main><footer>TeachGrant — فرص تعليمية ومنح دراسية حول العالم · <a href="/for-schools/" style="color:inherit;text-decoration:underline">أعلن عن وظائف مدرستك</a><p class="tg-tm" style="margin:10px 0 0;font-size:12px;line-height:1.7;opacity:.72;text-align:center">© TeachGrant. تيجي™ علامة خاصة بـ TeachGrant، وجميع حقوقها محفوظة.</p></footer>',
     '<script>function copyLink(b){var u=location.href;function ok(){var t=b.textContent;b.textContent="تم النسخ ✓";setTimeout(function(){b.textContent=t},1800)}if(navigator.clipboard){navigator.clipboard.writeText(u).then(ok,function(){window.prompt("انسخ الرابط:",u)})}else{window.prompt("انسخ الرابط:",u)}}</script>',
