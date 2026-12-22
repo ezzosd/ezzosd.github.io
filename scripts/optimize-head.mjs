@@ -21,7 +21,9 @@ const FONT_CSS = '<style id="tg-font">' +
 const FONT_PRELOAD = '<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>';
 // AdSense site-verification tag. Only proves domain ownership; it renders nothing.
 const ADSENSE_CLIENT = 'ca-pub-9728671533248107';
-const ADSENSE_TAG = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT + '" crossorigin="anonymous"></script>';
+// AdSense and Analytics are loaded by /tg-ads-boot.js, which waits for the first real
+// interaction (or 15 seconds of a passive visit) so neither script blocks the first paint.
+const ADSENSE_TAG = '<script src="/tg-ads-boot.js" defer></script>';
 // Google Consent Mode v2 defaults. Pushed before gtag('config') and before any ad script runs,
 // so nothing non-essential is stored until /consent.js records a choice.
 const CONSENT_DEFAULT = '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}' +
@@ -30,8 +32,9 @@ const CONSENT_JS = '<script src="/consent.js" defer></script>';
 // Google Analytics 4. The measurement ID is the teachgrant.tech web stream's own ID;
 // the tag is the standard gtag.js snippet and sends only the default page_view.
 const GA4_ID = 'G-SQS71M39V5';
-const GA4_TAG = '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA4_ID + '"></script>' +
-  '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}' +
+// The gtag.js file itself is added by /tg-ads-boot.js on first interaction; this keeps the
+// inline queue and the page_view config that the loader's script picks up when it arrives.
+const GA4_TAG = '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}' +
   'gtag("js",new Date());gtag("config","' + GA4_ID + '");</script>';
 // PWA tags: the manifest makes the site installable; the worker serves the offline page.
 const PWA_TAG = '<link rel="manifest" href="/manifest.json">' +
