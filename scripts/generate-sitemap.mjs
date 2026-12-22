@@ -273,9 +273,15 @@ const scholarshipBlocks = [
 // sitemaps all take the count from the list the sitemaps actually carry, so the three can no longer
 // drift apart (they read 1,278 / 1,247 / 1,279 on 22 Dec 2026).
 const fmtCount = (n) => Number(n).toLocaleString('en-US');
+// "Countries / destinations" counts every place the site lists something in, jobs and scholarships
+// together, which is what the label says. Counting jobs alone dropped the tile from 29 to 10.
 const homeCountries = new Set();
 for (const row of listedJobs) {
   const place = String(row.location || '').split(/[،,]/).pop().trim();
+  if (place) homeCountries.add(place);
+}
+for (const row of listedScholarships) {
+  const place = String(row.country || row.location || '').split(/[،,]/).pop().trim();
   if (place) homeCountries.add(place);
 }
 async function writeHomeCounts() {
