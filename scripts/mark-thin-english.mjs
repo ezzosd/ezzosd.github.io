@@ -1,10 +1,14 @@
-// Keeps the English mirror honest.
+// Keeps the English mirror's robots tags in one place.
 //
-// Every /en/ detail page is a translation of the Arabic source. The Arabic page is the original
-// work, so the translated mirror stays reachable for English visitors but is kept out of the
-// index: only the English pages that are written for English readers (home, about, contact,
-// privacy, terms, the jobs and scholarships hubs and the schools directory) stay indexable.
-// Non-indexable English pages are also dropped from sitemap.xml.
+// The English mirror was kept out of the index for months (the AdSense review read it as thin
+// next to the Arabic pages). On 22 Dec 2026 the site owner reversed that: the English pages are
+// indexed again, Arabic and English side by side, each with its own canonical and its reciprocal
+// hreflang. This pass now writes index,follow onto every English page instead of noindex, so a
+// page can never be left behind with a stale directive, and a partial run cannot quietly put the
+// mirror back out of the index.
+//
+// The two files at the root of /en/ are not pages: job.html and scholarship.html are the client
+// side templates that fill themselves from the database, so they keep noindex,follow.
 //
 // Runs after the English generators, the head optimiser and the schema injector, before the
 // workflow commits. Idempotent.
@@ -16,15 +20,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://teachgrant.tech';
 const DRY = process.argv.includes('--dry');
 
-// The whole English mirror stays out of the index: it is a translation of the Arabic source, and
-// the Arabic page is the original work. English pages remain live and reachable, never indexed.
-// The English mirror stays out of the index in full: the AdSense review flagged it as thin next
-// to the Arabic pages, and its hubs link only to English detail pages that are noindex. The hubs
-// are generated noindex too (scripts/generate-english-hubs.mjs), so this list stays empty.
-const KEEP = [];
+// Pages that must stay out of the index: the empty client-side templates at /en/ root.
+const KEEP_NOINDEX = new Set(['/en/job.html', '/en/scholarship.html']);
 
 async function walk(dir, out = []) {
   let entries;
@@ -38,7 +37,7 @@ async function walk(dir, out = []) {
 }
 
 function setRobots(html, noindex) {
-  const want = noindex ? 'noindex,follow' : 'index,follow';
+  const want = noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large';
   if (/<meta\s+name=["']robots["'][^>]*>/i.test(html)) {
     return html.replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="' + want + '">');
   }
@@ -46,62 +45,45 @@ function setRobots(html, noindex) {
 }
 
 const files = await walk(path.join(ROOT, 'en'));
-const blocked = new Set();
 let changed = 0;
+let indexed = 0;
+let kept = 0;
 for (const file of files) {
-  const rel = '/' + path.relative(ROOT, file).split(path.sep).join('/').replace(/index\.html$/, '');
-  const keep = KEEP.some((re) => re.test(rel));
-  if (!keep) blocked.add(rel);
+  const rel = '/' + path.relative(ROOT, file).split(path.sep).join('/');
+  const noindex = KEEP_NOINDEX.has(rel);
+  if (noindex) kept += 1; else indexed += 1;
   const html = await readFile(file, 'utf8');
-  const next = setRobots(html, !keep);
+  const next = setRobots(html, noindex);
   if (next !== html) { changed += 1; if (!DRY) await writeFile(file, next, 'utf8'); }
 }
+console.log('English pages: ' + files.length + ', set indexable: ' + indexed +
+  ', kept noindex (templates): ' + kept + ', meta changed: ' + changed);
 
-const sitemapPath = path.join(ROOT, 'sitemap.xml');
-let sitemap = await readFile(sitemapPath, 'utf8');
-let removed = 0;
-sitemap = sitemap.replace(/<url>([\s\S]*?)<\/url>\s*/g, (block, inner) => {
-  const loc = (inner.match(/<loc>([^<]+)<\/loc>/) || [])[1] || '';
-  if (!loc.startsWith(SITE + '/en/')) return block;
-  const rel = loc.slice(SITE.length).split('?')[0];
-  if (blocked.has(rel)) { removed += 1; return ''; }
-  return block;
-});
-if (!DRY && removed) await writeFile(sitemapPath, sitemap, 'utf8');
-console.log('English pages: ' + files.length + ', kept indexable: ' + (files.length - blocked.size) +
-  ', set noindex: ' + blocked.size + ', meta changed: ' + changed +
-  ', sitemap entries removed: ' + removed + ', sitemap URLs now: ' + (sitemap.match(/<loc>/g) || []).length);
-
-// With the English mirror out of the index, the Arabic pages must not advertise it as an
-// hreflang alternate: an alternate pointing at a noindex URL is a conflicting signal. The
-// English pages themselves stay reachable and keep their own canonical.
-async function walkAr(dir, out = []) {
-  let entries;
-  try { entries = await readdir(dir, { withFileTypes: true }); } catch { return out; }
-  for (const e of entries) {
-    if (e.name === 'en' || e.name === 'preview' || e.name.startsWith('.')) continue;
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) await walkAr(p, out);
-    else if (e.name.endsWith('.html')) out.push(p);
-  }
-  return out;
-}
+// The Arabic pages keep the reciprocal hreflang="en" alternate now that the English page is
+// indexable again. The generators write it on the pages they build; this pass restores it on the
+// hand-written hub pages that only link to /en/ from their language switch.
+const PAIRS = [
+  ['index.html', 'en/index.html'],
+  ['about/index.html', 'en/about/index.html'],
+  ['contact/index.html', 'en/contact/index.html'],
+  ['privacy-policy/index.html', 'en/privacy-policy/index.html'],
+  ['terms/index.html', 'en/terms/index.html'],
+  ['services/index.html', 'en/services/index.html'],
+  ['schools/index.html', 'en/schools/index.html'],
+  ['jobs/index.html', 'en/jobs/index.html'],
+  ['scholarships/index.html', 'en/scholarships/index.html'],
+];
+const SITE = 'https://teachgrant.tech';
 let hrefFixed = 0;
-for (const file of await walkAr(ROOT)) {
-  const html = await readFile(file, 'utf8');
-  if (!html.includes('hreflang="en"')) continue;
-  const next = html.replace(/[ \t]*<link[^>]*hreflang="en"[^>]*>\s*/gi, '');
-  if (next !== html) { hrefFixed += 1; if (!DRY) await writeFile(file, next, 'utf8'); }
+for (const [arRel, enRel] of PAIRS) {
+  const arFile = path.join(ROOT, arRel);
+  let html;
+  try { html = await readFile(arFile, 'utf8'); } catch { continue; }
+  if (/hreflang="en"/i.test(html)) continue;
+  const arUrl = SITE + '/' + arRel.replace(/index\.html$/, '');
+  const enUrl = SITE + '/' + enRel.replace(/index\.html$/, '');
+  const tag = '<link rel="alternate" hreflang="ar" href="' + arUrl + '"><link rel="alternate" hreflang="en" href="' + enUrl + '"><link rel="alternate" hreflang="x-default" href="' + arUrl + '">';
+  const next = html.replace(/<\/head>/i, tag + '</head>');
+  if (next !== html) { hrefFixed += 1; if (!DRY) await writeFile(arFile, next, 'utf8'); }
 }
-console.log('Arabic pages with an English hreflang alternate removed: ' + hrefFixed);
-
-// The sitemap carries the same alternates inside each Arabic <url>; drop the English ones there
-// too so the sitemap and the pages agree.
-let smAlternates = 0;
-{
-  const sitemapFile = path.join(ROOT, 'sitemap.xml');
-  const xml = await readFile(sitemapFile, 'utf8');
-  const next = xml.replace(/<xhtml:link[^>]*hreflang="en"[^>]*\/>/g, '');
-  if (next !== xml) { smAlternates = (xml.match(/hreflang="en"/g) || []).length; if (!DRY) await writeFile(sitemapFile, next, 'utf8'); }
-}
-console.log('Sitemap English alternates removed: ' + smAlternates);
+console.log('Arabic hub pages given their English hreflang alternate: ' + hrefFixed);

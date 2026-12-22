@@ -99,9 +99,10 @@ jobs:
       - name: Write the site Organization/WebSite schema into every page
         run: node scripts/inject-site-schema.mjs
 
-      # Keep the index to pages that carry their own text: the translated /en/ mirror and thin
-      # listing pages stay reachable but leave the index and the sitemap.
-      - name: Mark thin English pages and filter the sitemap
+      # The English mirror is indexed again (decision of 22 Dec 2026): this pass writes
+      # index,follow onto every /en/ page (the two root templates keep noindex) and restores the
+      # reciprocal hreflang on the Arabic hub pages. Thin Arabic listing pages still leave the index.
+      - name: Set the English mirror indexable
         run: node scripts/mark-thin-english.mjs
 
       - name: Mark thin Arabic listing pages and filter the sitemap

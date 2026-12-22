@@ -260,10 +260,9 @@ const seoTitle = (() => {
     MARKER,
     '<!doctype html><html lang="en" dir="ltr"><head>',
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-    // The English page is a translation of the Arabic original, and the Arabic page is the one
-    // that gets indexed. Writing the tag here keeps a partial run (generator only, no thin pass)
-    // from quietly putting the mirror back into the index.
-    '<meta name="robots" content="noindex,follow">',
+    // The English mirror is indexed (decision of 22 Dec 2026); the tag is written here so a partial
+    // run (generator only, no thin pass) still leaves a robots directive on the page.
+    '<meta name="robots" content="index,follow,max-image-preview:large">',
     '<meta name="description" content="' + escapeHtml(summary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<link rel="alternate" hreflang="ar" href="' + arabicUrl + '">',

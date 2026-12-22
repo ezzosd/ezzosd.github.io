@@ -233,7 +233,28 @@ for (const block of staticCandidates) {
   if (!/^(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/.test(rel) || !(await isIndexable(rel))) continue;
   staticBlocks.set(loc, block.replace(/\s+$/, ''));
 }
-const pageBlocks = [...staticBlocks.values(), ...hubUrls];
+// English pages: the mirror is indexable again (decision of 22 Dec 2026), so its static pages and
+// its country and subject hubs are listed from the folders that hold them, not from the previous
+// sitemap. The detail pages below are enumerated from their own folders already.
+const EN_STATIC = ['', 'about', 'contact', 'privacy-policy', 'terms', 'services', 'schools', 'jobs', 'scholarships'];
+const enStaticUrls = [];
+for (const rel of EN_STATIC) {
+  if (!(await isIndexable('en' + (rel ? '/' + rel : '')))) continue;
+  enStaticUrls.push('  <url><loc>' + SITE + '/en/' + (rel ? rel + '/' : '') + '</loc><changefreq>weekly</changefreq><priority>' + (rel ? '0.6' : '0.8') + '</priority></url>');
+}
+const enHubUrls = [
+  ...(await indexableDirs('en/jobs')).filter((slug) => slug !== 'subject')
+    .map((slug) => '  <url><loc>' + SITE + '/en/jobs/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>'),
+  ...(await indexableDirs('en/jobs/subject'))
+    .map((slug) => '  <url><loc>' + SITE + '/en/jobs/subject/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>'),
+];
+const seenLocs = new Set();
+const pageBlocks = [...staticBlocks.values(), ...hubUrls, ...enStaticUrls, ...enHubUrls].filter((block) => {
+  const loc = (block.match(/<loc>([^<]+)<\/loc>/) || [])[1];
+  if (!loc || seenLocs.has(loc)) return false;
+  seenLocs.add(loc);
+  return true;
+});
 const jobBlocks = [
   ...listedJobs.map((j) => entry('job', j, '0.8', enJobSet.has(String(j.id)) ? SITE + '/en/job/' + String(j.id) + '/' : '')),
   ...listedJobs.filter((j) => enJobSet.has(String(j.id))).map((j) => englishEntry('job', String(j.id), SITE + '/en/job/' + String(j.id) + '/', '0.7')),

@@ -186,10 +186,9 @@ function head({ title, desc, canonical, arUrl, jsonLd, ogTitle }) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="noindex,follow">
-<!-- The English mirror stays out of the index while the Arabic pages carry the content:
-     these hubs link only to English detail pages that are noindex themselves, so an indexed
-     hub is a dead end for a search engine and thin content at review time. -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<!-- The English mirror is indexed (decision of 22 Dec 2026), hubs included: each hub lists the
+     English detail pages, which are indexed too, so the hub is not a dead end. -->
 <link rel="canonical" href="${canonical}">
 <link rel="alternate" hreflang="en" href="${canonical}">
 <link rel="alternate" hreflang="ar" href="${arUrl}">

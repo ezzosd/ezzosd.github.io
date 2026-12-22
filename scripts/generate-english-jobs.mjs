@@ -383,9 +383,9 @@ const seoTitle = (() => {
     MARKER,
     '<!doctype html><html lang="en" dir="ltr"><head>',
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-    // Same rule as the English scholarship pages: the mirror stays out of the index, and the tag
-    // is written here so a partial run cannot invert it.
-    '<meta name="robots" content="noindex,follow">',
+    // The English mirror is indexed (decision of 22 Dec 2026): the tag is written here so a partial
+    // run (generator only, no thin pass) cannot leave the page without a robots directive.
+    '<meta name="robots" content="index,follow,max-image-preview:large">',
     '<meta name="description" content="' + escapeHtml(summary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<link rel="alternate" hreflang="ar" href="' + arabicUrl + '">',
