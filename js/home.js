@@ -202,7 +202,38 @@
         let scholarshipsData = [];
         let socialsData = { fb: "#", li: "#", wa: "#", tg: "#", bot: "#", ig: "#" };
 const TG_SNAP = {};
-        function tgSnap(name) { return TG_SNAP[name] || (TG_SNAP[name] = fetch('/data/' + name + '.json').then(function (r) { if (!r.ok) throw new Error('snapshot'); return r.json(); }).then(function (j) { if (!j || !Array.isArray(j.rows)) throw new Error('snapshot'); return j.rows; })); }
+        // The homepage cards are already in the HTML, so the snapshots (about 240 KB) are only
+        // fetched once the visitor shows intent — or after 8 s of a passive visit — instead of
+        // competing with the first paint on mobile.
+        var tgActiveResolve = null;
+        var tgActivePromise = null;
+        function tgWaitActive() {
+            if (tgActivePromise) return tgActivePromise;
+            tgActivePromise = new Promise(function (res) {
+                var done = false;
+                function finish() {
+                    if (done) return;
+                    done = true;
+                    ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (t) { window.removeEventListener(t, finish, true); });
+                    window.removeEventListener('scroll', onScroll, true);
+                    res();
+                }
+                function onScroll(e) {
+                    var t = e && e.target;
+                    if (!t || t === document || t === document.scrollingElement || t === document.documentElement) finish();
+                }
+                ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (t) { window.addEventListener(t, finish, { passive: true, capture: true }); });
+                window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+                setTimeout(finish, 8000);
+            });
+            return tgActivePromise;
+        }
+        function tgSnap(name) {
+            if (TG_SNAP[name]) return TG_SNAP[name];
+            return TG_SNAP[name] = tgWaitActive().then(function () {
+                return fetch('/data/' + name + '.json').then(function (r) { if (!r.ok) throw new Error('snapshot'); return r.json(); }).then(function (j) { if (!j || !Array.isArray(j.rows)) throw new Error('snapshot'); return j.rows; });
+            });
+        }
         function tgCairoToday() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
         function tgSig(rows) { return (rows || []).map(function (x) { return [x.id, x.title, x.deadline, x.company, x.location, String(x.description || '').length].join('|'); }).join('~'); }
         function tgOpen(rows) { const t = tgCairoToday(); return rows.filter(function (x) { const d = String(x.deadline || '').slice(0, 10); return !d || d >= t; }); }
