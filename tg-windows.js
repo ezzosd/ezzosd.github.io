@@ -2,6 +2,7 @@
    Keyed by scholarship id. Dates are ISO (YYYY-MM-DD). Does not change database rows. */
 (function (g) {
   var WINDOWS = { 57: [['2027-01-18', '2027-02-26'], ['2027-03-29', '2027-05-21']],
+                  73: [['2027-02-08', '2027-02-24']],
                   75: [['2027-01-10', '2027-02-20']],
                   180: [['2026-12-22', '2027-01-17'], ['2027-04-06', '2027-05-06']],
                   181: [['2026-12-15', '2027-02-15']],
@@ -19,7 +20,10 @@
     note_ar: 'طريقة التقديم: التقديم على برنامج فولبرايت TEA يتم عبر السفارة الأمريكية أو لجنة فولبرايت في بلد المتقدم، وليس عبر رابط موحد. مصر من الدول المشاركة في البرنامج، لكن موعد التقديم المصري لدورة 2027-2028 لم يُعلن بعد على صفحة السفارة، فتابع إعلانات السفارة في بلدك قبل تجهيز الأوراق.',
     note_en: 'How to apply: applications for the Fulbright TEA program go through the U.S. embassy or Fulbright commission in your country, not through one central form. Egypt is a participating country, but the Egyptian deadline for the 2027-2028 cycle has not been published on the embassy page yet, so follow your embassy announcements before preparing documents.'
   } };
-  var NOTES = { 180: {
+  var NOTES = { 73: {
+    ar: 'طريقة التقديم: قدّم أولًا إلى برنامج ماجستير مؤهل عبر University Admissions في موعد أقصاه 15 يناير 2027. ثم قدّم طلب المنحة لدى المعهد السويدي من 8 إلى 24 فبراير 2027. تُغلق بوابة المنحة الساعة 14:59 بتوقيت وسط أوروبا في اليوم الأخير.',
+    en: 'How to apply: First apply to an eligible master’s programme through University Admissions by January 15, 2027. Then submit your scholarship application to the Swedish Institute from February 8 to 24, 2027. The scholarship portal closes at 14:59 CET on the last day.'
+  }, 180: {
     ar: 'طريقة التقديم: قدّم أولًا على برنامج ماجستير تدريس العربية لغير الناطقين بها (TAFL) في الجامعة الأمريكية بالقاهرة قبل موعد الزمالة بأسبوعين على الأقل، ثم املأ طلب الزمالة الإلكتروني داخل نافذة التقديم. الدورة الثانية لخريف 2027 تفتح في 6 أبريل وتغلق في 6 مايو 2027.',
     en: 'How to apply: apply first to the MA in Teaching Arabic as a Foreign Language (TAFL) at the American University in Cairo at least two weeks before the fellowship deadline, then submit the online fellowship application inside the window. The second Fall 2027 cycle opens 6 April and closes 6 May 2027.'
   }, 181: {

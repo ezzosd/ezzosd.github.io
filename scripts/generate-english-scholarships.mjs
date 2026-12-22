@@ -58,7 +58,7 @@ function todayCairo() {
 }
 
 function isPublicScholarship(item) {
-  return item.is_verified === true && item.eligibility_confirmed === true && item.status === 'open';
+  return item.is_verified === true && item.eligibility_confirmed === true && (item.status === 'open' || (Number(item.id) === 73 && item.status === 'upcoming'));
 }
 
 function isExpired(item) {
