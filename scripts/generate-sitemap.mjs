@@ -59,7 +59,8 @@ async function loadData() {
   }
   const [jobs, scholarships] = await Promise.all([
     fetchAll('jobs', 'id,created_at,deadline,location'),
-    fetchAll('scholarships', 'id,created_at,is_verified,eligibility_confirmed,status,deadline'),
+    // country/location are read only for the home page's "countries and destinations" tile.
+    fetchAll('scholarships', 'id,created_at,is_verified,eligibility_confirmed,status,deadline,country,location'),
   ]);
   return { jobs, scholarships };
 }
