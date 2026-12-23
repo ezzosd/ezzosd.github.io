@@ -633,7 +633,9 @@ function buildSchools(rows) {
   }
   const used = new Set();
   const list = [...map.values()].sort((a, b) => b.jobs.length - a.jobs.length || a.name.localeCompare(b.name));
-  // A pinned page keeps its address, so it claims that slug before any generated one can take it.
+  // A pinned page keeps its address, and a merged-away slug belongs to its forwarding page, so both
+  // claim their slug before any generated one can take it.
+  for (const from of Object.keys(SCHOOL_SLUG_REDIRECTS)) if (from) used.add(from);
   for (const school of list) if (school.pinnedSlug) used.add(school.pinnedSlug);
   for (const school of list) {
     let slug = school.pinnedSlug || '';
