@@ -38,6 +38,7 @@ export const GUIDES = {
   'teacher-professional-development': { label: 'التطوير المهني المعتمد', desc: 'شهادات تفتح أبواب المدارس الدولية.' },
   'fully-funded-masters-scholarship-steps': { label: 'خطوات منحة ماجستير ممولة', desc: 'من فحص الأهلية إلى التأشيرة.' },
   'scholarship-application-rejection-mistakes': { label: 'أخطاء ترفض طلب المنحة', desc: 'الأهلية والنموذج والمقال.' },
+  'mbzuai-scholarship': { label: 'منحة MBZUAI للذكاء الاصطناعي', desc: 'البدل والشرط العلمي وطريقة التقديم.' },
 };
 
 // The one guide that fits a job in each country best. Countries without a licence guide of
@@ -102,12 +103,17 @@ function pick(slugs) {
 export function guidesForJob(isoCode, subjectText) {
   const country = COUNTRY_JOB_GUIDE[isoCode] || 'gulf-teacher-work-visa';
   const subject = SUBJECT_GUIDE[String(subjectText || '').trim()] || 'read-teaching-job-advert';
-  return pick([country, subject, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 3);
+  // STEM teachers hold the degree MBZUAI asks for, so the funded-study guide belongs on their ads.
+  const stem = ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(String(subjectText || '').trim());
+  const extra = stem ? ['mbzuai-scholarship'] : [];
+  return pick([country, subject, ...extra, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 3);
 }
 
 export function guidesForSchool(isoCode) {
   const local = { AE: 'apply-uae-schools', QA: 'qatar-teacher-licence', SA: 'saudi-teacher-licence' }[isoCode] || 'teacher-cv-guide';
-  return pick(['international-curricula', 'international-school-recruitment-cycle', local]);
+  // Schools in the UAE sit in the same emirate market as MBZUAI in Abu Dhabi.
+  const funded = isoCode === 'AE' ? ['mbzuai-scholarship'] : [];
+  return pick(['international-curricula', 'international-school-recruitment-cycle', local, ...funded]);
 }
 
 export function guidesForCountryPage(slug) {
@@ -118,14 +124,12 @@ export function guidesForSubjectPage(slug) {
   return pick(SUBJECT_PAGE_GUIDES[slug] || ['read-teaching-job-advert', 'teacher-cv-guide', 'teacher-interview-questions']);
 }
 
-export function guidesBlock(slugs, heading, compact) {
+export function guidesBlock(slugs, heading) {
   const list = pick(slugs || []);
   if (!list.length) return '';
-  // compact: labels only. Used on listing pages that carry their own written text, so the block
-  // stays a set of links instead of repeating the same four descriptions on every page.
   const items = list.map((slug) => {
     const guide = GUIDES[slug];
-    return '<a class="guides-item" href="/guides/' + slug + '/"><strong>' + esc(guide.label) + '</strong>' + (compact ? '' : '<span>' + esc(guide.desc) + '</span>') + '</a>';
+    return '<a class="guides-item" href="/guides/' + slug + '/"><strong>' + esc(guide.label) + '</strong><span>' + esc(guide.desc) + '</span></a>';
   }).join('');
   return '<!-- guides-block --><section class="guides-block"><h2>' + esc(heading || 'أدلة ذات صلة') +
     '</h2><div class="guides-list">' + items + '</div></section>';
