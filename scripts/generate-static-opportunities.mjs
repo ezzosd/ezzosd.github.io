@@ -1209,7 +1209,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   // Prep checklist written for this advert, so the page carries advice for this job rather than
   // the same generic list on every listing.
   const checklistMarkup = isJob && !expired && PT.checklist && PT.checklist.length
-    ? '<section class="howto"><h2>قبل ما تقدّم على الوظيفة دي</h2><ul>' + PT.checklist.map((x) => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul></section>'
+    ? '<section class="howto"><h2>قبل التقديم على هذه الوظيفة</h2><ul>' + PT.checklist.map((x) => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul></section>'
     : '';
   // The site's own entity is defined once in scripts/site-schema.mjs and injected on every page
   // with this @id; pages reference it here instead of repeating the fields.
@@ -1352,18 +1352,18 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     ? PT.faq
     : isJob
     ? [
-        ['إمتى آخر موعد للتقديم على هذه الوظيفة؟', deadlineAnswer],
-        ['فين مكان الوظيفة؟', placeAnswer],
-        ['إيه المتطلبات المطلوبة؟', plainText(requirements) ? short(requirements, 160) : 'لم يذكر الإعلان المتطلبات تفصيلًا، فراجع الإعلان الرسمي قبل التقديم.'],
+        ['متى آخر موعد للتقديم على هذه الوظيفة؟', deadlineAnswer],
+        ['أين مكان الوظيفة؟', placeAnswer],
+        ['ما المتطلبات المطلوبة؟', plainText(requirements) ? short(requirements, 160) : 'لم يذكر الإعلان المتطلبات تفصيلًا، فراجع الإعلان الرسمي قبل التقديم.'],
         ['هل الراتب مذكور في الإعلان؟', salaryText ? salaryText + '.' : 'الإعلان لم يذكر راتبًا محددًا، والراتب والمزايا تختلف بين الجهات.'],
-        ['إزاي أقدّم على الوظيفة؟', applyAnswer],
+        ['كيف أقدّم على الوظيفة؟', applyAnswer],
       ]
     : [
-        ['إمتى آخر موعد للتقديم على هذه المنحة؟', deadlineAnswer],
-        ['إيه المرحلة الدراسية المستهدفة؟', item.study_level && levelParts(item.study_level).every((k) => levelNames[k]) ? levelLabel(item.study_level, levelNames) + '.' : 'لم تُحدَّد المرحلة الدراسية في الإعلان.'],
+        ['متى آخر موعد للتقديم على هذه المنحة؟', deadlineAnswer],
+        ['ما المرحلة الدراسية المستهدفة؟', item.study_level && levelParts(item.study_level).every((k) => levelNames[k]) ? levelLabel(item.study_level, levelNames) + '.' : 'لم تُحدَّد المرحلة الدراسية في الإعلان.'],
         ['هل المنحة ممولة بالكامل؟', item.funding_type && fundNames[item.funding_type] ? fundNames[item.funding_type] + (fundingText ? ' (' + short(fundingText, 120) + ')' : '') + '.' : 'راجع تفاصيل التمويل في الإعلان الرسمي.'],
-        (Array.isArray(item.eligible_countries) && item.eligible_countries.length ? ['مين يقدر يقدّم على المنحة؟', 'الدول المؤهلة: ' + item.eligible_countries.join('، ') + '.'] : null),
-        ['إزاي أقدّم على المنحة؟', applyAnswer],
+        (Array.isArray(item.eligible_countries) && item.eligible_countries.length ? ['من يمكنه التقديم على المنحة؟', 'الدول المؤهلة: ' + item.eligible_countries.join('، ') + '.'] : null),
+        ['كيف أقدّم على المنحة؟', applyAnswer],
       ].filter(Boolean);
   const faqHtml = '<section class="faq"><h2>أسئلة شائعة</h2>' +
     faqPairs.map(([q, a], i) => '<details open><summary>' + escapeHtml(q) + '</summary><p>' + escapeHtml(a) + '</p></details>').join('') +

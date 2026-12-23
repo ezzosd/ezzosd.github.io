@@ -670,13 +670,13 @@
     var all = (GX.jobs || []).filter(function (j) { return isOpen(j) && jobMatch(j); });
     var n = all.length;
     if (!GX.jobs || !GX.jobs.length) {
-      R.say = 'تعذّر تحميل الوظائف دلوقتي. تقدر تشوف كل الوظائف على صفحة الوظائف.';
+      R.say = 'تعذّر تحميل الوظائف الآن. يمكنك عرض كل الوظائف على صفحة الوظائف.';
       R.chips = [chip('كل الوظائف', 'jobs')];
       R.more = '/jobs/'; R.moreLabel = 'صفحة الوظائف';
       return R;
     }
     if (!st.subj && !st.country) {
-      R.say = 'أهلًا! أنا تيجي. قوللي بتدرّس إيه وأنا أدوّر لك على وظائف مفتوحة على الموقع.';
+      R.say = 'أهلًا! أنا تيجي. أخبرني بالمادة التي تدرّسها وسأبحث لك عن وظائف مفتوحة على الموقع.';
       R.chips = subjChips(6);
       return R;
     }
@@ -697,21 +697,21 @@
     }
     if (!st.country) {
       var cc = countJobsBy('country'), order = Object.keys(cc).sort(function (a, b) { return cc[b] - cc[a]; }).slice(0, 4);
-      R.say = s.ar + ' — تمام. عندي ' + n + ' وظيفة ' + s.ar + ' مفتوحة في ' + order.length + ' دول. تحب فين؟';
+      R.say = s.ar + ' — تمام. عندي ' + n + ' وظيفة ' + s.ar + ' مفتوحة في ' + order.length + ' دولة. أين تفضّل؟';
       R.chips = order.map(function (k) { return chip(byKey(CTY, k).ar + ' (' + cc[k] + ')', 'c:' + k); });
       R.chips.push(chip('كل الدول', 'c:any'));
-      if (l) R.say = s.ar + ' ' + l.ar + ' — عندي ' + n + ' وظيفة مفتوحة. تحب في أي دولة؟';
+      if (l) R.say = s.ar + ' ' + l.ar + ' — عندي ' + n + ' وظيفة مفتوحة. أي دولة تفضّل؟';
       return R;
     }
     if (!n) {
       var cc2 = countJobsBy('country'), alt = Object.keys(cc2).sort(function (a, b) { return cc2[b] - cc2[a]; })[0];
       var withoutLevel = 0;
       if (l) withoutLevel = (GX.jobs || []).filter(function (j) { return isOpen(j) && jobMatchNoLevel(j); }).length;
-      R.say = 'مفيش ' + s.ar + (l ? ' ' + l.ar : '') + ' في ' + c.ar + ' حاليًا.';
-      if (l && withoutLevel) R.say += ' بس فيه ' + withoutLevel + ' وظيفة ' + s.ar + ' في ' + c.ar + ' من غير شرط المرحلة.';
-      else if (alt) R.say += ' أقرب حاجة: ' + byKey(CTY, alt).ar + ' وفيها ' + cc2[alt] + ' وظيفة ' + s.ar + '.';
+      R.say = 'لا توجد ' + s.ar + (l ? ' ' + l.ar : '') + ' في ' + c.ar + ' حاليًا.';
+      if (l && withoutLevel) R.say += '، لكن توجد ' + withoutLevel + ' وظيفة ' + s.ar + ' في ' + c.ar + ' من غير شرط المرحلة.';
+      else if (alt) R.say += ' الأقرب: ' + byKey(CTY, alt).ar + ' وفيها ' + cc2[alt] + ' وظيفة ' + s.ar + '.';
       R.chips = [];
-      if (l && withoutLevel) R.chips.push(chip('شيل شرط المرحلة', 'l:none'));
+      if (l && withoutLevel) R.chips.push(chip('إزالة شرط المرحلة', 'l:none'));
       if (alt) R.chips.push(chip(byKey(CTY, alt).ar, 'c:' + alt));
       R.chips.push(chip('غيّر المادة', 's:none'));
       return R;
@@ -729,7 +729,7 @@
     var chipsOut = [];
     if (!l) chipsOut.push(chip('المرحلة الابتدائية', 'l:pri'));
     chipsOut.push(chip('منح في نفس المجال', 'sch'));
-    chipsOut.push(chip('دولة تانية', 'c:none'));
+    chipsOut.push(chip('دولة أخرى', 'c:none'));
     R.chips = chipsOut;
     return R;
   }
@@ -741,7 +741,7 @@
     var where = cy ? ' في ' + cy.ar : '';
     var what = (dg ? dg.ar : 'منح') + (s ? ' ' + s.ar : '');
     if (!n) {
-      R.say = 'مفيش ' + what + where + ' مفتوحة دلوقتي.';
+      R.say = 'لا توجد ' + what + where + ' مفتوحة الآن.';
       R.chips = [chip('كل المنح', 'sch:any'), chip('ابحث عن وظائف', 'jobs')];
       return R;
     }
@@ -767,7 +767,7 @@
   // ---- v6: guide UI inside the bubble ----
   var GS = en
     ? { ph: 'Type your subject or your question…', load: 'One moment, checking the latest listings…', ai: 'One moment…' }
-    : { ph: 'اكتب تخصصك أو سؤالك…', load: 'لحظة، براجع أحدث الوظائف…', ai: 'لحظة…' };
+    : { ph: 'اكتب تخصصك أو سؤالك…', load: 'لحظة، أراجع أحدث الوظائف…', ai: 'لحظة…' };
 
   function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function chip(label, data) { return '<button type="button" data-g="' + esc(data) + '">' + esc(label) + '</button>'; }
