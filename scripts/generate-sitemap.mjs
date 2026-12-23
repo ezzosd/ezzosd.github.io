@@ -223,6 +223,27 @@ const indexableJobIds = new Set(await indexableDirs('job'));
 const indexableScholarshipIds = new Set(await indexableDirs('scholarship'));
 const listedJobs = openJobs.filter((j) => hasPage(jobPages)(j.id) && indexableJobIds.has(String(j.id)));
 const listedScholarships = publicScholarships.filter((s) => hasPage(scholarshipPages)(s.id) && indexableScholarshipIds.has(String(s.id)));
+// Upcoming opportunities with a real detail page built from a stored record (the "coming soon"
+// path used by #57 and #73) are useful and indexable, so they belong in the sitemap even though
+// they must never appear as open now. A stored record is listed only when its own page exists,
+// is indexable, is not merged into another listing, and its deadline has not passed.
+const upcomingDetailScholarships = [];
+for (const name of await readdir(path.join(ROOT, 'data'))) {
+  if (!/^scholarship-\d+-detail\.json$/.test(name)) continue;
+  try {
+    const row = JSON.parse(await readFile(path.join(ROOT, 'data', name), 'utf8'));
+    if (!row || row.status !== 'upcoming' || row.is_verified !== true || row.eligibility_confirmed !== true) continue;
+    if (!row.deadline || String(row.deadline).slice(0, 10) < todayLocal()) continue;
+    if (mergedScholarshipIds.has(String(row.id))) continue;
+    if (publicScholarships.some((s) => String(s.id) === String(row.id))) continue;
+    if (!indexableScholarshipIds.has(String(row.id))) continue;
+    upcomingDetailScholarships.push(row);
+  } catch {}
+}
+if (upcomingDetailScholarships.length) {
+  listedScholarships.push(...upcomingDetailScholarships);
+  console.log('Upcoming detail pages added to the scholarship sitemap: ' + upcomingDetailScholarships.map((r) => r.id).join(', '));
+}
 const newIdCount = listedJobs.length + listedScholarships.length + enScholarships.length + enJobs.length;
 if (newIdCount === 0) fail('Supabase returned no jobs and no scholarships; leaving sitemap.xml untouched.');
 if (oldIdCount >= 20 && newIdCount < oldIdCount * 0.5) {
