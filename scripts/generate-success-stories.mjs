@@ -389,7 +389,9 @@ if (homeSrc) {
 // is indexable, so writing them here is enough for them to survive every rebuild.
 const smSrc = await readFile(SITEMAP, 'utf8').catch(() => '');
 if (smSrc) {
-  const smHead = smSrc.slice(0, smSrc.indexOf('<url>'));
+  // Everything before the first entry, without the indentation that belonged to that entry:
+  // leaving it there would add two more spaces to the file on every run.
+  const smHead = smSrc.slice(0, smSrc.indexOf('<url>')).replace(/\s*$/, '\n');
   const tail = '</urlset>\n';
   const blocks = (smSrc.match(/<url>[\s\S]*?<\/url>/g) || []).filter((b) => !b.includes('<loc>' + HUB));
   const today = String(raw.updated || '').match(/^\d{4}-\d{2}-\d{2}$/) ? raw.updated : '';
