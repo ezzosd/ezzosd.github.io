@@ -25,6 +25,7 @@ on:
       - 'scripts/strip-adsterra.mjs'
       - 'scripts/mark-thin-english.mjs'
       - 'scripts/inject-job-insights.mjs'
+      - 'scripts/site-footer.mjs'
       - 'data/translations.json'
       - 'data/schools-extra.json'
       - 'data/schools-info.json'
@@ -113,6 +114,13 @@ jobs:
       - name: Fix the Arabic footer year and brand line
         run: node scripts/fix-arabic-copy.mjs
 
+      # One footer for the whole site (owner request, 23 Dec 2026): brand row, "contact us" and the
+      # scholarships channel side by side, the social icons, then the links the page's own footer
+      # carried. Runs after every script that writes a footer, so a rebuild cannot bring the old
+      # markup back, and it is idempotent.
+      - name: Draw the site footer
+        run: node scripts/site-footer.mjs
+
       # The English mirror is indexed again (decision of 22 Dec 2026): this pass writes
       # index,follow onto every /en/ page (the two root templates keep noindex) and restores the
       # reciprocal hreflang on the Arabic hub pages. Thin Arabic listing pages still leave the index.
@@ -171,6 +179,7 @@ jobs:
             node scripts/localize-english-home.mjs
             node scripts/optimize-head.mjs
             node scripts/inject-site-schema.mjs
+            node scripts/site-footer.mjs
             node scripts/mark-thin-english.mjs
             node scripts/mark-thin-arabic.mjs
             node scripts/generate-sitemap.mjs
