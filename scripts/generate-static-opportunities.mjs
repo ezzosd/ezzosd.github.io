@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const { tgWin } = createRequire(import.meta.url)('../tg-windows.js');
 import { englishScholarship } from './lib/english-scholarship.mjs';
-import { scholarship73Detail, scholarship57Detail, scholarship222Detail } from './lib/scholarship-73-detail.mjs';
+import { scholarship73Detail, scholarship57Detail, scholarship222Detail, upcomingDetail } from './lib/scholarship-73-detail.mjs';
 import { guidesBlock, guidesForJob, guidesForSchool, GUIDES_CSS } from './guides-links.mjs';
 import { isoCountry } from './lib/country-iso.mjs';
 
@@ -1846,7 +1846,7 @@ const jobRedirects = redirectsFor('job');
 const scholarshipRedirects = redirectsFor('scholarship');
 const liveJobs = jobs.filter((row) => !archivedJobIds.has(String(row.id)) && !jobRedirects[String(row.id)]);
 const liveScholarships = publicScholarships.filter((row) => !scholarshipRedirects[String(row.id)]);
-const detailScholarships = [...liveScholarships, ...(scholarshipRedirects['73'] ? [] : await scholarship73Detail(scholarships, todayCairo())), ...(scholarshipRedirects['57'] ? [] : await scholarship57Detail(scholarships, todayCairo())), ...(scholarshipRedirects['222'] ? [] : await scholarship222Detail(scholarships, todayCairo()))];
+const detailScholarships = [...liveScholarships, ...(scholarshipRedirects['73'] ? [] : await scholarship73Detail(scholarships, todayCairo())), ...(scholarshipRedirects['57'] ? [] : await scholarship57Detail(scholarships, todayCairo())), ...(scholarshipRedirects['222'] ? [] : await scholarship222Detail(scholarships, todayCairo())), ...(scholarshipRedirects['224'] ? [] : await upcomingDetail(scholarships, todayCairo(), 224)), ...(scholarshipRedirects['225'] ? [] : await upcomingDetail(scholarships, todayCairo(), 225))];
 EN_SCHOLARSHIP_IDS = new Set(detailScholarships.filter((row) => englishScholarship(row, TRANSLATIONS)).map((row) => String(row.id)));
 if (EN_SCHOLARSHIP_IDS.size) console.log('Scholarships with an English page: ' + EN_SCHOLARSHIP_IDS.size + '.');
 const merged = (jobs.length - liveJobs.length) + (publicScholarships.length - liveScholarships.length);

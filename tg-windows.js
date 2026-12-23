@@ -11,7 +11,28 @@
   /* Opportunities whose next application window has not been announced yet. They must not read
      "open now": there is no date to show, so they read as upcoming with the embassy or provider
      named as the place the date will be published. No dates are invented here. */
-  var PENDING = { 179: {
+  var PENDING = {
+  224: {
+    status_ar: 'قريبًا (لم يُعلن موعد فتح نافذة 2027 بعد)',
+    status_en: 'Upcoming (2027 window not announced yet)',
+    windows_ar: 'لم يُنشر دليل دورة 2027 على البوابة الرسمية حتى 24 ديسمبر 2026، ويُعلن في قسم الإشعارات على studyinkorea.go.kr',
+    windows_en: 'The 2027 guideline had not been published on the official portal as of 24 December 2026; it appears in the notice board on studyinkorea.go.kr',
+    card_ar: 'لم يُعلن الموعد',
+    card_en: 'Date not announced',
+    note_ar: 'طريقة التقديم: تُقرأ أولًا في دليل GKS الرسمي عند نشره على البوابة، ثم يُقدَّم عبر السفارة الكورية في بلد المتقدم أو عبر جامعة كورية معتمدة حسب ما يحدده الدليل. لا مواعيد ولا مبالغ هنا لأن دليل 2027 لم يُنشر بعد.',
+    note_en: 'How to apply: read the official GKS guideline once it is published on the portal, then apply through the Korean embassy in your country or through a designated Korean university, as the guideline sets out. No dates or amounts are given here because the 2027 guideline has not been published yet.'
+  },
+  225: {
+    status_ar: 'قريبًا (لم يُعلن موعد فتح نافذة 2027 بعد)',
+    status_en: 'Upcoming (2027 window not announced yet)',
+    windows_ar: 'لم يُعلن موعد دورة 2027 على الصفحة الرسمية لوزارة التعليم اليابانية حتى 24 ديسمبر 2026، ويصدر الإعلان أولًا عبر السفارة اليابانية في بلد المتقدم',
+    windows_en: 'The 2027 round had not been announced on the Japanese ministry page as of 24 December 2026; the announcement comes first through the Japanese embassy in your country',
+    card_ar: 'لم يُعلن الموعد',
+    card_en: 'Date not announced',
+    note_ar: 'طريقة التقديم: يبدأ الترشيح من إعلان السفارة أو القنصلية اليابانية في بلد المتقدم أو من الجامعة اليابانية المختارة، ثم تُستكمل استمارة الوزارة والوثائق. لا مواعيد ولا مبالغ هنا لأن إعلان 2027 لم يصدر بعد.',
+    note_en: 'How to apply: selection starts with the announcement of the Japanese embassy or consulate in your country, or of the Japanese university you choose, then the ministry form and documents follow. No dates or amounts are given here because the 2027 announcement has not been issued yet.'
+  },
+  179: {
     status_ar: 'قريبًا (لم يُعلن موعد فتح النافذة بعد)',
     status_en: 'Upcoming (opening date not announced yet)',
     windows_ar: 'لم يُعلن موعد فتح نافذة دورة 2027-2028 بعد، ويُعلن عبر السفارة الأمريكية أو لجنة فولبرايت في بلدك',

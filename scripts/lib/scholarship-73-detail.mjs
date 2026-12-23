@@ -29,3 +29,13 @@ export async function scholarship222Detail(rows, today) {
   if (row.id !== 222 || row.deadline !== '2027-03-01' || row.status !== 'upcoming') throw new Error('Invalid #222 detail fallback');
   return [row];
 }
+
+// Any upcoming opportunity whose official 2027 calendar is not published yet: the stored record keeps
+// its approved detail page buildable while the database row stays out of the open-only public lists.
+export async function upcomingDetail(rows, today, id) {
+  const n = Number(id);
+  if (rows.some(({ id: x }) => Number(x) === n)) return [];
+  const row = JSON.parse(await readFile(new URL('../../data/scholarship-' + n + '-detail.json', import.meta.url), 'utf8'));
+  if (Number(row.id) !== n || row.status !== 'upcoming') throw new Error('Invalid #' + n + ' detail fallback');
+  return [row];
+}
