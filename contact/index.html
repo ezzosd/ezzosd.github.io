@@ -31,6 +31,21 @@ footer{background:#0b2035;color:#d5e0ec;padding:28px 0;text-align:center;font-si
 <section class="hero"><div class="wrap"><span class="eyebrow">تعلّم أكثر. مستقبل أكثر إشراقًا.</span><h1>تواصل معنا</h1><p>نرد على الرسائل عبر البريد. ولسنا جهة توظيف: التقديم يكون لدى المدرسة أو الجهة المعلنة.</p></div></section>
 <main class="wrap">
 <section class="panel"><h2>راسلنا</h2><p>نقرأ كل رسالة. اكتب لنا إذا وجدت إعلانًا غير صحيح أو منتهيًا، أو أردت نشر فرصة تعليمية، أو عندك اقتراح لتحسين الموقع.</p>
+<style>.cform{display:grid;gap:12px;margin:18px 0 8px;max-width:640px}.cform label{display:grid;gap:6px;font-weight:800;color:#102b46;font-size:.95rem}.cform input,.cform select,.cform textarea{font:inherit;padding:11px 14px;border:1px solid #dbe7f6;border-radius:12px;background:#fbfdff;color:#172b43}.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid #2563eb33;border-color:#2563eb}.cform button{justify-self:start;background:#d9a441;color:#102b46;border:0;border-radius:12px;padding:12px 26px;font:800 1rem Cairo,Arial,sans-serif;cursor:pointer}.cform button:hover{filter:brightness(1.05)}.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.cform .ok{display:none;background:#e7f7ef;border:1px solid #b7e4cd;color:#08784f;border-radius:12px;padding:10px 14px;font-weight:800}</style>
+<form class="cform" action="https://formsubmit.co/contact@teachgrant.tech" method="POST" accept-charset="UTF-8">
+  <input type="hidden" name="_subject" value="رسالة جديدة من موقع TeachGrant">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="https://teachgrant.tech/contact/?sent=1">
+  <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="ok" id="cformOk">وصلتنا رسالتك، وسنرد على البريد الذي كتبته.</p>
+  <label>الاسم<input name="name" type="text" required maxlength="80" autocomplete="name"></label>
+  <label>البريد الإلكتروني<input name="email" type="email" required maxlength="120" autocomplete="email" dir="ltr"></label>
+  <label>الموضوع<select name="topic"><option>استفسار عام</option><option>إبلاغ عن إعلان غير صحيح أو منتهٍ</option><option>نشر فرصة تعليمية</option><option>اقتراح لتحسين الموقع</option></select></label>
+  <label>الرسالة<textarea name="message" rows="6" required maxlength="2000"></textarea></label>
+  <button type="submit">إرسال الرسالة</button>
+</form>
+<script>(function(){if(!/[?&]sent=1/.test(location.search))return;var f=document.querySelector('.cform');if(!f)return;var ok=document.getElementById('cformOk');if(ok)ok.style.display='block';f.querySelectorAll('input,select,textarea,button').forEach(function(el){el.disabled=true});})();</script>
+<p class="src">تُرسل بيانات النموذج إلى بريد الموقع <a href="mailto:contact@teachgrant.tech" dir="ltr">contact@teachgrant.tech</a> فقط، ولا تُخزَّن على الموقع.</p>
 <ul><li>البريد الإلكتروني: <a href="mailto:contact@teachgrant.tech" dir="ltr"><strong>contact@teachgrant.tech</strong></a></li>
 <li>تيليجرام (أحدث الفرص): <a href="https://t.me/TeachGrant" target="_blank" rel="noopener" dir="ltr">t.me/TeachGrant</a></li>
 <li>فيسبوك: <a href="https://www.facebook.com/teachgrant.tech" target="_blank" rel="noopener" dir="ltr">facebook.com/teachgrant.tech</a></li>
