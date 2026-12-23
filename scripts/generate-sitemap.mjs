@@ -286,7 +286,9 @@ for (const row of listedScholarships) {
   if (place) homeCountries.add(place);
 }
 async function writeHomeCounts() {
-  const jobN = listedJobs.length, schN = listedScholarships.length, countryN = homeCountries.size;
+  // Counters describe every open listing the site actually shows, so a page marked noindex for thin
+  // copy still counts: the homepage lists it as a card. The sitemap keeps its own indexable subset.
+  const jobN = openJobs.length, schN = publicScholarships.length, countryN = homeCountries.size;
   const writes = [];
   const arFile = path.join(ROOT, 'index.html');
   const enFile = path.join(ROOT, 'en', 'index.html');
@@ -296,7 +298,11 @@ async function writeHomeCounts() {
     .replace(/<!--TG_SSR:tgStatScholarships-->[\s\S]*?<!--\/TG_SSR:tgStatScholarships-->/, '<!--TG_SSR:tgStatScholarships-->' + fmtCount(schN) + '<!--/TG_SSR:tgStatScholarships-->')
     .replace(/<!--TG_SSR:tgStatCountries-->[\s\S]*?<!--\/TG_SSR:tgStatCountries-->/, '<!--TG_SSR:tgStatCountries-->' + fmtCount(countryN) + '<!--/TG_SSR:tgStatCountries-->')
     .replace(/(عرض \d+ من أصل )[\d,]+( وظيفة)/, '$1' + fmtCount(jobN) + '$2')
-    .replace(/(عرض \d+ من أصل )[\d,]+( منحة)/, '$1' + fmtCount(schN) + '$2');
+    .replace(/(عرض \d+ من أصل )[\d,]+( منحة)/, '$1' + fmtCount(schN) + '$2')
+    .replace(/<!--TG_SSR:tgMapJobs-->[\s\S]*?<!--\/TG_SSR:tgMapJobs-->/, '<!--TG_SSR:tgMapJobs-->' + fmtCount(jobN) + '<!--/TG_SSR:tgMapJobs-->')
+    .replace(/<!--TG_SSR:tgMapJobsM-->[\s\S]*?<!--\/TG_SSR:tgMapJobsM-->/, '<!--TG_SSR:tgMapJobsM-->' + fmtCount(jobN) + '<!--/TG_SSR:tgMapJobsM-->')
+    .replace(/<!--TG_SSR:tgMapScholarships-->[\s\S]*?<!--\/TG_SSR:tgMapScholarships-->/, '<!--TG_SSR:tgMapScholarships-->' + fmtCount(schN) + '<!--/TG_SSR:tgMapScholarships-->')
+    .replace(/<!--TG_SSR:tgMapScholarshipsM-->[\s\S]*?<!--\/TG_SSR:tgMapScholarshipsM-->/, '<!--TG_SSR:tgMapScholarshipsM-->' + fmtCount(schN) + '<!--/TG_SSR:tgMapScholarshipsM-->');
   if (arNext !== ar) writes.push([arFile, arNext]);
   let en = await readFile(enFile, 'utf8');
   const enNext = en

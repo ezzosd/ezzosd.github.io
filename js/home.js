@@ -286,12 +286,20 @@ const TG_SNAP = {};
                 throw new Error('تعذر تحميل المنح. تحقق من الاتصال وحاول مرة أخرى.');
             }
             const rows = Array.isArray(data) ? data : [];
+            // Merged duplicate records must never inflate the homepage count: the build writes the
+            // same exclusion into the server-rendered numbers.
+            let schMerged = new Set();
+            try {
+                const redRes = await fetch('/data/redirects.json', { cache: 'no-store' });
+                if (redRes.ok) { const red = await redRes.json(); schMerged = new Set(Object.keys((red && red.scholarships) || {}).map(String)); }
+            } catch (e) {}
             const now = new Date();
             const todayLocal = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
             return rows.filter(item =>
                 item.is_verified === true &&
                 item.eligibility_confirmed === true &&
                 item.status === 'open' &&
+                !schMerged.has(String(item.id)) &&
                 (!item.deadline || String(item.deadline).slice(0,10) >= todayLocal)
             );
         }
