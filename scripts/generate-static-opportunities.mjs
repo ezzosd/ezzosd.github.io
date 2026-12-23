@@ -479,6 +479,14 @@ const SCHOOL_NAME_EN = {
   'asq-international': 'ASQ International',
   'isp-middle-east': 'ISP Middle East',
   'british-international-school-riyadh-bisr': 'British International School Riyadh (BISR)',
+  // French-network schools in Morocco whose adverts are stored with an Arabic employer name.
+  lfiam: 'Lycee Francais International Andre Malraux, Rabat',
+  'mlf-2': 'Lycee Francais International Louis Massignon, Casablanca Anfa',
+  'mlf-6': 'Lycee Francais International Louis Massignon, Casablanca',
+  'lycee-leon-l-africain': 'Lycee Leon l’Africain, Casablanca',
+  'lycee-leon-l-africain-2': 'Lycee Leon l’Africain, Rabat',
+  'groupe-scolaire-jacques-chirac-2': 'Groupe Scolaire Jacques Chirac, Rabat',
+  'ecole-al-jabr': 'Ecole Al Jabr, Casablanca',
 };
 // English names for collective employers that are stored with an Arabic name.
 const SCHOOL_NAME_BY_AR = {
@@ -541,6 +549,51 @@ const GENERIC_EMPLOYERS = new Set([
   'مدارس ومؤسسات تعليمية', 'مدارس ومؤسسات تعليميه', 'مدارس دولية', 'مدارس دوليه', 'مدارس',
   'مدرسة دولية', 'مؤسسة تعليمية', 'جهة العمل غير محددة', 'غير محدد', 'مدارس ومؤسسات',
 ].map((name) => schoolKey(name)));
+// Employers post one school under several spellings of its name: the French one, an Arabic one, or
+// the same name with and without its town. Those spellings are one school, so its adverts share one
+// page instead of splitting over two thin pages. Each spelling is pinned to the slug that page
+// already ranks on; the merged-away slugs stay alive as forwarding pages (data/school-slug-redirects.json).
+const SCHOOL_SLUG_BY_EMPLOYER = new Map([
+  ['الثانوية الفرنسية الدولية أندريه مالرو (LFIAM) – الرباط', 'lfiam'],
+  ['الليسيه الفرنسي الدولي أندريه مالرو (Mlf) – الرباط', 'lfiam'],
+  ['الثانوية الفرنسية الدولية أندريه مالرو', 'lfiam'],
+  ['الليسيه الفرنسي الدولي لويس ماسينيون كازا أنفا (Mlf) – الدار البيضاء', 'mlf-2'],
+  ['الثانوية الفرنسية الدولية لويس ماسينيون كازا أنفا', 'mlf-2'],
+  ['الثانوية الفرنسية الدولية لويس ماسينيون – كازا أنفا، الدار البيضاء', 'mlf-2'],
+  ['الليسيه الفرنسي الدولي لويس ماسينيون (Mlf) – الدار البيضاء', 'mlf-6'],
+  ['الثانوية الفرنسية الدولية لويس ماسينيون – الدار البيضاء', 'mlf-6'],
+  ["Lycée Léon l'Africain – الدار البيضاء", 'lycee-leon-l-africain'],
+  ['ثانوية ليون الإفريقي – الدار البيضاء', 'lycee-leon-l-africain'],
+  ["Lycée Léon l'Africain – الرباط", 'lycee-leon-l-africain-2'],
+  ['Groupe Scolaire Jacques Chirac – الرباط', 'groupe-scolaire-jacques-chirac-2'],
+  ['GSJC – مجموعة مدرسية فرنسية بالرباط', 'groupe-scolaire-jacques-chirac-2'],
+  ['École Al Jabr', 'ecole-al-jabr'],
+  ['Écoles Al Jabr – دار بوعزة، الدار البيضاء', 'ecole-al-jabr'],
+].map(([name, slug]) => [schoolKey(name), slug]));
+// One spelling carries no town and is posted for two different schools, so the advert's own town
+// decides which page it belongs to.
+const SCHOOL_SLUG_BY_EMPLOYER_AND_TOWN = new Map([
+  [schoolKey('Lycée Léon l’Africain'), [['الدار البيضاء', 'lycee-leon-l-africain'], ['الرباط', 'lycee-leon-l-africain-2']]],
+]);
+// The name each merged page keeps in its H1 and title, so a page that already ranks keeps its name.
+const SCHOOL_DISPLAY_NAME = new Map([
+  ['lfiam', 'الثانوية الفرنسية الدولية أندريه مالرو (LFIAM) – الرباط'],
+  ['mlf-2', 'الليسيه الفرنسي الدولي لويس ماسينيون كازا أنفا (Mlf) – الدار البيضاء'],
+  ['mlf-6', 'الليسيه الفرنسي الدولي لويس ماسينيون (Mlf) – الدار البيضاء'],
+  ['lycee-leon-l-africain', "Lycée Léon l'Africain – الدار البيضاء"],
+  ['lycee-leon-l-africain-2', "Lycée Léon l'Africain – الرباط"],
+  ['groupe-scolaire-jacques-chirac-2', 'Groupe Scolaire Jacques Chirac – الرباط'],
+  ['ecole-al-jabr', 'École Al Jabr'],
+]);
+const pinnedSchoolSlug = (job) => {
+  const key = schoolKeyForJob(job);
+  const byTown = SCHOOL_SLUG_BY_EMPLOYER_AND_TOWN.get(key);
+  if (byTown) {
+    const town = byTown.find(([marker]) => String(job.location || '').includes(marker));
+    if (town) return town[1];
+  }
+  return SCHOOL_SLUG_BY_EMPLOYER.get(key) || '';
+};
 // Accented names fold to ASCII before the slug is built, so the slug reads the way the school is
 // spelled instead of leaving a hole (/school/lyc-e-gustave-flaubert/).
 function slugifySchool(name) {
@@ -559,8 +612,14 @@ function buildSchools(rows) {
     if (!name) continue;
     const key = schoolKeyForJob(job);
     if (GENERIC_EMPLOYERS.has(key)) continue;
-    let school = map.get(key);
-    if (!school) { school = { key, name, names: new Map(), jobs: [], cities: new Map(), countries: new Map(), isos: new Map() }; map.set(key, school); }
+    const pinned = pinnedSchoolSlug(job);
+    const groupKey = pinned ? 'pinned:' + pinned : key;
+    let school = map.get(groupKey);
+    if (!school) {
+      school = { key: groupKey, pinnedSlug: pinned, memberKeys: new Set(), name, names: new Map(), jobs: [], cities: new Map(), countries: new Map(), isos: new Map() };
+      map.set(groupKey, school);
+    }
+    school.memberKeys.add(key);
     school.names.set(name, (school.names.get(name) || 0) + 1);
     school.jobs.push(job);
     const meta = jobMeta(job.description);
@@ -574,13 +633,19 @@ function buildSchools(rows) {
   }
   const used = new Set();
   const list = [...map.values()].sort((a, b) => b.jobs.length - a.jobs.length || a.name.localeCompare(b.name));
+  // A pinned page keeps its address, so it claims that slug before any generated one can take it.
+  for (const school of list) if (school.pinnedSlug) used.add(school.pinnedSlug);
   for (const school of list) {
-    const base = slugifySchool(school.key || school.name) || 'school';
-    let slug = base; let n = 2;
-    while (used.has(slug)) { slug = base + '-' + n; n += 1; }
+    let slug = school.pinnedSlug || '';
+    if (!slug) {
+      const base = slugifySchool(school.key || school.name) || 'school';
+      slug = base;
+      let n = 2;
+      while (used.has(slug)) { slug = base + '-' + n; n += 1; }
+    }
     used.add(slug); school.slug = slug;
-    SCHOOL_SLUGS.set(school.key, slug);
-    school.name = topKey(school.names) || school.name;
+    for (const key of school.memberKeys) SCHOOL_SLUGS.set(key, slug);
+    school.name = SCHOOL_DISPLAY_NAME.get(school.slug) || topKey(school.names) || school.name;
     school.cityName = topKey(school.cities);
     school.countryName = topKey(school.countries);
     school.isoCode = topKey(school.isos);
