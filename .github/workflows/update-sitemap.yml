@@ -28,6 +28,7 @@ on:
       - 'data/translations.json'
       - 'data/schools-extra.json'
       - 'data/schools-info.json'
+      - 'data/job-page-text.json'
   schedule:
     # Four times a day, timed for Cairo: 06:07, 12:07, 18:07 and 23:07 (UTC+2 in winter).
     # GitHub cron runs in UTC only, so in Cairo's summer time (UTC+3) these land an hour later.

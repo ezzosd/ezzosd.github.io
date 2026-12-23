@@ -118,12 +118,14 @@ export function guidesForSubjectPage(slug) {
   return pick(SUBJECT_PAGE_GUIDES[slug] || ['read-teaching-job-advert', 'teacher-cv-guide', 'teacher-interview-questions']);
 }
 
-export function guidesBlock(slugs, heading) {
+export function guidesBlock(slugs, heading, compact) {
   const list = pick(slugs || []);
   if (!list.length) return '';
+  // compact: labels only. Used on listing pages that carry their own written text, so the block
+  // stays a set of links instead of repeating the same four descriptions on every page.
   const items = list.map((slug) => {
     const guide = GUIDES[slug];
-    return '<a class="guides-item" href="/guides/' + slug + '/"><strong>' + esc(guide.label) + '</strong><span>' + esc(guide.desc) + '</span></a>';
+    return '<a class="guides-item" href="/guides/' + slug + '/"><strong>' + esc(guide.label) + '</strong>' + (compact ? '' : '<span>' + esc(guide.desc) + '</span>') + '</a>';
   }).join('');
   return '<!-- guides-block --><section class="guides-block"><h2>' + esc(heading || 'أدلة ذات صلة') +
     '</h2><div class="guides-list">' + items + '</div></section>';
