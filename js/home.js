@@ -138,7 +138,13 @@
             for (let i = 0; i < list.length && out.length < n; i++) if (!taken.has(list[i])) take(list[i]);
             return out;
         }
-        function pickDiverseJobs(rows, n) { return pickDiverse(rows, n, { maxPerKey: 1 }); }
+        function pickDiverseJobs(rows, n) {
+            const F = tgFiltersApi();
+            return pickDiverse(rows, n, {
+                maxPerKey: 1,
+                countryOf: function (r) { return String((r && F.countryOf(r.location)) || '').trim(); }
+            });
+        }
         function pickDiverseScholarships(rows, n) {
             const F = tgFiltersApi();
             return pickDiverse(rows, n, {
