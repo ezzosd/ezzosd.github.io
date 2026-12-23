@@ -100,11 +100,7 @@ footer{background:#0b2035;color:#d5e0ec;padding:28px 0;text-align:center;font-si
 <p>اكتبها بأسلوبك، من ٥ إلى ١٠ أسطر. التنسيق والترتيب علينا، ولا نغيّر المعنى.</p></section>
 <section class="panel" id="share"><h2>أرسل قصتك</h2>
 <p>اكتب التجربة بأسلوبك، ومن ٥ إلى ١٠ أسطر تكفي. نقرأ كل قصة، ونتواصل معك إذا احتجنا توضيحًا، ولا ننشر شيئًا قبل موافقتك الصريحة.</p>
-<form class="story-form" id="storyForm" action="https://formsubmit.co/contact@teachgrant.tech" method="POST" accept-charset="UTF-8" novalidate>
-<input type="hidden" name="_subject" value="قصة نجاح — TeachGrant">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="https://teachgrant.tech/success-stories/?sent=1#share">
-<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<form class="story-form" id="storyForm" action="mailto:jobs@teachgrant.tech" method="post" enctype="text/plain" novalidate>
 <div class="form-row">
 <div class="field"><label for="sName">الاسم <span class="hint">(اختياري)</span></label><input id="sName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="الاسم كما تحب أن يظهر"></div>
 <div class="field"><label for="sEmail">البريد الإلكتروني <span class="hint">(اختياري)</span></label><input id="sEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="نتواصل معك عليه، ولا ننشره"><span class="hint">نستخدمه للتحقق فقط، ولا يظهر على الموقع.</span></div>
@@ -144,7 +140,7 @@ footer{background:#0b2035;color:#d5e0ec;padding:28px 0;text-align:center;font-si
   var f = document.getElementById('storyForm');
   if (!f) return;
   var note = document.getElementById('formNote');
-  var MAIL = 'contact@teachgrant.tech';
+  var MAIL = 'jobs@teachgrant.tech';
 
   function val(id) {
     var el = document.getElementById(id);
@@ -176,9 +172,6 @@ footer{background:#0b2035;color:#d5e0ec;padding:28px 0;text-align:center;font-si
     return String(s || '').split(/\s+/).filter(Boolean).length;
   }
 
-  if (location.search.indexOf('sent=1') !== -1) {
-    say('وصلتنا قصتك، وسنراجعها ونتواصل معك على البريد إن احتجنا. شكرًا لمشاركتك.', 'ok');
-  }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var need = ['sRole', 'sCountry', 'sYear', 'sStory'];
@@ -200,10 +193,10 @@ footer{background:#0b2035;color:#d5e0ec;padding:28px 0;text-align:center;font-si
       say('يجب الموافقة على نشر القصة بعد التحقق منها.', 'err');
       return;
     }
-    // Sent through the same FormSubmit endpoint as /contact/, so the story arrives from any device
-    // without needing a mail client. The copy button stays as the manual fallback.
-    say('جارٍ الإرسال…', 'ok');
-    f.submit();
+    var href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('قصة نجاح — TeachGrant') +
+      '&body=' + encodeURIComponent(build());
+    window.location.href = href;
+    say('فُتح برنامج البريد لديك برسالة جاهزة إلى ' + MAIL + '. وإذا لم يُفتح، فاضغط «انسخ نص القصة» وأرسلها بنفسك إلى العنوان نفسه.', 'ok');
   });
 
   var copyBtn = document.getElementById('copyStory');
