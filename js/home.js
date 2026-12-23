@@ -112,28 +112,45 @@
             const target = document.getElementById(jobs ? 'jobs' : 'scholarships');
             if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        function pickDiverseJobs(rows, n) {
-            const groups = new Map();
-            // The snapshot is already ordered (Gulf first, newest inside each group). Re-sorting by
-            // date here would put North African adverts back at the top of the homepage.
-            rows.slice().forEach(function (r) {
-                const key = String((r && r.company) || '').trim() || ('id:' + r.id);
-                if (!groups.has(key)) groups.set(key, []);
-                groups.get(key).push(r);
-            });
-            const lists = Array.from(groups.values());
-            const out = [];
-            while (out.length < n && lists.some(function (l) { return l.length; })) {
-                for (let i = 0; i < lists.length && out.length < n; i++) {
-                    if (lists[i].length) out.push(lists[i].shift());
-                }
+        // Homepage rails: keep the snapshot order, but no school twice and spread the countries.
+        // Pass 1 takes a school's first listing only while its country is still unused, pass 2 fills
+        // with schools not yet shown, pass 3 tops up with the rest so a thin day still fills the rail.
+        function pickDiverse(rows, n, opts) {
+            opts = opts || {};
+            const maxPerKey = opts.maxPerKey || 1;
+            const keyOf = opts.keyOf || function (r) { return String((r && r.company) || '').trim() || ('id:' + r.id); };
+            const countryOf = opts.countryOf || function () { return ''; };
+            const list = rows.slice();
+            const used = new Map(), countries = new Map(), taken = new Set(), out = [];
+            const take = function (r) {
+                out.push(r); taken.add(r);
+                const k = keyOf(r); used.set(k, (used.get(k) || 0) + 1);
+                const c = countryOf(r); if (c) countries.set(c, (countries.get(c) || 0) + 1);
+            };
+            for (let i = 0; i < list.length && out.length < n; i++) {
+                const r = list[i], k = keyOf(r), c = countryOf(r);
+                if ((used.get(k) || 0) === 0 && (!c || (countries.get(c) || 0) === 0)) take(r);
             }
+            for (let i = 0; i < list.length && out.length < n; i++) {
+                const r = list[i];
+                if (!taken.has(r) && (used.get(keyOf(r)) || 0) < maxPerKey) take(r);
+            }
+            for (let i = 0; i < list.length && out.length < n; i++) if (!taken.has(list[i])) take(list[i]);
             return out;
+        }
+        function pickDiverseJobs(rows, n) { return pickDiverse(rows, n, { maxPerKey: 1 }); }
+        function pickDiverseScholarships(rows, n) {
+            const F = tgFiltersApi();
+            return pickDiverse(rows, n, {
+                maxPerKey: 1,
+                keyOf: function (r) { return String((r && r.company) || '').trim() || ('id:' + r.id); },
+                countryOf: function (r) { return String((r && (r.country || r.location)) || '').trim(); }
+            });
         }
         function renderLatestRails() {
             const fill = function(id, items, isJob) {
                 const el = document.getElementById(id); if (!el || !items.length) return;
-                const sorted = isJob ? pickDiverseJobs(items, 6) : items.slice().sort(function(a, b) { return String(b.created_at || '').localeCompare(String(a.created_at || '')); }).slice(0, 6);
+                const sorted = isJob ? pickDiverseJobs(items, 6) : pickDiverseScholarships(items, 6);
                 // The first screen is already rendered in the HTML. Re-rendering the same six cards
                 // only throws away that paint and shifts the page, so skip when the order matches.
                 const base = isJob ? '/job/' : '/scholarship/';

@@ -147,6 +147,29 @@ await inject('jobs/index.html', 'count', 'الوظائف المتاحة: ' + job
 await inject('scholarships/index.html', 'grid', scholarships.filter((s) => s.featured === true).concat(scholarships.filter((s) => s.featured !== true)).map((s) => '<li><a href="/scholarship/' + encodeURIComponent(s.id) + '/">' + esc(s.title || 'منحة دراسية') + '</a>' + (s.featured === true ? FEATURED_BADGE : '') + (s.country || s.location ? ' — ' + esc(s.country || s.location) : '') + '</li>').join(''));
 await inject('scholarships/index.html', 'count', 'الفرص المتاحة ضمن هذا التصنيف: ' + scholarships.length);
 
+// Homepage rails: keep the incoming order, but one listing per school and spread the countries.
+// Pass 1 takes a school's first listing only while its country is still unused, pass 2 fills with
+// schools not yet shown, pass 3 tops up with the rest so a thin day still fills the rail.
+const pickDiverse = (rows, n, opts = {}) => {
+  const maxPerKey = opts.maxPerKey || 1;
+  const keyOf = opts.keyOf || ((r) => String((r && r.company) || '').trim() || ('id:' + r.id));
+  const countryOf = opts.countryOf || (() => '');
+  const used = new Map(); const countries = new Map(); const taken = new Set(); const out = [];
+  const take = (r) => {
+    out.push(r); taken.add(r);
+    const k = keyOf(r); used.set(k, (used.get(k) || 0) + 1);
+    const c = countryOf(r); if (c) countries.set(c, (countries.get(c) || 0) + 1);
+  };
+  for (const r of rows) { if (out.length >= n) break; const k = keyOf(r), c = countryOf(r); if ((used.get(k) || 0) === 0 && (!c || (countries.get(c) || 0) === 0)) take(r); }
+  for (const r of rows) { if (out.length >= n) break; if (!taken.has(r) && (used.get(keyOf(r)) || 0) < maxPerKey) take(r); }
+  for (const r of rows) { if (out.length >= n) break; if (!taken.has(r)) take(r); }
+  return out;
+};
+const jobCountry = (r) => String(TGFilters.countryOf(r && r.location) || '').trim();
+const schCountry = (r) => String((r && (r.country || r.location)) || '').trim();
+const pickDiverseJobs = (rows, n) => pickDiverse(rows, n, { maxPerKey: 1, countryOf: jobCountry });
+const diverseJobCards = (rows, n) => pickDiverseJobs(rows, n).map((r) => createCard(r, true)).join('');
+
 // ---- Homepage: the "closing soon" strip is rendered at build time ----
 // It used to be filled (and un-hidden) by an inline script after two more data fetches, which
 // pushed everything below it down while the page was being read: the single largest layout shift.
@@ -157,9 +180,15 @@ const soonItems = []
   .concat(jobs.filter((j) => j.deadline).map((j) => ({ kind: 'job', row: j })))
   .concat(scholarships.filter((s2) => s2.status === 'open' && s2.deadline).map((s2) => ({ kind: 'scholarship', row: s2 })))
   .filter((x) => { const d = String(x.row.deadline).slice(0, 10); return d >= todayIso && d <= closeEnd; })
-  .sort((a, b) => (String(a.row.deadline) < String(b.row.deadline) ? -1 : 1))
-  .slice(0, 8);
-const soonHtml = soonItems.map((x) => {
+  .sort((a, b) => (String(a.row.deadline) < String(b.row.deadline) ? -1 : 1));
+// Same idea as the rails: one country after another, and never more than two listings from the same
+// school, so the strip does not read as one country's job board. Two per school is the cap asked for.
+const soonDiverse = pickDiverse(soonItems, 8, {
+  maxPerKey: 2,
+  keyOf: (x) => String((x.row && (x.row.company || x.row.school)) || '').trim() || ('id:' + x.row.id),
+  countryOf: (x) => (x.kind === 'job' ? jobCountry(x.row) : schCountry(x.row)),
+});
+const soonHtml = soonDiverse.map((x) => {
   const days = Math.round((Date.parse(String(x.row.deadline).slice(0, 10) + 'T00:00:00Z') - Date.parse(todayIso + 'T00:00:00Z')) / 864e5);
   const when = days === 0 ? 'تغلق اليوم' : days === 1 ? 'تغلق غدًا' : 'تغلق خلال ' + days + ' أيام';
   return '<a class="tg-soon-item" href="/' + x.kind + '/' + encodeURIComponent(x.row.id) + '/"><strong>' + esc(x.row.title || '') + '</strong><span>' + when + '</span></a>';
@@ -186,21 +215,6 @@ const createCard = new Function('tgLanguage', 'window', 'tgWin', createCardSrc +
 const verified = scholarships.filter((s) => s.is_verified === true && s.eligibility_confirmed === true && s.status === 'open');
 const latest = (rows) => rows.slice().sort((x, y) => String(y.created_at || '').localeCompare(String(x.created_at || ''))).slice(0, 6);
 const cards = (rows, isJob) => latest(rows).map((r) => createCard(r, isJob)).join('');
-const pickDiverseJobs = (rows, n) => {
-  const groups = new Map();
-  rows.slice().sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || ''))).forEach((r) => {
-    const key = String((r && r.company) || '').trim() || ('id:' + r.id);
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(r);
-  });
-  const lists = [...groups.values()];
-  const out = [];
-  while (out.length < n && lists.some((l) => l.length)) {
-    for (let i = 0; i < lists.length && out.length < n; i++) if (lists[i].length) out.push(lists[i].shift());
-  }
-  return out;
-};
-const diverseJobCards = (rows, n) => pickDiverseJobs(rows, n).map((r) => createCard(r, true)).join('');
 const num = (n) => n.toLocaleString('ar');
 await inject('index.html', 'latestJobsRail', diverseJobCards(jobs, 6));
 await inject('index.html', 'jobsGrid', cards(jobs, true));
