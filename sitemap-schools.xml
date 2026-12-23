@@ -111,6 +111,7 @@
   <url><loc>https://teachgrant.tech/school/kings-school-nad-al-sheba/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/knowledge-gate-international-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/kuwait-english-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://teachgrant.tech/school/lfiam/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/madinaty-integrated-language-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/madinaty-language-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/mamoura-british-academy/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -274,7 +275,6 @@
   <url><loc>https://teachgrant.tech/en/school/ecole-al-jabr/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/ecole-francaise-internationale-de-casablanca/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/ecole-francaise-internationale-de-djeddah/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/ecoles-al-jabr/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/education-city-high-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/el-alsson-british-american-international-schools/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/el-alsson-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
@@ -317,7 +317,6 @@
   <url><loc>https://teachgrant.tech/en/school/groupe-scolaire-jacques-chirac/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/groupe-scolaire-jacques-chirac-2/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/groupe-scolaire-rene-descartes/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/gsjc/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/hamdan-bin-zayed-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/harrow-international-school-abu-dhabi/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/harrow-international-school-dubai/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
@@ -357,7 +356,6 @@
   <url><loc>https://teachgrant.tech/en/school/lycee-gustave-flaubert/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/lycee-leon-l-africain/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/lycee-leon-l-africain-2/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/lycee-leon-l-africain-3/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/lycee-libanais-francophone-prive-meydan/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/madinaty-integrated-language-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/madinaty-language-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
@@ -366,7 +364,6 @@
   <url><loc>https://teachgrant.tech/en/school/middle-east-international-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/misk-schools/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/misr-american-college/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/mlf/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/mlf-2/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/mlf-3/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/mlf-4/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
@@ -419,12 +416,7 @@
   <url><loc>https://teachgrant.tech/en/school/rugby-school-dubai/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/safa-british-school-dubai/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/safa-community-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/school-2/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/school-3/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/school-4/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/school-5/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/school-6/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/school-7/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/school-8/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/seer-bani-yas-charter-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
