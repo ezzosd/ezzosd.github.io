@@ -189,7 +189,16 @@
   if (!reduce) later(function () { if (!flying && !seenOnce('intro')) spin(); }, 900);
   // first greeting
   var homeSmall = /^\/(en\/)?(index\.html)?$/.test(location.pathname); // homepage: no auto popup over the hero, the scroll tip opens it
-  if (!homeSmall) later(function () { if (!flying) openBubble(T.hello, 't4'); }, 2500);
+  // No popup on page load anywhere: the greeting only opens after the visitor actually scrolls.
+  var greeted = false;
+  function greetOnScroll() {
+    if (greeted || hidden) return;
+    if ((window.pageYOffset || document.documentElement.scrollTop || 0) < 300) return;
+    greeted = true;
+    window.removeEventListener('scroll', greetOnScroll);
+    if (!flying && !root.classList.contains('open')) openBubble(T.hello, 't4');
+  }
+  if (!homeSmall) window.addEventListener('scroll', greetOnScroll, { passive: true });
   later(function () { if (!flying && root.classList.contains('open') && !root.matches(':hover')) closeBubble(); }, 14000);
 
   function rand(a, b) { return a + Math.random() * (b - a); }
