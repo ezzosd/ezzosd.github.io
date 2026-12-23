@@ -14,6 +14,8 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { createRequire } from 'node:module';
+const TGFilters = createRequire(import.meta.url)('../tg-filters.js');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITEMAP = path.join(ROOT, 'sitemap.xml');
@@ -298,14 +300,11 @@ const fmtCount = (n) => Number(n).toLocaleString('en-US');
 // "Countries / destinations" counts every place the site lists something in, jobs and scholarships
 // together, which is what the label says. Counting jobs alone dropped the tile from 29 to 10.
 const homeCountries = new Set();
-for (const row of listedJobs) {
-  const place = String(row.location || '').split(/[،,]/).pop().trim();
-  if (place) homeCountries.add(place);
-}
-for (const row of listedScholarships) {
-  const place = String(row.country || row.location || '').split(/[،,]/).pop().trim();
-  if (place) homeCountries.add(place);
-}
+// Same resolver the pages use (tg-filters.js countryOf), over every open listing the homepage shows,
+// so the static counter equals the number the browser renders.
+const countryKey = (row) => String(TGFilters.countryOf((row && (row.location || row.country)) || '') || '').trim();
+for (const row of openJobs) { const key = countryKey(row); if (key) homeCountries.add(key); }
+for (const row of publicScholarships) { const key = countryKey(row); if (key) homeCountries.add(key); }
 async function writeHomeCounts() {
   // Counters describe every open listing the site actually shows, so a page marked noindex for thin
   // copy still counts: the homepage lists it as a card. The sitemap keeps its own indexable subset.
