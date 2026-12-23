@@ -50,7 +50,6 @@ const svg = (name) =>
 
 const SOCIAL = [
   { icon: 'facebook', url: 'https://www.facebook.com/teachgrant.tech', ar: 'فيسبوك', en: 'Facebook' },
-  { icon: 'group', url: 'https://www.facebook.com/groups/Marriageand7oob/', ar: 'جروب فيسبوك', en: 'Facebook group' },
   { icon: 'whatsapp', url: 'https://chat.whatsapp.com/HWUy3e9omDr44DoD3vJWfL', ar: 'جروب واتساب', en: 'WhatsApp group' },
   { icon: 'telegram', url: 'https://t.me/TeachGrant', ar: 'قناة الوظائف على تلجرام', en: 'Jobs channel on Telegram' },
   { icon: 'cap', url: 'https://t.me/TeachGrantScholarships', ar: 'قناة المنح على تلجرام', en: 'Scholarships channel on Telegram', gold: true },
