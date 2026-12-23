@@ -10,6 +10,11 @@
 // The two files at the root of /en/ are not pages: job.html and scholarship.html are the client
 // side templates that fill themselves from the database, so they keep noindex,follow.
 //
+// School slugs that changed keep a forwarding page at the old address ("This page has moved"):
+// a canonical to the live school page plus an instant meta refresh. Those are duplicate
+// forwarding stubs, not content, so they stay noindex,follow even though every real English
+// page is now indexable. The school pages themselves are never touched by this rule.
+//
 // Runs after the English generators, the head optimiser and the schema injector, before the
 // workflow commits. Idempotent.
 //
@@ -48,16 +53,20 @@ const files = await walk(path.join(ROOT, 'en'));
 let changed = 0;
 let indexed = 0;
 let kept = 0;
+let forwarding = 0;
 for (const file of files) {
   const rel = '/' + path.relative(ROOT, file).split(path.sep).join('/');
-  const noindex = KEEP_NOINDEX.has(rel);
-  if (noindex) kept += 1; else indexed += 1;
   const html = await readFile(file, 'utf8');
+  const isForwarding = /This page has moved/.test(html);
+  const noindex = KEEP_NOINDEX.has(rel) || isForwarding;
+  if (noindex) kept += 1; else indexed += 1;
+  if (isForwarding) forwarding += 1;
   const next = setRobots(html, noindex);
   if (next !== html) { changed += 1; if (!DRY) await writeFile(file, next, 'utf8'); }
 }
 console.log('English pages: ' + files.length + ', set indexable: ' + indexed +
-  ', kept noindex (templates): ' + kept + ', meta changed: ' + changed);
+  ', kept noindex (templates and forwarding stubs): ' + kept +
+  ' (forwarding stubs: ' + forwarding + '), meta changed: ' + changed);
 
 // The Arabic pages keep the reciprocal hreflang="en" alternate now that the English page is
 // indexable again. The generators write it on the pages they build; this pass restores it on the
