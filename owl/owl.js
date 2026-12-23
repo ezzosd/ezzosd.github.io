@@ -214,7 +214,16 @@
     var vw = innerWidth, vh = innerHeight, r = root.getBoundingClientRect();
     var hx = r.left, hy = r.top;
     var maxX = Math.max(30, Math.min(vw * 0.58, vw - r.width - 18));
-    var minY = Math.round(vh * 0.58), maxY = Math.max(minY + 20, vh - 140);
+    var anchorSearch = document.querySelector('#heroSearch, .tg-hero input, main input[type=search]');
+    if (anchorSearch) { var sb = anchorSearch.getBoundingClientRect(); if (sb.width && sb.left > r.width + 40 && sb.top < vh && sb.bottom > 0) maxX = Math.max(30, Math.min(maxX, Math.round(sb.left - r.width - 12))); }
+    var minY = Math.round(vh * 0.58);
+    var anchorText = document.querySelector('.tg-hero p, .tg-hero-sub, main section p');
+    if (anchorText) { var pb = anchorText.getBoundingClientRect(); if (pb.height && pb.bottom > 0 && pb.bottom < vh * 0.9) minY = Math.max(minY, Math.round(pb.bottom + 8)); }
+    var bandEls = document.querySelectorAll('.tg-map-legend, .tg-hero-tabs, .tg-hero-actions, #heroSearch, .tg-hero input, main input[type=search]');
+    var bandBottom = 0;
+    for (var bi = 0; bi < bandEls.length; bi++) { var bb = bandEls[bi].getBoundingClientRect(); if (bb.height > 0 && bb.bottom > 0 && bb.bottom < vh) bandBottom = Math.max(bandBottom, bb.bottom); }
+    if (bandBottom && (vh - 140) - (bandBottom + 8) >= 60) minY = Math.max(minY, Math.round(bandBottom + 8));
+    var maxY = Math.max(minY + 20, vh - 140);
     var cx = maxX / 2, cy = (minY + maxY) / 2;
     var rx = Math.max(12, (maxX - 14) / 2), ry = Math.max(10, (maxY - minY) / 2);
     var DUR = 11000, t0 = performance.now(), last = t0, sh = root.querySelector('.o-shadow');
