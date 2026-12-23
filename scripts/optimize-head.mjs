@@ -85,6 +85,16 @@ function transform(html, rel = '') {
   if (!s.includes(ADSENSE_CLIENT) && !/<meta http-equiv="refresh"/i.test(s) && s.includes('</head>')) {
     s = s.replace('</head>', ADSENSE_TAG + '</head>');
   }
+  // One copy of each external script: repeated runs had left 29 identical /tg-ads-boot.js tags on
+  // the home page. The first tag stays where it is, later duplicates go.
+  {
+    const seen = new Set();
+    s = s.replace(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>\s*<\/script>/gi, (tag, src) => {
+      if (seen.has(src)) return '';
+      seen.add(src);
+      return tag;
+    });
+  }
   // 6. Installable web app: manifest link, theme colour, and service worker registration
   //    (/manifest.json and /sw.js). Registration is skipped on plain http and on the
   //    meta-refresh redirect stubs; localhost stays allowed so the worker can be tested.
