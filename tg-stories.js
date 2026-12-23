@@ -23,9 +23,11 @@ window.TG_STORIES = [];
       var meta = [s.role, s.place].filter(Boolean).join(' · ');
       return '<article class="tg-story"><p>' + esc(s.text) + '</p><div class="tg-story-who"><strong>' +
         esc(s.name) + '</strong>' + (meta ? '<span>' + esc(meta) + '</span>' : '') +
-        (s.link ? '<a href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">مصدر التجربة</a>' : '') +
+        (s.link ? '<a href="' + esc(s.link) + '">اقرأ القصة كاملة</a>' : '') +
         '</div></article>';
     }).join('');
+    // One story reads as a full-width card instead of half of a two-column grid.
+    if (list.length === 1) grid.style.gridTemplateColumns = '1fr';
     wrap.hidden = false;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);

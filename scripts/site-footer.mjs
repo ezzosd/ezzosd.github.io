@@ -103,6 +103,7 @@ const RICH = {
       ['/about/', 'من نحن'],
       ['/contact/', 'تواصل معنا'],
       ['/guides/', 'الأدلة'],
+      ['/success-stories/', 'قصص النجاح'],
       ['/jobs/subject/', 'الوظائف حسب التخصص'],
       ['/privacy-policy/', 'سياسة الخصوصية'],
       ['/terms/', 'الشروط والأحكام'],
@@ -271,13 +272,27 @@ function richFooter(L) {
   );
 }
 
+// The success-stories page is the one content page the owner wanted reachable from the footer of
+// every page (23 Dec 2026). It is added here, next to the other content links, and only when the
+// page does not already carry it, so a second run cannot duplicate it.
+const STORIES_LINK = ['/success-stories/', 'قصص النجاح'];
+function withStories(L, links) {
+  if (L.lang !== 'ar') return links;
+  if (links.some(([href]) => href === STORIES_LINK[0])) return links;
+  const out = links.slice();
+  const i = out.findIndex(([href]) => href === '/guides/');
+  if (i >= 0) out.splice(i + 1, 0, STORIES_LINK);
+  else out.push(STORIES_LINK);
+  return out;
+}
+
 function compactFooter(L, links, disc) {
   return (
     '<footer class="tgf tgf--slim" data-tgf="1">' +
     '<style>' + CSS + '</style>' +
     '<div class="tgf-in">' +
     brandRow(L) +
-    '<div class="tgf-bottom">' + socialRow(L.lang) + legalRow(links) + '</div>' +
+    '<div class="tgf-bottom">' + socialRow(L.lang) + legalRow(withStories(L, links)) + '</div>' +
     (disc ? '<p class="tgf-disc">' + disc + '</p>' : '') +
     copyright(L) +
     '</div></footer>'

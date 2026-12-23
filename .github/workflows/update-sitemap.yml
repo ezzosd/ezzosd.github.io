@@ -26,6 +26,10 @@ on:
       - 'scripts/mark-thin-english.mjs'
       - 'scripts/inject-job-insights.mjs'
       - 'scripts/site-footer.mjs'
+      - 'scripts/generate-success-stories.mjs'
+      - 'scripts/content/success-stories.css'
+      - 'scripts/content/success-stories-form.js'
+      - 'data/success-stories.json'
       - 'data/translations.json'
       - 'data/schools-extra.json'
       - 'data/schools-info.json'
@@ -94,6 +98,13 @@ jobs:
       # Run after pre-rendering so translated card text is baked into the final English HTML.
       - name: Write the English UI text into /en/
         run: node scripts/localize-english-home.mjs
+
+      # Success stories (owner request, 23 Dec 2026): /success-stories/ and one full page per
+      # story, built from data/success-stories.json. Runs before the head, schema and footer
+      # passes so a generated story page gets the same head, site schema and footer as every
+      # other page. A story without consent or verification is skipped, not published.
+      - name: Build the success stories pages
+        run: node scripts/generate-success-stories.mjs
 
       - name: Optimise page heads (fonts, logo, favicon)
         run: node scripts/optimize-head.mjs
@@ -177,6 +188,7 @@ jobs:
             node scripts/generate-listings.mjs
             node scripts/prerender-lazy-blocks.mjs
             node scripts/localize-english-home.mjs
+            node scripts/generate-success-stories.mjs
             node scripts/optimize-head.mjs
             node scripts/inject-site-schema.mjs
             node scripts/site-footer.mjs

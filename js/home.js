@@ -9,7 +9,7 @@
             why4Title:"أدوات مجانية للمعلمين", why4Text:"منشئ سيرة ذاتية، وخطابات تقديم، ومولّد أوراق عمل، والاستعداد للمقابلات، بدون حساب وبدون رسوم.",
             storiesEyebrow:"قصص نجاح", storiesTitle:"تجارب حقيقية", storiesDescription:"ننشر فقط ما يرسله أصحابه بأسمائهم، ولا نكتب اقتباسات نيابة عن أحد.",
             storiesCtaTitle:"شاركنا تجربتك", storiesCtaText:"حصلت على وظيفة أو منحة من خلال TeachGrant؟ أرسل تجربتك، وسننشرها باسمك إن أردت.",
-            storiesCta:"أرسل تجربتك بالبريد", storiesCtaAlt:"أو شاركها في مجموعة واتساب",
+            storiesCta:"أرسل قصتك", storiesCtaAlt:"أو شاركها في مجموعة واتساب",
             communityTg:"قناة تيليجرام", communityWa:"مجموعة واتساب", communityTools:"جرّب الأدوات المجانية ←", navGuides:"الأدلة", disclaimer:"TeachGrant ليست جهة توظيف ولا تمثل أي مدرسة أو جامعة أو جهة مانحة. للتقديم افتح صفحة الإعلان الرسمي لدى المدرسة أو الجهة المعلنة. لا تدفع مالًا مقابل وظيفة أو منحة.", navJobs:"الوظائف التعليمية", navScholarships:"المنح الدراسية", navServices:"مركز الخدمات", navDevelopment:"التطوير المهني", navAbout:"عن المنصة",
             heroEyebrow:"منصة تعليمية ومهنية متكاملة", heroTitle:"فرصتك القادمة تصنع مستقبلك", heroDescription:"اكتشف الوظائف التعليمية والمنح الدراسية، واستفد من الأدوات والموارد التي تساعدك على التقدم أكاديميًا ومهنيًا.",
             searchPlaceholder:"ابحث عن وظيفة أو منحة أو تخصص أو دولة...", searchButton:"ابحث الآن", heroJobs:"اكتشف الوظائف", heroScholarships:"استكشف المنح", visualTagline:"Learn • Grow • Achieve", visualJobs:"فرص مهنية", visualScholarships:"منح أكاديمية",
