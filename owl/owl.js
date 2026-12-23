@@ -215,6 +215,7 @@
     flying = false; stopFlight(); root.classList.add('idle'); stopFlap();
   }
   // continuous flight: one curved path through the safe zone, with depth, banking and pitch
+  if (getComputedStyle(document.documentElement).direction === 'ltr') { root.style.left = 'auto'; root.style.right = '18px'; if (bub) { bub.style.left = 'auto'; bub.style.right = '0'; } }
   function flyAround() {
     if (reduce || parked || flying || guideOn || document.hidden) return;
     if (root.classList.contains('open')) closeBubble();
@@ -222,19 +223,24 @@
     flying = true; root.classList.remove('idle');
     var vw = innerWidth, vh = innerHeight, r = root.getBoundingClientRect();
     var hx = r.left, hy = r.top;
-    var maxX = Math.max(30, Math.min(vw * 0.58, vw - r.width - 18));
-    var anchorSearch = document.querySelector('#heroSearch, .tg-hero input, main input[type=search]');
-    if (anchorSearch) { var sb = anchorSearch.getBoundingClientRect(); if (sb.width && sb.left > r.width + 40 && sb.top < vh && sb.bottom > 0) maxX = Math.max(30, Math.min(maxX, Math.round(sb.left - r.width - 12))); }
+    var contentEls = document.querySelectorAll('.tg-map-legend, .tg-hero-tabs, .tg-hero-actions, #heroSearch, .tg-hero input, main input[type=search], .tg-hero p, .tg-hero-sub, main section p');
+    var cLeft = vw, cRight = 0, bandBottom = 0;
+    for (var bi = 0; bi < contentEls.length; bi++) {
+      var cb = contentEls[bi].getBoundingClientRect();
+      if (cb.width > 0 && cb.height > 0 && cb.bottom > 0 && cb.top < vh) { cLeft = Math.min(cLeft, cb.left); cRight = Math.max(cRight, cb.right); bandBottom = Math.max(bandBottom, cb.bottom); }
+    }
+    var owlW = r.width * 1.5;
+    var leftRoom = cLeft - owlW - 24, rightRoom = vw - cRight - owlW - 24;
+    var boxMinX = 0, boxMaxX = Math.max(30, Math.min(vw * 0.58, vw - owlW - 18));
+    if (rightRoom >= 80 && rightRoom >= leftRoom) { boxMinX = Math.round(cRight + 12); boxMaxX = Math.round(vw - owlW - 18); }
+    else if (leftRoom >= 60) { boxMinX = 0; boxMaxX = Math.max(30, Math.round(cLeft - owlW - 12)); }
     var minY = Math.round(vh * 0.58);
     var anchorText = document.querySelector('.tg-hero p, .tg-hero-sub, main section p');
     if (anchorText) { var pb = anchorText.getBoundingClientRect(); if (pb.height && pb.bottom > 0 && pb.bottom < vh * 0.9) minY = Math.max(minY, Math.round(pb.bottom + 8)); }
-    var bandEls = document.querySelectorAll('.tg-map-legend, .tg-hero-tabs, .tg-hero-actions, #heroSearch, .tg-hero input, main input[type=search]');
-    var bandBottom = 0;
-    for (var bi = 0; bi < bandEls.length; bi++) { var bb = bandEls[bi].getBoundingClientRect(); if (bb.height > 0 && bb.bottom > 0 && bb.bottom < vh) bandBottom = Math.max(bandBottom, bb.bottom); }
     if (bandBottom && (vh - 140) - (bandBottom + 8) >= 60) minY = Math.max(minY, Math.round(bandBottom + 8));
     var maxY = Math.max(minY + 20, vh - 140);
-    var cx = maxX / 2, cy = (minY + maxY) / 2;
-    var rx = Math.max(12, (maxX - 14) / 2), ry = Math.max(10, (maxY - minY) / 2);
+    var cx = (boxMinX + boxMaxX) / 2, cy = (minY + maxY) / 2;
+    var rx = Math.max(12, (boxMaxX - boxMinX) / 2), ry = Math.max(10, (maxY - minY) / 2);
     var DUR = 11000, t0 = performance.now(), last = t0, sh = root.querySelector('.o-shadow');
     function frame(now) {
       if (!flying) return;
