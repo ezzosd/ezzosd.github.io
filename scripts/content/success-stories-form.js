@@ -57,20 +57,20 @@
     }
     var agree = document.getElementById('sAgree');
     if (!agree || !agree.checked) {
-      say('لازم توافق على نشر القصة بعد التحقق منها.', 'err');
+      say('يجب الموافقة على نشر القصة بعد التحقق منها.', 'err');
       return;
     }
     var href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('قصة نجاح — TeachGrant') +
       '&body=' + encodeURIComponent(build());
     window.location.href = href;
-    say('فتحنا برنامج البريد عندك برسالة جاهزة على ' + MAIL + '. لو ما فتحش، اضغط «انسخ نص القصة» وابعتها بنفسك على نفس العنوان.', 'ok');
+    say('فُتح برنامج البريد لديك برسالة جاهزة إلى ' + MAIL + '. وإذا لم يُفتح، فاضغط «انسخ نص القصة» وأرسلها بنفسك إلى العنوان نفسه.', 'ok');
   });
 
   var copyBtn = document.getElementById('copyStory');
   if (copyBtn) {
     copyBtn.addEventListener('click', function () {
       var text = build();
-      function done() { say('النص اتنسخ. ابعته على ' + MAIL + ' من بريدك.', 'ok'); }
+      function done() { say('نُسخ النص. أرسله إلى ' + MAIL + ' من بريدك.', 'ok'); }
       function fallback() {
         var ta = document.createElement('textarea');
         ta.value = text;
@@ -79,7 +79,7 @@
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); done(); } catch (err) { say('ما قدرناش ننسخ تلقائيًا. انسخ النص من خانة القصة يدويًا.', 'err'); }
+        try { document.execCommand('copy'); done(); } catch (err) { say('تعذّر النسخ تلقائيًا. انسخ النص من حقل القصة يدويًا.', 'err'); }
         document.body.removeChild(ta);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {

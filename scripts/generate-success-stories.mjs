@@ -126,8 +126,8 @@ const FOOTER = `<footer><div class="wrap"><p><a href="/">TeachGrant</a> · <a hr
 /* ------------------------------------------------------------------------------ the form ---- */
 
 function formBlock() {
-  return `<section class="panel" id="share"><h2>احكِ قصتك</h2>
-<p>اكتب التجربة كما تحكيها لصديق: من ٥ إلى ١٠ أسطر تكفي. نحن نقرأ كل قصة، ونتواصل معك لو احتجنا توضيحًا، ولا ننشر شيئًا قبل موافقتك الصريحة.</p>
+  return `<section class="panel" id="share"><h2>أرسل قصتك</h2>
+<p>اكتب التجربة بأسلوبك، ومن ٥ إلى ١٠ أسطر تكفي. نقرأ كل قصة، ونتواصل معك إذا احتجنا توضيحًا، ولا ننشر شيئًا قبل موافقتك الصريحة.</p>
 <form class="story-form" id="storyForm" action="mailto:${MAIL}" method="post" enctype="text/plain" novalidate>
 <div class="form-row">
 <div class="field"><label for="sName">الاسم <span class="hint">(اختياري)</span></label><input id="sName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="الاسم كما تحب أن يظهر"></div>
@@ -143,16 +143,16 @@ function formBlock() {
 <div class="field"><label for="sYear">سنة الحصول على الفرصة</label><select id="sYear" name="year" required data-label="السنة">
 <option value="">اختر السنة</option><option>2026</option><option>2025</option><option>2024</option><option>قبل 2024</option></select></div>
 </div>
-<div class="field"><label for="sStory">القصة</label><textarea id="sStory" name="story" required data-label="القصة" placeholder="كيف وصلت إلى الإعلان؟ ماذا أرسلت؟ كيف كانت المقابلة؟ وما الذي تتمنى لو كنت تعرفه قبل أن تبدأ؟"></textarea><span class="hint">٣٠٠ كلمة أو أكثر تجعل القصة مفيدة لمن يقرأها بعدك. الحد الأدنى ٦٠ كلمة.</span></div>
+<div class="field"><label for="sStory">القصة</label><textarea id="sStory" name="story" required data-label="القصة" placeholder="كيف وصلت إلى الإعلان؟ ماذا أرسلت؟ كيف كانت المقابلة؟ وما الذي كنت تتمنى معرفته قبل أن تبدأ؟"></textarea><span class="hint">٣٠٠ كلمة أو أكثر تجعل القصة مفيدة لمن يقرأها بعدك. الحد الأدنى ٦٠ كلمة.</span></div>
 <div class="field"><label>هل ننشر اسمك؟</label><div class="choices">
 <label><input type="radio" name="publish" value="نعم، انشروا اسمي" checked> نعم، انشروا اسمي مع القصة</label>
 <label><input type="radio" name="publish" value="لا، انشروا بدون اسم"> لا، انشروا بدون اسم (مثال: «معلمة في قطر»)</label>
 </div></div>
 <div class="choices"><label><input type="checkbox" id="sAgree" name="agree" value="نعم"> أوافق على نشر قصتي على TeachGrant بعد أن تتحققوا منها، وأعلم أن لي الحق في طلب حذفها في أي وقت.</label></div>
 <div class="form-actions"><button type="submit" class="btn gold">أرسل القصة</button><button type="button" class="btn ghost" id="copyStory">انسخ نص القصة</button></div>
-<p class="form-note" id="formNote" role="status">الفورم يفتح برنامج البريد عندك برسالة جاهزة على ${MAIL}. لا يصلح لنا شيء قبل أن تضغط إرسال في بريدك. ولو ما عندك برنامج بريد، اضغط «انسخ نص القصة» وابعتها من أي بريد على نفس العنوان.</p>
+<p class="form-note" id="formNote" role="status">يفتح النموذج برنامج البريد لديك برسالة جاهزة إلى ${MAIL}، ولا يصل إلينا شيء قبل أن تضغط «إرسال» في بريدك. وإذا لم يكن لديك برنامج بريد، فاضغط «انسخ نص القصة» وأرسلها من أي بريد إلى العنوان نفسه.</p>
 </form>
-<p class="muted">لا ترسل صورًا أو مستندات في هذه الخطوة. لو احتجنا إثباتًا (مثل رابط الإعلان أو خطاب العرض) سنطلبه منك بعد أن نقرأ القصة، ونحذفه بعد التحقق.</p>
+<p class="muted">لا ترسل صورًا أو مستندات في هذه الخطوة. وإذا احتجنا إثباتًا (مثل رابط الإعلان أو خطاب العرض) سنطلبه منك بعد أن نقرأ القصة، ونحذفه بعد التحقق.</p>
 </section>`;
 }
 
@@ -196,14 +196,6 @@ function hubJsonLd(stories) {
 }
 
 function cardsBlock(stories) {
-  if (!stories.length) {
-    return `<div class="story-empty">
-<img class="owl" src="/owl/tegy-face.webp" alt="" width="96" height="96" loading="lazy" decoding="async">
-<strong>لسه مفيش قصص منشورة</strong>
-<p>أول قصة حقيقية تصلنا ويوافق صاحبها على نشرها هتظهر هنا بصفحتها الكاملة. الصفحة مش هتتملي بقصص مكتوبة من عندنا: كل قصة هنا لازم تكون من صاحبها.</p>
-<a class="btn gold" href="#share">كن أول واحد يحكي</a>
-</div>`;
-  }
   return (
     '<div class="stories-grid">' +
     stories
@@ -219,6 +211,18 @@ function cardsBlock(stories) {
   );
 }
 
+// The stories section exists in the template but is written only once there is at least one
+// publishable story (owner decision, 23 Dec 2026: no "no stories yet" block on the live page).
+// Adding a story to data/success-stories.json is therefore all it takes for the section and its
+// cards to appear; nobody has to touch this file again.
+function storiesPanel(stories) {
+  if (!stories.length) return '';
+  return `<section class="panel" id="stories">
+<h2>القصص المنشورة (${stories.length})</h2>
+${cardsBlock(stories)}
+</section>`;
+}
+
 function hubPage(stories) {
   const title = 'قصص نجاح معلمين ومعلمات: تجارب حقيقية بموافقة أصحابها | TeachGrant';
   const description =
@@ -230,18 +234,15 @@ function hubPage(stories) {
     `
 <section class="hero"><div class="wrap"><span class="eyebrow">قصص حقيقية بموافقة أصحابها</span><h1>قصص نجاح معلمين ومعلمات</h1><p>كل قصة على هذه الصفحة وصلتنا من صاحبها، تحققنا منها، ونشرناها بعد موافقته. لا نكتب شهادة نيابة عن أحد، ولا ننشر تجربة لم نتأكد أنها حدثت.</p></div></section>
 <main class="wrap">
-<section class="panel">
-<h2>${stories.length ? 'القصص المنشورة (' + stories.length + ')' : 'القصص المنشورة'}</h2>
-${cardsBlock(stories)}
-</section>
 <section class="panel"><h2>ما هذه الصفحة؟</h2>
 <p>هذه الصفحة مكان واحد لتجارب المعلمين والطلاب الذين وصلوا إلى فرصة عبر TeachGrant: وظيفة في مدرسة، أو منحة دراسية، أو مقابلة انتهت بعرض عمل. الفكرة بسيطة: القارئ الجديد يريد أن يعرف كيف تبدو الطريق عمليًا، لا أن يقرأ وعدًا من الموقع عن نفسه. لذلك تُروى القصة بصوت صاحبها: كيف وصل إلى الإعلان، وماذا أرسل، وكيف كانت المقابلة، وما الذي كان يتمنى أن يعرفه قبل أن يبدأ.</p>
 <p>لا ننشر اسم مدرسة أو جهة إلا إذا وافق صاحب القصة على ذكرها، ولا نضيف رقمًا أو تفصيلًا لم يذكره. وإذا طلب صاحب القصة حذفها بعد النشر نحذفها، ونحذف معها صفحتها من خريطة الموقع.</p></section>
+${storiesPanel(stories)}
 <section class="panel"><h2>كيف نتحقق من كل قصة قبل النشر؟</h2>
 <ol>
 <li>القصة تصلنا من صاحبها مباشرة: من بريده أو من رسالة على قنواتنا، لا من وسيط.</li>
 <li>نسأله عن الوظيفة أو المنحة وعن موعدها، ونقارنها بالإعلان الذي كان منشورًا على الموقع في ذلك الوقت.</li>
-<li>لو كانت القصة عن وظيفة ما زالت مفتوحة، نراجع رابط التقديم الرسمي مرة أخرى قبل النشر.</li>
+<li>وإذا كانت القصة عن وظيفة ما زالت مفتوحة، نراجع رابط التقديم الرسمي مرة أخرى قبل النشر.</li>
 <li>نطلب موافقة صريحة على النشر، بالاسم أو بدونه، ونحتفظ بها مع تاريخها.</li>
 <li>نحذف من النص ما لا يصح نشره: أرقام الهاتف، والبريد الشخصي، وأي بيانات تخص شخصًا آخر.</li>
 <li>لا نضيف جملة واحدة من عندنا إلى القصة. التحرير يقتصر على التنسيق، والاختصار لا يتم إلا بموافقة صاحبها.</li>
@@ -258,14 +259,14 @@ ${cardsBlock(stories)}
 <li>تقييم سلبي لمدرسة باسمها دون وقائع يمكن التحقق منها. ننشر التجربة، لا الهجوم.</li>
 </ul></section>
 <section class="panel"><h2>أسئلة شائعة</h2>
-<h3>هل لازم أذكر اسمي؟</h3>
-<p>لا. يمكن النشر باسم مستعار مثل «معلمة في قطر» أو «معلم رياضيات في الإمارات». بياناتك تبقى عندنا للتحقق فقط.</p>
+<h3>هل يجب أن أذكر اسمي؟</h3>
+<p>لا. يمكن النشر باسم مستعار مثل «معلمة في قطر» أو «معلم رياضيات في الإمارات». تبقى بياناتك لدينا للتحقق فقط.</p>
 <h3>كم تستغرق المراجعة؟</h3>
-<p>نقرأ كل قصة، ونتواصل مع صاحبها لو احتجنا توضيحًا. النشر يتم بعد الموافقة، وقد يتأخر لو كانت القصة عن وظيفة ما زالت مفتوحة ونحتاج مراجعة رابط التقديم.</p>
+<p>نقرأ كل قصة، ونتواصل مع صاحبها إذا احتجنا توضيحًا. النشر يتم بعد الموافقة، وقد يتأخر إذا كانت القصة عن وظيفة ما زالت مفتوحة ونحتاج إلى مراجعة رابط التقديم.</p>
 <h3>هل تنشرون قصص المنح الدراسية كذلك؟</h3>
 <p>نعم، بنفس الشروط: القصة من صاحبها، وبموافقته، وبعد التحقق من المنحة ومن موعدها.</p>
-<h3>عندي قصة لكن لا أعرف كيف أكتبها</h3>
-<p>اكتبها كما تحكيها لصديق، من ٥ إلى ١٠ أسطر. التنسيق والترتيب علينا، ولا نغيّر المعنى.</p></section>
+<h3>لديّ قصة لكنني لا أعرف كيف أكتبها</h3>
+<p>اكتبها بأسلوبك، من ٥ إلى ١٠ أسطر. التنسيق والترتيب علينا، ولا نغيّر المعنى.</p></section>
 ${formBlock()}
 </main>
 ${FOOTER}` +
@@ -329,10 +330,10 @@ function storyPage(s) {
 <div class="story-body">
 ${body}
 </div>
-<p class="story-verify"><strong>${esc(who)}</strong> · نُشرت القصة بموافقة صاحبها بتاريخ ${esc(arDate(s.consent.date))}، بعد التحقق: ${esc(s.verified.method)}. لم نضف إلى القصة تفاصيل لم يذكرها صاحبها، ونحذفها في أي وقت لو طلب ذلك.</p>
+<p class="story-verify"><strong>${esc(who)}</strong> · نُشرت القصة بموافقة صاحبها بتاريخ ${esc(arDate(s.consent.date))}، بعد التحقق: ${esc(s.verified.method)}. لم نضف إلى القصة تفاصيل لم يذكرها صاحبها، ونحذفها في أي وقت إذا طلب ذلك.</p>
 </article>
-<section class="panel"><h2>عندك تجربة مشابهة؟</h2>
-<p>القصص التي تُنشر هنا كلها وصلتنا من أصحابها. لو حصلت على وظيفة أو منحة، أو حتى على مقابلة أعطتك درسًا، احكِ لنا: ننشرها باسمك أو بدون اسم.</p>
+<section class="panel"><h2>هل لديك تجربة مشابهة؟</h2>
+<p>القصص التي تُنشر هنا كلها وصلتنا من أصحابها. إذا حصلت على وظيفة أو منحة، أو حتى على مقابلة منحتك درسًا، فأخبرنا: ننشرها باسمك أو بدون اسم.</p>
 <a class="btn gold" href="${HUB_PATH}#share">أرسل قصتك</a>
 <a class="btn ghost" href="/jobs/" style="margin-inline-start:8px">تصفح الوظائف التعليمية</a></section>
 <p class="muted">نُشرت في ${esc(published)}. آخر مراجعة: ${esc(published)}.</p>
