@@ -22,6 +22,7 @@ on:
       - 'scripts/generate-sitemap.mjs'
       - 'scripts/mark-thin-arabic.mjs'
       - 'scripts/fix-arabic-copy.mjs'
+      - 'scripts/strip-adsterra.mjs'
       - 'scripts/mark-thin-english.mjs'
       - 'scripts/inject-job-insights.mjs'
       - 'data/translations.json'
@@ -99,6 +100,12 @@ jobs:
       # JSON-LD block on all pages, and nothing after it may replace a page head.
       - name: Write the site Organization/WebSite schema into every page
         run: node scripts/inject-site-schema.mjs
+
+      # Adsterra was removed from the site on 23 Dec 2026 (owner decision). This pass takes any
+      # leftover loader tag, inline unit, ad box or ad CSS out of every page, so a page written
+      # before the removal cannot carry the network back in.
+      - name: Strip Adsterra from every page
+        run: node scripts/strip-adsterra.mjs
 
       # Arabic copy that must survive every rebuild: the footer's country links carry the current
       # year, and the brand line is Arabic on Arabic pages (owner decision, 22 Dec 2026).
