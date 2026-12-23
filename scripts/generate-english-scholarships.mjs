@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { englishScholarship } from './lib/english-scholarship.mjs';
-import { scholarship73Detail } from './lib/scholarship-73-detail.mjs';
+import { scholarship73Detail, scholarship57Detail } from './lib/scholarship-73-detail.mjs';
 
 const { tgWin } = createRequire(import.meta.url)('../tg-windows.js');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -59,7 +59,7 @@ function todayCairo() {
 }
 
 function isPublicScholarship(item) {
-  return item.is_verified === true && item.eligibility_confirmed === true && (item.status === 'open' || (Number(item.id) === 73 && item.status === 'upcoming'));
+  return item.is_verified === true && item.eligibility_confirmed === true && (item.status === 'open' || (Number(item.id) === 73 && item.status === 'upcoming') || (Number(item.id) === 57 && item.status === 'upcoming'));
 }
 
 function isExpired(item) {
@@ -317,7 +317,7 @@ if (live.length < 5) fail('Supabase returned suspiciously few public scholarship
 
 const ready = [];
 const skipped = [];
-const detail = [...live, ...(mergedScholarships.has('73') ? [] : await scholarship73Detail(scholarships, todayCairo()))];
+const detail = [...live, ...(mergedScholarships.has('73') ? [] : await scholarship73Detail(scholarships, todayCairo())), ...(mergedScholarships.has('57') ? [] : await scholarship57Detail(scholarships, todayCairo()))];
 for (const row of detail) {
   const en = englishScholarship(row, translations);
   if (en) ready.push({ row, en });
@@ -344,7 +344,7 @@ for (const entry of ready) {
   const levelOf = (row) => (row.study_level && row.study_level !== 'other' ? row.study_level.split(',').map((k) => k.trim()).filter(Boolean) : []);
   const countryOf = (en) => en.country || en.location || '';
   const related = ready
-    .filter((candidate) => String(candidate.row.id) !== id && !(Number(candidate.row.id) === 73 && candidate.row.status === 'upcoming'))
+    .filter((candidate) => String(candidate.row.id) !== id && !(Number(candidate.row.id) === 73 && candidate.row.status === 'upcoming') && !(Number(candidate.row.id) === 57 && candidate.row.status === 'upcoming'))
     .map((candidate) => ({
       ...candidate,
       score: (levelOf(candidate.row).some((k) => levelOf(entry.row).includes(k)) ? 2 : 0) +
