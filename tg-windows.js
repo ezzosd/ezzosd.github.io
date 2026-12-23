@@ -2,6 +2,7 @@
    Keyed by scholarship id. Dates are ISO (YYYY-MM-DD). Does not change database rows. */
 (function (g) {
   var WINDOWS = { 57: [['2027-01-18', '2027-02-26'], ['2027-03-29', '2027-05-21']],
+                  222: [['2027-01-01', '2027-03-01']],
                   73: [['2027-02-08', '2027-02-24']],
                   75: [['2027-01-10', '2027-02-20']],
                   180: [['2026-12-22', '2027-01-17'], ['2027-04-06', '2027-05-06']],
@@ -20,7 +21,10 @@
     note_ar: 'طريقة التقديم: التقديم على برنامج فولبرايت TEA يتم عبر السفارة الأمريكية أو لجنة فولبرايت في بلد المتقدم، وليس عبر رابط موحد. مصر من الدول المشاركة في البرنامج، لكن موعد التقديم المصري لدورة 2027-2028 لم يُعلن بعد على صفحة السفارة، فتابع إعلانات السفارة في بلدك قبل تجهيز الأوراق.',
     note_en: 'How to apply: applications for the Fulbright TEA program go through the U.S. embassy or Fulbright commission in your country, not through one central form. Egypt is a participating country, but the Egyptian deadline for the 2027-2028 cycle has not been published on the embassy page yet, so follow your embassy announcements before preparing documents.'
   } };
-  var NOTES = { 73: {
+  var NOTES = { 222: {
+    ar: 'طريقة التقديم: التقديم على نظام جامعة تونغجي الإلكتروني بين 1 يناير و1 مارس 2027، ثم التسجيل في نظام مجلس المنح الدراسية الصيني قبل 29 مارس 2027 بعد الحصول على إشعار القبول من الجامعة، واختيار النوع A ورمز الجهة 1563.',
+    en: 'How to apply: apply through the Tongji University online application system between January 1 and March 1, 2027, then register in the China Scholarship Council system by March 29, 2027 once you hold the university admission notice, choosing Type A and organisation code 1563.'
+  }, 73: {
     ar: 'طريقة التقديم: قدّم أولًا إلى برنامج ماجستير مؤهل عبر University Admissions في موعد أقصاه 15 يناير 2027. ثم قدّم طلب المنحة لدى المعهد السويدي من 8 إلى 24 فبراير 2027. تُغلق بوابة المنحة الساعة 14:59 بتوقيت وسط أوروبا في اليوم الأخير.',
     en: 'How to apply: First apply to an eligible master’s programme through University Admissions by January 15, 2027. Then submit your scholarship application to the Swedish Institute from February 8 to 24, 2027. The scholarship portal closes at 14:59 CET on the last day.'
   }, 180: {

@@ -19,3 +19,13 @@ export async function scholarship57Detail(rows, today) {
   if (row.id !== 57 || row.deadline !== '2027-05-21' || row.status !== 'upcoming') throw new Error('Invalid #57 detail fallback');
   return [row];
 }
+
+// #222 (Tongji / Youth of Excellence Scheme of China) opens on 1 January 2027, so it must not read
+// "open now" before then. Keep its approved detail page buildable from the stored record while the
+// database row stays out of the open-only public lists.
+export async function scholarship222Detail(rows, today) {
+  if (rows.some(({ id }) => Number(id) === 222) || today > '2027-03-01') return [];
+  const row = JSON.parse(await readFile(new URL('../../data/scholarship-222-detail.json', import.meta.url), 'utf8'));
+  if (row.id !== 222 || row.deadline !== '2027-03-01' || row.status !== 'upcoming') throw new Error('Invalid #222 detail fallback');
+  return [row];
+}
