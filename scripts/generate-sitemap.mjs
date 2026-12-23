@@ -195,11 +195,20 @@ const enJobSet = new Set(enJobs);
 const hubUrls = jobHubs.map((slug) => '  <url><loc>' + SITE + '/jobs/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>');
 // A hub is listed only when the hub page itself is indexable. The English mirror is noindex by
 // policy, so its hub must not sit in the sitemap while its detail pages are all excluded.
+// School slugs whose page is only a meta-refresh forward to the real slug. They answer 200 with
+// 'This page has moved', so they must never be listed: the target is the page Google should keep.
+const FORWARDING_SCHOOLS = new Set([
+  'charles-p-guy-graines-d-elite-priv', 'cole-al-jabr', 'cole-fran-aise-internationale-de-casablanca',
+  'groupe-scolaire-ren-descartes', 'india-international-school', 'lyc-e-fran-ais-l-on-l-africain-de-bourgogne',
+  'lyc-e-fran-ais-sophie-germain', 'lyc-e-gustave-flaubert', 'lyc-e-l-on-l-africain',
+  'lyc-e-libanais-francophone-priv-meydan',
+]);
+
 const schoolUrls = [
   ...(await isIndexable('schools') ? ['  <url><loc>' + SITE + '/schools/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>'] : []),
-  ...arSchools.map((slug) => '  <url><loc>' + SITE + '/school/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>'),
+  ...arSchools.filter((slug) => !FORWARDING_SCHOOLS.has(slug)).map((slug) => '  <url><loc>' + SITE + '/school/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>'),
   ...(await isIndexable('en/schools') ? ['  <url><loc>' + SITE + '/en/schools/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>'] : []),
-  ...enSchools.map((slug) => '  <url><loc>' + SITE + '/en/school/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>'),
+  ...enSchools.filter((slug) => !FORWARDING_SCHOOLS.has(slug)).map((slug) => '  <url><loc>' + SITE + '/en/school/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>'),
 ];
 
 // Guide pages are hand-written HTML, so they are listed from their folders with the page's own
@@ -338,12 +347,14 @@ async function writeHomeCounts() {
 await writeHomeCounts();
 
 const childFile = (blocks) => header + '\n' + blocks.join('\n') + '\n</urlset>\n';
+// Order is the crawl hint: the small hand-written and hub pages come first and the 2,500 job
+// URLs last, so Google reads the pages that carry the site's structure before the long tail.
 const children = {
+  'sitemap-guides.xml': [guideHubUrl, ...guideUrls],
   'sitemap-pages.xml': pageBlocks,
-  'sitemap-jobs.xml': jobBlocks,
   'sitemap-schools.xml': schoolUrls,
   'sitemap-scholarships.xml': scholarshipBlocks,
-  'sitemap-guides.xml': [guideHubUrl, ...guideUrls],
+  'sitemap-jobs.xml': jobBlocks,
 };
 const indexXml = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   Object.keys(children).map((name) => '  <sitemap><loc>' + SITE + '/' + name + '</loc><lastmod>' + todayLocal() + '</lastmod></sitemap>').join('\n') +
