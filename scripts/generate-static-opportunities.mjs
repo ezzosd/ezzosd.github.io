@@ -862,14 +862,17 @@ function renderSchool(school, lang, all) {
   const payLines = schoolPayLines(school);
   const nearby = nearbySchools(school, all);
   const writtenIntro = info ? (ar ? info.intro : info.introEn) : '';
-  const officialSources = info && info.source ? [
-    { url: info.source, label: (ar ? info.sourceLabel : (info.sourceLabelEn || info.sourceLabel)) || (ar ? 'الموقع الرسمي للمدرسة' : "the school's own website") },
-    ...(ar && Array.isArray(info.sources) ? info.sources : []),
-  ].filter((entry) => entry && safeUrl(entry.url) && entry.label) : [];
+  const officialSources = (info && !ar && Array.isArray(info.sourcesEn) && info.sourcesEn.length
+    ? info.sourcesEn
+    : info && info.source ? [
+        { url: info.source, label: (ar ? info.sourceLabel : (info.sourceLabelEn || info.sourceLabel)) || (ar ? 'الموقع الرسمي للمدرسة' : "the school's own website") },
+        ...(ar && Array.isArray(info.sources) ? info.sources : []),
+      ] : []).filter((entry) => entry && safeUrl(entry.url) && entry.label);
+  const sourceChecked = info && (ar ? info.checked : (info.checkedEn || info.checked));
   const sourceLine = officialSources.length
-    ? '<p class="src">' + (ar ? (officialSources.length > 1 ? 'المصادر: ' : 'المصدر: ') : 'Source: ') +
+    ? '<p class="src">' + (ar ? (officialSources.length > 1 ? 'المصادر: ' : 'المصدر: ') : (officialSources.length > 1 ? 'Sources: ' : 'Source: ')) +
       officialSources.map(({ url, label }) => '<a href="' + escapeHtml(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(label) + '</a>').join(' · ') +
-      (info.checked ? ' · ' + (ar ? 'تم التحقق ' : 'checked ') + escapeHtml(info.checked) : '') + '</p>'
+      (sourceChecked ? ' · ' + (ar ? 'تم التحقق ' : 'checked ') + escapeHtml(sourceChecked) : '') + '</p>'
     : '';
   const aboutHtml = writtenIntro
     ? '<section class="s-about"><h2>' + (ar ? 'عن المدرسة' : 'About the school') + '</h2>' +
