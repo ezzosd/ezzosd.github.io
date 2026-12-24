@@ -39,6 +39,7 @@ export const GUIDES = {
   'fully-funded-masters-scholarship-steps': { label: 'خطوات منحة ماجستير ممولة', desc: 'من فحص الأهلية إلى التأشيرة.' },
   'scholarship-application-rejection-mistakes': { label: 'أخطاء ترفض طلب المنحة', desc: 'الأهلية والنموذج والمقال.' },
   'mbzuai-scholarship': { label: 'منحة MBZUAI للذكاء الاصطناعي', desc: 'البدل والشرط العلمي وطريقة التقديم.' },
+  'fulbright-tea-teachers': { label: 'زمالة فولبرايت للمعلمين (TEA)', desc: 'ستة أسابيع في أمريكا: الشروط والمواعيد.' },
 };
 
 // The one guide that fits a job in each country best. Countries without a licence guide of
@@ -104,9 +105,12 @@ export function guidesForJob(isoCode, subjectText) {
   const country = COUNTRY_JOB_GUIDE[isoCode] || 'gulf-teacher-work-visa';
   const subject = SUBJECT_GUIDE[String(subjectText || '').trim()] || 'read-teaching-job-advert';
   // STEM teachers hold the degree MBZUAI asks for, so the funded-study guide belongs on their ads.
-  const stem = ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(String(subjectText || '').trim());
+  const subj = String(subjectText || '').trim();
+  const stem = ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(subj);
   const extra = stem ? ['mbzuai-scholarship'] : [];
-  return pick([country, subject, ...extra, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 3);
+  // Fulbright TEA recruits exactly these subjects, so the fellowship fits their ads.
+  const tea = ['اللغة الإنجليزية', 'الرياضيات', 'العلوم', 'الدراسات الاجتماعية'].includes(subj) ? ['fulbright-tea-teachers'] : [];
+  return pick([country, subject, ...extra, ...tea, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 4);
 }
 
 export function guidesForSchool(isoCode) {
