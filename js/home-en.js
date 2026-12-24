@@ -324,13 +324,22 @@ async function loadJobsLive() {
   const deadlineDate = item.deadline ? new Date(String(item.deadline).slice(0,10)+'T00:00:00') : null;
   const tgW = !isJob && window.tgWin ? tgWin(item.id, tgLanguage) : null;
   const effectiveStatus = !isJob ? (tgW ? tgW.state : (item.status === 'closed' || (deadlineDate && deadlineDate < today) ? 'closed' : (item.status || 'open'))) : '';
-  const eligibleCountries = !isJob && Array.isArray(item.eligible_countries) ? item.eligible_countries : [];
+  // English cards never print an Arabic eligibility value: the written English list wins, and
+  // anything still Arabic is dropped rather than shown.
+  const eligibleSource = !isJob
+    ? (Array.isArray(tgTr.eligible_countries_en) && tgTr.eligible_countries_en.length ? tgTr.eligible_countries_en
+      : (Array.isArray(item.eligible_countries_en) && item.eligible_countries_en.length ? item.eligible_countries_en
+      : (Array.isArray(item.eligible_countries) ? item.eligible_countries : [])))
+    : [];
+  const eligibleCountries = tgLanguage === 'en' ? eligibleSource.filter((c) => !/[\u0600-\u06FF]/.test(String(c))) : eligibleSource;
   // English pages never show an Arabic summary: no translation means no summary line.
   const summarySource = tgLanguage === 'en' ? (isJob ? (item.description_en || tgTr.summary_en || '') : (item.description_en || tgTr.summary_en || item.requirements_en || '')) : (isJob ? item.description : (item.description || item.requirements));
   const summary = String(isJob ? stripJobMeta(summarySource) : (summarySource || '')).replace(/<!--TG_JOB_META:[\s\S]*?-->/g,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim().slice(0,165);
   const deadlineDateText = item.deadline ? (()=>{const parts=String(item.deadline).slice(0,10).split('-').map(Number);const date=parts.length===3&&parts.every(Number.isFinite)?new Date(parts[0],parts[1]-1,parts[2]):new Date(item.deadline);return Number.isNaN(date.getTime())?String(item.deadline):new Intl.DateTimeFormat(tgLanguage==='en'?'en-GB':'ar-EG',tgLanguage==='en'?{year:'numeric',month:'long',day:'numeric'}:{year:'numeric',month:'short',day:'numeric'}).format(date);})() : '';
   const deadlineText = tgW && tgW.cardDeadline ? tgW.cardDeadline : (item.deadline ? (tgLanguage === 'en' ? 'Deadline: ' : 'آخر موعد: ') + deadlineDateText : '');
-  const opportunityType = tgLanguage === 'en' ? (item.type_en || tgTr.type_en || (_en ? _en.en(item.type) : '') || item.type) : item.type;
+  const typeRaw = tgLanguage === 'en' ? (item.type_en || tgTr.type_en || (_en ? _en.en(item.type) : '') || item.type) : item.type;
+  // Same rule as the summary: an English card shows no Arabic type line rather than the Arabic one.
+  const opportunityType = tgLanguage === 'en' && /[\u0600-\u06FF]/.test(String(typeRaw || '')) ? '' : typeRaw;
   const link = isJob ? (tgLanguage === 'en' ? '/en/job.html' : '/job.html') : (tgLanguage === 'en' ? '/en/scholarship.html' : '/scholarship.html');
   const cta = isJob ? (tgLanguage === 'en' ? 'View job details' : 'عرض تفاصيل الوظيفة') : (tgLanguage === 'en' ? 'View scholarship details' : 'عرض تفاصيل المنحة');
   const statusText = statuses[effectiveStatus] || (tgLanguage === 'en' ? 'Not specified' : 'الحالة غير محددة');
@@ -346,7 +355,7 @@ async function loadJobsLive() {
       ${!isJob && item.study_level ? `<span><i class="fas fa-graduation-cap" aria-hidden="true"></i> ${escapeHtml(levelLabel(item.study_level))}</span>` : ''}
       ${!isJob && item.funding_type ? `<span><i class="fas fa-coins" aria-hidden="true"></i> ${escapeHtml(funding[item.funding_type] || item.funding_type)}</span>` : ''}
       ${!isJob && eligibleCountries.length ? `<span><i class="fas fa-users" aria-hidden="true"></i> ${tgLanguage === 'en' ? 'Eligible: ' : 'المؤهلون: '}${escapeHtml(eligibleCountries.slice(0,3).join(tgLanguage === 'en' ? ', ' : '، '))}${eligibleCountries.length > 3 ? (tgLanguage === 'en' ? ' +' + (eligibleCountries.length-3) : ' +' + (eligibleCountries.length-3)) : ''}</span>` : ''}
-      ${item.type ? `<span><i class="fas fa-clock" aria-hidden="true"></i> ${escapeHtml(opportunityType)}</span>` : ''}
+      ${item.type && opportunityType ? `<span><i class="fas fa-clock" aria-hidden="true"></i> ${escapeHtml(opportunityType)}</span>` : ''}
     </div>
     <div class="tg-card-footer">${item.deadline ? `<span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> ${escapeHtml(deadlineText)}</span>` : `<span class="tg-card-deadline tg-no-deadline">${tgLanguage === 'en' ? 'Check the official announcement for dates' : 'راجع الإعلان الرسمي للمواعيد'}</span>`}
       <a href="${link}?id=${encodeURIComponent(item.id)}" class="btn-apply">${cta}<span aria-hidden="true"> ${tgLanguage === 'en' ? '→' : '←'}</span></a>

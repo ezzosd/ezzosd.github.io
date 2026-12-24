@@ -1730,7 +1730,7 @@ function schoolCardLinks(list, lang, limit) {
   const ar = lang === 'ar';
   return list.slice(0, limit).map((school) => {
     const open = school.jobs.filter((job) => !isExpired(job)).length;
-    const city = ar ? school.cityName : (school.cityName ? (CITY_EN[school.cityName] || school.cityName) : '');
+    const city = ar ? school.cityName : (school.cityName ? (CITY_EN[school.cityName] || TGFilters.en(school.cityName) || school.cityName) : '');
     const bits = [city, ar ? arJobsWord(open) : (open === 1 ? '1 role' : open + ' roles')].filter(Boolean).join(' · ');
     return '<a class="tg-school-card" href="' + (ar ? '/school/' : '/en/school/') + school.slug + '/"><strong>' + escapeHtml(ar ? school.name : schoolNameEn(school)) + '</strong><span>' + escapeHtml(bits) + '</span></a>';
   }).join('');
