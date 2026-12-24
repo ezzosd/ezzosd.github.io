@@ -210,6 +210,61 @@
    "iso": "AE",
    "website": "https://alrabeeh.sch.ae/",
    "checked": "2026-12-24"
+  },
+  {
+   "slug": "etqan-global-academy-ega-doha",
+   "name": "Etqan Global Academy",
+   "cityAr": "الخيسة",
+   "cityEn": "Al Kheesa",
+   "countryAr": "قطر",
+   "countryEn": "Qatar",
+   "iso": "QA",
+   "website": "https://www.nordangliaeducation.com/ega-doha",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "universal-american-school",
+   "name": "Universal American School",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.uasdubai.ae/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "al-ain-english-speaking-school",
+   "name": "Al Ain English Speaking School",
+   "cityAr": "العين",
+   "cityEn": "Al Ain",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://aaess.org/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "the-hamilton-international-school",
+   "name": "The Hamilton International School",
+   "cityAr": "الدوحة",
+   "cityEn": "Doha",
+   "countryAr": "قطر",
+   "countryEn": "Qatar",
+   "iso": "QA",
+   "website": "https://www.hamiltoninternationalschool.qa/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "our-own-english-high-school-dubai",
+   "name": "GEMS Our Own English High School – Dubai",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.gemsoo-dubai.com/",
+   "checked": "2026-12-24"
   }
  ]
 }
