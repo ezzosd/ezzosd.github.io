@@ -89,6 +89,127 @@
    "iso": "BH",
    "cityEn": "",
    "countryEn": "Bahrain"
+  },
+  {
+   "slug": "raffles-world-academy-sharjah",
+   "name": "Raffles World Academy Sharjah",
+   "cityAr": "الشارقة",
+   "cityEn": "Sharjah",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.rwasharjah.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "king-s-college-riyadh",
+   "name": "King’s College Riyadh",
+   "cityAr": "الرياض",
+   "cityEn": "Riyadh",
+   "countryAr": "المملكة العربية السعودية",
+   "countryEn": "Saudi Arabia",
+   "iso": "SA",
+   "website": "https://kingscollegeriyadh.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "iscs-muweilah",
+   "name": "ISCS Muwaileh",
+   "cityAr": "الشارقة",
+   "cityEn": "Sharjah",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://iscs.sch.ae/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "royal-grammar-school-guildford-dubai",
+   "name": "Royal Grammar School Guildford Dubai",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.rgsgd.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "the-american-international-school-muscat",
+   "name": "The American International School of Muscat",
+   "cityAr": "مسقط",
+   "cityEn": "Muscat",
+   "countryAr": "عُمان",
+   "countryEn": "Oman",
+   "iso": "OM",
+   "website": "https://www.taism.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "gems-firstpoint-school-the-villa",
+   "name": "GEMS FirstPoint School – The Villa",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.gemsfirstpointschool-dubai.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "mesaieed-international-school",
+   "name": "Mesaieed International School",
+   "cityAr": "مسيعيد",
+   "cityEn": "Mesaieed",
+   "countryAr": "قطر",
+   "countryEn": "Qatar",
+   "iso": "QA",
+   "website": "https://mis.qp.qa/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "gems-al-barsha-national-school",
+   "name": "GEMS Al Barsha National School",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.gemsnationalschool-barsha.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "the-millennium-school-gems",
+   "name": "The Millennium School",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://themillenniumschool-dubai.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "gulf-british-academy",
+   "name": "Gulf British Academy",
+   "cityAr": "السالمية",
+   "cityEn": "Salmiya",
+   "countryAr": "الكويت",
+   "countryEn": "Kuwait",
+   "iso": "KW",
+   "website": "https://www.gulfbritishacademy.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "al-rabeeh-school",
+   "name": "Al Rabeeh School",
+   "cityAr": "أبوظبي",
+   "cityEn": "Abu Dhabi",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://alrabeeh.sch.ae/",
+   "checked": "2026-12-24"
   }
  ]
 }
