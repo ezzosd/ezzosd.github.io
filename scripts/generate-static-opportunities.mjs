@@ -579,6 +579,8 @@ const SCHOOL_SLUG_BY_EMPLOYER = new Map([
   ['GEMS Firstpoint School - The Villa - Dubai', 'gems-firstpoint-school-the-villa-dubai'],
   ["Lycée Léon l'Africain – الرباط", 'lycee-leon-l-africain-2'],
   ['Groupe Scolaire Jacques Chirac, Rabat', 'groupe-scolaire-jacques-chirac'],
+  ['GSJC – مجموعة مدرسية فرنسية بالرباط', 'groupe-scolaire-jacques-chirac'],
+  ['GSJC', 'groupe-scolaire-jacques-chirac'],
   ['GSJC – مجموعة مدرسية فرنسية بالرباط', 'groupe-scolaire-jacques-chirac-2'],
   ['École Al Jabr', 'ecole-al-jabr'],
   ['Écoles Al Jabr – دار بوعزة، الدار البيضاء', 'ecole-al-jabr'],
