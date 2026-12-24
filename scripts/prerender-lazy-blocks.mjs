@@ -335,7 +335,10 @@ const TGX = {
     return (this.labels && this.labels[n]) || '';
   },
 };
-const enCreateCard = new Function('tgLanguage', 'window', 'tgWin', 'TGX', enScript.slice(from, to) + '; return createCard;')('en', { tgWin }, tgWin, TGX);
+// createCard reads its English labels through tgFiltersApi(); in the page that is window.TGFilters
+// from tg-filters.js, which is not loaded here. TGX.en is the same lookup the page ends up with,
+// so hand the card that instead of leaving the helper undefined.
+const enCreateCard = new Function('tgLanguage', 'window', 'tgWin', 'TGX', 'tgFiltersApi', enScript.slice(from, to) + '; return createCard;')('en', { tgWin }, tgWin, TGX, () => TGX);
 const pickDiverse = (rows, n) => {
   const groups = new Map();
   // Snapshot order, not date order: data/home-jobs.json is already Gulf-first.
