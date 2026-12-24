@@ -276,6 +276,17 @@
    "iso": "AE",
    "website": "https://www.gemsfoundersschool-dubai.com/",
    "checked": "2026-12-24"
+  },
+  {
+   "slug": "repton-school-abu-dhabi-rose-campus",
+   "name": "Repton School Abu Dhabi – Rose Campus",
+   "cityAr": "أبوظبي",
+   "cityEn": "Abu Dhabi",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.reptonabudhabi.org/",
+   "checked": "2026-12-24"
   }
  ]
 }
