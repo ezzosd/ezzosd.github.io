@@ -102,6 +102,7 @@ const RICH = {
       ['/about/', 'من نحن'],
       ['/contact/', 'تواصل معنا'],
       ['/guides/', 'الأدلة'],
+      ['/teacher-supplies/', 'مستلزمات المعلم'],
       ['/jobs/subject/', 'الوظائف حسب التخصص'],
       ['/privacy-policy/', 'سياسة الخصوصية'],
       ['/terms/', 'الشروط والأحكام'],
@@ -366,9 +367,15 @@ for (const file of files) {
   const inner = match[0].replace(/^<footer\b[^>]*>/, '').replace(/<\/footer>$/, '');
 
   const isHome = rel === '/index.html' || rel === '/en/index.html';
+  // The teacher-supplies page is linked from the footer of every Arabic page (owner request,
+  // 24 Dec 2026) and from /services/ only, never from the home listing blocks.
+  const links = isHome ? [] : footerLinks(inner);
+  if (!isHome && lang === 'ar' && !links.some(([href]) => href === '/teacher-supplies/')) {
+    links.push(['/teacher-supplies/', 'مستلزمات المعلم']);
+  }
   const next = isHome
     ? richFooter(L)
-    : compactFooter(L, footerLinks(inner), disclaimerOf(inner));
+    : compactFooter(L, links, disclaimerOf(inner));
 
   const updated = html.slice(0, match.index) + next + html.slice(match.index + match[0].length);
   if (isHome) rich += 1; else compact += 1;
