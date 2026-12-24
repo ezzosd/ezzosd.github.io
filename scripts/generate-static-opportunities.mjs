@@ -136,10 +136,10 @@ function isExpired(item) {
   return /^\d{4}-\d{2}-\d{2}$/.test(d) && d < todayCairo();
 }
 
+// A scholarship is public when the panel put it in a live state. is_verified and
+// eligibility_confirmed are editorial quality flags, not publication state.
 function isPublicScholarship(item) {
-  return item.is_verified === true &&
-    item.eligibility_confirmed === true &&
-    (item.status === 'open' || item.status === 'upcoming');
+  return item.status === 'open' || item.status === 'upcoming';
 }
 
 function short(v, n) { const t = plainText(v); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t.replace(/[.،。]+$/, ''); }

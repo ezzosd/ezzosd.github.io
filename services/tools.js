@@ -811,7 +811,7 @@ function initFinder() {
   });
   var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   fetch(SB + '/rest/v1/scholarships?select=*&order=created_at.desc&limit=500', { headers: { apikey: SBK, Authorization: 'Bearer ' + SBK } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
-    rows = (data || []).filter(function (x) { return x.is_verified === true && x.eligibility_confirmed === true && x.status === 'open' && (!x.deadline || String(x.deadline).slice(0, 10) >= today); });
+    rows = (data || []).filter(function (x) { return (x.status === 'open' || x.status === 'upcoming') && (!x.deadline || String(x.deadline).slice(0, 10) >= today); });
     run();
   }).catch(function (e) { console.error('TeachGrant finder', e); $('fStatus').textContent = U.err; });
 }

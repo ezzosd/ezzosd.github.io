@@ -89,7 +89,7 @@ async function liveSignature(env) {
     supabase(env, 'scholarships?select=id,is_verified,eligibility_confirmed,status&order=id.asc'),
   ]);
   const publicScholarships = scholarships.filter(
-    (s) => s.is_verified === true && s.eligibility_confirmed === true && s.status === 'open'
+    (s) => s.status === 'open' || s.status === 'upcoming'
   );
   return {
     jobs: jobSignature(jobs),
