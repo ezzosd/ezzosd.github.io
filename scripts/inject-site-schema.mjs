@@ -105,8 +105,8 @@ function ensureHeadExtras(html) {
   return meta ? html.slice(0, headAt) + meta + html.slice(headAt) : html;
 }
 
-function inject(html) {
-  const block = siteSchemaBlock();
+function inject(html, lang) {
+  const block = siteSchemaBlock(lang);
   const startAt = html.indexOf(MARK_START);
   const endAt = startAt === -1 ? -1 : html.indexOf(MARK_END, startAt);
   const hasBlock = endAt !== -1;
@@ -125,7 +125,8 @@ for await (const file of htmlFiles(ROOT)) {
   const html = await readFile(file, 'utf8');
   if (!/<\/head>/i.test(html)) continue; // search-console verification stubs and other plain-text .html files
   scanned += 1;
-  const next = inject(html);
+  const rel = path.relative(ROOT, file).split(path.sep)[0];
+  const next = inject(html, rel === 'en' ? 'en' : 'ar');
   if (next !== null && next !== html) {
     await writeFile(file, next);
     changed += 1;

@@ -238,10 +238,10 @@ const seoTitle = (() => {
     '@id': canonical + '#faq',
     mainEntity: faqPairs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   };
-  const teamRef = { '@type': 'Organization', name: 'فريق تيتش جرانت', url: SITE + '/about/' };
+  const teamRef = { '@type': 'Organization', name: 'TeachGrant Team', url: SITE + '/about/' };
   const schema = {
     '@context': 'https://schema.org', '@type': 'Article', headline: en.title, description: summary,
-    url: canonical, inLanguage: 'en', author: { '@type': 'Organization', name: 'فريق تيتش جرانت', alternateName: 'TeachGrant Team', url: SITE + '/about/' }, publisher: siteOrgRef,
+    url: canonical, inLanguage: 'en', author: { '@type': 'Organization', name: 'TeachGrant Team', url: SITE + '/about/' }, publisher: siteOrgRef,
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
     isPartOf: { '@type': 'WebSite', '@id': SITE + '/#website', name: 'TeachGrant', url: SITE + '/en/' },
   };

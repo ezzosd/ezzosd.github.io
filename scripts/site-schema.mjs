@@ -61,11 +61,26 @@ export const siteGraph = {
   ],
 };
 
-export function siteSchemaBlock() {
+// The same entity data for the English mirror: the Arabic brand name and the Arabic
+// description are replaced, so an /en/ page carries no Arabic text in its schema either.
+export const siteGraphEn = {
+  '@context': siteGraph['@context'],
+  '@graph': [
+    Object.assign({}, siteGraph['@graph'][0], {
+      alternateName: 'TeachGrant',
+      description:
+        'An Arabic-language platform for teaching jobs in the Gulf and international schools, and for scholarships verified against official sources.',
+    }),
+    Object.assign({}, siteGraph['@graph'][1], { alternateName: 'TeachGrant' }),
+  ],
+};
+
+export function siteSchemaBlock(lang) {
+  const graph = lang === 'en' ? siteGraphEn : siteGraph;
   return (
     MARK_START +
     '<script type="application/ld+json">' +
-    JSON.stringify(siteGraph).replace(/</g, '\\u003c') +
+    JSON.stringify(graph).replace(/</g, '\\u003c') +
     '</script>' +
     MARK_END
   );

@@ -308,11 +308,11 @@ async function loadJobsLive() {
   const tgTr = (typeof TGX !== 'undefined' && TGX.get) ? (TGX.get(isJob ? 'jobs' : 'scholarships', item.id) || {}) : {};
   const title = tgLanguage === 'en' && (item.title_en || tgTr.title_en) ? (item.title_en || tgTr.title_en) : item.title;
   const _en = (typeof TGX !== 'undefined' && TGX.en) ? TGX : null;
-  const company = tgLanguage === 'en' ? (item.company_en || tgTr.company_en || item.company) : item.company;
-  const location = tgLanguage === 'en' ? (item.location_en || (isJob ? (_en ? _en.en(String(item.location||'').split(/[،,]/).pop()) : '') : (tgTr.country_en || tgTr.location_en)) || item.location) : item.location;
+  const company = tgLanguage === 'en' ? (item.company_en || tgTr.company_en || (tgFiltersApi().en(item.company) || '') || (_en ? _en.en(item.company) : '') || '') : item.company;
+  const location = tgLanguage === 'en' ? (item.location_en || (isJob ? (tgFiltersApi().en(String(item.location||'').split(/[،,]/).pop().trim()) || (_en ? _en.en(String(item.location||'').split(/[،,]/).pop()) : '')) : (tgTr.country_en || tgTr.location_en)) || '') : item.location;
   const meta = isJob ? getJobMeta(item.description) : {};
-  const city = tgLanguage === 'en' ? (meta.city_en || (_en ? _en.en(meta.city) : '') || meta.city || '') : (meta.city || '');
-  const specialty = tgLanguage === 'en' ? (meta.specialty_en || (_en ? _en.en(meta.specialty) : '') || meta.specialty || '') : (meta.specialty || '');
+  const city = tgLanguage === 'en' ? (meta.city_en || (tgFiltersApi().en(meta.city) || '') || (_en ? _en.en(meta.city) : '') || '') : (meta.city || '');
+  const specialty = tgLanguage === 'en' ? (meta.specialty_en || (tgFiltersApi().en(meta.specialty) || '') || (_en ? _en.en(meta.specialty) : '') || '') : (meta.specialty || '');
   const levels = tgLanguage === 'en' ? {high_school:'High school',vocational:'Vocational',bachelor:"Bachelor's",masters:"Master's",phd:'PhD',other:'Fellowship / Other'} : {high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'بكالوريوس',masters:'ماجستير',phd:'دكتوراه',other:'زمالة / أخرى'};
   // A programme open to more than one level stores them comma-separated ("bachelor,masters") so it
   // appears under both choices; the card names every level it accepts.
@@ -325,7 +325,8 @@ async function loadJobsLive() {
   const tgW = !isJob && window.tgWin ? tgWin(item.id, tgLanguage) : null;
   const effectiveStatus = !isJob ? (tgW ? tgW.state : (item.status === 'closed' || (deadlineDate && deadlineDate < today) ? 'closed' : (item.status || 'open'))) : '';
   const eligibleCountries = !isJob && Array.isArray(item.eligible_countries) ? item.eligible_countries : [];
-  const summarySource = tgLanguage === 'en' ? (isJob ? (item.description_en || tgTr.summary_en || item.description) : (item.description_en || tgTr.summary_en || item.description || item.requirements_en || item.requirements)) : (isJob ? item.description : (item.description || item.requirements));
+  // English pages never show an Arabic summary: no translation means no summary line.
+  const summarySource = tgLanguage === 'en' ? (isJob ? (item.description_en || tgTr.summary_en || '') : (item.description_en || tgTr.summary_en || item.requirements_en || '')) : (isJob ? item.description : (item.description || item.requirements));
   const summary = String(isJob ? stripJobMeta(summarySource) : (summarySource || '')).replace(/<!--TG_JOB_META:[\s\S]*?-->/g,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim().slice(0,165);
   const deadlineDateText = item.deadline ? (()=>{const parts=String(item.deadline).slice(0,10).split('-').map(Number);const date=parts.length===3&&parts.every(Number.isFinite)?new Date(parts[0],parts[1]-1,parts[2]):new Date(item.deadline);return Number.isNaN(date.getTime())?String(item.deadline):new Intl.DateTimeFormat(tgLanguage==='en'?'en-GB':'ar-EG',tgLanguage==='en'?{year:'numeric',month:'long',day:'numeric'}:{year:'numeric',month:'short',day:'numeric'}).format(date);})() : '';
   const deadlineText = tgW && tgW.cardDeadline ? tgW.cardDeadline : (item.deadline ? (tgLanguage === 'en' ? 'Deadline: ' : 'آخر موعد: ') + deadlineDateText : '');

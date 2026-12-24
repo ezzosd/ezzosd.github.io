@@ -350,7 +350,7 @@ const seoTitle = (() => {
     url: canonical, inLanguage: 'en', directApply: Boolean(apply), industry: 'Education',
     identifier: { '@type': 'PropertyValue', name: 'TeachGrant', value: String(row.id) },
     publisher: { '@type': 'Organization', '@id': SITE + '/#org', name: 'TeachGrant', url: SITE + '/' },
-    author: { '@type': 'Organization', name: 'فريق تيتش جرانت', alternateName: 'TeachGrant Team', url: SITE + '/about/' },
+    author: { '@type': 'Organization', name: 'TeachGrant Team', url: SITE + '/about/' },
   };
   if (row.deadline) schema.validThrough = String(row.deadline).slice(0, 10);
   {

@@ -10,6 +10,7 @@ import { createRequire } from 'node:module';
 const { tgWin } = createRequire(import.meta.url)('../tg-windows.js');
 import { englishScholarship } from './lib/english-scholarship.mjs';
 import { scholarship73Detail, scholarship57Detail, scholarship222Detail, upcomingDetail } from './lib/scholarship-73-detail.mjs';
+const TGFilters = createRequire(import.meta.url)('../tg-filters.js');
 import { guidesBlock, guidesForJob, guidesForSchool, GUIDES_CSS } from './guides-links.mjs';
 import { isoCountry } from './lib/country-iso.mjs';
 
@@ -992,7 +993,7 @@ function renderSchoolIndex(schools, lang) {
   const sections = [...groups.values()].sort((a, b) => b.list.length - a.list.length || a.label.localeCompare(b.label)).map(({ label, list }) => {
     const cards = list.map((school) => {
       const open = school.jobs.filter((job) => !isExpired(job)).length;
-      const cityShown = ar ? school.cityName : (school.cityName ? (CITY_EN[school.cityName] || school.cityName) : '');
+      const cityShown = ar ? school.cityName : (school.cityName ? (CITY_EN[school.cityName] || TGFilters.en(school.cityName) || school.cityName) : '');
       const bits = [cityShown, ar ? arJobsWord(open) : (open === 1 ? '1 role' : open + ' roles')].filter(Boolean).join(' · ');
       return '<a class="school-card"' + (school.curricula && school.curricula.length ? ' data-curr="' + school.curricula.join(' ') + '"' : '') + ' href="' + (ar ? '/school/' : '/en/school/') + school.slug + '/"><strong>' + escapeHtml(ar ? school.name : schoolNameEn(school)) + '</strong><span>' + escapeHtml(bits) + '</span></a>';
     }).join('');

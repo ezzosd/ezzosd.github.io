@@ -98,7 +98,7 @@ for (const row of jobsRaw) {
   jobs.push({
     id,
     title,
-    company: oneLine(row.company || ''),
+    company: oneLine(TGFilters.en(row.company) || row.company || ''),
     location: enLocation(row),
     country: COUNTRY_EN[TGFilters.countryOf(row.location || '')] || '',
     type: enType(row),
