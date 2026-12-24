@@ -486,7 +486,6 @@ const SCHOOL_NAME_EN = {
   'mlf-6': 'Lycee Francais International Louis Massignon, Casablanca',
   'lycee-leon-l-africain': 'Lycee Leon l’Africain, Casablanca',
   'lycee-leon-l-africain-2': 'Lycee Leon l’Africain, Rabat',
-  'groupe-scolaire-jacques-chirac-2': 'Groupe Scolaire Jacques Chirac, Rabat',
   'ecole-al-jabr': 'Ecole Al Jabr, Casablanca',
 };
 // English names for collective employers that are stored with an Arabic name.
@@ -579,7 +578,7 @@ const SCHOOL_SLUG_BY_EMPLOYER = new Map([
   ['GEMS FirstPoint School - The Villa', 'gems-firstpoint-school-the-villa-dubai'],
   ['GEMS Firstpoint School - The Villa - Dubai', 'gems-firstpoint-school-the-villa-dubai'],
   ["Lycée Léon l'Africain – الرباط", 'lycee-leon-l-africain-2'],
-  ['Groupe Scolaire Jacques Chirac – الرباط', 'groupe-scolaire-jacques-chirac-2'],
+  ['Groupe Scolaire Jacques Chirac, Rabat', 'groupe-scolaire-jacques-chirac'],
   ['GSJC – مجموعة مدرسية فرنسية بالرباط', 'groupe-scolaire-jacques-chirac-2'],
   ['École Al Jabr', 'ecole-al-jabr'],
   ['Écoles Al Jabr – دار بوعزة، الدار البيضاء', 'ecole-al-jabr'],
@@ -596,7 +595,6 @@ const SCHOOL_DISPLAY_NAME = new Map([
   ['mlf-6', 'الليسيه الفرنسي الدولي لويس ماسينيون (Mlf) – الدار البيضاء'],
   ['lycee-leon-l-africain', "Lycée Léon l'Africain – الدار البيضاء"],
   ['lycee-leon-l-africain-2', "Lycée Léon l'Africain – الرباط"],
-  ['groupe-scolaire-jacques-chirac-2', 'Groupe Scolaire Jacques Chirac – الرباط'],
   ['ecole-al-jabr', 'École Al Jabr'],
 ]);
 const pinnedSchoolSlug = (job) => {
