@@ -108,8 +108,9 @@ export function guidesForJob(isoCode, subjectText) {
   const subj = String(subjectText || '').trim();
   const stem = ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(subj);
   const extra = stem ? ['mbzuai-scholarship'] : [];
-  // Fulbright TEA recruits exactly these subjects, so the fellowship fits their ads.
-  const tea = ['اللغة الإنجليزية', 'الرياضيات', 'العلوم', 'الدراسات الاجتماعية'].includes(subj) ? ['fulbright-tea-teachers'] : [];
+  // Fulbright TEA recruits these subjects; subject labels vary, so match on the words.
+  const teaFit = /إنجليزي|انجليزي|الإنجليزية|رياضيات|علوم|كيمياء|فيزياء|أحياء|اجتماعيات|دراسات اجتماعية/.test(subj);
+  const tea = teaFit ? ['fulbright-tea-teachers'] : [];
   return pick([country, subject, ...extra, ...tea, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 4);
 }
 
