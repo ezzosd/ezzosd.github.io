@@ -566,6 +566,8 @@ const SCHOOL_SLUG_BY_EMPLOYER = new Map([
   ['ثانوية ليون الإفريقي – الدار البيضاء', 'lycee-leon-l-africain'],
   ['Lycée français Léon l’Africain de Bourgogne', 'lycee-leon-l-africain'],
   ['The Millennium School - GEMS', 'the-millennium-school-dubai'],
+  ['GEMS Founders School – Al Mizhar', 'gems-founders-mizhar-school'],
+  ['GEMS Founders Mizhar School', 'gems-founders-mizhar-school'],
   ['The Millennium School - Dubai', 'the-millennium-school-dubai'],
   ['GEMS FirstPoint School - The Villa', 'gems-firstpoint-school-the-villa-dubai'],
   ['GEMS Firstpoint School - The Villa - Dubai', 'gems-firstpoint-school-the-villa-dubai'],
