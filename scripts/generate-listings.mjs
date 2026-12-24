@@ -105,7 +105,7 @@ const homeJobs = jobs.filter((j) => { const d = String(j.deadline || '').slice(0
 // every day. Order inside each group stays newest-first (Array#sort is stable).
 const GULF_RE = /الإمارات|قطر|السعودية|الكويت|البحرين|عمان/;
 homeJobs.sort((a, b) => (GULF_RE.test(String(b.location || '')) ? 1 : 0) - (GULF_RE.test(String(a.location || '')) ? 1 : 0));
-const homeScholarships = scholarships.filter((s2) => s2.status === 'open' || s2.status === 'upcoming').map(cardScholarship);
+const homeScholarships = scholarships.filter((s2) => s2.is_verified === true && s2.eligibility_confirmed === true && s2.status === 'open').map(cardScholarship);
 await put('home-jobs', homeJobs);
 await put('home-scholarships', homeScholarships);
 
@@ -212,7 +212,7 @@ const cardSource = (source) => {
 const createCardSrc = cardSource(home) || cardSource(homeScript);
 if (!createCardSrc) fail('createCard source not found in index.html or js/home.js');
 const createCard = new Function('tgLanguage', 'window', 'tgWin', createCardSrc + '; return createCard;')('ar', { tgWin }, tgWin);
-const verified = scholarships.filter((s) => s.status === 'open' || s.status === 'upcoming');
+const verified = scholarships.filter((s) => s.is_verified === true && s.eligibility_confirmed === true && s.status === 'open');
 const latest = (rows) => rows.slice().sort((x, y) => String(y.created_at || '').localeCompare(String(x.created_at || ''))).slice(0, 6);
 const cards = (rows, isJob) => latest(rows).map((r) => createCard(r, isJob)).join('');
 const num = (n) => n.toLocaleString('ar');

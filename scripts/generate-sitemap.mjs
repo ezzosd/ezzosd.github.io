@@ -81,7 +81,7 @@ function todayLocal() {
 }
 
 function isPublicScholarship(s) {
-  if (s.status !== 'open' && s.status !== 'upcoming') return false;
+  if (s.is_verified !== true || s.eligibility_confirmed !== true || s.status !== 'open') return false;
   return !s.deadline || String(s.deadline).slice(0, 10) >= todayLocal();
 }
 
@@ -243,7 +243,7 @@ for (const name of await readdir(path.join(ROOT, 'data'))) {
   if (!/^scholarship-\d+-detail\.json$/.test(name)) continue;
   try {
     const row = JSON.parse(await readFile(path.join(ROOT, 'data', name), 'utf8'));
-    if (!row || row.status !== 'upcoming') continue;
+    if (!row || row.status !== 'upcoming' || row.is_verified !== true || row.eligibility_confirmed !== true) continue;
     if (!row.deadline || String(row.deadline).slice(0, 10) < todayLocal()) continue;
     if (mergedScholarshipIds.has(String(row.id))) continue;
     if (publicScholarships.some((s) => String(s.id) === String(row.id))) continue;

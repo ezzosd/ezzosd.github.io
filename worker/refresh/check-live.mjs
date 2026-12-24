@@ -23,7 +23,7 @@ const [jobsFile, schFile] = await Promise.all([
   snap('https://teachgrant.tech/data/scholarships.json'),
 ]);
 
-const pub = sch.filter((s) => s.status === 'open' || s.status === 'upcoming');
+const pub = sch.filter((s) => s.is_verified === true && s.eligibility_confirmed === true && s.status === 'open');
 const sig = (rows) => rows.slice().sort((a,b)=>Number(a.id)-Number(b.id)).map((j) => j.id + '|' + (j.deadline || '')).join(',');
 const liveJobs = sig(jobs);
 const snapJobs = sig(jobsFile.rows || []);

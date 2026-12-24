@@ -24,11 +24,8 @@
   function publicRows(table, rows) {
     rows = rows || [];
     if (table === 'jobs') return rows;
-    // Published means the panel put the row in a live state. is_verified and eligibility_confirmed
-    // are editorial quality flags, not publication state: a scholarship the owner publishes without
-    // them must still reach visitors.
     if (table === 'scholarships') return rows.filter(function (row) {
-      return row.status === 'open' || row.status === 'upcoming';
+      return row.is_verified === true && row.eligibility_confirmed === true && row.status === 'open';
     });
     return rows;
   }

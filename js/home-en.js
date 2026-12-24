@@ -207,7 +207,7 @@ const TG_SNAP = {};
         function tgFilterScholarships(rows) {
             const now = new Date();
             const todayLocal = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
-            return rows.filter(item => (item.status === 'open' || item.status === 'upcoming') && (!item.deadline || String(item.deadline).slice(0,10) >= todayLocal));
+            return rows.filter(item => item.is_verified === true && item.eligibility_confirmed === true && item.status === 'open' && (!item.deadline || String(item.deadline).slice(0,10) >= todayLocal));
         }
         async function loadSocials() {
             let data; try { data = await tgSnap('settings'); } catch (e) { return loadSocialsLive(); }
@@ -256,7 +256,9 @@ async function loadJobsLive() {
             const now = new Date();
             const todayLocal = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
             return rows.filter(item =>
-                (item.status === 'open' || item.status === 'upcoming') &&
+                item.is_verified === true &&
+                item.eligibility_confirmed === true &&
+                item.status === 'open' &&
                 !schMerged.has(String(item.id)) &&
                 (!item.deadline || String(item.deadline).slice(0,10) >= todayLocal)
             );
