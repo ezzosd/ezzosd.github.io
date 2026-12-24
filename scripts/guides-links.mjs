@@ -40,6 +40,7 @@ export const GUIDES = {
   'scholarship-application-rejection-mistakes': { label: 'أخطاء ترفض طلب المنحة', desc: 'الأهلية والنموذج والمقال.' },
   'mbzuai-scholarship': { label: 'منحة MBZUAI للذكاء الاصطناعي', desc: 'البدل والشرط العلمي وطريقة التقديم.' },
   'fulbright-tea-teachers': { label: 'زمالة فولبرايت للمعلمين (TEA)', desc: 'ستة أسابيع في أمريكا: الشروط والمواعيد.' },
+  'qatar-graduate-scholarships': { label: 'منح الدراسات العليا في قطر', desc: 'جامعة قطر وجامعة حمد بن خليفة: الفئات والمواعيد.' },
 };
 
 // The one guide that fits a job in each country best. Countries without a licence guide of
@@ -111,7 +112,10 @@ export function guidesForJob(isoCode, subjectText) {
   // Fulbright TEA recruits these subjects; subject labels vary, so match on the words.
   const teaFit = /إنجليزي|انجليزي|الإنجليزية|رياضيات|علوم|كيمياء|فيزياء|أحياء|اجتماعيات|دراسات اجتماعية/.test(subj);
   const tea = teaFit ? ['fulbright-tea-teachers'] : [];
-  return pick([country, subject, ...extra, ...tea, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 4);
+  // Qatar's graduate scholarships cover science and computing programs, so they fit those ads there.
+  const qatarFunded = (isoCode === 'QA' && ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(subj))
+    ? ['qatar-graduate-scholarships'] : [];
+  return pick([country, subject, ...extra, ...tea, ...qatarFunded, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 4);
 }
 
 export function guidesForSchool(isoCode) {
