@@ -564,6 +564,7 @@ const SCHOOL_SLUG_BY_EMPLOYER = new Map([
   ['الثانوية الفرنسية الدولية لويس ماسينيون – الدار البيضاء', 'mlf-6'],
   ["Lycée Léon l'Africain – الدار البيضاء", 'lycee-leon-l-africain'],
   ['ثانوية ليون الإفريقي – الدار البيضاء', 'lycee-leon-l-africain'],
+  ['Lycée français Léon l’Africain de Bourgogne', 'lycee-leon-l-africain'],
   ["Lycée Léon l'Africain – الرباط", 'lycee-leon-l-africain-2'],
   ['Groupe Scolaire Jacques Chirac – الرباط', 'groupe-scolaire-jacques-chirac-2'],
   ['GSJC – مجموعة مدرسية فرنسية بالرباط', 'groupe-scolaire-jacques-chirac-2'],
