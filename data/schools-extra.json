@@ -265,6 +265,17 @@
    "iso": "AE",
    "website": "https://www.gemsoo-dubai.com/",
    "checked": "2026-12-24"
+  },
+  {
+   "slug": "gems-founders-school",
+   "name": "GEMS Founders School – Dubai",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.gemsfoundersschool-dubai.com/",
+   "checked": "2026-12-24"
   }
  ]
 }
