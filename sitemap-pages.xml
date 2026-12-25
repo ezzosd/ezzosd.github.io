@@ -52,6 +52,8 @@
   <url><loc>https://teachgrant.tech/en/jobs/subject/science/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/en/jobs/subject/special-needs/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/teacher-supplies/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://teachgrant.tech/teacher-tools/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://teachgrant.tech/en/teacher-tools/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/success-stories/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/jobs/bahrain/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://teachgrant.tech/jobs/egypt/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>

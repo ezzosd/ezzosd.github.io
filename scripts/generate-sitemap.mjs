@@ -274,7 +274,7 @@ for (const block of staticCandidates) {
 // English pages: the mirror is indexable again (decision of 22 Dec 2026), so its static pages and
 // its country and subject hubs are listed from the folders that hold them, not from the previous
 // sitemap. The detail pages below are enumerated from their own folders already.
-const EN_STATIC = ['', 'about', 'contact', 'privacy-policy', 'terms', 'services', 'schools', 'jobs', 'scholarships'];
+const EN_STATIC = ['', 'about', 'contact', 'privacy-policy', 'terms', 'services', 'schools', 'jobs', 'scholarships', 'teacher-tools'];
 const enStaticUrls = [];
 for (const rel of EN_STATIC) {
   if (!(await isIndexable('en' + (rel ? '/' + rel : '')))) continue;
