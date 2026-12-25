@@ -40,30 +40,32 @@
   }
 
   f.addEventListener('submit', function (e) {
-    e.preventDefault();
+    // Only a failed check stops the submit; a complete story posts to FormSubmit natively.
     var need = ['sRole', 'sCountry', 'sYear', 'sStory'];
     for (var i = 0; i < need.length; i += 1) {
       var el = document.getElementById(need[i]);
       if (!el || !String(el.value || '').trim()) {
+        e.preventDefault();
         say('اكتب «' + ((el && el.getAttribute('data-label')) || 'الحقول المطلوبة') + '» قبل الإرسال.', 'err');
         if (el) el.focus();
         return;
       }
     }
     if (words(val('sStory')) < 60) {
+      e.preventDefault();
       say('القصة قصيرة جدًا. اكتب ٦٠ كلمة على الأقل (و٣٠٠ كلمة أفضل) لنعرف ما حدث فعلًا.', 'err');
       document.getElementById('sStory').focus();
       return;
     }
     var agree = document.getElementById('sAgree');
     if (!agree || !agree.checked) {
+      e.preventDefault();
       say('يجب الموافقة على نشر القصة بعد التحقق منها.', 'err');
       return;
     }
-    var href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('قصة نجاح — TeachGrant') +
-      '&body=' + encodeURIComponent(build());
-    window.location.href = href;
-    say('فُتح برنامج البريد لديك برسالة جاهزة إلى ' + MAIL + '. وإذا لم يُفتح، فاضغط «انسخ نص القصة» وأرسلها بنفسك إلى العنوان نفسه.', 'ok');
+    // Everything checks out: let the browser post the form to FormSubmit natively, so the story
+    // reaches contact@teachgrant.tech even when the visitor has no mail app on the device.
+    say('جارٍ إرسال القصة…', 'ok');
   });
 
   var copyBtn = document.getElementById('copyStory');
@@ -88,5 +90,11 @@
         fallback();
       }
     });
+  }
+
+  // FormSubmit sends the visitor back here with ?sent=1 once the story is on its way.
+  if (/[?&]sent=1/.test(location.search)) {
+    say('وصلتنا قصتك. نقرأها ونتواصل معك على البريد الذي كتبته قبل أي نشر.', 'ok');
+    f.querySelectorAll('input,select,textarea,button').forEach(function (el) { el.disabled = true; });
   }
 })();
