@@ -100,7 +100,7 @@ footer{background:#0b2035;color:#d5e0ec;padding:28px 0;text-align:center;font-si
 <p>اكتبها بأسلوبك، من ٥ إلى ١٠ أسطر. التنسيق والترتيب علينا، ولا نغيّر المعنى.</p></section>
 <section class="panel" id="share"><h2>أرسل قصتك</h2>
 <p>اكتب التجربة بأسلوبك، ومن ٥ إلى ١٠ أسطر تكفي. نقرأ كل قصة، ونتواصل معك إذا احتجنا توضيحًا، ولا ننشر شيئًا قبل موافقتك الصريحة.</p>
-<form class="story-form" id="storyForm" action="https://formsubmit.co/jobs@teachgrant.tech" method="POST" accept-charset="UTF-8" novalidate>
+<form class="story-form" id="storyForm" action="https://formsubmit.co/contact@teachgrant.tech" method="POST" accept-charset="UTF-8" novalidate>
 <input type="hidden" name="_subject" value="قصة نجاح جديدة من موقع TeachGrant">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_next" value="https://teachgrant.tech/success-stories/?sent=1">
@@ -126,7 +126,7 @@ footer{background:#0b2035;color:#d5e0ec;padding:28px 0;text-align:center;font-si
 </div></div>
 <div class="choices"><label><input type="checkbox" id="sAgree" name="agree" value="نعم"> أوافق على نشر قصتي على TeachGrant بعد أن تتحققوا منها، وأعلم أن لي الحق في طلب حذفها في أي وقت.</label></div>
 <div class="form-actions"><button type="submit" class="btn gold">أرسل القصة</button><button type="button" class="btn ghost" id="copyStory">انسخ نص القصة</button></div>
-<p class="form-note" id="formNote" role="status">تُرسل قصتك من هذه الصفحة مباشرة إلى بريد الموقع jobs@teachgrant.tech، ولا تحتاج إلى فتح برنامج بريد. وإن تعذّر الإرسال، فاضغط «انسخ نص القصة» وأرسلها من أي بريد إلى العنوان نفسه.</p>
+<p class="form-note" id="formNote" role="status">تُرسل قصتك من هذه الصفحة مباشرة إلى بريد الموقع contact@teachgrant.tech، ولا تحتاج إلى فتح برنامج بريد. وإن تعذّر الإرسال، فاضغط «انسخ نص القصة» وأرسلها من أي بريد إلى العنوان نفسه.</p>
 </form>
 <p class="muted">لا ترسل صورًا أو مستندات في هذه الخطوة. وإذا احتجنا إثباتًا (مثل رابط الإعلان أو خطاب العرض) سنطلبه منك بعد أن نقرأ القصة، ونحذفه بعد التحقق.</p>
 </section>
@@ -144,7 +144,7 @@ footer{background:#0b2035;color:#d5e0ec;padding:28px 0;text-align:center;font-si
   var f = document.getElementById('storyForm');
   if (!f) return;
   var note = document.getElementById('formNote');
-  var MAIL = 'jobs@teachgrant.tech';
+  var MAIL = 'contact@teachgrant.tech'; // the FormSubmit-activated address
 
   function val(id) {
     var el = document.getElementById(id);

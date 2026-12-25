@@ -26,6 +26,10 @@ const DATA_FILE = path.join(ROOT, 'data', 'success-stories.json');
 const SITEMAP = path.join(ROOT, 'sitemap-pages.xml');
 const HOME_JS = path.join(ROOT, 'tg-stories.js');
 const MAIL = 'jobs@teachgrant.tech';
+// The story form posts through FormSubmit, which delivers only to an address it has activated.
+// contact@ is the activated one (jobs@ is the same Zoho mailbox but FormSubmit asks for a new
+// activation on it), so the form and the copy fallback both name contact@.
+const FORM_MAIL = 'contact@teachgrant.tech';
 const MIN_WORDS = 300;
 const HOME_CARDS = 2;
 const DRY = process.argv.includes('--dry');
@@ -128,7 +132,7 @@ const FOOTER = `<footer><div class="wrap"><p><a href="/">TeachGrant</a> · <a hr
 function formBlock() {
   return `<section class="panel" id="share"><h2>أرسل قصتك</h2>
 <p>اكتب التجربة بأسلوبك، ومن ٥ إلى ١٠ أسطر تكفي. نقرأ كل قصة، ونتواصل معك إذا احتجنا توضيحًا، ولا ننشر شيئًا قبل موافقتك الصريحة.</p>
-<form class="story-form" id="storyForm" action="https://formsubmit.co/${MAIL}" method="POST" accept-charset="UTF-8" novalidate>
+<form class="story-form" id="storyForm" action="https://formsubmit.co/${FORM_MAIL}" method="POST" accept-charset="UTF-8" novalidate>
 <input type="hidden" name="_subject" value="قصة نجاح جديدة من موقع TeachGrant">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_next" value="https://teachgrant.tech/success-stories/?sent=1">
@@ -154,7 +158,7 @@ function formBlock() {
 </div></div>
 <div class="choices"><label><input type="checkbox" id="sAgree" name="agree" value="نعم"> أوافق على نشر قصتي على TeachGrant بعد أن تتحققوا منها، وأعلم أن لي الحق في طلب حذفها في أي وقت.</label></div>
 <div class="form-actions"><button type="submit" class="btn gold">أرسل القصة</button><button type="button" class="btn ghost" id="copyStory">انسخ نص القصة</button></div>
-<p class="form-note" id="formNote" role="status">تُرسل قصتك من هذه الصفحة مباشرة إلى بريد الموقع ${MAIL}، ولا تحتاج إلى فتح برنامج بريد. وإن تعذّر الإرسال، فاضغط «انسخ نص القصة» وأرسلها من أي بريد إلى العنوان نفسه.</p>
+<p class="form-note" id="formNote" role="status">تُرسل قصتك من هذه الصفحة مباشرة إلى بريد الموقع ${FORM_MAIL}، ولا تحتاج إلى فتح برنامج بريد. وإن تعذّر الإرسال، فاضغط «انسخ نص القصة» وأرسلها من أي بريد إلى العنوان نفسه.</p>
 </form>
 <p class="muted">لا ترسل صورًا أو مستندات في هذه الخطوة. وإذا احتجنا إثباتًا (مثل رابط الإعلان أو خطاب العرض) سنطلبه منك بعد أن نقرأ القصة، ونحذفه بعد التحقق.</p>
 </section>`;

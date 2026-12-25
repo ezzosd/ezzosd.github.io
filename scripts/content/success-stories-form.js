@@ -7,7 +7,7 @@
   var f = document.getElementById('storyForm');
   if (!f) return;
   var note = document.getElementById('formNote');
-  var MAIL = 'jobs@teachgrant.tech';
+  var MAIL = 'contact@teachgrant.tech'; // the FormSubmit-activated address
 
   function val(id) {
     var el = document.getElementById(id);
