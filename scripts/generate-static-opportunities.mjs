@@ -1292,7 +1292,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   } else {
     ov.push('«' + title + '» منحة دراسية' + (company !== 'الجهة المانحة غير محددة' ? ' مقدمة من ' + company : '') + (location !== 'غير محددة' ? ' في ' + location : '') + '.');
     if (item.study_level && levelParts(item.study_level).every((k) => levelNames[k])) ov.push('المرحلة الدراسية المستهدفة: ' + levelLabel(item.study_level, levelNames) + '.');
-    if (item.funding_type && fundNames[item.funding_type]) ov.push('نوع التمويل: ' + fundNames[item.funding_type] + (fundingText ? ' (' + short(fundingText, 130) + ')' : '') + '.');
+    if (item.funding_type && fundNames[item.funding_type]) ov.push('نوع التمويل: ' + fundNames[item.funding_type] + (fundingText ? ' — ' + short(fundingText, 130) : '') + '.');
     else if (fundingText) ov.push('التمويل: ' + short(fundingText, 150) + '.');
     if (expired) ov.push('انتهى موعد التقديم لهذه المنحة في ' + String(item.deadline).slice(0, 10) + '.');
     else if (W) ov.push(W.windowsText + '.'); else if (left) ov.push((item.status === 'upcoming' ? 'لم يفتح باب التقديم بعد، وآخر موعد للتقديم هو ' : 'آخر موعد للتقديم هو ') + left + '.');
@@ -1462,7 +1462,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     : [
         ['متى آخر موعد للتقديم على هذه المنحة؟', deadlineAnswer],
         ['ما المرحلة الدراسية المستهدفة؟', item.study_level && levelParts(item.study_level).every((k) => levelNames[k]) ? levelLabel(item.study_level, levelNames) + '.' : 'لم تُحدَّد المرحلة الدراسية في الإعلان.'],
-        ['هل المنحة ممولة بالكامل؟', item.funding_type && fundNames[item.funding_type] ? fundNames[item.funding_type] + (fundingText ? ' (' + short(fundingText, 120) + ')' : '') + '.' : 'راجع تفاصيل التمويل في الإعلان الرسمي.'],
+        ['هل المنحة ممولة بالكامل؟', item.funding_type && fundNames[item.funding_type] ? fundNames[item.funding_type] + (fundingText ? ' — ' + short(fundingText, 120) : '') + '.' : 'راجع تفاصيل التمويل في الإعلان الرسمي.'],
         (Array.isArray(item.eligible_countries) && item.eligible_countries.length ? ['من يمكنه التقديم على المنحة؟', 'الدول المؤهلة: ' + item.eligible_countries.join('، ') + '.'] : null),
         ['كيف أقدّم على المنحة؟', applyAnswer],
       ].filter(Boolean);
