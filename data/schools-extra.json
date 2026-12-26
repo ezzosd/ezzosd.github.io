@@ -1,0 +1,292 @@
+{
+ "_note": "Schools that people search for and that have no listings on TeachGrant yet. They get a real school page (identity, city, country, official website, what the school itself publishes) with a clear 'no open roles right now' state, instead of a missing page. Facts only from the school's own site; no jobs are invented.",
+ "schools": [
+  {
+   "slug": "muscat-international-school",
+   "name": "Muscat International School",
+   "cityAr": "مسقط",
+   "cityEn": "Muscat",
+   "countryAr": "عُمان",
+   "countryEn": "Oman",
+   "iso": "OM",
+   "website": "https://mis.edu.om/",
+   "checked": "2026-12-18"
+  },
+  {
+   "slug": "al-maharat-private-school",
+   "name": "Al Maharat Private School",
+   "cityAr": "أبوظبي",
+   "cityEn": "Abu Dhabi",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://maharat.icschools.ae/",
+   "checked": "2026-12-18"
+  },
+  {
+   "slug": "gems-winchester-school-dubai",
+   "name": "GEMS Winchester School – Dubai",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.gemswinchesterschool-dubai.com/About-Us/Our-School",
+   "checked": "2026-12-18"
+  },
+  {
+   "slug": "yasmina-british-academy",
+   "name": "Yasmina British Academy",
+   "cityAr": "أبوظبي",
+   "cityEn": "Abu Dhabi",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.yasminabritishacademy.ae/",
+   "checked": "2026-12-19"
+  },
+  {
+   "slug": "doha-college",
+   "name": "Doha College",
+   "cityAr": "الدوحة",
+   "countryAr": "قطر",
+   "iso": "QA",
+   "cityEn": "Doha",
+   "countryEn": "Qatar"
+  },
+  {
+   "slug": "king-s-college-doha",
+   "name": "King's College Doha",
+   "cityAr": "الدوحة",
+   "countryAr": "قطر",
+   "iso": "QA",
+   "cityEn": "Doha",
+   "countryEn": "Qatar"
+  },
+  {
+   "slug": "raffles-international-school",
+   "name": "Raffles International School",
+   "cityAr": "دبي",
+   "countryAr": "الإمارات",
+   "iso": "AE",
+   "cityEn": "Dubai",
+   "countryEn": "UAE"
+  },
+  {
+   "slug": "downe-house-riyadh",
+   "name": "Downe House Riyadh",
+   "cityAr": "الرياض",
+   "countryAr": "السعودية",
+   "iso": "SA",
+   "cityEn": "Riyadh",
+   "countryEn": "Saudi Arabia"
+  },
+  {
+   "slug": "nadeen-school",
+   "name": "Nadeen School",
+   "cityAr": "",
+   "countryAr": "البحرين",
+   "iso": "BH",
+   "cityEn": "",
+   "countryEn": "Bahrain"
+  },
+  {
+   "slug": "raffles-world-academy-sharjah",
+   "name": "Raffles World Academy Sharjah",
+   "cityAr": "الشارقة",
+   "cityEn": "Sharjah",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.rwasharjah.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "king-s-college-riyadh",
+   "name": "King’s College Riyadh",
+   "cityAr": "الرياض",
+   "cityEn": "Riyadh",
+   "countryAr": "المملكة العربية السعودية",
+   "countryEn": "Saudi Arabia",
+   "iso": "SA",
+   "website": "https://kingscollegeriyadh.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "iscs-muweilah",
+   "name": "ISCS Muwaileh",
+   "cityAr": "الشارقة",
+   "cityEn": "Sharjah",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://iscs.sch.ae/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "royal-grammar-school-guildford-dubai",
+   "name": "Royal Grammar School Guildford Dubai",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.rgsgd.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "the-american-international-school-muscat",
+   "name": "The American International School of Muscat",
+   "cityAr": "مسقط",
+   "cityEn": "Muscat",
+   "countryAr": "عُمان",
+   "countryEn": "Oman",
+   "iso": "OM",
+   "website": "https://www.taism.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "gems-firstpoint-school-the-villa",
+   "name": "GEMS FirstPoint School – The Villa",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.gemsfirstpointschool-dubai.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "mesaieed-international-school",
+   "name": "Mesaieed International School",
+   "cityAr": "مسيعيد",
+   "cityEn": "Mesaieed",
+   "countryAr": "قطر",
+   "countryEn": "Qatar",
+   "iso": "QA",
+   "website": "https://mis.qp.qa/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "gems-al-barsha-national-school",
+   "name": "GEMS Al Barsha National School",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.gemsnationalschool-barsha.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "the-millennium-school-gems",
+   "name": "The Millennium School",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://themillenniumschool-dubai.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "gulf-british-academy",
+   "name": "Gulf British Academy",
+   "cityAr": "السالمية",
+   "cityEn": "Salmiya",
+   "countryAr": "الكويت",
+   "countryEn": "Kuwait",
+   "iso": "KW",
+   "website": "https://www.gulfbritishacademy.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "al-rabeeh-school",
+   "name": "Al Rabeeh School",
+   "cityAr": "أبوظبي",
+   "cityEn": "Abu Dhabi",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://alrabeeh.sch.ae/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "etqan-global-academy-ega-doha",
+   "name": "Etqan Global Academy",
+   "cityAr": "الخيسة",
+   "cityEn": "Al Kheesa",
+   "countryAr": "قطر",
+   "countryEn": "Qatar",
+   "iso": "QA",
+   "website": "https://www.nordangliaeducation.com/ega-doha",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "universal-american-school",
+   "name": "Universal American School",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.uasdubai.ae/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "al-ain-english-speaking-school",
+   "name": "Al Ain English Speaking School",
+   "cityAr": "العين",
+   "cityEn": "Al Ain",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://aaess.org/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "the-hamilton-international-school",
+   "name": "The Hamilton International School",
+   "cityAr": "الدوحة",
+   "cityEn": "Doha",
+   "countryAr": "قطر",
+   "countryEn": "Qatar",
+   "iso": "QA",
+   "website": "https://www.hamiltoninternationalschool.qa/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "our-own-english-high-school-dubai",
+   "name": "GEMS Our Own English High School – Dubai",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.gemsoo-dubai.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "gems-founders-school",
+   "name": "GEMS Founders School – Dubai",
+   "cityAr": "دبي",
+   "cityEn": "Dubai",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.gemsfoundersschool-dubai.com/",
+   "checked": "2026-12-24"
+  },
+  {
+   "slug": "repton-school-abu-dhabi-rose-campus",
+   "name": "Repton School Abu Dhabi – Rose Campus",
+   "cityAr": "أبوظبي",
+   "cityEn": "Abu Dhabi",
+   "countryAr": "الإمارات العربية المتحدة",
+   "countryEn": "United Arab Emirates",
+   "iso": "AE",
+   "website": "https://www.reptonabudhabi.org/",
+   "checked": "2026-12-24"
+  }
+ ]
+}

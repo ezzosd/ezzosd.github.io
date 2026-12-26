@@ -1,0 +1,98 @@
+// Keeps the English mirror's robots tags in one place.
+//
+// The English mirror was kept out of the index for months (the AdSense review read it as thin
+// next to the Arabic pages). On 22 Dec 2026 the site owner reversed that: the English pages are
+// indexed again, Arabic and English side by side, each with its own canonical and its reciprocal
+// hreflang. This pass now writes index,follow onto every English page instead of noindex, so a
+// page can never be left behind with a stale directive, and a partial run cannot quietly put the
+// mirror back out of the index.
+//
+// The two files at the root of /en/ are not pages: job.html and scholarship.html are the client
+// side templates that fill themselves from the database, so they keep noindex,follow.
+//
+// School slugs that changed keep a forwarding page at the old address ("This page has moved"):
+// a canonical to the live school page plus an instant meta refresh. Those are duplicate
+// forwarding stubs, not content, so they stay noindex,follow even though every real English
+// page is now indexable. The school pages themselves are never touched by this rule.
+//
+// Runs after the English generators, the head optimiser and the schema injector, before the
+// workflow commits. Idempotent.
+//
+// Usage: node scripts/mark-thin-english.mjs [--dry]
+
+import { readFile, writeFile, readdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DRY = process.argv.includes('--dry');
+
+// Pages that must stay out of the index: the empty client-side templates at /en/ root.
+const KEEP_NOINDEX = new Set(['/en/job.html', '/en/scholarship.html']);
+
+async function walk(dir, out = []) {
+  let entries;
+  try { entries = await readdir(dir, { withFileTypes: true }); } catch { return out; }
+  for (const e of entries) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) await walk(p, out);
+    else if (e.name.endsWith('.html')) out.push(p);
+  }
+  return out;
+}
+
+function setRobots(html, noindex) {
+  const want = noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large';
+  if (/<meta\s+name=["']robots["'][^>]*>/i.test(html)) {
+    return html.replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="' + want + '">');
+  }
+  return html.replace(/<\/head>/i, '<meta name="robots" content="' + want + '">\n</head>');
+}
+
+const files = await walk(path.join(ROOT, 'en'));
+let changed = 0;
+let indexed = 0;
+let kept = 0;
+let forwarding = 0;
+for (const file of files) {
+  const rel = '/' + path.relative(ROOT, file).split(path.sep).join('/');
+  const html = await readFile(file, 'utf8');
+  const isForwarding = /This page has moved/.test(html);
+  const noindex = KEEP_NOINDEX.has(rel) || isForwarding;
+  if (noindex) kept += 1; else indexed += 1;
+  if (isForwarding) forwarding += 1;
+  const next = setRobots(html, noindex);
+  if (next !== html) { changed += 1; if (!DRY) await writeFile(file, next, 'utf8'); }
+}
+console.log('English pages: ' + files.length + ', set indexable: ' + indexed +
+  ', kept noindex (templates and forwarding stubs): ' + kept +
+  ' (forwarding stubs: ' + forwarding + '), meta changed: ' + changed);
+
+// The Arabic pages keep the reciprocal hreflang="en" alternate now that the English page is
+// indexable again. The generators write it on the pages they build; this pass restores it on the
+// hand-written hub pages that only link to /en/ from their language switch.
+const PAIRS = [
+  ['index.html', 'en/index.html'],
+  ['about/index.html', 'en/about/index.html'],
+  ['contact/index.html', 'en/contact/index.html'],
+  ['privacy-policy/index.html', 'en/privacy-policy/index.html'],
+  ['terms/index.html', 'en/terms/index.html'],
+  ['services/index.html', 'en/services/index.html'],
+  ['schools/index.html', 'en/schools/index.html'],
+  ['jobs/index.html', 'en/jobs/index.html'],
+  ['scholarships/index.html', 'en/scholarships/index.html'],
+];
+const SITE = 'https://teachgrant.tech';
+let hrefFixed = 0;
+for (const [arRel, enRel] of PAIRS) {
+  const arFile = path.join(ROOT, arRel);
+  let html;
+  try { html = await readFile(arFile, 'utf8'); } catch { continue; }
+  if (/hreflang="en"/i.test(html)) continue;
+  const arUrl = SITE + '/' + arRel.replace(/index\.html$/, '');
+  const enUrl = SITE + '/' + enRel.replace(/index\.html$/, '');
+  const tag = '<link rel="alternate" hreflang="ar" href="' + arUrl + '"><link rel="alternate" hreflang="en" href="' + enUrl + '"><link rel="alternate" hreflang="x-default" href="' + arUrl + '">';
+  const next = html.replace(/<\/head>/i, tag + '</head>');
+  if (next !== html) { hrefFixed += 1; if (!DRY) await writeFile(arFile, next, 'utf8'); }
+}
+console.log('Arabic hub pages given their English hreflang alternate: ' + hrefFixed);
