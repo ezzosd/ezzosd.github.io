@@ -667,7 +667,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
 <div class="search-box tg-search-box"><input type="search" id="searchInput" data-i18n-placeholder="Search jobs, scholarships, subjects or countries..." placeholder="Search for a job, scholarship, subject or country..." aria-label="Search jobs and scholarships"><button type="button" onclick="searchData()" data-i18n="searchButton">Search now</button></div>
 <div class="tg-hero-filter" id="heroFilter"><div class="tg-hero-tabs" role="tablist"><button type="button" class="active" id="heroTabJobs" role="tab" aria-selected="true" onclick="heroSetTab('jobs')" data-i18n="heroTabJobs">Jobs</button><button type="button" id="heroTabSch" role="tab" aria-selected="false" onclick="heroSetTab('scholarships')" data-i18n="heroTabSch">Scholarships</button></div><div class="tg-hero-selects"><select id="heroCountry" aria-label="Country"><option value="" data-i18n="heroAllCountries">All countries</option></select><select id="heroType" aria-label="Type"><option value="" data-i18n="heroAllTypes">All types</option></select><button type="button" onclick="heroGo()" data-i18n="heroGo">Show results</button></div></div><div class="tg-hero-actions"><a class="tg-btn tg-btn-primary" href="#jobs" data-i18n="heroBrowseJobs">Browse jobs</a><a class="tg-btn tg-btn-ghost" href="#scholarships" data-i18n="heroBrowseSch">Browse scholarships</a></div></div>
 <div class="tg-hero-visual" aria-hidden="true"><img class="tg-hero-owl" src="/owl/t4.webp" alt="" width="150" height="163" loading="eager" decoding="async"><div class="tg-visual-orbit"></div><div class="tg-visual-main"><img class="tg-visual-logo" src="/teachgrant-logo-186.webp" srcset="/teachgrant-logo-186.webp 1x, /teachgrant-logo-372.webp 2x" alt="TeachGrant" width="186" height="186" loading="lazy" decoding="async"></div><div class="tg-visual-card tg-visual-card-one"><i class="fas fa-briefcase"></i><span data-i18n="visualJobs">Career opportunities</span></div><div class="tg-visual-card tg-visual-card-two"><i class="fas fa-award"></i><span data-i18n="visualScholarships">Academic funding</span></div></div></div></section>
-<section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs">1,332</strong><span data-i18n="statJobs">Teaching jobs</span></div><div class="tg-stat"><strong id="tgStatScholarships">180</strong><span data-i18n="statScholarships">Scholarships</span></div><div class="tg-stat"><strong id="tgStatCountries">32</strong><span data-i18n="statCountries">Countries and destinations with jobs or scholarships</span></div></section>
+<section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs">1,332</strong><span data-i18n="statJobs">Teaching jobs</span></div><div class="tg-stat"><strong id="tgStatScholarships">188</strong><span data-i18n="statScholarships">Scholarships</span></div><div class="tg-stat"><strong id="tgStatCountries">34</strong><span data-i18n="statCountries">Countries and destinations with jobs or scholarships</span></div></section>
 <section class="container tg-latest" id="latest"><div class="tg-latest-head"><h2 data-i18n="latestJobsHome">Latest jobs</h2><a href="/en/jobs/" data-i18n="viewAllJobs">View all jobs →</a></div><div class="tg-rail" id="latestJobsRail"><!--TG_SSR:enLatestRail--><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-job">Teaching job</span></div>
     <h3>Physics and Chemistry Teacher - Lycee Francais International Al Khobar, Saudi Arabia (September 2027)</h3>
@@ -898,7 +898,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
             <section id="scholarships" style="padding: 40px 0;">
                 <h2 class="section-title" data-i18n="latestScholarships">Latest Scholarships</h2>
                 <div class="listing-toolbar" aria-label="Filter scholarships">
-                    <strong id="scholarshipsCount" class="listing-count"><!--TG_SSR:enScholarshipsCount-->Showing 6 of 180 scholarships<!--/TG_SSR:enScholarshipsCount--></strong>
+                    <strong id="scholarshipsCount" class="listing-count"><!--TG_SSR:enScholarshipsCount-->Showing 6 of 188 scholarships<!--/TG_SSR:enScholarshipsCount--></strong>
                     <select id="scholarshipsCountryFilter" aria-label="Filter scholarships by country" onchange="renderPublicData()"><option value="">All countries</option></select>
                     <select id="scholarshipsTypeFilter" aria-label="Filter scholarships by program type" onchange="renderPublicData()"><option value="">All program types</option></select>
                     <select id="scholarshipsLevelFilter" aria-label="Filter scholarships by study level" onchange="renderPublicData()"><option value="">All study levels</option><option value="high_school">High school</option><option value="vocational">Vocational</option><option value="bachelor">Bachelor's</option><option value="masters">Master's</option><option value="phd">PhD</option><option value="other">Fellowship / Other</option></select>
@@ -916,60 +916,26 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
                 </div>
                 <div class="grid-container" id="scholarshipsGrid"><!--TG_SSR:enScholarshipsGrid--><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-scholarship">Scholarship</span><span class="tg-status-pill tg-status-open">Open</span></div>
-    <h3>Rotary Peace Fellowship 2028/2029 – fully funded master&#039;s study at a Rotary Peace Center</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Rotary Foundation</div>
-    <p class="tg-card-summary">Up to 170 fully funded fellowships a year for peace and development professionals to study at one of eight Rotary Peace Centers, covering tuition, room and board, tr…</p>
+    <h3>The University of Tokyo Fellowship 2027 – master&#039;s and PhD in Japan</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> The University of Tokyo</div>
+    <p class="tg-card-summary">A research grant of JPY 200,000 a month for self-funded international degree students at the University of Tokyo, applied for through each graduate school&#039;s own dead…</p>
     <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> Multiple countries (eight peace centres)</span>
+      <span><i class="fas fa-globe" aria-hidden="true"></i> Japan</span>
       
       
       
       
       
-      <span><i class="fas fa-clock" aria-hidden="true"></i> Fellowship and master&#039;s – tuition, housing, travel and field training</span>
+      <span><i class="fas fa-clock" aria-hidden="true"></i> Master&#039;s and PhD – monthly research grant of JPY 200,000</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Deadline: 15 May 2027</span>
-      <a href="/en/scholarship.html?id=244" class="btn-apply">View scholarship details<span aria-hidden="true"> →</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline tg-no-deadline">Check the official announcement for dates</span>
+      <a href="/en/scholarship.html?id=252" class="btn-apply">View scholarship details<span aria-hidden="true"> →</span></a>
     </div>
   </article><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-scholarship">Scholarship</span><span class="tg-status-pill tg-status-open">Open</span></div>
-    <h3>Developing Solutions Masters Scholarship 2027 – University of Nottingham</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> University of Nottingham</div>
-    <p class="tg-card-summary">Tuition scholarships covering 50% or 100% of fees for master&#039;s students from Africa, India and selected Commonwealth countries at the University of Nottingham, closi…</p>
-    <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> United Kingdom</span>
-      
-      
-      
-      
-      
-      <span><i class="fas fa-clock" aria-hidden="true"></i> Master&#039;s – 50% or 100% tuition fee scholarship</span>
-    </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Deadline: 14 April 2027</span>
-      <a href="/en/scholarship.html?id=243" class="btn-apply">View scholarship details<span aria-hidden="true"> →</span></a>
-    </div>
-  </article><article class="card tg-opportunity-card">
-    <div class="tg-card-topline"><span class="card-type type-scholarship">Scholarship</span><span class="tg-status-pill tg-status-open">Open</span></div>
-    <h3>Global Excellence Postgraduate Scholarships 2027/2028 – Trinity College Dublin</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Trinity College Dublin</div>
-    <p class="tg-card-summary">Tuition reductions of EUR 2,000 to 5,000 for non-EU students holding an offer of a full-time taught master&#039;s at Trinity College Dublin, with regional deadlines start…</p>
-    <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> Ireland</span>
-      
-      
-      
-      
-      
-      <span><i class="fas fa-clock" aria-hidden="true"></i> Master&#039;s – tuition reduction of EUR 2,000 to 5,000</span>
-    </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Deadline: 1 April 2027</span>
-      <a href="/en/scholarship.html?id=242" class="btn-apply">View scholarship details<span aria-hidden="true"> →</span></a>
-    </div>
-  </article><article class="card tg-opportunity-card">
-    <div class="tg-card-topline"><span class="card-type type-scholarship">Scholarship</span><span class="tg-status-pill tg-status-open">Open</span></div>
-    <h3>Heinrich Böll Foundation Scholarships 2027 – master&#039;s and PhD study in Germany</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Heinrich Böll Stiftung (Heinrich Böll Foundation)</div>
-    <p class="tg-card-summary">Scholarships with a monthly grant and allowances for international master&#039;s and PhD students from DAC countries studying in Germany, with the application portal open…</p>
+    <h3>Konrad-Adenauer-Stiftung scholarships for international students 2027 – master&#039;s and PhD in Germany</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Konrad-Adenauer-Stiftung (Konrad Adenauer Foundation)</div>
+    <p class="tg-card-summary">Scholarships with a monthly grant for international master&#039;s and PhD students in Germany, funded by the German Foreign Office, with a single annual deadline of 15 Ju…</p>
     <div class="card-details">
       <span><i class="fas fa-globe" aria-hidden="true"></i> Germany</span>
       
@@ -977,44 +943,78 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
       
       
       
-      <span><i class="fas fa-clock" aria-hidden="true"></i> Master&#039;s and PhD – monthly grant plus allowances</span>
+      <span><i class="fas fa-clock" aria-hidden="true"></i> Master&#039;s and PhD – monthly grant and seminar programme</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Deadline: 1 March 2027</span>
-      <a href="/en/scholarship.html?id=241" class="btn-apply">View scholarship details<span aria-hidden="true"> →</span></a>
-    </div>
-  </article><article class="card tg-opportunity-card">
-    <div class="tg-card-topline"><span class="card-type type-scholarship">Scholarship</span><span class="tg-status-pill tg-status-open">Open</span></div>
-    <h3>Joint Japan/World Bank Graduate Scholarship Program (JJ/WBGSP) 2027</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> World Bank</div>
-    <p class="tg-card-summary">Fully funded master&#039;s scholarships in development-related fields at 44 participating programmes in 24 universities, for citizens of eligible developing countries, wi…</p>
-    <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> United States (partner programmes in several countries)</span>
-      
-      
-      
-      
-      
-      <span><i class="fas fa-clock" aria-hidden="true"></i> Master&#039;s – full funding for development-related programmes</span>
-    </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Deadline: 26 February 2027</span>
-      <a href="/en/scholarship.html?id=240" class="btn-apply">View scholarship details<span aria-hidden="true"> →</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Deadline: 15 July 2027</span>
+      <a href="/en/scholarship.html?id=251" class="btn-apply">View scholarship details<span aria-hidden="true"> →</span></a>
     </div>
   </article><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-scholarship">Scholarship</span><span class="tg-status-pill tg-status-open">Open</span></div>
-    <h3>Swedish Institute Scholarship for Global Professionals 2027 – master&#039;s study in Sweden</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Swedish Institute (SI)</div>
-    <p class="tg-card-summary">A fully funded master&#039;s scholarship in Sweden for citizens of 34 countries, including Egypt, Jordan and Morocco, covering tuition, a monthly allowance, insurance and…</p>
+    <h3>University of Eastern Finland scholarships 2027 – tuition waivers and early-bird discounts</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> University of Eastern Finland (UEF)</div>
+    <p class="tg-card-summary">Tuition waivers and early-bird discounts for non-EU students at the University of Eastern Finland, with applications for the September 2027 intake open from 7 to 21 …</p>
     <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> Sweden</span>
+      <span><i class="fas fa-globe" aria-hidden="true"></i> Finland</span>
       
       
       
       
       
-      <span><i class="fas fa-clock" aria-hidden="true"></i> Master&#039;s – full tuition, monthly allowance, insurance and travel grant</span>
+      <span><i class="fas fa-clock" aria-hidden="true"></i> Bachelor&#039;s and master&#039;s – tuition waivers and early-bird discount</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Deadline: 24 February 2027</span>
-      <a href="/en/scholarship.html?id=239" class="btn-apply">View scholarship details<span aria-hidden="true"> →</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Deadline: 21 January 2027</span>
+      <a href="/en/scholarship.html?id=250" class="btn-apply">View scholarship details<span aria-hidden="true"> →</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">Scholarship</span><span class="tg-status-pill tg-status-open">Open</span></div>
+    <h3>Monash Graduate Scholarship (MGS) 2027 – research degrees in Australia</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Monash University</div>
+    <p class="tg-card-summary">A living stipend of AUD 41,100 a year for research master&#039;s and PhD students at Monash University, with the international round 1 closing 28 February 2027.</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> Australia</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> PhD and research master&#039;s – stipend of AUD 41,100 per year</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Deadline: 28 February 2027</span>
+      <a href="/en/scholarship.html?id=249" class="btn-apply">View scholarship details<span aria-hidden="true"> →</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">Scholarship</span><span class="tg-status-pill tg-status-open">Open</span></div>
+    <h3>Vice-Chancellor&#039;s International Scholarships Scheme (VCIS) 2027 – University of Sydney</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> University of Sydney</div>
+    <p class="tg-card-summary">Scholarships of up to AUD 60,000 for high-achieving international students at the University of Sydney, awarded automatically with an unconditional offer, with the S…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> Australia</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> Bachelor&#039;s and master&#039;s – award of up to AUD 60,000</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Deadline: 15 February 2027</span>
+      <a href="/en/scholarship.html?id=248" class="btn-apply">View scholarship details<span aria-hidden="true"> →</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">Scholarship</span><span class="tg-status-pill tg-status-open">Open</span></div>
+    <h3>KAIST Scholarship 2027 – master&#039;s and PhD in South Korea</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> KAIST (Korea Advanced Institute of Science and Technology)</div>
+    <p class="tg-card-summary">The KAIST scholarship covers full tuition and provides a monthly stipend for international graduate students in all departments except one track, with applications f…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> South Korea</span>
+      
+      
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> Master&#039;s and PhD – full tuition plus monthly stipend</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Deadline: 5 February 2027</span>
+      <a href="/en/scholarship.html?id=247" class="btn-apply">View scholarship details<span aria-hidden="true"> →</span></a>
     </div>
   </article><!--/TG_SSR:enScholarshipsGrid--></div>
             </section>
