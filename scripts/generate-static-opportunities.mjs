@@ -72,8 +72,9 @@ const CLOSED_NEUTRAL = new Set(
 // gone. Those pages stay. Drop an id from data/listing-retained.json once its row is really deleted.
 const LISTING_RETAINED = await readFile(path.join(ROOT, 'data', 'listing-retained.json'), 'utf8')
   .then((raw) => JSON.parse(raw)).catch(() => ({}));
-// A page with no database record at all is deleted instead of kept as a closed stub. Scholarships
-// only for now: job pages are still kept, the owner has not decided on them.
+// A page with no database record at all is deleted instead of kept as a closed stub. Every
+// scholarship page goes. Job pages are decided one by one further down: closed pages and merged
+// forwarders stay, a stub or a still-open advert with no record goes.
 const PRUNE_STALE = { job: false, scholarship: true };
 // Hand-checked facts about individual schools, written only from what the school itself
 // publishes (its own site) and stored in data/schools-info.json. A school without an entry
@@ -1648,6 +1649,14 @@ async function writeGenerated(kind, rows, relatedRows = rows) {
       if (oldContent.includes('data-tg-merged')) continue;
       // No record behind this page at all: take the page down instead of leaving a closed stub.
       if (PRUNE_STALE[kind] && !retained.has(name.name)) {
+        await rm(path.join(base, name.name), { recursive: true, force: true });
+        pruned.push(name.name);
+        continue;
+      }
+      // Job pages are kept when the design wants them: a closed page still serves an old link
+      // without an apply button, and a merged forwarder points at its survivor. Anything else with
+      // no record behind it (a stub, or a page still showing an open advert) misleads the visitor.
+      if (kind === 'job' && !retained.has(name.name) && !oldContent.includes('أُغلق التقديم')) {
         await rm(path.join(base, name.name), { recursive: true, force: true });
         pruned.push(name.name);
         continue;
