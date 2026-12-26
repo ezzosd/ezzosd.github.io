@@ -42,6 +42,7 @@ export const GUIDES = {
   'fulbright-tea-teachers': { label: 'زمالة فولبرايت للمعلمين (TEA)', desc: 'ستة أسابيع في أمريكا: الشروط والمواعيد.' },
   'qatar-graduate-scholarships': { label: 'منح الدراسات العليا في قطر', desc: 'جامعة قطر وجامعة حمد بن خليفة: الفئات والمواعيد.' },
   'saudi-scholarships-non-saudis': { label: 'منح الجامعات السعودية لغير السعوديين', desc: 'الداخلية والخارجية والماجستير: الشروط والمزايا.' },
+  'uae-graduate-scholarships-expats': { label: 'منح الدراسات العليا في الإمارات للوافدين', desc: 'خليفة وجامعة الإمارات: الفئات والشروط.' },
 };
 
 // The one guide that fits a job in each country best. Countries without a licence guide of
@@ -119,7 +120,10 @@ export function guidesForJob(isoCode, subjectText) {
   // Saudi graduate scholarships for non-Saudis cover science and computing programs too.
   const saudiFunded = (isoCode === 'SA' && ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(subj))
     ? ['saudi-scholarships-non-saudis'] : [];
-  return pick([country, subject, ...extra, ...tea, ...qatarFunded, ...saudiFunded, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 4);
+  // The UAE's funded graduate places are in science and technology programs.
+  const uaeFunded = (isoCode === 'AE' && ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(subj))
+    ? ['uae-graduate-scholarships-expats'] : [];
+  return pick([country, subject, ...extra, ...tea, ...qatarFunded, ...saudiFunded, ...uaeFunded, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 4);
 }
 
 export function guidesForSchool(isoCode) {
