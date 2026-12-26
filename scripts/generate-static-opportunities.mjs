@@ -60,11 +60,21 @@ const REDIRECTS = await readFile(path.join(ROOT, 'data', 'redirects.json'), 'utf
 // Listings closed because the advert itself disappeared (its apply page no longer exists). The
 // stored deadline on those rows is a housekeeping date, not one the advert stated, so their closed
 // page must never print it.
+
 const CLOSED_NEUTRAL = new Set(
   await readFile(path.join(ROOT, 'data', 'closed-neutral.json'), 'utf8')
     .then((raw) => (JSON.parse(raw).jobs || []).map((id) => String(id).trim()))
     .catch(() => []),
 );
+
+// Listings whose row is still in the database but hidden from the public key: RLS only exposes rows
+// that are open and verified, so a page can outlive its public visibility without its record being
+// gone. Those pages stay. Drop an id from data/listing-retained.json once its row is really deleted.
+const LISTING_RETAINED = await readFile(path.join(ROOT, 'data', 'listing-retained.json'), 'utf8')
+  .then((raw) => JSON.parse(raw)).catch(() => ({}));
+// A page with no database record at all is deleted instead of kept as a closed stub. Scholarships
+// only for now: job pages are still kept, the owner has not decided on them.
+const PRUNE_STALE = { job: false, scholarship: true };
 // Hand-checked facts about individual schools, written only from what the school itself
 // publishes (its own site) and stored in data/schools-info.json. A school without an entry
 // still gets a page with the vacancy directory, but no invented school profile.
@@ -1626,6 +1636,8 @@ async function writeGenerated(kind, rows, relatedRows = rows) {
   // Merged ids keep their forwarding page, so they are never pruned as stale.
   for (const from of Object.keys(redirects)) keep.add(from);
   // Remove only old numeric folders that carry this generator's marker.
+  const retained = new Set((LISTING_RETAINED[kind] || []).map(String));
+  const pruned = [];
   for (const name of await readdir(base, { withFileTypes: true })) {
     if (!name.isDirectory() || !/^\d+$/.test(name.name) || keep.has(name.name)) continue;
     const oldFile = path.join(base, name.name, 'index.html');
@@ -1634,6 +1646,12 @@ async function writeGenerated(kind, rows, relatedRows = rows) {
       if (!oldContent.includes(GENERATED_MARKER)) continue;
       // Forwarding pages for merged ids carry their own job; leave them alone.
       if (oldContent.includes('data-tg-merged')) continue;
+      // No record behind this page at all: take the page down instead of leaving a closed stub.
+      if (PRUNE_STALE[kind] && !retained.has(name.name)) {
+        await rm(path.join(base, name.name), { recursive: true, force: true });
+        pruned.push(name.name);
+        continue;
+      }
       // The advert is gone from the source. Keep the old link alive as a closed page instead of
       // deleting it: it still loads for anyone arriving from an old link, says the ad ended, drops
       // out of the index, and points at listings that are still open.
@@ -1645,6 +1663,9 @@ async function writeGenerated(kind, rows, relatedRows = rows) {
       const openRows = relatedRows.filter((row) => !isExpired(row));
       await writeFile(oldFile, renderPage(kind, stale, openRows, { closedByRemoval: true, meta: stale.meta }), 'utf8');
     } catch { /* Keep unknown folders untouched. */ }
+  }
+  if (pruned.length) {
+    console.log('Removed ' + kind + ' pages with no database record: ' + pruned.join(', ') + '.');
   }
   for (const row of rows) {
     const id = String(row.id || '');
