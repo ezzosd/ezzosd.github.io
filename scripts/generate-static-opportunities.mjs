@@ -168,11 +168,13 @@ function isPublicScholarship(item) {
 function salaryMention(text) {
   const t = plainText(text);
   if (!t) return '';
-  const money = /(راتب|أجر|salary|£|€|\$|جنيه إسترليني|دولار|يورو|ريال|درهم|دينار|كرونة)/i;
+  // A sentence counts only when it states an amount next to a currency. A sentence that merely
+  // mentions pay ("الراتب والمزايا غير مذكورين", "الراتب الأساسي", "حساب الراتب اليومي") says
+  // nothing about what the job pays, and quoting it would turn "not stated" into "stated".
+  const amount = /(?:£|€|\$|جنيه|دولار|يورو|ريال|درهم|دينار|كرونة)[^.]{0,20}\d|\d[\d,.\s]{0,14}(?:ألف\s*)?(?:جنيه|دولار|يورو|ريال|درهم|دينار|كرونة)/;
+  const denial = /(غير مذكور|لم يذكر|لم يُذكر|دون تحديد|دون ذكر|غير محدد|لا يذكر|بدون راتب)/;
   for (const sentence of t.split(/(?<=[.؟!])\s+/)) {
-    if (!money.test(sentence) || !/\d/.test(sentence)) continue;
-    // Drop a lead-in label the advert writes before its own list ("المزايا المعلنة في الإعلان:") so
-    // the answer does not repeat the sentence that introduces it.
+    if (!amount.test(sentence) || denial.test(sentence)) continue;
     const cleaned = sentence.replace(/^[^:：]{0,40}[:：]\s*/, "").trim();
     return short(cleaned || sentence.trim(), 160);
   }
