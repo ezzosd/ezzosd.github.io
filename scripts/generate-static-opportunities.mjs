@@ -1608,6 +1608,28 @@ function renderGone(kind) {
   ].join('');
 }
 
+// A page for an id the site no longer has: it redirects itself to the hub instead of showing a
+// dead end, so an old link still lands somewhere useful without a 404.
+function renderHubRedirect(kind) {
+  const isJob = kind === 'job';
+  const target = isJob ? '/jobs/' : '/scholarships/';
+  const title = isJob ? 'هذا الإعلان لم يعد متاحًا' : 'هذه المنحة لم تعد متاحة';
+  return [
+    '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width,initial-scale=1">',
+    '<meta name="robots" content="noindex,follow">',
+    '<link rel="canonical" href="' + SITE + target + '">',
+    '<meta http-equiv="refresh" content="0; url=' + target + '">',
+    '<title>' + title + ' | تيتش جرانت</title>',
+    '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#dcecfb,#bfe0fa);font-family:Cairo,Arial,sans-serif;color:#0a2864;text-align:center;padding:24px}h1{font-size:1.5rem;margin:0 0 8px}p{margin:0}a.b{display:inline-block;margin-top:14px;padding:11px 22px;border-radius:12px;background:#1e6fd0;color:#fff;text-decoration:none;font-weight:800}.en{opacity:.75;font-size:.95rem;margin-top:14px}</style>',
+    '</head><body><main><h1>' + title + '</h1><p>انتهى هذا الإعلان وأُزيل من الموقع. تصفّح ' + (isJob ? 'الوظائف' : 'المنح') + ' المفتوحة حاليًا.</p>',
+    '<a class="b" href="' + target + '">' + (isJob ? 'تصفّح الوظائف' : 'تصفّح المنح') + '</a>',
+    '<p class="en">This listing is no longer available. <a href="' + target + '">Browse what is open now</a>.</p>',
+    '<script>location.replace(' + JSON.stringify(target) + ');</script>',
+    '</main></body></html>',
+  ].join('');
+}
+
 function renderRedirect(kind, from, to) {
   const isJob = kind === 'job';
   const target = '/' + kind + '/' + to + '/';
@@ -1715,6 +1737,30 @@ async function writeGenerated(kind, rows, relatedRows = rows) {
   if (pairs.length) {
     console.log('Forwarding pages for ' + kind + ': ' + pairs.map(([f, t]) => f + ' -> ' + t + (live.has(t) ? '' : ' (target gone: hub)')).join(', ') + '.');
   }
+  // Any numeric id the site has ever used with no listing of its own gets a redirect page to the
+  // hub. Without this a deleted listing's old link is a 404 for every id nobody remembered to list,
+  // which is exactly what Search Console kept reporting.
+  const numeric = [];
+  for (const name of await readdir(base, { withFileTypes: true })) if (name.isDirectory() && /^\d+$/.test(name.name)) numeric.push(Number(name.name));
+  for (const row of rows) if (/^\d+$/.test(String(row.id))) numeric.push(Number(row.id));
+  const top = numeric.length ? Math.max(...numeric) : 0;
+  const forwarded = new Set(Object.keys(redirects));
+  const goneTitle = kind === 'job' ? 'هذا الإعلان لم يعد متاحًا' : 'هذه المنحة لم تعد متاحة';
+  let filled = 0;
+  for (let n = 1; n <= top; n += 1) {
+    const id = String(n);
+    if (live.has(id) || forwarded.has(id)) continue;
+    const file = path.join(base, id, 'index.html');
+    let existing = null;
+    try { existing = await readFile(file, 'utf8'); } catch { /* no page yet */ }
+    // A page that is already there and is not one of these redirect stubs is a real listing that
+    // simply has no database row any more (a deleted advert keeps its page). Leave it alone.
+    if (existing !== null && !existing.includes(goneTitle)) continue;
+    await mkdir(path.join(base, id), { recursive: true });
+    await writeFile(file, renderHubRedirect(kind), 'utf8');
+    filled += 1;
+  }
+  if (filled) console.log('Hub redirect pages for ' + kind + ' ids with no listing: ' + filled + ' (1-' + top + ').');
 }
 
 // ---- Arabic hub pages: the live count in the title and H1, and the Arabic brand phrase.

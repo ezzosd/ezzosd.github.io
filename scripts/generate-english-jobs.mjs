@@ -476,12 +476,19 @@ const arabicPage = async (id) => {
 // Console kept reporting as 404. Merged ids are left to the forwarding pass below.
 // Read from the Arabic pages on disk, not from the database: a vacancy that was deleted still has
 // its Arabic page (and an English URL in Google's index), which is exactly the 404 being fixed.
-const arabicFallback = new Set();
+// Every listing with an Arabic page but no English page: expired adverts and the ones held
+// back by CLOSED_NEUTRAL were never in `skipped`, yet their /en/job/<id>/ URLs are exactly
+// what Search Console kept reporting as 404. Merged ids are left to the forwarding pass
+// below. An Arabic page that is itself a hub redirect sends English straight to the hub.
+const arabicFallback = new Map();
 for (const name of await readdir(path.join(ROOT, 'job'), { withFileTypes: true })) {
   if (!name.isDirectory() || !/^\d+$/.test(name.name)) continue;
   const id = name.name;
   if (keep.has(id) || mergedJobs.has(id)) continue;
-  if (await arabicPage(id)) arabicFallback.add(id);
+  if (!(await arabicPage(id))) continue;
+  let arHtml = '';
+  try { arHtml = await readFile(path.join(ROOT, 'job', id, 'index.html'), 'utf8'); } catch { continue; }
+  arabicFallback.set(id, /url=\/jobs\//.test(arHtml) ? '/en/jobs/' : '/job/' + id + '/');
 }
 for (const name of await readdir(base, { withFileTypes: true })) {
   if (!name.isDirectory() || !/^\d+$/.test(name.name) || keep.has(name.name) || arabicFallback.has(name.name)) continue;
@@ -492,10 +499,10 @@ for (const name of await readdir(base, { withFileTypes: true })) {
   } catch { /* Keep folders this script did not write. */ }
 }
 let arabicForwarding = 0;
-for (const id of arabicFallback) {
+for (const [id, target] of arabicFallback) {
   const dir = path.join(base, id);
   await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, 'index.html'), MARKER + '\n' + renderEnglishRedirect('/job/' + id + '/'), 'utf8');
+  await writeFile(path.join(dir, 'index.html'), MARKER + '\n' + renderEnglishRedirect(target), 'utf8');
   arabicForwarding++;
 }
 if (arabicForwarding) console.log('English forwarding pages to the Arabic page (no English copy): ' + arabicForwarding);
@@ -534,6 +541,24 @@ for (const [from, to] of mergedPairs) {
   forwarding++;
 }
 if (forwarding) console.log('English forwarding pages for merged ids: ' + forwarding);
+// Any numeric id with no English page left after the passes above forwards to the English hub, so a
+// removed vacancy's English URL is never a 404.
+{
+  const numeric = [];
+  for (const name of await readdir(base, { withFileTypes: true })) if (name.isDirectory() && /^\d+$/.test(name.name)) numeric.push(Number(name.name));
+  for (const row of jobs) if (/^\d+$/.test(String(row.id))) numeric.push(Number(row.id));
+  const top = numeric.length ? Math.max(...numeric) : 0;
+  let filled = 0;
+  for (let n = 1; n <= top; n += 1) {
+    const id = String(n);
+    try { await readFile(path.join(base, id, 'index.html'), 'utf8'); continue; } catch { /* missing */ }
+    const dir = path.join(base, id);
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, 'index.html'), MARKER + '\n' + renderEnglishRedirect('/en/jobs/'), 'utf8');
+    filled += 1;
+  }
+  if (filled) console.log('English hub pages for job ids with no record: ' + filled + ' (1-' + top + ').');
+}
 
 console.log('English job pages: ' + ready.length + ' written, ' + skipped.length + ' skipped for having no English title.');
 if (skipped.length) console.log('Skipped ids: ' + skipped.slice(0, 40).join(', ') + (skipped.length > 40 ? ' …' : ''));
