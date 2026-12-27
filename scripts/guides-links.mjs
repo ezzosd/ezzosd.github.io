@@ -43,6 +43,7 @@ export const GUIDES = {
   'qatar-graduate-scholarships': { label: 'منح الدراسات العليا في قطر', desc: 'جامعة قطر وجامعة حمد بن خليفة: الفئات والمواعيد.' },
   'saudi-scholarships-non-saudis': { label: 'منح الجامعات السعودية لغير السعوديين', desc: 'الداخلية والخارجية والماجستير: الشروط والمزايا.' },
   'uae-graduate-scholarships-expats': { label: 'منح الدراسات العليا في الإمارات للوافدين', desc: 'خليفة وجامعة الإمارات: الفئات والشروط.' },
+  'chevening-scholarship-teachers': { label: 'منحة تشيفنينج البريطانية', desc: 'ماجستير كامل في أي تخصص: الشروط والمواعيد.' },
 };
 
 // The one guide that fits a job in each country best. Countries without a licence guide of
@@ -72,7 +73,7 @@ const COUNTRY_PAGE_GUIDES = {
   uae: ['uae-teacher-licence', 'apply-uae-schools', 'dubai-khda-teacher-hiring', 'uae-public-schools-teaching'],
   qatar: ['qatar-teacher-licence', 'gulf-teacher-salary-benefits', 'gulf-teacher-work-visa'],
   'saudi-arabia': ['saudi-teacher-licence', 'saudi-work-conditions-egyptian-teachers', 'gulf-teacher-salary-benefits'],
-  egypt: ['gulf-teacher-job-sites', 'gulf-teacher-work-visa', 'saudi-work-conditions-egyptian-teachers'],
+  egypt: ['gulf-teacher-job-sites', 'gulf-teacher-work-visa', 'saudi-work-conditions-egyptian-teachers', 'chevening-scholarship-teachers'],
   kuwait: ['gulf-teacher-salary-benefits', 'gulf-teacher-work-visa', 'certificate-attestation'],
   bahrain: ['gulf-teacher-salary-benefits', 'gulf-teacher-work-visa', 'certificate-attestation'],
   oman: ['oman-teacher-jobs', 'gulf-teacher-work-visa', 'gulf-teacher-salary-benefits'],
