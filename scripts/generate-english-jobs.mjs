@@ -465,14 +465,40 @@ for (const row of live) {
 const base = path.join(ROOT, 'en', 'job');
 await mkdir(base, { recursive: true });
 const keep = new Set(ready.map((entry) => String(entry.row.id)));
+// A listing with an Arabic page but no English copy used to leave /en/job/<id>/ as a 404, which is
+// what Search Console kept reporting. The English URL now forwards to the Arabic page instead, so
+// an indexed English link still lands on the vacancy.
+const arabicPage = async (id) => {
+  try { await readFile(path.join(ROOT, 'job', id, 'index.html'), 'utf8'); return true; } catch { return false; }
+};
+// Every listing with an Arabic page but no English page: expired adverts and the ones held back by
+// CLOSED_NEUTRAL were never in `skipped`, yet their /en/job/<id>/ URLs are exactly what Search
+// Console kept reporting as 404. Merged ids are left to the forwarding pass below.
+// Read from the Arabic pages on disk, not from the database: a vacancy that was deleted still has
+// its Arabic page (and an English URL in Google's index), which is exactly the 404 being fixed.
+const arabicFallback = new Set();
+for (const name of await readdir(path.join(ROOT, 'job'), { withFileTypes: true })) {
+  if (!name.isDirectory() || !/^\d+$/.test(name.name)) continue;
+  const id = name.name;
+  if (keep.has(id) || mergedJobs.has(id)) continue;
+  if (await arabicPage(id)) arabicFallback.add(id);
+}
 for (const name of await readdir(base, { withFileTypes: true })) {
-  if (!name.isDirectory() || !/^\d+$/.test(name.name) || keep.has(name.name)) continue;
+  if (!name.isDirectory() || !/^\d+$/.test(name.name) || keep.has(name.name) || arabicFallback.has(name.name)) continue;
   const oldFile = path.join(base, name.name, 'index.html');
   try {
     const oldContent = await readFile(oldFile, 'utf8');
     if (oldContent.includes(MARKER)) await rm(path.join(base, name.name), { recursive: true, force: true });
   } catch { /* Keep folders this script did not write. */ }
 }
+let arabicForwarding = 0;
+for (const id of arabicFallback) {
+  const dir = path.join(base, id);
+  await mkdir(dir, { recursive: true });
+  await writeFile(path.join(dir, 'index.html'), MARKER + '\n' + renderEnglishRedirect('/job/' + id + '/'), 'utf8');
+  arabicForwarding++;
+}
+if (arabicForwarding) console.log('English forwarding pages to the Arabic page (no English copy): ' + arabicForwarding);
 
 for (const entry of ready) {
   const id = String(entry.row.id);
