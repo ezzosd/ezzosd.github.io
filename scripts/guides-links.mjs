@@ -73,7 +73,7 @@ const COUNTRY_PAGE_GUIDES = {
   uae: ['uae-teacher-licence', 'apply-uae-schools', 'dubai-khda-teacher-hiring', 'uae-public-schools-teaching'],
   qatar: ['qatar-teacher-licence', 'gulf-teacher-salary-benefits', 'gulf-teacher-work-visa'],
   'saudi-arabia': ['saudi-teacher-licence', 'saudi-work-conditions-egyptian-teachers', 'gulf-teacher-salary-benefits'],
-  egypt: ['gulf-teacher-job-sites', 'gulf-teacher-work-visa', 'saudi-work-conditions-egyptian-teachers', 'chevening-scholarship-teachers'],
+  egypt: ['gulf-teacher-job-sites', 'gulf-teacher-work-visa', 'saudi-work-conditions-egyptian-teachers'],
   kuwait: ['gulf-teacher-salary-benefits', 'gulf-teacher-work-visa', 'certificate-attestation'],
   bahrain: ['gulf-teacher-salary-benefits', 'gulf-teacher-work-visa', 'certificate-attestation'],
   oman: ['oman-teacher-jobs', 'gulf-teacher-work-visa', 'gulf-teacher-salary-benefits'],
@@ -115,6 +115,9 @@ export function guidesForJob(isoCode, subjectText) {
   // Fulbright TEA recruits these subjects; subject labels vary, so match on the words.
   const teaFit = /إنجليزي|انجليزي|الإنجليزية|رياضيات|علوم|كيمياء|فيزياء|أحياء|اجتماعيات|دراسات اجتماعية/.test(subj);
   const tea = teaFit ? ['fulbright-tea-teachers'] : [];
+  // Egyptian teachers are the group most likely to apply for Chevening, and it funds education master's.
+  const cheveningFit = (isoCode === 'EG' && /إنجليزي|انجليزي|الإنجليزية|لغة عربية|اللغة العربية|اجتماعيات|دراسات اجتماعية/.test(subj))
+    ? ['chevening-scholarship-teachers'] : [];
   // Qatar's graduate scholarships cover science and computing programs, so they fit those ads there.
   const qatarFunded = (isoCode === 'QA' && ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(subj))
     ? ['qatar-graduate-scholarships'] : [];
@@ -124,7 +127,7 @@ export function guidesForJob(isoCode, subjectText) {
   // The UAE's funded graduate places are in science and technology programs.
   const uaeFunded = (isoCode === 'AE' && ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(subj))
     ? ['uae-graduate-scholarships-expats'] : [];
-  return pick([country, subject, ...extra, ...tea, ...qatarFunded, ...saudiFunded, ...uaeFunded, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 4);
+  return pick([country, subject, ...cheveningFit, ...extra, ...tea, ...qatarFunded, ...saudiFunded, ...uaeFunded, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 4);
 }
 
 export function guidesForSchool(isoCode) {
