@@ -162,6 +162,22 @@ function isPublicScholarship(item) {
     (item.status === 'open' || item.status === 'upcoming');
 }
 
+// A salary can be written in the advert's own words while the structured salary fields stay empty
+// (the admin form only fills those when the writer enters them). The page must not then claim the
+// advert said nothing about pay, so the advert text is searched for a sentence that states an amount.
+function salaryMention(text) {
+  const t = plainText(text);
+  if (!t) return '';
+  const money = /(راتب|أجر|salary|£|€|\$|جنيه إسترليني|دولار|يورو|ريال|درهم|دينار|كرونة)/i;
+  for (const sentence of t.split(/(?<=[.؟!])\s+/)) {
+    if (!money.test(sentence) || !/\d/.test(sentence)) continue;
+    // Drop a lead-in label the advert writes before its own list ("المزايا المعلنة في الإعلان:") so
+    // the answer does not repeat the sentence that introduces it.
+    const cleaned = sentence.replace(/^[^:：]{0,40}[:：]\s*/, "").trim();
+    return short(cleaned || sentence.trim(), 160);
+  }
+  return '';
+}
 function short(v, n) { const t = plainText(v); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t.replace(/[.،。]+$/, ''); }
 // Cuts only between words: a half word plus an ellipsis reads as a broken title.
 // Document titles never end in half a word and never carry an ellipsis. The school name is what
@@ -1467,7 +1483,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
         ['متى آخر موعد للتقديم على هذه الوظيفة؟', deadlineAnswer],
         ['أين مكان الوظيفة؟', placeAnswer],
         ['ما المتطلبات المطلوبة؟', plainText(requirements) ? short(requirements, 160) : 'لم يذكر الإعلان المتطلبات تفصيلًا، فراجع الإعلان الرسمي قبل التقديم.'],
-        ['هل الراتب مذكور في الإعلان؟', salaryText ? salaryText + '.' : 'الإعلان لم يذكر راتبًا محددًا، والراتب والمزايا تختلف بين الجهات.'],
+        ['هل الراتب مذكور في الإعلان؟', salaryText ? salaryText + '.' : (isJob && salaryMention(descriptionRaw) ? 'نعم، الإعلان يذكر راتبًا: ' + salaryMention(descriptionRaw) + '.' : 'الإعلان لم يذكر راتبًا محددًا، والراتب والمزايا تختلف بين الجهات.')],
         ['كيف أقدّم على الوظيفة؟', applyAnswer],
       ]
     : [
