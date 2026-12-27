@@ -696,10 +696,78 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
 <span class="tg-eyebrow" data-i18n="heroEyebrow">منصة تعليمية ومهنية متكاملة</span><h1 data-i18n="heroTitle">فرصتك القادمة تصنع مستقبلك</h1>
 <p data-i18n="heroDescription">اكتشف الوظائف التعليمية والمنح الدراسية، واستفد من الأدوات والموارد التي تساعدك على التقدم أكاديميًا ومهنيًا.</p>
 <div class="search-box tg-search-box"><input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن وظيفة أو منحة أو تخصص أو دولة..." aria-label="Search jobs and scholarships"><button type="button" onclick="searchData()" data-i18n="searchButton">ابحث الآن</button></div>
-<div class="tg-hero-filter" id="heroFilter"><div class="tg-hero-tabs" role="tablist"><button type="button" class="active" id="heroTabJobs" role="tab" aria-selected="true" onclick="heroSetTab('jobs')" data-i18n="heroTabJobs">وظائف</button><button type="button" id="heroTabSch" role="tab" aria-selected="false" onclick="heroSetTab('scholarships')" data-i18n="heroTabSch">منح دراسية</button></div><div class="tg-hero-selects"><select id="heroCountry" aria-label="Country"><option value="" data-i18n="heroAllCountries">كل الدول</option></select><select id="heroType" aria-label="Type"><option value="" data-i18n="heroAllTypes">كل الأنواع</option></select><button type="button" onclick="heroGo()" data-i18n="heroGo">عرض النتائج</button></div></div><div class="tg-hero-actions"><a class="tg-btn tg-btn-primary" href="#jobs" data-i18n="heroBrowseJobs">تصفح الوظائف</a><a class="tg-btn tg-btn-ghost" href="#scholarships" data-i18n="heroBrowseSch">تصفح المنح الدراسية</a></div><div class="tg-map-legend"><i class="j"></i><span>وظائف <b><!--TG_SSR:tgMapJobs-->1,341<!--/TG_SSR:tgMapJobs--></b> في <!--TG_SSR:tgMapJobCountries-->10<!--/TG_SSR:tgMapJobCountries--> دول فيها وظائف</span><i class="s"></i><span>منح <b><!--TG_SSR:tgMapScholarships-->201<!--/TG_SSR:tgMapScholarships--></b> في <!--TG_SSR:tgMapSchCountries-->29<!--/TG_SSR:tgMapSchCountries--> دولة فيها منح</span></div><div class="tg-hero-mapstrip"><img src="/hero-map-mobile.svg" width="760" height="299" alt="خريطة توزيع الوظائف والمنح على دول العالم" loading="lazy" decoding="async"><div class="tg-strip-legend"><span><i class="j"></i>وظائف <b><!--TG_SSR:tgMapJobsM-->1,341<!--/TG_SSR:tgMapJobsM--></b> — <!--TG_SSR:tgMapJobCountriesM-->10<!--/TG_SSR:tgMapJobCountriesM--> دول</span><span><i class="s"></i>منح <b><!--TG_SSR:tgMapScholarshipsM-->201<!--/TG_SSR:tgMapScholarshipsM--></b> — <!--TG_SSR:tgMapSchCountriesM-->29<!--/TG_SSR:tgMapSchCountriesM--> دولة</span></div></div></div>
+<div class="tg-hero-filter" id="heroFilter"><div class="tg-hero-tabs" role="tablist"><button type="button" class="active" id="heroTabJobs" role="tab" aria-selected="true" onclick="heroSetTab('jobs')" data-i18n="heroTabJobs">وظائف</button><button type="button" id="heroTabSch" role="tab" aria-selected="false" onclick="heroSetTab('scholarships')" data-i18n="heroTabSch">منح دراسية</button></div><div class="tg-hero-selects"><select id="heroCountry" aria-label="Country"><option value="" data-i18n="heroAllCountries">كل الدول</option></select><select id="heroType" aria-label="Type"><option value="" data-i18n="heroAllTypes">كل الأنواع</option></select><button type="button" onclick="heroGo()" data-i18n="heroGo">عرض النتائج</button></div></div><div class="tg-hero-actions"><a class="tg-btn tg-btn-primary" href="#jobs" data-i18n="heroBrowseJobs">تصفح الوظائف</a><a class="tg-btn tg-btn-ghost" href="#scholarships" data-i18n="heroBrowseSch">تصفح المنح الدراسية</a></div><div class="tg-map-legend"><i class="j"></i><span>وظائف <b><!--TG_SSR:tgMapJobs-->1,347<!--/TG_SSR:tgMapJobs--></b> في <!--TG_SSR:tgMapJobCountries-->10<!--/TG_SSR:tgMapJobCountries--> دول فيها وظائف</span><i class="s"></i><span>منح <b><!--TG_SSR:tgMapScholarships-->202<!--/TG_SSR:tgMapScholarships--></b> في <!--TG_SSR:tgMapSchCountries-->29<!--/TG_SSR:tgMapSchCountries--> دولة فيها منح</span></div><div class="tg-hero-mapstrip"><img src="/hero-map-mobile.svg" width="760" height="299" alt="خريطة توزيع الوظائف والمنح على دول العالم" loading="lazy" decoding="async"><div class="tg-strip-legend"><span><i class="j"></i>وظائف <b><!--TG_SSR:tgMapJobsM-->1,347<!--/TG_SSR:tgMapJobsM--></b> — <!--TG_SSR:tgMapJobCountriesM-->10<!--/TG_SSR:tgMapJobCountriesM--> دول</span><span><i class="s"></i>منح <b><!--TG_SSR:tgMapScholarshipsM-->202<!--/TG_SSR:tgMapScholarshipsM--></b> — <!--TG_SSR:tgMapSchCountriesM-->29<!--/TG_SSR:tgMapSchCountriesM--> دولة</span></div></div></div>
 <div class="tg-hero-visual" aria-hidden="true"><img class="tg-hero-owl" src="/owl/t4.webp" alt="" width="150" height="163" loading="eager" decoding="async"><div class="tg-visual-orbit"></div><div class="tg-visual-main"><img class="tg-visual-logo" src="/teachgrant-logo-186.webp" srcset="/teachgrant-logo-186.webp 1x, /teachgrant-logo-372.webp 2x" alt="TeachGrant" width="186" height="186" loading="lazy" decoding="async"></div><div class="tg-visual-card tg-visual-card-one"><i class="fas fa-briefcase"></i><span data-i18n="visualJobs">فرص مهنية</span></div><div class="tg-visual-card tg-visual-card-two"><i class="fas fa-award"></i><span data-i18n="visualScholarships">منح أكاديمية</span></div></div></div></section>
-<section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs"><!--TG_SSR:tgStatJobs-->1,341<!--/TG_SSR:tgStatJobs--></strong><span data-i18n="statJobs">وظيفة تعليمية</span></div><div class="tg-stat"><strong id="tgStatScholarships"><!--TG_SSR:tgStatScholarships-->201<!--/TG_SSR:tgStatScholarships--></strong><span data-i18n="statScholarships">منحة دراسية</span></div><div class="tg-stat"><strong id="tgStatCountries"><!--TG_SSR:tgStatCountries-->35<!--/TG_SSR:tgStatCountries--></strong><span data-i18n="statCountries">دولة ووجهة فيها وظائف أو منح</span></div></section>
+<section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs"><!--TG_SSR:tgStatJobs-->1,347<!--/TG_SSR:tgStatJobs--></strong><span data-i18n="statJobs">وظيفة تعليمية</span></div><div class="tg-stat"><strong id="tgStatScholarships"><!--TG_SSR:tgStatScholarships-->202<!--/TG_SSR:tgStatScholarships--></strong><span data-i18n="statScholarships">منحة دراسية</span></div><div class="tg-stat"><strong id="tgStatCountries"><!--TG_SSR:tgStatCountries-->35<!--/TG_SSR:tgStatCountries--></strong><span data-i18n="statCountries">دولة ووجهة فيها وظائف أو منح</span></div></section>
 <section class="container tg-soon" id="closingSoon"><h2 id="closingSoonTitle">تغلق قريبًا</h2><div class="tg-soon-list" id="closingSoonList"><!--TG_SSR:closingSoon--><a class="tg-soon-item" href="/job/785/"><strong>معلم الأعمال – Business Teacher | January 2027</strong><span>تغلق اليوم</span></a><a class="tg-soon-item" href="/job/1255/"><strong>معلم دراسات اجتماعية واقتصاد وأعمال – المدرسة الأمريكية الظهران</strong><span>تغلق خلال 2 أيام</span></a><a class="tg-soon-item" href="/job/1278/"><strong>معلم سينما ووسائط متعددة (المرحلة الثانوية) – المدرسة الأمريكية بالدوحة</strong><span>تغلق خلال 3 أيام</span></a><a class="tg-soon-item" href="/job/1104/"><strong>معلم علوم – مدرسة كابيتال البحرين</strong><span>تغلق خلال 3 أيام</span></a><a class="tg-soon-item" href="/job/1089/"><strong>معلم مرحلة الطفولة المبكرة – المدرسة المجتمعية الدولية عمّان</strong><span>تغلق خلال 3 أيام</span></a><a class="tg-soon-item" href="/job/1587/"><strong>مساعد تدريس – 2026/2027 (المدرسة البريطانية)</strong><span>تغلق خلال 4 أيام</span></a><a class="tg-soon-item" href="/job/1169/"><strong>معلم رياضيات (بدل إجازة أمومة) – مدرسة بوابة المعرفة الدولية مسقط</strong><span>تغلق خلال 4 أيام</span></a><a class="tg-soon-item" href="/scholarship/226/"><strong>منحة جامعة ساسكس للمصريين – ماجستير (Sussex Egypt Scholarship 2026)</strong><span>تغلق خلال 4 أيام</span></a><!--/TG_SSR:closingSoon--></div></section><section class="container tg-latest" id="latest"><div class="tg-latest-head"><h2 data-i18n="latestJobsHome">أحدث الوظائف</h2><a href="/jobs/" data-i18n="viewAllJobs">عرض كل الوظائف ←</a></div><div class="tg-rail" id="latestJobsRail"><!--TG_SSR:latestJobsRail--><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم أحياء | Sunmarke School دبي – بدء أغسطس 2027</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> مدرسة صنمارك (Sunmarke School) – فورتس إديوكيشن</div>
+    <p class="tg-card-summary">أعلنت مجموعة فورتس إديوكيشن (Fortes Education) في دبي عن وظيفة معلم أحياء في مدرسة صنمارك (Sunmarke School) للعام الدراسي القادم، ببدء عمل في أغسطس 2027. الوظيفة مدر…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> الإمارات</span>
+      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> دبي</span>
+      <span><i class="fas fa-book" aria-hidden="true"></i> الأحياء – تدريس في مدرسة بريطانية المنهج</span>
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٢٩ ديسمبر ٢٠٢٦</span>
+      <a href="/job/1750/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم لغة إنجليزية – المرحلة الثانوية | BISAK الخبر – بدء سبتمبر 2027</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> المدرسة البريطانية الدولية بالخبر (BISAK)</div>
+    <p class="tg-card-summary">تعلن المدرسة البريطانية الدولية بالخبر (BISAK) عن وظيفة معلم لغة إنجليزية للمرحلة الثانوية، ضمن وظائف التوظيف الخارجي، بدوام كامل وبعقد محدد المدة، وبدء العمل في 1 س…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> السعودية</span>
+      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> الخبر</span>
+      <span><i class="fas fa-book" aria-hidden="true"></i> اللغة الإنجليزية – المرحلة الثانوية حتى IGCSE</span>
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس (عقد محدد المدة)</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٤ يناير ٢٠٢٧</span>
+      <a href="/job/1749/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>معلم لغات أجنبية (فرنسي وإسباني) | GEMS Wellington School Qatar – بدء أغسطس 2027</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> مدرسة جيمس ويلينغتون بقطر (GEMS Wellington School Qatar)</div>
+    <p class="tg-card-summary">تعلن مدرسة جيمس ويلينغتون بقطر (GEMS Wellington School Qatar) في الدوحة عن وظيفة معلم لغات أجنبية (MFL) للتخصص في الفرنسية والإسبانية، للانضمام إلى فريق المرحلة الثا…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> قطر</span>
+      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> الدوحة</span>
+      <span><i class="fas fa-book" aria-hidden="true"></i> اللغات الأجنبية – الفرنسية والإسبانية للمرحلة الثانوية</span>
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٤ يناير ٢٠٢٧</span>
+      <a href="/job/1748/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
+    <h3>رئيس قسم الدراما والمسرح | British School Muscat – بدء أغسطس 2027</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> المدرسة البريطانية بمسقط (British School Muscat)</div>
+    <p class="tg-card-summary">تعلن المدرسة البريطانية بمسقط (British School Muscat) عن وظيفة رئيس قسم الدراما والمسرح في المرحلة الثانوية، للعمل بدءًا من أغسطس 2027. المدرسة هي المدرسة البريطانية…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> عُمان</span>
+      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> مسقط</span>
+      <span><i class="fas fa-book" aria-hidden="true"></i> الدراما والمسرح – قيادة قسم في المرحلة الثانوية</span>
+      
+      
+      
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس وقيادة قسم</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٧ يناير ٢٠٢٧</span>
+      <a href="/job/1747/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
     <h3>معلم دراسات إنسانية – الصفوف 7 إلى 9 | مدرسة أردينغلي البريطانية بالدار البيضاء – افتتاح سبتمبر 2027</h3>
     <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> مدرسة أردينغلي البريطانية بالدار البيضاء (Ardingly Casablanca)</div>
@@ -733,80 +801,12 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
     <div class="tg-card-footer"><span class="tg-card-deadline tg-no-deadline">راجع الإعلان الرسمي للمواعيد</span>
       <a href="/job/1732/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
     </div>
-  </article><article class="card tg-opportunity-card">
-    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
-    <h3>محاسب أول ثنائي اللغة – Aldar Education</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> Aldar Education</div>
-    <p class="tg-card-summary">أعلنت مجموعة Aldar Education في أبوظبي عن وظيفة محاسب أول ثنائي اللغة، ونُشر الإعلان في 23 ديسمبر 2026. تضم المجموعة شبكة مدارس في أبوظبي والعين تقدم مناهج بريطانية …</p>
-    <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> الإمارات العربية المتحدة</span>
-      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> أبوظبي</span>
-      <span><i class="fas fa-book" aria-hidden="true"></i> محاسبة ومالية</span>
-      
-      
-      
-      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – إداري</span>
-    </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline tg-no-deadline">راجع الإعلان الرسمي للمواعيد</span>
-      <a href="/job/1728/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
-    </div>
-  </article><article class="card tg-opportunity-card">
-    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
-    <h3>معلم لغة إنجليزية ودراسات إعلامية – المرحلة الثانوية</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> St Christophers School – البحرين</div>
-    <p class="tg-card-summary">تعلن مدرسة St Christophers School في البحرين عن وظيفة معلم لغة إنجليزية ودراسات إعلامية للانضمام إلى المرحلة الثانوية. يصف الإعلان الوظيفة بأنها فرصة لتدريس اللغة ال…</p>
-    <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> البحرين</span>
-      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> المنامة</span>
-      <span><i class="fas fa-book" aria-hidden="true"></i> اللغة الإنجليزية والدراسات الإعلامية</span>
-      
-      
-      
-      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس</span>
-    </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٣ يناير ٢٠٢٧</span>
-      <a href="/job/1719/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
-    </div>
-  </article><article class="card tg-opportunity-card">
-    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
-    <h3>معلم صف المرحلة الابتدائية KS1/KS2 – المدرسة البريطانية صلالة</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> British School Salalah</div>
-    <p class="tg-card-summary">تعلن المدرسة البريطانية في صلالة British School Salalah عن وظيفة معلم صف للمرحلتين الأولى والثانية KS1 وKS2 للانضمام في أغسطس 2027. تتبع المدرسة المنهج الوطني الإنجل…</p>
-    <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> عُمان</span>
-      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> صلالة</span>
-      <span><i class="fas fa-book" aria-hidden="true"></i> المرحلة الابتدائية KS1/KS2</span>
-      
-      
-      
-      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس</span>
-    </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٨ يناير ٢٠٢٧</span>
-      <a href="/job/1718/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
-    </div>
-  </article><article class="card tg-opportunity-card">
-    <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
-    <h3>معلم(ة) رياضيات – الكلية والثانوي | الليسيه فيكتور هوغو بجربة – تونس – سبتمبر 2027</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> الليسيه الفرنسي الدولي فيكتور هوغو – جربة (شريك شبكة Mlf)</div>
-    <p class="tg-card-summary">يعلن الليسيه الفرنسي فيكتور هوغو بجربة في تونس، الشريك في شبكة Mlf، عن وظيفة معلم(ة) رياضيات للكلية والثانوي بدءًا من 1 سبتمبر 2027، في إعلان نُشر في 9 أكتوبر 2026. …</p>
-    <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> جربة، تونس</span>
-      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> جربة</span>
-      <span><i class="fas fa-book" aria-hidden="true"></i> رياضيات – الكلية والثانوي</span>
-      
-      
-      
-      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس</span>
-    </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٢٠ مارس ٢٠٢٧</span>
-      <a href="/job/1716/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
-    </div>
   </article><!--/TG_SSR:latestJobsRail--></div></section>
 <div class="container">
             <section id="jobs" style="padding: 40px 0;">
                 <h2 class="section-title" data-i18n="latestJobs">أحدث الوظائف التعليمية</h2>
                 <div class="listing-toolbar" aria-label="تصفية الوظائف">
-                    <strong id="jobsCount" class="listing-count"><!--TG_SSR:jobsCount-->عرض 6 من أصل 1,341 وظيفة<!--/TG_SSR:jobsCount--></strong>
+                    <strong id="jobsCount" class="listing-count"><!--TG_SSR:jobsCount-->عرض 6 من أصل 1,347 وظيفة<!--/TG_SSR:jobsCount--></strong>
                     <select id="jobsCountryFilter" aria-label="تصفية الوظائف حسب الدولة" onchange="renderPublicData()"><option value="">كل الدول</option></select>
                     <select id="jobsTypeFilter" aria-label="تصفية الوظائف حسب النوع" onchange="renderPublicData()"><option value="">كل أنواع الوظائف</option></select>
                     <select id="jobsCityFilter" aria-label="تصفية الوظائف حسب المدينة" onchange="renderPublicData()"><option value="">كل المدن</option></select>
@@ -825,105 +825,105 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
                 </div>
                 <div class="grid-container" id="jobsGrid"><!--TG_SSR:jobsGrid--><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
-    <h3>معلم دراسات إنسانية – الصفوف 7 إلى 9 | مدرسة أردينغلي البريطانية بالدار البيضاء – افتتاح سبتمبر 2027</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> مدرسة أردينغلي البريطانية بالدار البيضاء (Ardingly Casablanca)</div>
-    <p class="tg-card-summary">تفتح مدرسة أردينغلي البريطانية بالدار البيضاء في سبتمبر 2027، وتستقبل التلاميذ من الحضانة إلى الصف التاسع ثم تتوسع تدريجيًا إلى السادس الثانوي، وتقع في الدار البيضاء…</p>
+    <h3>معلم أحياء | Sunmarke School دبي – بدء أغسطس 2027</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> مدرسة صنمارك (Sunmarke School) – فورتس إديوكيشن</div>
+    <p class="tg-card-summary">أعلنت مجموعة فورتس إديوكيشن (Fortes Education) في دبي عن وظيفة معلم أحياء في مدرسة صنمارك (Sunmarke School) للعام الدراسي القادم، ببدء عمل في أغسطس 2027. الوظيفة مدر…</p>
     <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> الدار البيضاء، المغرب</span>
-      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> الدار البيضاء</span>
-      <span><i class="fas fa-book" aria-hidden="true"></i> معلم دراسات إنسانية – الصفوف 7 إلى 9</span>
+      <span><i class="fas fa-globe" aria-hidden="true"></i> الإمارات</span>
+      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> دبي</span>
+      <span><i class="fas fa-book" aria-hidden="true"></i> الأحياء – تدريس في مدرسة بريطانية المنهج</span>
       
       
       
       <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١ فبراير ٢٠٢٧</span>
-      <a href="/job/1744/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٢٩ ديسمبر ٢٠٢٦</span>
+      <a href="/job/1750/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
     </div>
   </article><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
-    <h3>معلم علوم – الصفوف 7 إلى 9 | مدرسة أردينغلي البريطانية بالدار البيضاء – افتتاح سبتمبر 2027</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> مدرسة أردينغلي البريطانية بالدار البيضاء (Ardingly Casablanca)</div>
-    <p class="tg-card-summary">تفتح مدرسة أردينغلي البريطانية بالدار البيضاء في سبتمبر 2027، وتستقبل التلاميذ من الحضانة إلى الصف التاسع ثم تتوسع تدريجيًا إلى السادس الثانوي، وتقع في الدار البيضاء…</p>
+    <h3>معلم لغة إنجليزية – المرحلة الثانوية | BISAK الخبر – بدء سبتمبر 2027</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> المدرسة البريطانية الدولية بالخبر (BISAK)</div>
+    <p class="tg-card-summary">تعلن المدرسة البريطانية الدولية بالخبر (BISAK) عن وظيفة معلم لغة إنجليزية للمرحلة الثانوية، ضمن وظائف التوظيف الخارجي، بدوام كامل وبعقد محدد المدة، وبدء العمل في 1 س…</p>
     <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> الدار البيضاء، المغرب</span>
-      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> الدار البيضاء</span>
-      <span><i class="fas fa-book" aria-hidden="true"></i> معلم علوم – الصفوف 7 إلى 9</span>
+      <span><i class="fas fa-globe" aria-hidden="true"></i> السعودية</span>
+      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> الخبر</span>
+      <span><i class="fas fa-book" aria-hidden="true"></i> اللغة الإنجليزية – المرحلة الثانوية حتى IGCSE</span>
       
       
       
-      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس</span>
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس (عقد محدد المدة)</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١ فبراير ٢٠٢٧</span>
-      <a href="/job/1743/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٤ يناير ٢٠٢٧</span>
+      <a href="/job/1749/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
     </div>
   </article><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
-    <h3>معلم صف السنة السادسة Year 6 | مدرسة أردينغلي البريطانية بالدار البيضاء – افتتاح سبتمبر 2027</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> مدرسة أردينغلي البريطانية بالدار البيضاء (Ardingly Casablanca)</div>
-    <p class="tg-card-summary">تفتح مدرسة أردينغلي البريطانية بالدار البيضاء في سبتمبر 2027، وتستقبل التلاميذ من الحضانة إلى الصف التاسع ثم تتوسع تدريجيًا إلى السادس الثانوي، وتقع في الدار البيضاء…</p>
+    <h3>معلم لغات أجنبية (فرنسي وإسباني) | GEMS Wellington School Qatar – بدء أغسطس 2027</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> مدرسة جيمس ويلينغتون بقطر (GEMS Wellington School Qatar)</div>
+    <p class="tg-card-summary">تعلن مدرسة جيمس ويلينغتون بقطر (GEMS Wellington School Qatar) في الدوحة عن وظيفة معلم لغات أجنبية (MFL) للتخصص في الفرنسية والإسبانية، للانضمام إلى فريق المرحلة الثا…</p>
     <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> الدار البيضاء، المغرب</span>
-      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> الدار البيضاء</span>
-      <span><i class="fas fa-book" aria-hidden="true"></i> معلم صف السنة السادسة Year 6</span>
+      <span><i class="fas fa-globe" aria-hidden="true"></i> قطر</span>
+      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> الدوحة</span>
+      <span><i class="fas fa-book" aria-hidden="true"></i> اللغات الأجنبية – الفرنسية والإسبانية للمرحلة الثانوية</span>
       
       
       
       <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١ فبراير ٢٠٢٧</span>
-      <a href="/job/1742/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١٤ يناير ٢٠٢٧</span>
+      <a href="/job/1748/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
     </div>
   </article><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
-    <h3>معلم صف السنة الخامسة Year 5 | مدرسة أردينغلي البريطانية بالدار البيضاء – افتتاح سبتمبر 2027</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> مدرسة أردينغلي البريطانية بالدار البيضاء (Ardingly Casablanca)</div>
-    <p class="tg-card-summary">تفتح مدرسة أردينغلي البريطانية بالدار البيضاء في سبتمبر 2027، وتستقبل التلاميذ من الحضانة إلى الصف التاسع ثم تتوسع تدريجيًا إلى السادس الثانوي، وتقع في الدار البيضاء…</p>
+    <h3>رئيس قسم الدراما والمسرح | British School Muscat – بدء أغسطس 2027</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> المدرسة البريطانية بمسقط (British School Muscat)</div>
+    <p class="tg-card-summary">تعلن المدرسة البريطانية بمسقط (British School Muscat) عن وظيفة رئيس قسم الدراما والمسرح في المرحلة الثانوية، للعمل بدءًا من أغسطس 2027. المدرسة هي المدرسة البريطانية…</p>
     <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> الدار البيضاء، المغرب</span>
-      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> الدار البيضاء</span>
-      <span><i class="fas fa-book" aria-hidden="true"></i> معلم صف السنة الخامسة Year 5</span>
+      <span><i class="fas fa-globe" aria-hidden="true"></i> عُمان</span>
+      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> مسقط</span>
+      <span><i class="fas fa-book" aria-hidden="true"></i> الدراما والمسرح – قيادة قسم في المرحلة الثانوية</span>
       
       
       
-      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس</span>
+      <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس وقيادة قسم</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١ فبراير ٢٠٢٧</span>
-      <a href="/job/1741/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٧ يناير ٢٠٢٧</span>
+      <a href="/job/1747/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
     </div>
   </article><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
-    <h3>معلم صف السنة الرابعة Year 4 | مدرسة أردينغلي البريطانية بالدار البيضاء – افتتاح سبتمبر 2027</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> مدرسة أردينغلي البريطانية بالدار البيضاء (Ardingly Casablanca)</div>
-    <p class="tg-card-summary">تفتح مدرسة أردينغلي البريطانية بالدار البيضاء في سبتمبر 2027، وتستقبل التلاميذ من الحضانة إلى الصف التاسع ثم تتوسع تدريجيًا إلى السادس الثانوي، وتقع في الدار البيضاء…</p>
+    <h3>معلم المرحلة الابتدائية KS1 وKS2 | British School Muscat – بدء أغسطس 2027</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> المدرسة البريطانية بمسقط (British School Muscat)</div>
+    <p class="tg-card-summary">تفتح المدرسة البريطانية بمسقط (British School Muscat) باب التقديم لوظيفة معلم المرحلة الابتدائية للصفوف من KS1 وKS2، للعمل بدءًا من أغسطس 2027. المدرسة هي المدرسة ال…</p>
     <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> الدار البيضاء، المغرب</span>
-      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> الدار البيضاء</span>
-      <span><i class="fas fa-book" aria-hidden="true"></i> معلم صف السنة الرابعة Year 4</span>
+      <span><i class="fas fa-globe" aria-hidden="true"></i> عُمان</span>
+      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> مسقط</span>
+      <span><i class="fas fa-book" aria-hidden="true"></i> التعليم الابتدائي – المرحلتان KS1 وKS2</span>
       
       
       
       <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١ فبراير ٢٠٢٧</span>
-      <a href="/job/1740/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٧ يناير ٢٠٢٧</span>
+      <a href="/job/1746/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
     </div>
   </article><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
-    <h3>معلم صف السنة الثالثة Year 3 | مدرسة أردينغلي البريطانية بالدار البيضاء – افتتاح سبتمبر 2027</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> مدرسة أردينغلي البريطانية بالدار البيضاء (Ardingly Casablanca)</div>
-    <p class="tg-card-summary">تفتح مدرسة أردينغلي البريطانية بالدار البيضاء في سبتمبر 2027، وتستقبل التلاميذ من الحضانة إلى الصف التاسع ثم تتوسع تدريجيًا إلى السادس الثانوي، وتقع في الدار البيضاء…</p>
+    <h3>معلم موسيقى متخصص (المرحلة كاملة) | British School Muscat – بدء أغسطس 2027</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> المدرسة البريطانية بمسقط (British School Muscat)</div>
+    <p class="tg-card-summary">تعلن المدرسة البريطانية بمسقط (British School Muscat) عن وظيفة معلم موسيقى متخصص للعمل على مستوى المدرسة كاملة، بدءًا من أغسطس 2027. المدرسة هي المدرسة البريطانية ال…</p>
     <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> الدار البيضاء، المغرب</span>
-      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> الدار البيضاء</span>
-      <span><i class="fas fa-book" aria-hidden="true"></i> معلم صف السنة الثالثة Year 3</span>
+      <span><i class="fas fa-globe" aria-hidden="true"></i> عُمان</span>
+      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> مسقط</span>
+      <span><i class="fas fa-book" aria-hidden="true"></i> الموسيقى – تدريس عبر المرحلة الابتدائية والثانوية</span>
       
       
       
       <span><i class="fas fa-clock" aria-hidden="true"></i> دوام كامل – تدريس</span>
     </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ١ فبراير ٢٠٢٧</span>
-      <a href="/job/1739/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٤ يناير ٢٠٢٧</span>
+      <a href="/job/1745/" class="btn-apply">عرض تفاصيل الوظيفة<span aria-hidden="true"> ←</span></a>
     </div>
   </article><!--/TG_SSR:jobsGrid--></div>
             </section>
@@ -933,7 +933,7 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
             <section id="scholarships" style="padding: 40px 0;">
                 <h2 class="section-title" data-i18n="latestScholarships">أحدث المنح الدراسية</h2>
                 <div class="listing-toolbar" aria-label="تصفية المنح">
-                    <strong id="scholarshipsCount" class="listing-count"><!--TG_SSR:scholarshipsCount-->عرض 6 من أصل 201 منحة<!--/TG_SSR:scholarshipsCount--></strong>
+                    <strong id="scholarshipsCount" class="listing-count"><!--TG_SSR:scholarshipsCount-->عرض 6 من أصل 202 منحة<!--/TG_SSR:scholarshipsCount--></strong>
                     <select id="scholarshipsCountryFilter" aria-label="تصفية المنح حسب الدولة" onchange="renderPublicData()"><option value="">كل الدول</option></select>
                     <select id="scholarshipsTypeFilter" aria-label="تصفية المنح حسب نوع البرنامج" onchange="renderPublicData()"><option value="">كل أنواع البرامج</option></select>
                     <select id="scholarshipsLevelFilter" aria-label="تصفية المنح حسب المرحلة الدراسية" onchange="renderPublicData()"><option value="">كل المراحل الدراسية</option><option value="high_school">الثانوية العامة</option><option value="vocational">التعليم المهني</option><option value="bachelor">بكالوريوس</option><option value="masters">ماجستير</option><option value="phd">دكتوراه</option><option value="other">زمالة / أخرى</option></select>
@@ -950,6 +950,23 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
                     <button type="button" onclick="resetListingFilters('scholarships')">إعادة ضبط</button>
                 </div>
                 <div class="grid-container" id="scholarshipsGrid"><!--TG_SSR:scholarshipsGrid--><article class="card tg-opportunity-card">
+    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
+    <h3>منحة نائب رئيس الجامعة للطلاب الأفارقة – بكالوريوس (يناير 2027) | University of Dundee</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> جامعة دندي (University of Dundee) – المملكة المتحدة</div>
+    <p class="tg-card-summary">أعلنت جامعة دندي في المملكة المتحدة عن منحة نائب رئيس الجامعة للطلاب الأفارقة لمرحلة البكالوريوس بدورة يناير 2027، وهي منحة جزئية تُخصم من الرسوم الدراسية ولا تغطي ك…</p>
+    <div class="card-details">
+      <span><i class="fas fa-globe" aria-hidden="true"></i> المملكة المتحدة</span>
+      
+      
+      <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> بكالوريوس</span>
+      <span><i class="fas fa-coins" aria-hidden="true"></i> ممولة جزئيًا</span>
+      <span><i class="fas fa-users" aria-hidden="true"></i> المؤهلون: مصر، السودان، ليبيا +42</span>
+      <span><i class="fas fa-clock" aria-hidden="true"></i> بكالوريوس – بدء الدراسة 11 يناير 2027</span>
+    </div>
+    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٣١ يناير ٢٠٢٧</span>
+      <a href="/scholarship/276/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
+    </div>
+  </article><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
     <h3>منحة UCL العالمية للماجستير 2027/2028 – المملكة المتحدة (15,000 جنيه إسترليني)</h3>
     <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> كلية لندن الجامعية (UCL) – المملكة المتحدة</div>
@@ -1034,29 +1051,12 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
     <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٢٩ يناير ٢٠٢٧</span>
       <a href="/scholarship/270/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
     </div>
-  </article><article class="card tg-opportunity-card">
-    <div class="tg-card-topline"><span class="card-type type-scholarship">منحة دراسية</span><span class="tg-status-pill tg-status-open">مفتوحة الآن</span></div>
-    <h3>منحة Dundee Global Excellence – بكالوريوس (يناير 2027)</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> University of Dundee – جامعة دندي</div>
-    <p class="tg-card-summary">تقدم جامعة دندي البريطانية منحة Global Excellence Scholarship للبكالوريوس بقيمة 7500 جنيه إسترليني عن كل سنة دراسية، للطلاب الدوليين الدافعين للرسوم، في البرامج المؤ…</p>
-    <div class="card-details">
-      <span><i class="fas fa-globe" aria-hidden="true"></i> بريطانيا</span>
-      
-      
-      
-      
-      <span><i class="fas fa-users" aria-hidden="true"></i> المؤهلون: مصر، السودان، المغرب +18</span>
-      <span><i class="fas fa-clock" aria-hidden="true"></i> بكالوريوس بدوام كامل – خصم 7500 جنيه إسترليني سنويًا من الرسوم</span>
-    </div>
-    <div class="tg-card-footer"><span class="tg-card-deadline"><i class="fas fa-calendar-alt" aria-hidden="true"></i> آخر موعد: ٣٠ يناير ٢٠٢٧</span>
-      <a href="/scholarship/260/" class="btn-apply">عرض تفاصيل المنحة<span aria-hidden="true"> ←</span></a>
-    </div>
   </article><!--/TG_SSR:scholarshipsGrid--></div>
             </section>
 
         </div>
 
-        <!--TG_SCHOOLS_HOME--><style>.tg-schools{padding:34px 0}.tg-schools .tg-school-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0}.tg-schools .tg-school-card{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.tg-schools .tg-school-card strong{display:block;color:#102b46;line-height:1.6}.tg-schools .tg-school-card span{display:block;color:#64748b;font-size:.85rem;margin-top:3px}.tg-schools .tg-school-card:hover{border-color:#b8ccec;background:#fff}.tg-schools .tg-school-more{display:inline-block;margin-top:6px;color:#1d5cc2;font-weight:800}.tg-schools h2{color:#102b46}</style><section class="container tg-schools" id="schools"><div class="tg-section-heading"><h2>مدارس تعلن الآن</h2><p>أكبر المدارس التي تنشر وظائفها على TeachGrant، ولكل مدرسة صفحة تجمع وظائفها وموادها وبياناتها.</p></div><div class="tg-school-grid"><a class="tg-school-card" href="/school/dubai-british-school-mira/"><strong>Dubai British School - Mira</strong><span>دبي · 22 وظيفة</span></a><a class="tg-school-card" href="/school/aldar-education/"><strong>Aldar Education</strong><span>أبوظبي · 21 وظيفة</span></a><a class="tg-school-card" href="/school/dubai-british-school-emirates-hills/"><strong>Dubai British School Emirates Hills</strong><span>دبي · 21 وظيفة</span></a><a class="tg-school-card" href="/school/jebel-ali-school/"><strong>Jebel Ali School</strong><span>دبي · 21 وظيفة</span></a><a class="tg-school-card" href="/school/jumeirah-english-speaking-school/"><strong>Jumeirah English Speaking School</strong><span>دبي · 18 وظيفة</span></a><a class="tg-school-card" href="/school/westview-international-language-school/"><strong>Westview International Language School</strong><span>6 أكتوبر · 20 وظيفة</span></a><a class="tg-school-card" href="/school/kings-school-nad-al-sheba/"><strong>Kings&#39; School Nad Al Sheba</strong><span>دبي · 19 وظيفة</span></a><a class="tg-school-card" href="/school/harrow-international-school-abu-dhabi/"><strong>Harrow International School Abu Dhabi</strong><span>أبوظبي · 18 وظيفة</span></a></div><a class="tg-school-more" href="/schools/">كل المدارس (311) ←</a></section><!--/TG_SCHOOLS_HOME-->
+        <!--TG_SCHOOLS_HOME--><style>.tg-schools{padding:34px 0}.tg-schools .tg-school-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0}.tg-schools .tg-school-card{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.tg-schools .tg-school-card strong{display:block;color:#102b46;line-height:1.6}.tg-schools .tg-school-card span{display:block;color:#64748b;font-size:.85rem;margin-top:3px}.tg-schools .tg-school-card:hover{border-color:#b8ccec;background:#fff}.tg-schools .tg-school-more{display:inline-block;margin-top:6px;color:#1d5cc2;font-weight:800}.tg-schools h2{color:#102b46}</style><section class="container tg-schools" id="schools"><div class="tg-section-heading"><h2>مدارس تعلن الآن</h2><p>أكبر المدارس التي تنشر وظائفها على TeachGrant، ولكل مدرسة صفحة تجمع وظائفها وموادها وبياناتها.</p></div><div class="tg-school-grid"><a class="tg-school-card" href="/school/dubai-british-school-mira/"><strong>Dubai British School - Mira</strong><span>دبي · 22 وظيفة</span></a><a class="tg-school-card" href="/school/aldar-education/"><strong>Aldar Education</strong><span>أبوظبي · 21 وظيفة</span></a><a class="tg-school-card" href="/school/dubai-british-school-emirates-hills/"><strong>Dubai British School Emirates Hills</strong><span>دبي · 21 وظيفة</span></a><a class="tg-school-card" href="/school/jebel-ali-school/"><strong>Jebel Ali School</strong><span>دبي · 21 وظيفة</span></a><a class="tg-school-card" href="/school/jumeirah-english-speaking-school/"><strong>Jumeirah English Speaking School</strong><span>دبي · 18 وظيفة</span></a><a class="tg-school-card" href="/school/westview-international-language-school/"><strong>Westview International Language School</strong><span>6 أكتوبر · 20 وظيفة</span></a><a class="tg-school-card" href="/school/kings-school-nad-al-sheba/"><strong>Kings&#39; School Nad Al Sheba</strong><span>دبي · 19 وظيفة</span></a><a class="tg-school-card" href="/school/harrow-international-school-abu-dhabi/"><strong>Harrow International School Abu Dhabi</strong><span>أبوظبي · 18 وظيفة</span></a></div><a class="tg-school-more" href="/schools/">كل المدارس (315) ←</a></section><!--/TG_SCHOOLS_HOME-->
 <section class="container tg-why" id="why"><div class="tg-section-heading"><span class="tg-eyebrow-light" data-i18n="whyEyebrow">ما يميزنا</span><h2 data-i18n="whyTitle">لماذا TeachGrant؟</h2><p data-i18n="whyDescription">أربعة أسباب تجعل البحث عن فرصتك هنا أسرع وأدق.</p></div><div class="tg-why-grid"><div class="tg-why-card"><i class="fas fa-language" aria-hidden="true"></i><strong data-i18n="why1Title">عربي وإنجليزي في كل صفحة</strong><p data-i18n="why1Text">كل وظيفة وكل منحة لها صفحة بالعربية وأخرى بالإنجليزية، من العنوان إلى المتطلبات.</p></div><div class="tg-why-card"><i class="fas fa-circle-check" aria-hidden="true"></i><strong data-i18n="why2Title">كل وظيفة مراجعة على إعلان الجهة</strong><p data-i18n="why2Text">ننشر ما ورد في إعلان المدرسة نفسه فقط: المتطلبات، وموعد الإغلاق، ورابط التقديم المباشر.</p></div><div class="tg-why-card"><i class="fas fa-graduation-cap" aria-hidden="true"></i><strong data-i18n="why3Title">منح بمواعيدها وشروطها الحقيقية</strong><p data-i18n="why3Text">الموعد مأخوذ من صفحة الجهة المانحة، مع شروط الأهلية والمستندات المطلوبة.</p></div><div class="tg-why-card"><i class="fas fa-tools" aria-hidden="true"></i><strong data-i18n="why4Title">أدوات مجانية للمعلمين</strong><p data-i18n="why4Text">منشئ سيرة ذاتية، وخطابات تقديم، ومولّد أوراق عمل، والاستعداد للمقابلات، بدون حساب وبدون رسوم.</p></div></div></section>
 <section class="container tg-platform-section" id="audience"><div class="tg-section-heading"><span class="tg-eyebrow-light" data-i18n="audienceEyebrow">مصممة لتناسب طموحك</span><h2 data-i18n="audienceTitle">مساران، ومستقبل واحد مليء بالفرص</h2><p data-i18n="audienceDescription">سواء كنت معلمًا تبحث عن خطوتك المهنية التالية أو طالبًا تسعى إلى فرصة تعليمية، ستجد نقطة البداية هنا.</p></div>
 <div class="tg-audience-grid"><a class="tg-audience-card" href="#jobs"><span class="tg-audience-icon"><i class="fas fa-chalkboard-teacher"></i></span><span class="tg-audience-content"><strong data-i18n="teachersTitle">للمعلمين</strong><small data-i18n="teachersDescription">وظائف تعليمية، فرص في المدارس الدولية، وموارد للتطوير المهني.</small><b data-i18n="teachersCta">استكشف فرص المعلمين ←</b></span></a>
