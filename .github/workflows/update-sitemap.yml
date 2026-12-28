@@ -13,6 +13,8 @@ on:
       - 'scripts/lib/country-iso.mjs'
       - 'scripts/merge-duplicate-jobs.mjs'
       - 'scripts/generate-listings.mjs'
+      - 'scripts/generate-job-pagination.mjs'
+      - 'scripts/lib/sibling-trim.mjs'
       - 'scripts/guides-links.mjs'
       - 'scripts/localize-english-home.mjs'
       - 'scripts/prerender-lazy-blocks.mjs'
@@ -20,6 +22,8 @@ on:
       - 'scripts/generate-english-hubs.mjs'
       - 'scripts/inject-telegram-channel.mjs'
       - 'scripts/generate-sitemap.mjs'
+      - 'scripts/sync-counts.mjs'
+      - 'scripts/lib/counts.mjs'
       - 'scripts/mark-thin-arabic.mjs'
       - 'scripts/fix-arabic-copy.mjs'
       - 'scripts/strip-adsterra.mjs'
@@ -79,6 +83,13 @@ jobs:
 
       - name: Build listing snapshot and pre-rendered first screen
         run: node scripts/generate-listings.mjs
+
+      # /jobs/ links twelve cards before the client-side loader takes over, so a crawler saw 24 job
+      # links out of ~1,350. This writes /jobs/page/2..N as plain HTML from the snapshot above and
+      # links them from the hub. Runs before the footer, head and schema passes so those apply to
+      # the new pages too, and before the sitemap, which lists them.
+      - name: Build crawlable pagination for the all-jobs listing
+        run: node scripts/generate-job-pagination.mjs
 
       # English country and subject hubs (/en/jobs/<country>/, /en/jobs/subject/<subject>/): counts
       # and cards are rebuilt from the snapshot written above, so a new country hub stays current.
@@ -146,6 +157,13 @@ jobs:
       # from each page's own robots meta, so this order keeps it accurate in a single run.
       - name: Generate sitemap.xml
         run: node scripts/generate-sitemap.mjs
+
+      # The counters on the home pages, /jobs/, the country hubs and the paginated pages are written
+      # from one place, after the thin passes have decided what is indexable, so no page can print a
+      # total that disagrees with the sitemap or with another page (they read 1,349 / 1,281 / 1,347
+      # on 28 Dec 2026).
+      - name: Write the site counters from one source
+        run: node scripts/sync-counts.mjs
 
       - name: Generate the RSS feed of new listings
         run: node scripts/generate-feed.mjs
