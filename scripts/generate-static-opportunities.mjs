@@ -1358,6 +1358,10 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   const pooledAdvert = isJob && POOLED_ADVERTS.has(String(item.id));
   const nationalOnly = isJob && NATIONAL_ONLY.has(String(item.id));
   const expired = isExpired(item) || neutralClosed || pooledAdvert || nationalOnly;
+  // A nationality-restricted or pooled advert is still open, only the audience or the shape of the
+  // post is limited. Its page must not tell a visitor the deadline has passed, so the ended wording
+  // follows real expiry while the notice, the noindex and the listing exclusion keep using `expired`.
+  const endedForVisitor = expired && !nationalOnly && !pooledAdvert;
   // Where the apply button really goes: a third-party job board (TES and the like) is the advert's
   // page, not the employer's website, so the label must not call it official.
   const JOB_BOARD_HOSTS = ['tes.com', 'indeed.com', 'bayt.com', 'gulftalent.com', 'linkedin.com', 'naukrigulf.com', 'tanqeeb.com', 'glassdoor.com', 'jooble.org', 'bayt.com'];
@@ -1376,7 +1380,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
         ['الدولة', location],
         ['المرحلة الدراسية', item.study_level ? levelLabel(item.study_level, {high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'بكالوريوس',masters:'ماجستير',phd:'دكتوراه',other:'زمالة / أخرى'}) : (item.type || 'غير محددة')],
         ['نوع التمويل', ({fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'تفاصيل التمويل وفق الإعلان'})[item.funding_type] || item.funding || 'راجع التفاصيل'],
-        ['حالة التقديم', expired ? 'انتهى التقديم' : (W ? W.status : 'مفتوحة الآن')], [W ? 'نوافذ التقديم' : 'آخر موعد للتقديم', W ? W.windowsText : deadlineLabel(item.deadline, DEADLINE_UNKNOWN)],
+        ['حالة التقديم', endedForVisitor ? 'انتهى التقديم' : nationalOnly ? 'مخصصة لمواطني الدولة' : (W ? W.status : 'مفتوحة الآن')], [W ? 'نوافذ التقديم' : 'آخر موعد للتقديم', W ? W.windowsText : deadlineLabel(item.deadline, DEADLINE_UNKNOWN)],
       ];
   const TG_PLACEHOLDERS = new Set(['غير محددة', 'غير محدد', 'راجع جهة العمل', 'راجع التفاصيل', 'راجع الموقع الرسمي', '']);
   // The deadline row always shows: a listing with no stated closing date says so instead of
@@ -1572,13 +1576,13 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   const addedHtml = updatedLabel
     ? '<p class="updated">أُضيفت إلى الموقع في <time datetime="' + updatedIso + '">' + updatedLabel + '</time>' + (sourceAgeLabel ? ' · على المصدر: ' + sourceAgeLabel : '') + '</p>'
     : '';
-  const deadlineAnswer = expired
+  const deadlineAnswer = endedForVisitor
     ? (neutralClosed ? 'أُزيل الإعلان من موقع جهة العمل، ولم يعد التقديم متاحًا.' : 'انتهى التقديم في ' + String(item.deadline).slice(0, 10) + '.')
     : (item.deadline
       ? (item.status === 'upcoming' ? 'لم يفتح باب التقديم بعد، وآخر موعد للتقديم هو ' : 'آخر موعد للتقديم هو ') + (left || String(item.deadline).slice(0, 10)) + '.'
       : 'لم يُعلن الإعلان آخر موعد للتقديم، فراجع الصفحة الرسمية للجهة.');
   const placeAnswer = location && location !== 'غير محددة' ? location + '.' : 'لم يُحدَّد مكان العمل في الإعلان، فراجع الإعلان الرسمي.';
-  const applyAnswer = expired
+  const applyAnswer = endedForVisitor
     ? 'أُغلق التقديم على هذا الإعلان.'
     : apply
       ? (applyOnBoard
