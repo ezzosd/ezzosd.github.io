@@ -115,7 +115,7 @@ for (const [, list] of groups) {
   groupsTouched++;
   for (const item of list.slice(1)) {
     const p = pages.get(item.id);
-    if (p.stub) continue;
+    if (p.stub || MAPPED_PATH_TARGETS.has(String(item.id))) continue;
     await writeFile(p.file, redirectPage('/job/' + keep.id + '/', 'نفس الإعلان موجود في صفحة واحدة — بنحوّلك عليها.'));
     p.stub = true; dupWrites++;
   }
@@ -126,6 +126,14 @@ for (const [, list] of groups) {
 let stubRepairs = 0;
 for (const [id, p] of pages) {
   if (!p.stub) continue;
+  // A stub that data/redirects.json sends to a page on this site keeps that destination; the
+  // repair below only knows how to check job pages and would otherwise send it to the hub.
+  const mappedPath = MAPPED_PATH_TARGETS.get(String(id));
+  if (mappedPath) {
+    const html = redirectPage(mappedPath, STUB_LABEL);
+    if (html !== p.html) { await writeFile(p.file, html); p.html = html; stubRepairs++; }
+    continue;
+  }
   const target = (/<link rel="canonical" href="https:\/\/teachgrant\.tech(\/job\/\d+\/|\/jobs\/)"/.exec(p.html) || [])[1] || '';
   const targetId = (target.match(/\/job\/(\d+)\//) || [])[1] || '';
   const targetPage = targetId ? pages.get(targetId) : null;
