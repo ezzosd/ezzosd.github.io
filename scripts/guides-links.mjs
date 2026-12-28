@@ -44,6 +44,7 @@ export const GUIDES = {
   'saudi-scholarships-non-saudis': { label: 'منح الجامعات السعودية لغير السعوديين', desc: 'الداخلية والخارجية والماجستير: الشروط والمزايا.' },
   'uae-graduate-scholarships-expats': { label: 'منح الدراسات العليا في الإمارات للوافدين', desc: 'خليفة وجامعة الإمارات: الفئات والشروط.' },
   'chevening-scholarship-teachers': { label: 'منحة تشيفنينج البريطانية', desc: 'ماجستير كامل في أي تخصص: الشروط والمواعيد.' },
+  'daad-masters-scholarship': { label: 'منحة DAAD للماجستير', desc: 'برنامجا المنح: الشروط والمبالغ والوثائق.' },
 };
 
 // The one guide that fits a job in each country best. Countries without a licence guide of
@@ -118,6 +119,10 @@ export function guidesForJob(isoCode, subjectText) {
   // Egyptian teachers are the group most likely to apply for Chevening, and it funds education master's.
   const cheveningFit = (isoCode === 'EG' && /إنجليزي|انجليزي|الإنجليزية|لغة عربية|اللغة العربية|اجتماعيات|دراسات اجتماعية/.test(subj))
     ? ['chevening-scholarship-teachers'] : [];
+  // DAAD's development-related courses fit science and computing teachers with two years in post.
+  const daadFit = (['EG', 'SD', 'JO', 'MA', 'TN', 'DZ', 'IQ', 'PS'].includes(isoCode)
+    && ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(subj))
+    ? ['daad-masters-scholarship'] : [];
   // Qatar's graduate scholarships cover science and computing programs, so they fit those ads there.
   const qatarFunded = (isoCode === 'QA' && ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(subj))
     ? ['qatar-graduate-scholarships'] : [];
@@ -127,7 +132,7 @@ export function guidesForJob(isoCode, subjectText) {
   // The UAE's funded graduate places are in science and technology programs.
   const uaeFunded = (isoCode === 'AE' && ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(subj))
     ? ['uae-graduate-scholarships-expats'] : [];
-  return pick([country, subject, ...cheveningFit, ...extra, ...tea, ...qatarFunded, ...saudiFunded, ...uaeFunded, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 4);
+  return pick([country, subject, ...cheveningFit, ...daadFit, ...extra, ...tea, ...qatarFunded, ...saudiFunded, ...uaeFunded, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 4);
 }
 
 export function guidesForSchool(isoCode) {
