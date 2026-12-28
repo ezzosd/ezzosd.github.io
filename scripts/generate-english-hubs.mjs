@@ -10,6 +10,7 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { englishEmployerName } from './lib/en-school-names.mjs';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
@@ -25,6 +26,9 @@ const read = (p) => readFile(path.join(ROOT, p), 'utf8');
 const jobsRaw = JSON.parse(await read('data/jobs.json')).rows;
 const scholRaw = JSON.parse(await read('data/scholarships.json')).rows;
 const TR = JSON.parse(await read('data/translations.json'));
+// Job id -> school slug, so a card can show the school's English name instead of the Arabic one
+// its advert was stored under (same map the English job pages and their JobPosting use).
+const SCHOOL_SLUGS = (JSON.parse(await read('data/school-slugs.json').catch(() => '{}')).map) || {};
 const CLOSED_NEUTRAL = new Set(
   JSON.parse(await read('data/closed-neutral.json')).jobs.map((x) => String(x).trim()),
 );
@@ -98,7 +102,7 @@ for (const row of jobsRaw) {
   jobs.push({
     id,
     title,
-    company: oneLine(TGFilters.en(row.company) || row.company || ''),
+    company: englishEmployerName(oneLine(TGFilters.en(row.company) || row.company || ''), SCHOOL_SLUGS[id] || ''),
     location: enLocation(row),
     country: COUNTRY_EN[TGFilters.countryOf(row.location || '')] || '',
     type: enType(row),

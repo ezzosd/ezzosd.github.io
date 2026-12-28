@@ -14,6 +14,42 @@ export const SCHOOL_NAME_EN = {
   'lycee-leon-l-africain': 'Lycee Leon l’Africain, Casablanca',
   'lycee-leon-l-africain-2': 'Lycee Leon l’Africain, Rabat',
   'ecole-al-jabr': 'Ecole Al Jabr, Casablanca',
+  // Schools whose adverts are stored with an Arabic name and which had no English profile of their
+  // own (no introEn, no source). Each name is the one the school uses on its own site, checked on
+  // 28 Dec 2026; the two Casablanca records below and the two Cairo Balzac records are the same
+  // school filed twice under different advert names, so they share one English name.
+  'aldar-education-2': 'Al Ain British Academy',
+  'aldar-education-3': 'Al Shohub Private School',
+  'aldar-education-4': 'Mubarak Bin Mohammed Charter School',
+  'aldar-education-5': 'Noya British School',
+  'hayah-international-academy-2': 'Hayah International Academy',
+  isee: 'The International School of Elite Education (ISEE)',
+  'mlf-7': 'Lycée international Honoré de Balzac, Cairo',
+  'mlf-10': 'Lycée international Honoré de Balzac, Cairo',
+  'mlf-8': 'Lycée français international Odette du Puigaudeau, Dakhla',
+  'mlf-9': 'Lycée français international Paul Pascon, Laâyoune',
+  'school-7': "Lycée Français International d'Agadir",
+  'school-8': 'Lycée Français International Victor Hugo, Djerba',
+  'school-9': 'American Community School Amman (ACS Amman)',
+  'school-10': 'British School Muscat',
+  'school-11': 'GEMS International School Cairo',
+  'school-12': 'Lycée Français International Jean-Charcot, El Jadida',
+  'school-13': "Lycée Français International d'Al Khobar",
+  'school-14': 'British International School Al Khobar (BISAK)',
+  'school-15': 'Groupe scolaire La Résidence, Casablanca',
+  'school-16': 'Cairo English School',
+  'school-17': 'GEMS Wellington School Qatar',
+  'school-18': 'Groupe scolaire La Résidence, Casablanca',
+  'school-19': 'Ministry of Education (UAE)',
+  'st-christophers-school': "St Christopher's School, Bahrain",
+  'sunmarke-school-2': 'Sunmarke School',
+  // The same schools again, filed under a second advert name (mlf-3 is mlf-2, mlf-4 is mlf-8),
+  // plus three the English pages already named but whose job adverts still carried the Arabic.
+  'mlf-3': 'Lycée français international Louis Massignon, Casablanca Anfa',
+  'mlf-4': 'Lycée français international Odette du Puigaudeau, Dakhla',
+  'mlf-5': "Lycée français d'Alexandrie",
+  'osui-mlf': 'Lycée Français International Le Détroit, Tangier',
+  'school-4': 'Ardingly British School Casablanca',
 };
 
 // English names for collective employers that are stored with an Arabic name.

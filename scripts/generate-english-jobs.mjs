@@ -463,8 +463,13 @@ const ready = [];
 const skipped = [];
 for (const row of live) {
   const en = englishJob(row, translations);
-  if (en) ready.push({ row, en });
-  else skipped.push(String(row.id));
+  if (en) {
+    // The visible employer name (the link under the title, the "is hiring" line and the related
+    // cards) comes from the same map as the JobPosting, so an English page never shows an Arabic
+    // school name where it can show the school's own English one.
+    en.company = englishEmployerName(en.company, slugMap[String(row.id)] || '');
+    ready.push({ row, en });
+  } else skipped.push(String(row.id));
 }
 
 const base = path.join(ROOT, 'en', 'job');
