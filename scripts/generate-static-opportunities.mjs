@@ -93,6 +93,10 @@ const EXTRA_SCHOOLS = await readFile(path.join(ROOT, 'data', 'schools-extra.json
 const EXTRA_SLUGS = new Set((EXTRA_SCHOOLS.schools || []).map((school) => school.slug));
 const SCHOOL_SLUG_REDIRECTS = await readFile(path.join(ROOT, 'data', 'school-slug-redirects.json'), 'utf8')
   .then((raw) => JSON.parse(raw)).catch(() => ({}));
+// Cities read from a school's own website, for the rare advert that names only its country. Used
+// only to complete a JobPosting address; never shown as if the advert had said it.
+const SCHOOL_CITIES = await readFile(path.join(ROOT, 'data', 'school-cities.json'), 'utf8')
+  .then((raw) => JSON.parse(raw).schools || {}).catch(() => ({}));
 
 // School pages with no open vacancy stay published as a profile but out of the index: their whole
 // content may be thin without any roles, which counts against the
@@ -571,6 +575,10 @@ function jobPostalAddress(location, meta, extraText, allRows = [], item = null) 
       const sibling = jobCity(jobMeta(row.description), row.location);
       if (sibling) { city = sibling; break; }
     }
+  }
+  if (!city && item) {
+    const own = SCHOOL_CITIES[schoolSlugFor(item)];
+    if (own && own.cityAr) city = own.cityAr;
   }
   const address = { '@type': 'PostalAddress', addressCountry: iso };
   if (city) address.addressLocality = city;

@@ -385,6 +385,10 @@ const seoTitle = (() => {
           /[،,]/.test(String(other.location || '')));
         if (sibling) city = String(sibling.location).split(/[،,]/)[0].replace(/\([^)]*\)/g, '').trim();
       }
+      if (!city) {
+        const own = schoolCities[(schoolSlugs.map || {})[String(row.id)] || ''];
+        if (own && own.cityEn) city = own.cityEn;
+      }
       if (city) address.addressLocality = city;
     }
     schema.jobLocation = { '@type': 'Place', address };
@@ -453,11 +457,12 @@ const seoTitle = (() => {
   ].join('\n');
 }
 
-const [jobs, translations, redirects, schoolSlugs] = await Promise.all([
+const [jobs, translations, redirects, schoolSlugs, schoolCities] = await Promise.all([
   fetchAll('jobs'),
   readFile(path.join(ROOT, 'data', 'translations.json'), 'utf8').then((raw) => JSON.parse(raw)).catch(() => ({ jobs: {} })),
   readFile(path.join(ROOT, 'data', 'redirects.json'), 'utf8').then((raw) => JSON.parse(raw)).catch(() => ({})),
   readFile(path.join(ROOT, 'data', 'school-slugs.json'), 'utf8').then((raw) => JSON.parse(raw)).catch(() => ({})),
+  readFile(path.join(ROOT, 'data', 'school-cities.json'), 'utf8').then((raw) => JSON.parse(raw).schools || {}).catch(() => ({})),
 ]);
 const mergedJobs = new Set(Object.keys((redirects && redirects.jobs) || {}).map((id) => String(id).trim()));
 const slugMap = schoolSlugs.map || {};
