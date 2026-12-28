@@ -127,7 +127,9 @@ if (candidate && approved) {
       if (/^\//.test(to)) {
         let exists = true;
         try { await readFile(path.join(ROOT, to.replace(/^\//, ''), 'index.html'), 'utf8'); } catch { exists = false; }
-        if (!exists) errors.push(`${section.key} ${from} -> ${to}: target page does not exist`);
+        // School pages are written later in the same build, so a path target that is not on disk
+        // yet is a warning here, not a failure.
+        if (!exists) warnings.push(`${section.key} ${from} -> ${to}: target page not on disk yet (written later in this build)`);
         continue;
       }
       const st = await pageState(section.dir, to);

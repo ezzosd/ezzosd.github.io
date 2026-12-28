@@ -744,12 +744,33 @@ function buildSchools(rows) {
   }
   const used = new Set();
   const list = [...map.values()].sort((a, b) => b.jobs.length - a.jobs.length || a.name.localeCompare(b.name));
+  // Two employer names can be one school. When a group's own slug was merged into another school
+  // (data/school-slug-redirects.json), the group is folded into that school here — before any slug
+  // is handed out — so the surviving page carries every listing and no second page is created.
+  const prospective = (school) => {
+    const base = school.pinnedSlug || slugifySchool(school.key || school.name) || 'school';
+    return SCHOOL_SLUG_REDIRECTS[base] || base;
+  };
+  const folded = new Map();
+  for (const school of list) {
+    const target = prospective(school);
+    const kept = folded.get(target);
+    if (!kept) { folded.set(target, school); school.slugTarget = target; continue; }
+    kept.jobs.push(...school.jobs);
+    for (const key of school.memberKeys) kept.memberKeys.add(key);
+    for (const [k, v] of school.names) kept.names.set(k, (kept.names.get(k) || 0) + v);
+    for (const [k, v] of school.cities) kept.cities.set(k, (kept.cities.get(k) || 0) + v);
+    for (const [k, v] of school.countries) kept.countries.set(k, (kept.countries.get(k) || 0) + v);
+    for (const [k, v] of school.isos) kept.isos.set(k, (kept.isos.get(k) || 0) + v);
+    if (school.pinnedSlug && !kept.pinnedSlug) kept.pinnedSlug = school.pinnedSlug;
+  }
+  const groups = [...folded.values()];
   // A pinned page keeps its address, and a merged-away slug belongs to its forwarding page, so both
   // claim their slug before any generated one can take it.
   for (const from of Object.keys(SCHOOL_SLUG_REDIRECTS)) if (from) used.add(from);
-  for (const school of list) if (school.pinnedSlug) used.add(school.pinnedSlug);
-  for (const school of list) {
-    let slug = school.pinnedSlug || '';
+  for (const school of groups) if (school.pinnedSlug) used.add(school.pinnedSlug);
+  for (const school of groups) {
+    let slug = school.slugTarget || school.pinnedSlug || '';
     if (!slug) {
       const base = slugifySchool(school.key || school.name) || 'school';
       slug = base;
@@ -767,7 +788,7 @@ function buildSchools(rows) {
     // Curricula the school's own listings state; never inferred.
     school.curricula = [...new Set(school.jobs.map((job) => String(jobMeta(job.description).curriculum || '').trim().toLowerCase()).filter(Boolean))].sort();
   }
-  return list;
+  return groups;
 }
 // Add the schools that have no listing yet (data/schools-extra.json). They keep their own slug and
 // identity, carry no jobs, and are marked so the page can say plainly that nothing is open.
