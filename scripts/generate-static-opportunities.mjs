@@ -756,9 +756,6 @@ function buildSchools(rows) {
       let n = 2;
       while (used.has(slug)) { slug = base + '-' + n; n += 1; }
     }
-    // A slug that was merged into another school resolves to the surviving page here, so its
-    // listings are grouped under that school instead of a second page.
-    if (SCHOOL_SLUG_REDIRECTS[slug]) slug = SCHOOL_SLUG_REDIRECTS[slug];
     used.add(slug); school.slug = slug;
     for (const key of school.memberKeys) SCHOOL_SLUGS.set(key, slug);
     school.name = SCHOOL_DISPLAY_NAME.get(school.slug) || topKey(school.names) || school.name;
@@ -770,22 +767,7 @@ function buildSchools(rows) {
     // Curricula the school's own listings state; never inferred.
     school.curricula = [...new Set(school.jobs.map((job) => String(jobMeta(job.description).curriculum || '').trim().toLowerCase()).filter(Boolean))].sort();
   }
-  // Two employer names can resolve to one school once a slug merge is in place; fold the second
-  // group into the first so the page carries every listing and there is no half-empty duplicate.
-  const folded = new Map();
-  for (const school of list) {
-    const kept = folded.get(school.slug);
-    if (!kept) { folded.set(school.slug, school); continue; }
-    kept.jobs.push(...school.jobs);
-    for (const key of school.memberKeys) kept.memberKeys.add(key);
-    for (const [k, v] of school.names) kept.names.set(k, (kept.names.get(k) || 0) + v);
-    for (const [k, v] of school.cities) kept.cities.set(k, (kept.cities.get(k) || 0) + v);
-    for (const [k, v] of school.countries) kept.countries.set(k, (kept.countries.get(k) || 0) + v);
-    for (const [k, v] of school.isos) kept.isos.set(k, (kept.isos.get(k) || 0) + v);
-    kept.jobs.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
-    kept.jobs = featuredFirst(kept.jobs);
-  }
-  return [...folded.values()];
+  return list;
 }
 // Add the schools that have no listing yet (data/schools-extra.json). They keep their own slug and
 // identity, carry no jobs, and are marked so the page can say plainly that nothing is open.
