@@ -236,12 +236,34 @@ function compactJobTitle(roleRaw, schoolRaw, cityRaw) {
   const BRAND = ' | تيتش جرانت';
   const clean = (v) => String(v || '').replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
   const words = (v) => v.split(' ').filter(Boolean);
-  const take = (v, n) => words(v).slice(0, n).join(' ');
+  // A dangling connector or dash names nothing: "… School of", "… School –", "… في".
+  const TAIL = /^(في|من|على|إلى|عن|مع|بال|بـ|لل|و|أو|of|and|the|for|at|in|to|with|by|from|&|–|-)$/i;
+  const tidy = (value) => {
+    // A word cut inside a bracket leaves "(المرحلة" hanging: drop the unclosed bracket and its text.
+    const text = String(value || '').replace(/\([^)]*$/, '').replace(/[\s–—،,|-]+$/, '');
+    const out = words(text);
+    while (out.length > 1 && TAIL.test(out[out.length - 1])) out.pop();
+    return out.join(' ').replace(/[\s–—،,|-]+$/, '');
+  };
+  const take = (v, n) => tidy(words(v).slice(0, n).join(' '));
   // The advert's own title carries the school after a pipe or a dash; the role is what comes first.
-  const role = clean(String(roleRaw || '').split(/\s*[|–—]\s*/)[0]);
-  const school = clean(schoolRaw);
+  const role = tidy(String(roleRaw || '').split(/\s*[|–—]\s*/)[0]);
   const city = clean(cityRaw);
-  const compose = (r, s, c) => [r, s].filter(Boolean).join(' | ') + (c ? '، ' + c : '');
+  // The stored employer name usually carries the place as well ("مدرسة أردينغلي البريطانية بالدار
+  // البيضاء", "الليسيه الفرنسي … – الدار البيضاء"), and the title already ends with the city. The
+  // place comes off the name first: cutting words from the end used to leave half of it behind and
+  // a stray "بالدار" hanging in the title.
+  const cityWords = words(city).filter((w) => w.length > 2);
+  const holdsPlace = (word) => cityWords.some((w) => word.includes(w));
+  const withoutPlace = (value) => {
+    const parts = clean(value).split(/\s*[–—،]\s*/);
+    while (parts.length > 1 && words(parts[parts.length - 1]).some(holdsPlace)) parts.pop();
+    const kept = words(parts.join(' '));
+    while (kept.length > 1 && holdsPlace(kept[kept.length - 1])) kept.pop();
+    return tidy(kept.join(' '));
+  };
+  const school = withoutPlace(schoolRaw);
+  const compose = (r, s, c) => [tidy(r), tidy(s)].filter(Boolean).join(' | ') + (c ? '، ' + c : '');
   const full = compose(role, school, city);
   if (full.length + BRAND.length <= LIMIT) return full + BRAND;
   if (full.length <= LIMIT) return full;
