@@ -28,6 +28,8 @@ on:
       - 'scripts/fix-arabic-copy.mjs'
       - 'scripts/strip-adsterra.mjs'
       - 'scripts/mark-thin-english.mjs'
+      - 'scripts/fix-hreflang.mjs'
+      - 'scripts/lib/en-school-names.mjs'
       - 'scripts/inject-job-insights.mjs'
       - 'scripts/site-footer.mjs'
       - 'scripts/generate-success-stories.mjs'
@@ -153,6 +155,12 @@ jobs:
       - name: Mark thin Arabic listing pages and filter the sitemap
         run: node scripts/mark-thin-arabic.mjs
 
+      # One ar/en/x-default set per page, and only where the other language really exists and is
+      # indexable. Before this some pages carried two or three conflicting sets, and the English
+      # pages of jobs with no English twin advertised an alternate that 404s.
+      - name: Rewrite hreflang pairs
+        run: node scripts/fix-hreflang.mjs
+
       # Runs last, after the thin passes have written their noindex tags: the sitemap is built
       # from each page's own robots meta, so this order keeps it accurate in a single run.
       - name: Generate sitemap.xml
@@ -213,6 +221,7 @@ jobs:
             node scripts/site-footer.mjs
             node scripts/mark-thin-english.mjs
             node scripts/mark-thin-arabic.mjs
+            node scripts/fix-hreflang.mjs
             node scripts/generate-sitemap.mjs
             node scripts/generate-feed.mjs
             # Same guard as before the commit: the regenerated map after taking the newest main

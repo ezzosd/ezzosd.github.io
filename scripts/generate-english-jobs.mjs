@@ -9,6 +9,7 @@
 // Usage: node scripts/generate-english-jobs.mjs
 
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { englishEmployerName } from './lib/en-school-names.mjs';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -275,19 +276,23 @@ const trimEnTitleTail = (value) => {
   return words.join(' ');
 };
 const seoTitle = (() => {
-    const budget = 60 - ' | TeachGrant'.length;
-    const full = String(fullTitle || '').replace(/\s+/g, ' ').trim();
-    const only = String(en.title || '').replace(/\s+/g, ' ').trim();
-    if (full.length <= budget) return full + ' | TeachGrant';
-    if (only.length <= budget) return only + ' | TeachGrant';
-    const words = only.split(' ');
-    let out = '';
-    for (const word of words) {
-      const next = out ? out + ' ' + word : word;
-      if (next.length > budget) break;
-      out = next;
+    // The place goes in the title: "Spanish Teacher – Casablanca, Morocco" answers the search that
+    // names a city or a country, and the site name is dropped before the place is.
+    const BRAND = ' | TeachGrant';
+    const LIMIT = 60;
+    const clean = (v) => String(v || '').replace(/\s+/g, ' ').trim();
+    const role = clean(en.title || fullTitle);
+    const place = [clean(en.city), clean(en.country)].filter(Boolean).join(', ');
+    const join = (r, p) => (p ? r + ' – ' + p : r);
+    const full = join(role, place);
+    if (full.length + BRAND.length <= LIMIT) return full + BRAND;
+    if (full.length <= LIMIT) return full;
+    const words = role.split(' ');
+    for (let n = words.length - 1; n >= 1; n -= 1) {
+      const candidate = join(trimEnTitleTail(words.slice(0, n).join(' ')), place);
+      if (candidate.length <= LIMIT) return candidate;
     }
-    return (trimEnTitleTail(out) || words[0]) + ' | TeachGrant';
+    return join(trimEnTitleTail(words[0] || ''), place).slice(0, LIMIT);
   })();
 
   const relatedHtml = related.length
@@ -346,7 +351,7 @@ const seoTitle = (() => {
   const schema = {
     '@context': 'https://schema.org', '@type': 'JobPosting', title: en.title,
     description: [en.description, en.requirements].filter(Boolean).join(' ') || summary,
-    hiringOrganization: { '@type': 'Organization', name: en.company || 'TeachGrant listing' },
+    hiringOrganization: { '@type': 'Organization', name: englishEmployerName(en.company, slugMap[String(row.id)] || '') || 'TeachGrant listing' },
     url: canonical, inLanguage: 'en', directApply: Boolean(apply), industry: 'Education',
     identifier: { '@type': 'PropertyValue', name: 'TeachGrant', value: String(row.id) },
     publisher: { '@type': 'Organization', '@id': SITE + '/#org', name: 'TeachGrant', url: SITE + '/' },
@@ -458,8 +463,13 @@ const ready = [];
 const skipped = [];
 for (const row of live) {
   const en = englishJob(row, translations);
-  if (en) ready.push({ row, en });
-  else skipped.push(String(row.id));
+  if (en) {
+    // The visible employer name (the link under the title, the "is hiring" line and the related
+    // cards) comes from the same map as the JobPosting, so an English page never shows an Arabic
+    // school name where it can show the school's own English one.
+    en.company = englishEmployerName(en.company, slugMap[String(row.id)] || '');
+    ready.push({ row, en });
+  } else skipped.push(String(row.id));
 }
 
 const base = path.join(ROOT, 'en', 'job');

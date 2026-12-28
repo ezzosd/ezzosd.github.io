@@ -10,6 +10,7 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { englishEmployerName } from './lib/en-school-names.mjs';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
@@ -25,6 +26,9 @@ const read = (p) => readFile(path.join(ROOT, p), 'utf8');
 const jobsRaw = JSON.parse(await read('data/jobs.json')).rows;
 const scholRaw = JSON.parse(await read('data/scholarships.json')).rows;
 const TR = JSON.parse(await read('data/translations.json'));
+// Job id -> school slug, so a card can show the school's English name instead of the Arabic one
+// its advert was stored under (same map the English job pages and their JobPosting use).
+const SCHOOL_SLUGS = (JSON.parse(await read('data/school-slugs.json').catch(() => '{}')).map) || {};
 const CLOSED_NEUTRAL = new Set(
   JSON.parse(await read('data/closed-neutral.json')).jobs.map((x) => String(x).trim()),
 );
@@ -98,7 +102,7 @@ for (const row of jobsRaw) {
   jobs.push({
     id,
     title,
-    company: oneLine(TGFilters.en(row.company) || row.company || ''),
+    company: englishEmployerName(oneLine(TGFilters.en(row.company) || row.company || ''), SCHOOL_SLUGS[id] || ''),
     location: enLocation(row),
     country: COUNTRY_EN[TGFilters.countryOf(row.location || '')] || '',
     type: enType(row),
@@ -386,6 +390,24 @@ const jobHubs = [
     tag: 'Teaching jobs',
     links: [['All jobs', '/en/jobs/'], ['Egypt', '/en/jobs/egypt/'], ['Saudi Arabia', '/en/jobs/saudi-arabia/'], ['Qatar', '/en/jobs/qatar/']],
     how: `<h2>Teaching in Jordan</h2><div class="copy"><p>Every open post on this page is in Amman, in international and private schools. The advert states the phase, the curriculum and the deadline; where it states no deadline, the card says so instead of guessing one.</p><p>Pay and benefits are shown only when the advert itself gives a figure; nothing is estimated.</p></div>`,
+  },
+  {
+    rel: 'en/jobs/morocco',
+    arUrl: SITE + '/jobs/morocco/',
+    country: 'Morocco',
+    crumb: [['Home', '/en/'], ['Teaching jobs', '/en/jobs/'], ['Morocco', null]],
+    tag: 'Teaching jobs',
+    links: [['All jobs', '/en/jobs/'], ['Tunisia', '/en/jobs/tunisia/'], ['Egypt', '/en/jobs/egypt/'], ['UAE', '/en/jobs/uae/']],
+    how: `<h2>Teaching in Morocco</h2><div class="copy"><p>Openings are concentrated in Casablanca and Rabat, in the French and international school networks, and most adverts are written for a September start. Adverts usually name the network, the phase and the language of instruction.</p><p>Several posts sit inside a network's own candidate portal rather than a school's site; the listing links to that portal and repeats only what the advert states.</p></div>`,
+  },
+  {
+    rel: 'en/jobs/tunisia',
+    arUrl: SITE + '/jobs/tunisia/',
+    country: 'Tunisia',
+    crumb: [['Home', '/en/'], ['Teaching jobs', '/en/jobs/'], ['Tunisia', null]],
+    tag: 'Teaching jobs',
+    links: [['All jobs', '/en/jobs/'], ['Morocco', '/en/jobs/morocco/'], ['Egypt', '/en/jobs/egypt/'], ['Qatar', '/en/jobs/qatar/']],
+    how: `<h2>Teaching in Tunisia</h2><div class="copy"><p>The listings here are in Tunis and the surrounding area, in French-network and international schools. Adverts name the phase, the subject and the start date; where the advert gives no deadline, the card says so.</p><p>Requirements differ between the French network and international schools; read the advert and the school's own careers page for what each one asks.</p></div>`,
   },
   {
     rel: 'en/jobs/egypt',
