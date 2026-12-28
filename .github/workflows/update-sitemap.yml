@@ -146,14 +146,15 @@ jobs:
       - name: Draw the site footer
         run: node scripts/site-footer.mjs
 
-      # The English mirror is indexed again (decision of 22 Dec 2026): this pass writes
-      # index,follow onto every /en/ page (the two root templates keep noindex) and restores the
-      # reciprocal hreflang on the Arabic hub pages. Thin Arabic listing pages still leave the index.
-      - name: Set the English mirror indexable
-        run: node scripts/mark-thin-english.mjs
-
       - name: Mark thin Arabic listing pages and filter the sitemap
         run: node scripts/mark-thin-arabic.mjs
+
+      # The English mirror is indexed again (decision of 22 Dec 2026): this pass writes
+      # index,follow onto every /en/ page (the two root templates keep noindex) and restores the
+      # reciprocal hreflang on the Arabic hub pages. It runs after the Arabic thin pass because an
+      # English page follows its Arabic twin's robots tag, and the Arabic pass decides that tag.
+      - name: Set the English mirror indexable
+        run: node scripts/mark-thin-english.mjs
 
       # One ar/en/x-default set per page, and only where the other language really exists and is
       # indexable. Before this some pages carried two or three conflicting sets, and the English
