@@ -247,7 +247,7 @@ function compactJobTitle(roleRaw, schoolRaw, cityRaw) {
   };
   const take = (v, n) => tidy(words(v).slice(0, n).join(' '));
   // The advert's own title carries the school after a pipe or a dash; the role is what comes first.
-  const role = tidy(String(roleRaw || '').split(/\s*[|–—]\s*/)[0]);
+  const role = tidy(clean(String(roleRaw || '').split(/\s*[|–—]\s*/)[0]));
   const city = clean(cityRaw);
   // The stored employer name usually carries the place as well ("مدرسة أردينغلي البريطانية بالدار
   // البيضاء", "الليسيه الفرنسي … – الدار البيضاء"), and the title already ends with the city. The
@@ -255,19 +255,32 @@ function compactJobTitle(roleRaw, schoolRaw, cityRaw) {
   // a stray "بالدار" hanging in the title.
   const cityWords = words(city).filter((w) => w.length > 2);
   const holdsPlace = (word) => cityWords.some((w) => word.includes(w));
+  // The name arrives in segments ("The Winchester School – Jebel Ali"); they are kept apart so the
+  // cut can stop at a segment boundary instead of inside one ("… School Jebel").
   const withoutPlace = (value) => {
-    const parts = clean(value).split(/\s*[–—،]\s*/);
+    const parts = clean(value).split(/(?:\s*[–—،]\s*|\s+-\s+)/);
     while (parts.length > 1 && words(parts[parts.length - 1]).some(holdsPlace)) parts.pop();
     const kept = words(parts.join(' '));
     while (kept.length > 1 && holdsPlace(kept[kept.length - 1])) kept.pop();
-    return tidy(kept.join(' '));
+    const name = tidy(kept.join(' '));
+    return { name, segments: parts.map((part) => tidy(part)).filter(Boolean) };
   };
-  const school = withoutPlace(schoolRaw);
+  const cleaned = withoutPlace(schoolRaw);
+  const school = cleaned.name;
   const compose = (r, s, c) => [tidy(r), tidy(s)].filter(Boolean).join(' | ') + (c ? '، ' + c : '');
   const full = compose(role, school, city);
   if (full.length + BRAND.length <= LIMIT) return full + BRAND;
   if (full.length <= LIMIT) return full;
-  // The school and the city stay: the role and then the school give up words instead.
+  // The school and the city stay: the role and then the school give up words instead. A whole
+  // segment goes before part of one, so a name cut at its dash reads "The Winchester School"
+  // rather than "The Winchester School Jebel".
+  const segments = cleaned.segments;
+  if (segments.length > 1) {
+    for (let m = segments.length - 1; m >= 1; m -= 1) {
+      const candidate = compose(role, segments.slice(0, m).join(' '), city);
+      if (candidate.length <= LIMIT) return candidate;
+    }
+  }
   const sw = words(school);
   for (let n = sw.length - 1; n >= 2; n -= 1) {
     const candidate = compose(role, take(school, n), city);
