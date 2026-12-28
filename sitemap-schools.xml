@@ -32,7 +32,6 @@
   <url><loc>https://teachgrant.tech/school/amity-international-school-abu-dhabi/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/amman-academy/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/arab-international-academy-aia-doha/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://teachgrant.tech/school/ardingly-british-school-casablanca/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/aspen-heights-british-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/bahrain-bayan-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/bateen-world-academy/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -163,6 +162,7 @@
   <url><loc>https://teachgrant.tech/school/safa-british-school-dubai/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/safa-community-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/school-4/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://teachgrant.tech/school/school-7/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/sek-international-school-qatar/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/sharjah-american-international-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://teachgrant.tech/school/sharjah-english-school/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -247,7 +247,6 @@
   <url><loc>https://teachgrant.tech/en/school/amman-academy/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/amman-baccalaureate-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/arab-international-academy-aia-doha/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://teachgrant.tech/en/school/ardingly-british-school-casablanca/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/aspen-heights-british-school/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/asq-international/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/autism-intervention-specialists/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
@@ -461,6 +460,7 @@
   <url><loc>https://teachgrant.tech/en/school/school-17/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/school-18/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/school-19/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://teachgrant.tech/en/school/school-20/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/school-4/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/school-7/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://teachgrant.tech/en/school/school-8/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
