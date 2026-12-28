@@ -13,6 +13,7 @@ import { scholarship73Detail, scholarship57Detail, scholarship222Detail, upcomin
 const TGFilters = createRequire(import.meta.url)('../tg-filters.js');
 import { guidesBlock, guidesForJob, guidesForSchool, GUIDES_CSS } from './guides-links.mjs';
 import { isoCountry } from './lib/country-iso.mjs';
+import { englishSchoolName } from './lib/en-school-names.mjs';
 import { sharedParagraphs, trimShared } from './lib/sibling-trim.mjs';
 
 // The date the employer posted each job, read from the advert itself and kept in
@@ -224,6 +225,41 @@ function shortenRole(role, room) {
   if (noParen) return dropTrailingWords(noParen, room) || trimConnectors(noParen);
   return dropTrailingWords(r, room) || r;
 }
+// A job title for search results: the role, the school and the city inside the ~60 characters
+// Google shows, with the site name only when it still fits. Before this the title was
+// "role | school" and the city sat past the cut, so a searcher who typed the school name saw it
+// truncated and the city never appeared at all.
+// Returns the finished document title: the site name is part of the 60-character budget, so it
+// is dropped rather than pushing the school and the city past the cut.
+function compactJobTitle(roleRaw, schoolRaw, cityRaw) {
+  const LIMIT = 60;
+  const BRAND = ' | تيتش جرانت';
+  const clean = (v) => String(v || '').replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  const words = (v) => v.split(' ').filter(Boolean);
+  const take = (v, n) => words(v).slice(0, n).join(' ');
+  // The advert's own title carries the school after a pipe or a dash; the role is what comes first.
+  const role = clean(String(roleRaw || '').split(/\s*[|–—]\s*/)[0]);
+  const school = clean(schoolRaw);
+  const city = clean(cityRaw);
+  const compose = (r, s, c) => [r, s].filter(Boolean).join(' | ') + (c ? '، ' + c : '');
+  const full = compose(role, school, city);
+  if (full.length + BRAND.length <= LIMIT) return full + BRAND;
+  if (full.length <= LIMIT) return full;
+  // The school and the city stay: the role and then the school give up words instead.
+  const sw = words(school);
+  for (let n = sw.length - 1; n >= 2; n -= 1) {
+    const candidate = compose(role, take(school, n), city);
+    if (candidate.length <= LIMIT) return candidate;
+  }
+  const rw = words(role);
+  for (let n = rw.length - 1; n >= 1; n -= 1) {
+    const candidate = compose(take(role, n), take(school, 2), city);
+    if (candidate.length <= LIMIT) return candidate;
+  }
+  const fallback = compose(take(role, 2), take(school, 1), city);
+  return fallback.length <= LIMIT ? fallback : fallback.slice(0, LIMIT).replace(/\s+\S*$/, '');
+}
+
 function fitDocTitle(title, employer, opts = {}) {
   const budget = (opts.max || DOC_TITLE_MAX) - BRAND_SUFFIX.length;
   // Room to keep the whole role next to a long school name: a title that shows only a two-word role
@@ -515,25 +551,11 @@ const COUNTRY_HUB_REF = {
   EG: { slug: 'egypt', label: 'مصر' },
   MA: { slug: 'morocco', label: 'المغرب' },
 };
-const SCHOOL_NAME_EN = {
-  'asq-international': 'ASQ International',
-  'isp-middle-east': 'ISP Middle East',
-  'british-international-school-riyadh-bisr': 'British International School Riyadh (BISR)',
-  // French-network schools in Morocco whose adverts are stored with an Arabic employer name.
-  lfiam: 'Lycee Francais International Andre Malraux, Rabat',
-  'mlf-2': 'Lycee Francais International Louis Massignon, Casablanca Anfa',
-  'mlf-6': 'Lycee Francais International Louis Massignon, Casablanca',
-  'lycee-leon-l-africain': 'Lycee Leon l’Africain, Casablanca',
-  'lycee-leon-l-africain-2': 'Lycee Leon l’Africain, Rabat',
-  'ecole-al-jabr': 'Ecole Al Jabr, Casablanca',
-};
-// English names for collective employers that are stored with an Arabic name.
-const SCHOOL_NAME_BY_AR = {
-  'مدارس GEMS في الإمارات (أبوظبي)': 'GEMS schools in the UAE (Abu Dhabi)',
-  'مدارس دولية': 'International schools',
-  'مدارس ومؤسسات تعليمية': 'Schools and educational institutions',
-};
-const schoolNameEn = (school) => SCHOOL_NAME_EN[school.slug] || SCHOOL_NAME_BY_AR[school.name] || school.name;
+const schoolNameEn = (school) => englishSchoolName({
+  slug: school.slug,
+  name: school.name,
+  introEn: (SCHOOL_INFO_MAP[school.slug] || {}).introEn,
+});
 // ── Careers targeting ────────────────────────────────────────────────────────
 // Search Console's biggest query pattern for this site is "<school name> careers"
 // (jebel ali school careers, doha british school careers, british school muscat
@@ -1243,7 +1265,10 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   // The H1 keeps the whole title. Job titles stay near 60 characters including the brand suffix;
   // a scholarship title carries the university inside it, so it gets a little more room before
   // the word-boundary cut (that is what keeps two universities with a shared prefix apart).
-  const seoTitle = fitDocTitle(title, employer, isJob ? {} : { max: 78 });
+  const jobCity = isJob ? String(jobMeta(item.description).city || '').trim() : '';
+  const seoTitle = isJob
+    ? compactJobTitle(title, employer, jobCity)
+    : fitDocTitle(title, employer, { max: 78 });
   const meta = isJob ? (opts.meta || jobMeta(item.description)) : {};
   // A job page points at its employer's school page: one clear link, with how many roles
   // that school has open right now.
@@ -1561,7 +1586,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     '<meta property="og:image" content="' + SITE + '/owl/og.png?v=2">',
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
     '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
-    '<title>' + escapeHtml(seoTitle + ' | تيتش جرانت') + '</title>',
+    '<title>' + escapeHtml(isJob ? seoTitle : seoTitle + ' | تيتش جرانت') + '</title>',
     '<style>' + CSS_ALL + (expired ? CLOSED_CSS : '') + '</style>' + jsonLd + '</head><body>',
     '<header class="top"><a class="brand" href="/">TeachGrant</a><nav><a href="' + backPath + '">' + (isJob ? 'جميع الوظائف' : 'جميع المنح') + '</a>' + enLink + '</nav></header>',
     '<main><div class="crumb"><a href="/">الرئيسية</a><span>‹</span><a href="' + backPath + '">' + (isJob ? 'الوظائف' : 'المنح') + '</a><span>‹</span><span>التفاصيل</span></div>',
