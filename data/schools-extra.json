@@ -287,6 +287,17 @@
    "iso": "AE",
    "website": "https://www.reptonabudhabi.org/",
    "checked": "2026-12-24"
+  },
+  {
+   "slug": "ardingly-british-school-casablanca",
+   "name": "Ardingly British School Casablanca",
+   "cityAr": "الدار البيضاء",
+   "cityEn": "Casablanca",
+   "countryAr": "المغرب",
+   "countryEn": "Morocco",
+   "iso": "MA",
+   "website": "https://ardingly.ma/",
+   "checked": "2026-12-28"
   }
  ]
 }

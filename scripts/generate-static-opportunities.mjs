@@ -99,6 +99,9 @@ const SCHOOL_SLUG_REDIRECTS = await readFile(path.join(ROOT, 'data', 'school-slu
 // site at review time. Drop a slug from this list once the school has a live listing again.
 const EMPTY_SCHOOL_SLUGS = new Set([
   'nadeen-school',
+  // Every advert for this school now forwards to the merged Ardingly page, so the profile has
+  // no live listing behind it: keep the page up, keep it out of the index.
+  'ardingly-british-school-casablanca',
 ]);
 
 function redirectsFor(kind) {
