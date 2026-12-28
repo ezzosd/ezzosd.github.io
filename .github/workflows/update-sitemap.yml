@@ -220,8 +220,8 @@ jobs:
             node scripts/optimize-head.mjs
             node scripts/inject-site-schema.mjs
             node scripts/site-footer.mjs
-            node scripts/mark-thin-english.mjs
             node scripts/mark-thin-arabic.mjs
+            node scripts/mark-thin-english.mjs
             node scripts/fix-hreflang.mjs
             node scripts/generate-sitemap.mjs
             node scripts/generate-feed.mjs
