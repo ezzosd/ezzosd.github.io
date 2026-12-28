@@ -1,6 +1,7 @@
 {
  "_comment": "Corrected Arabic job titles, keyed by listing id. Used when the advert's own title was stored wrong: the page title, H1, snapshot and listings all read this. Only a correction to the advert's real subject belongs here.",
  "jobs": {
-  "433": "معلم تحضير الطعام والتغذية – مدرسة دبي البريطانية – جميرا بارك"
+  "433": "معلم تحضير الطعام والتغذية – مدرسة دبي البريطانية – جميرا بارك",
+  "1275": "معلم دراسات اجتماعية – المرحلة المتوسطة (الصفوف 6–8)"
  }
 }
