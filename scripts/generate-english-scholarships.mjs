@@ -282,8 +282,9 @@ const seoTitle = (() => {
     '<!doctype html><html lang="en" dir="ltr"><head>',
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
     // The English mirror is indexed (decision of 22 Dec 2026); the tag is written here so a partial
-    // run (generator only, no thin pass) still leaves a robots directive on the page.
-    '<meta name="robots" content="index,follow,max-image-preview:large">',
+    // run (generator only, no thin pass) still leaves a robots directive on the page. A closed
+    // scholarship is the exception, matching the Arabic page: nothing to apply for, so no index.
+    '<meta name="robots" content="' + (expired ? 'noindex,follow' : 'index,follow,max-image-preview:large') + '">',
     '<meta name="description" content="' + escapeHtml(summary) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<link rel="alternate" hreflang="ar" href="' + arabicUrl + '">',

@@ -59,7 +59,17 @@ for (const file of files) {
   const rel = '/' + path.relative(ROOT, file).split(path.sep).join('/');
   const html = await readFile(file, 'utf8');
   const isForwarding = /This (?:page|listing) has moved/.test(html);
-  const noindex = KEEP_NOINDEX.has(rel) || isForwarding;
+  // A scholarship that has closed is out of the index in both languages: the English page follows
+  // whatever the Arabic page of the same id says, so the two can never disagree.
+  let closedScholarship = false;
+  const pair = /^\/en\/scholarship\/(\d+)\/index\.html$/.exec(rel);
+  if (pair) {
+    try {
+      const ar = await readFile(path.join(ROOT, 'scholarship', pair[1], 'index.html'), 'utf8');
+      closedScholarship = /<meta\s+name=["']robots["'][^>]*content=["']noindex/i.test(ar);
+    } catch { /* No Arabic page: leave the English one indexed. */ }
+  }
+  const noindex = KEEP_NOINDEX.has(rel) || isForwarding || closedScholarship;
   if (noindex) kept += 1; else indexed += 1;
   if (isForwarding) forwarding += 1;
   const next = setRobots(html, noindex);
