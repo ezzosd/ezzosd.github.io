@@ -190,6 +190,18 @@ const enSchools = await indexableDirs('en/school');
 // so the sitemap can only list pages that actually exist.
 const enScholarships = await indexableDirs('en/scholarship');
 const enJobs = await indexableDirs('en/job');
+// Crawlable pagination for the all-jobs listing (scripts/generate-job-pagination.mjs). The hub
+// itself only links twelve cards before the client-side loader takes over, so these pages are the
+// path a crawler follows into the long tail; each one is listed from its own folder.
+const paginationPages = (await readdir(path.join(ROOT, 'jobs', 'page'), { withFileTypes: true }).catch(() => []))
+  .filter((entry) => entry.isDirectory() && /^\d+$/.test(entry.name))
+  .map((entry) => Number(entry.name))
+  .sort((a, b) => a - b);
+const paginationUrls = [];
+for (const n of paginationPages) {
+  if (!(await isIndexable('jobs/page/' + n))) continue;
+  paginationUrls.push('  <url><loc>' + SITE + '/jobs/page/' + n + '/</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>');
+}
 const enScholarshipSet = new Set(enScholarships);
 const enJobSet = new Set(enJobs);
 const hubUrls = jobHubs.map((slug) => '  <url><loc>' + SITE + '/jobs/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>');
@@ -287,7 +299,7 @@ const enHubUrls = [
     .map((slug) => '  <url><loc>' + SITE + '/en/jobs/subject/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>'),
 ];
 const seenLocs = new Set();
-const pageBlocks = [...staticBlocks.values(), ...hubUrls, ...enStaticUrls, ...enHubUrls].filter((block) => {
+const pageBlocks = [...staticBlocks.values(), ...hubUrls, ...paginationUrls, ...enStaticUrls, ...enHubUrls].filter((block) => {
   const loc = (block.match(/<loc>([^<]+)<\/loc>/) || [])[1];
   if (!loc || seenLocs.has(loc)) return false;
   seenLocs.add(loc);
