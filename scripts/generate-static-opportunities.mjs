@@ -69,6 +69,11 @@ const CLOSED_NEUTRAL = new Set(
     .catch(() => []),
 );
 
+// National-only adverts: the employer restricts the post to citizens of the country.
+const NATIONAL_ONLY = new Set(
+  await readFile(path.join(ROOT, 'data', 'national-only-adverts.json'), 'utf8')
+    .then((raw) => (JSON.parse(raw).jobs || []).map(String)).catch(() => []),
+);
 // Pooled adverts: one advert recruiting for many schools. Online, out of the index, with its own wording.
 const POOLED_ADVERTS = new Set(
   await readFile(path.join(ROOT, 'data', 'pooled-adverts.json'), 'utf8')
@@ -1351,7 +1356,8 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   // The list is jobs only: a scholarship can share a number with a closed job, and must not inherit it.
   const neutralClosed = (isJob && CLOSED_NEUTRAL.has(String(item.id))) || Boolean(opts.closedByRemoval);
   const pooledAdvert = isJob && POOLED_ADVERTS.has(String(item.id));
-  const expired = isExpired(item) || neutralClosed || pooledAdvert;
+  const nationalOnly = isJob && NATIONAL_ONLY.has(String(item.id));
+  const expired = isExpired(item) || neutralClosed || pooledAdvert || nationalOnly;
   // Where the apply button really goes: a third-party job board (TES and the like) is the advert's
   // page, not the employer's website, so the label must not call it official.
   const JOB_BOARD_HOSTS = ['tes.com', 'indeed.com', 'bayt.com', 'gulftalent.com', 'linkedin.com', 'naukrigulf.com', 'tanqeeb.com', 'glassdoor.com', 'jooble.org', 'bayt.com'];
@@ -1621,7 +1627,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   // A listing we closed ourselves must not print a date the advert never gave; point at the school
   // and the country page instead.
   const neutralLinks = (() => {
-    if (!neutralClosed && !pooledAdvert) return '';
+    if (!neutralClosed && !pooledAdvert && !nationalOnly) return '';
     const out = [];
     const slug = isJob ? schoolSlugFor(item) : '';
     if (slug) out.push('<a href="/school/' + slug + '/">صفحة المدرسة</a>');
@@ -1631,7 +1637,9 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     if (page && name) out.push('<a href="/jobs/' + page + '/">وظائف ' + escapeHtml(name) + '</a>');
     return out.length ? '<span class="links">' + out.join(' · ') + '</span>' : '';
   })();
-  const closedNotice = pooledAdvert
+  const closedNotice = nationalOnly
+    ? '<div class="closed" role="status"><strong>مخصصة لمواطني الدولة</strong><span>هذه الوظيفة مخصصة لمواطني الدولة حسب الإعلان، ولا تقبل طلبات من غيرهم.' + neutralLinks + '</span></div>'
+    : pooledAdvert
     ? '<div class="closed" role="status"><strong>إعلان مجمّع</strong><span>هذا إعلان مجمّع لعدة مدارس، وليس شاغرًا محددًا. تصفّح الشواغر المحددة في صفحات المدارس.' + neutralLinks + '</span></div>'
     : neutralClosed
     ? '<div class="closed" role="status"><strong>انتهى التقديم</strong><span>لم يعد هذا الإعلان متاحًا على موقع جهة العمل، ولم يعد التقديم عليه متاحًا.' + neutralLinks + '</span></div>'

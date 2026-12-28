@@ -33,6 +33,10 @@ const CLOSED_NEUTRAL = new Set(
     .then((raw) => (JSON.parse(raw).jobs || []).map((id) => String(id).trim()))
     .catch(() => []),
 );
+const NATIONAL_ONLY = new Set(
+  await readFile(path.join(ROOT, 'data', 'national-only-adverts.json'), 'utf8')
+    .then((raw) => (JSON.parse(raw).jobs || []).map(String)).catch(() => []),
+);
 const POOLED_ADVERTS = new Set(
   await readFile(path.join(ROOT, 'data', 'pooled-adverts.json'), 'utf8')
     .then((raw) => (JSON.parse(raw).jobs || []).map(String)).catch(() => []),
@@ -479,7 +483,8 @@ const CAREERS_COPY = true;
 const live = jobs.filter((row) => !isExpired(row))
   .filter((row) => !mergedJobs.has(String(row.id)))
   .filter((row) => !CLOSED_NEUTRAL.has(String(row.id)))
-  .filter((row) => !POOLED_ADVERTS.has(String(row.id)));
+  .filter((row) => !POOLED_ADVERTS.has(String(row.id)))
+  .filter((row) => !NATIONAL_ONLY.has(String(row.id)));
 if (live.length < 10) fail('Supabase returned suspiciously few open jobs (' + live.length + '); no English pages were written.');
 
 const ready = [];
