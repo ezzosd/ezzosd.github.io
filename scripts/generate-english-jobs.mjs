@@ -33,6 +33,10 @@ const CLOSED_NEUTRAL = new Set(
     .then((raw) => (JSON.parse(raw).jobs || []).map((id) => String(id).trim()))
     .catch(() => []),
 );
+const POOLED_ADVERTS = new Set(
+  await readFile(path.join(ROOT, 'data', 'pooled-adverts.json'), 'utf8')
+    .then((raw) => (JSON.parse(raw).jobs || []).map(String)).catch(() => []),
+);
 const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const CURRICULUM_EN = { british: 'British', american: 'American', ib: 'IB', indian: 'Indian', national: 'National' };
 const TYPE_EN = [['دوام كامل', 'Full-time'], ['دوام جزئي', 'Part-time'], ['عقد', 'Fixed-term contract'], ['تدريس', 'Teaching'], ['إداري', 'Administrative']];
@@ -474,7 +478,8 @@ const CAREERS_COPY = true;
 // page's language switch never points at a 404.
 const live = jobs.filter((row) => !isExpired(row))
   .filter((row) => !mergedJobs.has(String(row.id)))
-  .filter((row) => !CLOSED_NEUTRAL.has(String(row.id)));
+  .filter((row) => !CLOSED_NEUTRAL.has(String(row.id)))
+  .filter((row) => !POOLED_ADVERTS.has(String(row.id)));
 if (live.length < 10) fail('Supabase returned suspiciously few open jobs (' + live.length + '); no English pages were written.');
 
 const ready = [];

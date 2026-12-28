@@ -69,6 +69,12 @@ const CLOSED_NEUTRAL = new Set(
     .catch(() => []),
 );
 
+// Pooled adverts: one advert recruiting for many schools. Online, out of the index, with its own wording.
+const POOLED_ADVERTS = new Set(
+  await readFile(path.join(ROOT, 'data', 'pooled-adverts.json'), 'utf8')
+    .then((raw) => (JSON.parse(raw).jobs || []).map(String)).catch(() => []),
+);
+
 // Listings whose row is still in the database but hidden from the public key: RLS only exposes rows
 // that are open and verified, so a page can outlive its public visibility without its record being
 // gone. Those pages stay. Drop an id from data/listing-retained.json once its row is really deleted.
@@ -1344,7 +1350,8 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   // gone from the employer's site, so the page must not keep an apply button or a JobPosting.
   // The list is jobs only: a scholarship can share a number with a closed job, and must not inherit it.
   const neutralClosed = (isJob && CLOSED_NEUTRAL.has(String(item.id))) || Boolean(opts.closedByRemoval);
-  const expired = isExpired(item) || neutralClosed;
+  const pooledAdvert = isJob && POOLED_ADVERTS.has(String(item.id));
+  const expired = isExpired(item) || neutralClosed || pooledAdvert;
   // Where the apply button really goes: a third-party job board (TES and the like) is the advert's
   // page, not the employer's website, so the label must not call it official.
   const JOB_BOARD_HOSTS = ['tes.com', 'indeed.com', 'bayt.com', 'gulftalent.com', 'linkedin.com', 'naukrigulf.com', 'tanqeeb.com', 'glassdoor.com', 'jooble.org', 'bayt.com'];
@@ -1614,7 +1621,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   // A listing we closed ourselves must not print a date the advert never gave; point at the school
   // and the country page instead.
   const neutralLinks = (() => {
-    if (!neutralClosed) return '';
+    if (!neutralClosed && !pooledAdvert) return '';
     const out = [];
     const slug = isJob ? schoolSlugFor(item) : '';
     if (slug) out.push('<a href="/school/' + slug + '/">صفحة المدرسة</a>');
@@ -1624,7 +1631,9 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     if (page && name) out.push('<a href="/jobs/' + page + '/">وظائف ' + escapeHtml(name) + '</a>');
     return out.length ? '<span class="links">' + out.join(' · ') + '</span>' : '';
   })();
-  const closedNotice = neutralClosed
+  const closedNotice = pooledAdvert
+    ? '<div class="closed" role="status"><strong>إعلان مجمّع</strong><span>هذا إعلان مجمّع لعدة مدارس، وليس شاغرًا محددًا. تصفّح الشواغر المحددة في صفحات المدارس.' + neutralLinks + '</span></div>'
+    : neutralClosed
     ? '<div class="closed" role="status"><strong>انتهى التقديم</strong><span>لم يعد هذا الإعلان متاحًا على موقع جهة العمل، ولم يعد التقديم عليه متاحًا.' + neutralLinks + '</span></div>'
     : '<div class="closed" role="status"><strong>انتهى التقديم</strong><span>انتهى الموعد النهائي لهذا الإعلان في <bdi dir="ltr" style="white-space:nowrap">' + escapeHtml(String(item.deadline).slice(0, 10)) + '</bdi>، ولم يعد التقديم متاحًا. <a href="' + backPath + '">تصفح الفرص المتاحة</a></span></div>';
   return [
