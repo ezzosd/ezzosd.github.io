@@ -44,6 +44,15 @@ for (const id of dirs) {
   pages.set(id, { file, html, stub: html.includes(STUB_MARK), merged: h1(html).includes(MERGED_H1) });
 }
 
+// data/redirects.json may send a merged advert to a path on this site (a school page) instead of
+// another advert. That choice is deliberate, so the stub pass below must keep it rather than
+// falling back to the /jobs/ hub.
+const EARLY_REDIRECTS = await readFile(path.join(ROOT, 'data', 'redirects.json'), 'utf8')
+  .then((raw) => JSON.parse(raw)).catch(() => ({}));
+const MAPPED_PATH_TARGETS = new Map(Object.entries(EARLY_REDIRECTS.jobs || {})
+  .map(([from, to]) => [String(from).trim(), String(to).trim()])
+  .filter(([, to]) => to.startsWith('/')));
+
 // A listing whose advert is gone renders as the "no longer available" page (canonical /jobs/).
 function isGonePage(html) { return /<title>هذا الإعلان لم يعد متاحًا/.test(html); }
 
@@ -75,7 +84,7 @@ for (const [id, p] of pages) {
   }
   const tPage = target ? pages.get(target.replace(/\D/g, '')) : null;
   const school = tPage ? schoolHref(tPage.html) : '';
-  const dest = school || target || '/jobs/';
+  const dest = MAPPED_PATH_TARGETS.get(String(id)) || school || target || '/jobs/';
   await writeFile(p.file, redirectPage(dest, STUB_LABEL));
   p.stub = true; stubWrites++;
 }

@@ -684,6 +684,9 @@ const SCHOOL_SLUG_BY_EMPLOYER = new Map([
   ['GSJC', 'groupe-scolaire-jacques-chirac'],
   ['École Al Jabr', 'ecole-al-jabr'],
   ['Écoles Al Jabr – دار بوعزة، الدار البيضاء', 'ecole-al-jabr'],
+  // Same school posted under its Arabic name for three adverts; they belong on the page the other
+  // spellings already share, not on a second one keyed school-9.
+  ['المجتمع الأمريكي في عمّان (ACS Amman)', 'american-community-school-amman'],
 ].map(([name, slug]) => [schoolKey(name), slug]));
 // One spelling carries no town and is posted for two different schools, so the advert's own town
 // decides which page it belongs to.
@@ -698,6 +701,7 @@ const SCHOOL_DISPLAY_NAME = new Map([
   ['lycee-leon-l-africain', "Lycée Léon l'Africain – الدار البيضاء"],
   ['lycee-leon-l-africain-2', "Lycée Léon l'Africain – الرباط"],
   ['ecole-al-jabr', 'École Al Jabr'],
+  ['american-community-school-amman', 'American Community School Amman'],
 ]);
 const pinnedSchoolSlug = (job) => {
   const key = schoolKeyForJob(job);
