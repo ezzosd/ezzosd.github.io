@@ -374,6 +374,19 @@ const seoTitle = (() => {
   if (iso) {
     const address = { '@type': 'PostalAddress', addressCountry: iso };
     if (en.city) address.addressLocality = en.city;
+    // Google Jobs needs a locality. An advert that names only its country takes the city its own
+    // school is listed in, from a sibling advert of the same employer: nothing is guessed.
+    if (!address.addressLocality) {
+      const parts = String(row.location || '').split(/[،,]/).map((part) => part.trim()).filter(Boolean);
+      let city = parts.length > 1 ? parts[0].replace(/\([^)]*\)/g, '').trim() : '';
+      if (!city) {
+        const key = String(row.company || '').trim().toLowerCase();
+        const sibling = live.find((other) => String(other.company || '').trim().toLowerCase() === key &&
+          /[،,]/.test(String(other.location || '')));
+        if (sibling) city = String(sibling.location).split(/[،,]/)[0].replace(/\([^)]*\)/g, '').trim();
+      }
+      if (city) address.addressLocality = city;
+    }
     schema.jobLocation = { '@type': 'Place', address };
   }
   const crumbs = {

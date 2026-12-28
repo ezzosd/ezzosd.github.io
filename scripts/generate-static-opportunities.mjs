@@ -556,11 +556,22 @@ function postalCodeFrom(text) {
 // three-part place such as «٦ أكتوبر، الجيزة، مصر» carries the governorate in the middle). Nothing
 // is invented, so a listing that names the country only gets an address with the country only,
 // which is what Google requires, instead of no jobLocation at all.
-function jobPostalAddress(location, meta, extraText) {
+function jobPostalAddress(location, meta, extraText, allRows = [], item = null) {
   const iso = isoCountry(location);
   if (!iso) return null;
   const parts = String(location || '').split(/[،,]/).map((part) => part.trim()).filter(Boolean);
-  const city = jobCity(meta, location);
+  // Google Jobs needs addressLocality, and a country-only advert has none of its own. The same
+  // school's other adverts usually name the city, so it is taken from them rather than guessed:
+  // an advert that says only «الإمارات العربية المتحدة» inherits the city its school is listed in.
+  let city = jobCity(meta, location);
+  if (!city && item && allRows.length) {
+    const key = schoolKey(item.company);
+    for (const row of allRows) {
+      if (!row || schoolKey(row.company) !== key) continue;
+      const sibling = jobCity(jobMeta(row.description), row.location);
+      if (sibling) { city = sibling; break; }
+    }
+  }
   const address = { '@type': 'PostalAddress', addressCountry: iso };
   if (city) address.addressLocality = city;
   // The middle part of a three-part place is the region the advert itself states; otherwise the
@@ -1445,7 +1456,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     } else {
       // Every open listing carries a jobLocation: Google Jobs requires the field, and a listing
       // without it drops out of the job results entirely.
-      const address = jobPostalAddress(location, meta, [descriptionRaw, requirements].join(' '));
+      const address = jobPostalAddress(location, meta, [descriptionRaw, requirements].join(' '), allRows, item);
       if (address) schema.jobLocation = {'@type':'Place','address':address};
     }
     const et = employmentType([item.type, title, plainText(descriptionRaw), plainText(requirements)].join(' '));
