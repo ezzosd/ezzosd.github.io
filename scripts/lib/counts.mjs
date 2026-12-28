@@ -48,6 +48,21 @@ export async function computeCounts(ROOT) {
   // Country comes from the listing's own place text, through the same resolver the pages use, so a
   // country hub's number cannot drift from the adverts that hub actually shows.
   const rows = JSON.parse(await readFile(path.join(ROOT, 'data', 'jobs.json'), 'utf8')).rows || [];
+
+  // A page can outlive its advert: a closed listing keeps its page and drops out of the lists. The
+  // sitemap counts open adverts with an indexable page, so the counters use the same rule rather
+  // than counting every folder that happens to be indexable (the two agree on 28 Dec 2026, and this
+  // keeps them agreeing when a deadline passes).
+  const merged = JSON.parse(await readFile(path.join(ROOT, 'data', 'redirects.json'), 'utf8').catch(() => '{}'));
+  const mergedJobs = new Set(Object.keys((merged && merged.jobs) || {}).map(String));
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+  const openIds = new Set(rows
+    .filter((row) => !mergedJobs.has(String(row.id)))
+    .filter((row) => {
+      const deadline = String(row.deadline || '').slice(0, 10);
+      return !deadline || deadline >= today;
+    })
+    .map((row) => String(row.id)));
   const countryById = new Map();
   for (const row of rows) {
     const iso = isoCountry(row.location || row.country || '');
@@ -57,18 +72,24 @@ export async function computeCounts(ROOT) {
 
   const arByCountry = {};
   const enByCountry = {};
+  let arTotal = 0;
+  let enTotal = 0;
   for (const id of arIds) {
+    if (!openIds.has(id)) continue;
+    arTotal += 1;
     const slug = countryById.get(id);
     if (slug) arByCountry[slug] = (arByCountry[slug] || 0) + 1;
   }
   for (const id of enIds) {
+    if (!openIds.has(id)) continue;
+    enTotal += 1;
     const slug = countryById.get(id);
     if (slug) enByCountry[slug] = (enByCountry[slug] || 0) + 1;
   }
 
   return {
-    ar: { total: arIds.size, byCountry: arByCountry },
-    en: { total: enIds.size, byCountry: enByCountry },
+    ar: { total: arTotal, byCountry: arByCountry },
+    en: { total: enTotal, byCountry: enByCountry },
     scholarships: scholarshipIds.size,
   };
 }
