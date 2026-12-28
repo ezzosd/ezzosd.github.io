@@ -63,6 +63,25 @@ function setHeading(html, base, phrase) {
     });
 }
 
+// The structured data and the meta description state the same figure as the heading. They are
+// written when the hub page is generated, from the row count at that moment, so a later change to
+// the counted set (a page that turns noindex, a job that closes) would leave them behind: /en/jobs/
+// said 1,281 in its schema under a heading of 1,280.
+function setSchemaNumbers(html, n) {
+  const value = formatCount(n);
+  return html
+    .replace(/("name":"[^"]*?:\s*)[\d,]+(\s*open posts?")/g, '$1' + value + '$2')
+    .replace(/(<meta name="description" content="Browse\s+)[\d,]+(\s+verified)/g, '$1' + value + '$2')
+    .replace(/("description":"Browse\s+)[\d,]+(\s+verified)/g, '$1' + value + '$2')
+    .replace(/(<meta property="og:description" content="Browse\s+)[\d,]+(\s+verified)/g, '$1' + value + '$2');
+}
+
+// Same for the Arabic hubs: the CollectionPage name carries "…: 136 وظيفة" and kept the figure it
+// was generated with (Egypt said 136 in its schema under a heading of 150).
+function setArSchemaNumber(html, n) {
+  return html.replace(/("name":"[^"]*?:\s*)[\d,]+(\s*(?:وظيفة|وظائف)")/g, '$1' + formatCount(n) + '$2');
+}
+
 // 1. /jobs/ — the all-jobs hub.
 await patch('jobs/index.html', (html) => setHeading(html, 'وظائف تعليمية للمعلمين', arJobsWord(counts.ar.total))
   .replace(/<!--TG_SSR:count-->[\s\S]*?<!--\/TG_SSR:count-->/, '<!--TG_SSR:count-->الوظائف المتاحة: ' + formatCount(counts.ar.total) + '<!--/TG_SSR:count-->'));
@@ -70,22 +89,22 @@ await patch('jobs/index.html', (html) => setHeading(html, 'وظائف تعليم
 // 2. Country hubs, Arabic.
 for (const [iso, slug] of Object.entries(SLUG_BY_ISO)) {
   const n = counts.ar.byCountry[slug] || 0;
-  await patch('jobs/' + slug + '/index.html', (html) => setHeading(html, '', arJobsWord(n))
+  await patch('jobs/' + slug + '/index.html', (html) => setArSchemaNumber(setHeading(html, '', arJobsWord(n))
     // The "market in numbers" paragraph states the same figure in the body; it is hand-written on
     // some hubs, so it does not follow the heading on its own (Egypt said 136 under a heading of 136
     // while the page held 150).
-    .replace(/(تضم صفحة [^<]{1,40}? حاليًا )[\d,]+( فرصة تعليمية)/, '$1' + formatCount(n) + '$2'));
+    .replace(/(تضم صفحة [^<]{1,40}? حاليًا )[\d,]+( فرصة تعليمية)/, '$1' + formatCount(n) + '$2'), n));
 }
 
 // 3. Country hubs and the all-jobs hub, English. The Arabic page of the same country keeps its own
 //    total: the two are different sets of pages, not one number translated.
 for (const [iso, slug] of Object.entries(SLUG_BY_ISO)) {
   const n = counts.en.byCountry[slug] || 0;
-  await patch('en/jobs/' + slug + '/index.html', (html) => setHeading(html, '', enJobsWord(n))
-    .replace(/(id="count"[^>]*>)[\d,]+(\s*listings? available)/, '$1' + formatCount(n) + '$2'));
+  await patch('en/jobs/' + slug + '/index.html', (html) => setSchemaNumbers(setHeading(html, '', enJobsWord(n))
+    .replace(/(id="count"[^>]*>)[\d,]+(\s*listings? available)/, '$1' + formatCount(n) + '$2'), n));
 }
-await patch('en/jobs/index.html', (html) => setHeading(html, 'Teaching jobs in the Gulf', enJobsWord(counts.en.total))
-  .replace(/(id="count"[^>]*>)[\d,]+(\s*listings? available)/, '$1' + formatCount(counts.en.total) + '$2'));
+await patch('en/jobs/index.html', (html) => setSchemaNumbers(setHeading(html, 'Teaching jobs in the Gulf', enJobsWord(counts.en.total))
+  .replace(/(id="count"[^>]*>)[\d,]+(\s*listings? available)/, '$1' + formatCount(counts.en.total) + '$2'), counts.en.total));
 
 // 4. The paginated all-jobs pages print the total and the page count.
 const pageDirs = (await readdir(path.join(ROOT, 'jobs', 'page'), { withFileTypes: true }).catch(() => []))
