@@ -43,6 +43,10 @@ const merged = (kind) => new Set(Object.keys((REDIRECTS && REDIRECTS[kind]) || {
 const mergedJobs = merged('jobs');
 const mergedScholarships = merged('scholarships');
 const jobs = (await fetchAll('jobs')).filter(open).filter((row) => !mergedJobs.has(String(row.id)));
+// Titles the advert itself contradicted (data/job-titles.json). Applied here so the snapshot, the
+// generated pages and the client-rendered cards all show the same corrected title.
+const TITLE_OVERRIDES = JSON.parse(await readFile(path.join(ROOT, 'data', 'job-titles.json'), 'utf8').catch(() => '{}')).jobs || {};
+for (const row of jobs) { const own = TITLE_OVERRIDES[String(row.id)]; if (typeof own === 'string' && own.trim()) row.title = own.trim(); }
 const scholarships = (await fetchAll('scholarships')).filter(open).filter((row) => !mergedScholarships.has(String(row.id)));
 const settings = await fetchAll('settings', '');
 // Paid scholarship listings: data/featured.json {"scholarships":["7","12"]} (ids). Off unless an id is listed.
