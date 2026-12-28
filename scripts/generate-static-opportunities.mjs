@@ -107,7 +107,9 @@ function redirectsFor(kind) {
   for (const [from, to] of Object.entries(map)) {
     const a = String(from).trim();
     const b = String(to).trim();
-    if (/^\d+$/.test(a) && /^\d+$/.test(b) && a !== b) out[a] = b;
+    // A target is either another listing id or a path on this site (a school page, for
+    // example), so a merged advert can point at the page that now carries it.
+    if (/^\d+$/.test(a) && a !== b && (/^\d+$/.test(b) || /^\//.test(b))) out[a] = b;
   }
   return out;
 }
@@ -754,6 +756,9 @@ function buildSchools(rows) {
       let n = 2;
       while (used.has(slug)) { slug = base + '-' + n; n += 1; }
     }
+    // A slug that was merged into another school resolves to the surviving page here, so its
+    // listings are grouped under that school instead of a second page.
+    if (SCHOOL_SLUG_REDIRECTS[slug]) slug = SCHOOL_SLUG_REDIRECTS[slug];
     used.add(slug); school.slug = slug;
     for (const key of school.memberKeys) SCHOOL_SLUGS.set(key, slug);
     school.name = SCHOOL_DISPLAY_NAME.get(school.slug) || topKey(school.names) || school.name;
@@ -765,7 +770,22 @@ function buildSchools(rows) {
     // Curricula the school's own listings state; never inferred.
     school.curricula = [...new Set(school.jobs.map((job) => String(jobMeta(job.description).curriculum || '').trim().toLowerCase()).filter(Boolean))].sort();
   }
-  return list;
+  // Two employer names can resolve to one school once a slug merge is in place; fold the second
+  // group into the first so the page carries every listing and there is no half-empty duplicate.
+  const folded = new Map();
+  for (const school of list) {
+    const kept = folded.get(school.slug);
+    if (!kept) { folded.set(school.slug, school); continue; }
+    kept.jobs.push(...school.jobs);
+    for (const key of school.memberKeys) kept.memberKeys.add(key);
+    for (const [k, v] of school.names) kept.names.set(k, (kept.names.get(k) || 0) + v);
+    for (const [k, v] of school.cities) kept.cities.set(k, (kept.cities.get(k) || 0) + v);
+    for (const [k, v] of school.countries) kept.countries.set(k, (kept.countries.get(k) || 0) + v);
+    for (const [k, v] of school.isos) kept.isos.set(k, (kept.isos.get(k) || 0) + v);
+    kept.jobs.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    kept.jobs = featuredFirst(kept.jobs);
+  }
+  return [...folded.values()];
 }
 // Add the schools that have no listing yet (data/schools-extra.json). They keep their own slug and
 // identity, carry no jobs, and are marked so the page can say plainly that nothing is open.
@@ -1703,7 +1723,7 @@ function renderHubRedirect(kind) {
 
 function renderRedirect(kind, from, to) {
   const isJob = kind === 'job';
-  const target = '/' + kind + '/' + to + '/';
+  const target = /^\//.test(to) ? to : '/' + kind + '/' + to + '/';
   const title = isJob ? 'هذه الوظيفة مدمجة في إعلان آخر' : 'هذه المنحة مدمجة في منحة أخرى';
   const line = isJob ? 'تم نقل هذا الإعلان إلى صفحته الجديدة.' : 'تم نقل هذه المنحة إلى صفحتها الجديدة.';
   return [
@@ -1805,11 +1825,11 @@ async function writeGenerated(kind, rows, relatedRows = rows) {
     await mkdir(dir, { recursive: true });
     // The survivor can itself disappear later (its row is deleted from the database). A forwarder
     // must never point at a page that no longer exists, so it falls back to the hub instead.
-    const html = live.has(to) ? renderRedirect(kind, from, to) : renderGone(kind);
+    const html = (/^\//.test(to) || live.has(to)) ? renderRedirect(kind, from, to) : renderGone(kind);
     await writeFile(path.join(dir, 'index.html'), html, 'utf8');
   }
   if (pairs.length) {
-    console.log('Forwarding pages for ' + kind + ': ' + pairs.map(([f, t]) => f + ' -> ' + t + (live.has(t) ? '' : ' (target gone: hub)')).join(', ') + '.');
+    console.log('Forwarding pages for ' + kind + ': ' + pairs.map(([f, t]) => f + ' -> ' + t + (/^\//.test(t) || live.has(t) ? '' : ' (target gone: hub)')).join(', ') + '.');
   }
   // Any numeric id the site has ever used with no listing of its own gets a redirect page to the
   // hub. Without this a deleted listing's old link is a 404 for every id nobody remembered to list,

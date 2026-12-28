@@ -122,6 +122,14 @@ if (candidate && approved) {
     // 1+2) every target in the map must be a live listing page
     for (const [from, to] of Object.entries(cand)) {
       if (from === to) { errors.push(`${section.key} ${from} points at itself`); continue; }
+      // A path target (a school page, for example) is not a listing id: check the page exists on
+      // disk instead of looking for job/<id>/index.html.
+      if (/^\//.test(to)) {
+        let exists = true;
+        try { await readFile(path.join(ROOT, to.replace(/^\//, ''), 'index.html'), 'utf8'); } catch { exists = false; }
+        if (!exists) errors.push(`${section.key} ${from} -> ${to}: target page does not exist`);
+        continue;
+      }
       const st = await pageState(section.dir, to);
       if (st.state !== 'live') {
         errors.push(`${section.key} ${from} -> ${to}: target is ${st.state === 'stub' ? 'a forwarding page' : st.state === 'gone' ? 'the "no longer available" page' : 'not a page that exists'}`);
