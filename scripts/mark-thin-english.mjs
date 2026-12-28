@@ -10,7 +10,8 @@
 // The two files at the root of /en/ are not pages: job.html and scholarship.html are the client
 // side templates that fill themselves from the database, so they keep noindex,follow.
 //
-// School slugs that changed keep a forwarding page at the old address ("This page has moved"):
+// School slugs that changed and merged job listings keep a forwarding page at the old address
+// ("This page has moved" / "This listing has moved"):
 // a canonical to the live school page plus an instant meta refresh. Those are duplicate
 // forwarding stubs, not content, so they stay noindex,follow even though every real English
 // page is now indexable. The school pages themselves are never touched by this rule.
@@ -57,7 +58,7 @@ let forwarding = 0;
 for (const file of files) {
   const rel = '/' + path.relative(ROOT, file).split(path.sep).join('/');
   const html = await readFile(file, 'utf8');
-  const isForwarding = /This page has moved/.test(html);
+  const isForwarding = /This (?:page|listing) has moved/.test(html);
   const noindex = KEEP_NOINDEX.has(rel) || isForwarding;
   if (noindex) kept += 1; else indexed += 1;
   if (isForwarding) forwarding += 1;

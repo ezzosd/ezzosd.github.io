@@ -15,6 +15,7 @@ import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { computeCounts } from './lib/counts.mjs';
 const TGFilters = createRequire(import.meta.url)('../tg-filters.js');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -190,6 +191,18 @@ const enSchools = await indexableDirs('en/school');
 // so the sitemap can only list pages that actually exist.
 const enScholarships = await indexableDirs('en/scholarship');
 const enJobs = await indexableDirs('en/job');
+// Crawlable pagination for the all-jobs listing (scripts/generate-job-pagination.mjs). The hub
+// itself only links twelve cards before the client-side loader takes over, so these pages are the
+// path a crawler follows into the long tail; each one is listed from its own folder.
+const paginationPages = (await readdir(path.join(ROOT, 'jobs', 'page'), { withFileTypes: true }).catch(() => []))
+  .filter((entry) => entry.isDirectory() && /^\d+$/.test(entry.name))
+  .map((entry) => Number(entry.name))
+  .sort((a, b) => a - b);
+const paginationUrls = [];
+for (const n of paginationPages) {
+  if (!(await isIndexable('jobs/page/' + n))) continue;
+  paginationUrls.push('  <url><loc>' + SITE + '/jobs/page/' + n + '/</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>');
+}
 const enScholarshipSet = new Set(enScholarships);
 const enJobSet = new Set(enJobs);
 const hubUrls = jobHubs.map((slug) => '  <url><loc>' + SITE + '/jobs/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>');
@@ -287,7 +300,8 @@ const enHubUrls = [
     .map((slug) => '  <url><loc>' + SITE + '/en/jobs/subject/' + slug + '/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>'),
 ];
 const seenLocs = new Set();
-const pageBlocks = [...staticBlocks.values(), ...hubUrls, ...enStaticUrls, ...enHubUrls].filter((block) => {
+// Crawl order: the hand-written and hub pages first, the 44 paginated listing pages last.
+const pageBlocks = [...staticBlocks.values(), ...hubUrls, ...enStaticUrls, ...enHubUrls, ...paginationUrls].filter((block) => {
   const loc = (block.match(/<loc>([^<]+)<\/loc>/) || [])[1];
   if (!loc || seenLocs.has(loc)) return false;
   seenLocs.add(loc);
@@ -314,10 +328,13 @@ const homeCountries = new Set();
 const countryKey = (row) => String(TGFilters.countryOf((row && (row.location || row.country)) || '') || '').trim();
 for (const row of openJobs) { const key = countryKey(row); if (key) homeCountries.add(key); }
 for (const row of publicScholarships) { const key = countryKey(row); if (key) homeCountries.add(key); }
+// The job figure on the home pages is the number of indexable job pages, the same set this script
+// lists below, so the counter and the sitemap cannot disagree (they read 1,349 and 1,347 on 28 Dec).
+const SITE_COUNTS = await computeCounts(ROOT);
 async function writeHomeCounts() {
   // Counters describe every open listing the site actually shows, so a page marked noindex for thin
   // copy still counts: the homepage lists it as a card. The sitemap keeps its own indexable subset.
-  const jobN = openJobs.length, schN = publicScholarships.length, countryN = homeCountries.size;
+  const jobN = SITE_COUNTS.ar.total, schN = publicScholarships.length, countryN = homeCountries.size;
   const writes = [];
   const arFile = path.join(ROOT, 'index.html');
   const enFile = path.join(ROOT, 'en', 'index.html');

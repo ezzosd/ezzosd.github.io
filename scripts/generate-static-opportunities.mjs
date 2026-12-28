@@ -13,6 +13,7 @@ import { scholarship73Detail, scholarship57Detail, scholarship222Detail, upcomin
 const TGFilters = createRequire(import.meta.url)('../tg-filters.js');
 import { guidesBlock, guidesForJob, guidesForSchool, GUIDES_CSS } from './guides-links.mjs';
 import { isoCountry } from './lib/country-iso.mjs';
+import { sharedParagraphs, trimShared } from './lib/sibling-trim.mjs';
 
 // The date the employer posted each job, read from the advert itself and kept in
 // data/posted-dates.json (id -> YYYY-MM-DD). JobPosting.datePosted must be that date,
@@ -1146,7 +1147,17 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     ? (JOB_PAGE_TEXT[String(item.id)] || {})
     : (SCHOLARSHIP_PAGE_TEXT[String(item.id)] || {});
   const canonical = SITE + '/' + kind + '/' + id + '/';
-  const descriptionRaw = isJob ? stripJobMeta(item.description) : String(item.description || '');
+  let descriptionRaw = isJob ? stripJobMeta(item.description) : String(item.description || '');
+  // A school that posts ten vacancies repeats the same paragraph on all ten. That paragraph is the
+  // page's biggest block of text and is identical on every sibling, so Google keeps one page and
+  // files the rest as duplicates. The shared run is cut here and replaced by a pointer to the
+  // school page, which carries those facts once (see scripts/lib/sibling-trim.mjs).
+  if (isJob && opts.siblingShared && opts.siblingShared.has(String(item.id))) {
+    const trimmed = trimShared(descriptionRaw, opts.siblingShared.get(String(item.id)).removed);
+    if (trimmed.removed.length) {
+      descriptionRaw = trimmed.kept + ' تفاصيل المدرسة ووظائفها الأخرى في صفحة المدرسة.';
+    }
+  }
   const requirements = String(item.requirements || '');
   const fundingText = isJob ? '' : plainText(item.funding);
   // Lead with the actual opportunity title and location, then add factual source text.
@@ -1671,6 +1682,9 @@ function renderSchoolSlugRedirect(target, ar) {
 
 async function writeGenerated(kind, rows, relatedRows = rows) {
   const base = path.join(ROOT, kind);
+  // Which adverts of the same school repeat each other's wording. Jobs only: scholarships are not
+  // posted in batches by one funder the way a school posts its vacancies.
+  const siblingShared = kind === 'job' ? sharedParagraphs(rows.filter((row) => !isExpired(row))) : new Map();
   await mkdir(base, { recursive: true });
   const redirects = redirectsFor(kind);
   const keep = new Set(rows.map((row) => String(row.id)));
@@ -1710,7 +1724,7 @@ async function writeGenerated(kind, rows, relatedRows = rows) {
         continue;
       }
       const openRows = relatedRows.filter((row) => !isExpired(row));
-      await writeFile(oldFile, renderPage(kind, stale, openRows, { closedByRemoval: true, meta: stale.meta }), 'utf8');
+      await writeFile(oldFile, renderPage(kind, stale, openRows, { closedByRemoval: true, meta: stale.meta, siblingShared }), 'utf8');
     } catch { /* Keep unknown folders untouched. */ }
   }
   if (pruned.length) {
@@ -1721,7 +1735,7 @@ async function writeGenerated(kind, rows, relatedRows = rows) {
     if (!/^\d+$/.test(id)) fail('Invalid ' + kind + ' id encountered; refusing to generate a path.');
     const dir = path.join(base, id);
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, 'index.html'), renderPage(kind, row, relatedRows.filter((r) => !isExpired(r))), 'utf8');
+    await writeFile(path.join(dir, 'index.html'), renderPage(kind, row, relatedRows.filter((r) => !isExpired(r)), { siblingShared }), 'utf8');
   }
   // Forwarding pages, written after the live rows so a listing that still exists always wins.
   const live = new Set(rows.map((row) => String(row.id)));
