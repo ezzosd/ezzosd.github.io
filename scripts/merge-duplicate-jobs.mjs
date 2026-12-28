@@ -145,6 +145,8 @@ for (const id of dirs) {
 // forwarder must never be generated towards a page that does not exist.
 let redirectsDropped = 0;
 for (const [from, to] of Object.entries(redirects.jobs)) {
+  // A path target (a school page) is not a job page: the redirect guard checks it instead.
+  if (/^\//.test(String(to).trim())) continue;
   const target = pages.get(String(to).trim());
   if (!target || target.stub || isGonePage(target.html)) { delete redirects.jobs[from]; redirectsDropped++; }
 }
