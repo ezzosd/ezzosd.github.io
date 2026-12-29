@@ -1067,11 +1067,22 @@ function renderSchool(school, lang, all) {
     ],
   };
   const jsonLd = schemaScript(orgSchema) + schemaScript(listSchema) + schemaScript(crumbSchema);
+  // One rule for school pages, the same in both languages: a school is indexable when the profile it
+  // publishes in data/schools-info.json runs to 300 words or more. The length is measured on the
+  // stored profile text itself, not on the rendered page, and it does not depend on whether the
+  // school has open roles - an empty page with a short profile counts against the site at review
+  // time, and a real profile earns the index with or without a vacancy.
+  const schoolInfoEntry = (SCHOOL_INFO.schools || {})[school.slug] || {};
+  const profileWords = Math.max(
+    String(schoolInfoEntry.intro || '').split(' ').filter(Boolean).length,
+    String(schoolInfoEntry.introEn || '').split(' ').filter(Boolean).length,
+  );
+  const schoolIndexable = profileWords >= 300;
   return [
     '<!DOCTYPE html><html lang="' + (ar ? 'ar' : 'en') + '" dir="' + (ar ? 'rtl' : 'ltr') + '"><head>',
     GENERATED_MARKER,
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<meta name="robots" content="' + ((count || EXTRA_SLUGS.has(school.slug)) && !EMPTY_SCHOOL_SLUGS.has(school.slug) ? 'index,follow,max-image-preview:large' : 'noindex,follow') + '">',
+    '<meta name="robots" content="' + (schoolIndexable ? 'index,follow,max-image-preview:large' : 'noindex,follow') + '">',
     '<meta name="description" content="' + escapeHtml(short(sampleSummary, 155)) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<link rel="alternate" hreflang="ar" href="' + (ar ? canonical : SITE + altPath) + '">',
