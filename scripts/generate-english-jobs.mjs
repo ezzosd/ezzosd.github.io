@@ -169,6 +169,10 @@ const GENERIC_APPLY_STEPS = [
 ];
 const APPLY_WORDING = /\b(applications?|apply|applying)\b/i;
 const APPLY_DETAIL = /statement|e-?mail|send|submit|portal|form|attach|cover letter|\bCV\b|resume|r\u00e9sum\u00e9|portfolio|interview|register|account|online/i;
+// A sentence about what the advert demands of a candidate is a requirement, not a step the reader
+// takes. Without this, a line such as "Previous experience working with students whose first
+// language is not Arabic." was quoted as if it were an instruction on how to apply.
+const REQUIREMENT_LIKE = /\b(?:previous experience|years? of experience|must have|(?:is|are) essential|(?:is|are) desirable|(?:hold|holds|holding) a (?:degree|bachelor|master)|PGCE|bachelor'?s? degree|master'?s? degree|qualified teacher|we are looking for|the (?:successful|ideal) candidate)\b/i;
 
 function applyStepsFromAd(en) {
   const steps = [];
@@ -176,6 +180,7 @@ function applyStepsFromAd(en) {
     const sentence = raw.replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim();
     if (sentence.length < 40 || !APPLY_WORDING.test(sentence)) continue;
     if (/^application link/i.test(sentence)) continue;
+    if (REQUIREMENT_LIKE.test(sentence)) continue;
     if (!APPLY_DETAIL.test(sentence)) continue;
     if (steps.some((seen) => seen.toLowerCase() === sentence.toLowerCase())) continue;
     steps.push(sentence);
@@ -448,8 +453,10 @@ const seoTitle = (() => {
     {
       q: 'When is the deadline for this job?',
       backed: Boolean(expired || row.deadline),
-      a: expired ? 'Applications for this listing have closed.' : 'Applications close on ' + closingLabel + '.',
-      fallback: 'The advert does not state a closing date; the school\'s own page is the place to check.',
+      // Without a closing date the answer is left empty, so the entry either drops out of the FAQ or
+      // renders its fallback line. The page never says "Applications close on .".
+      a: expired ? 'Applications for this listing have closed.' : (closingLabel ? 'Applications close on ' + closingLabel + '.' : ''),
+      fallback: 'The advert does not state a closing date.',
     },
     {
       q: 'Where is the job located?',
