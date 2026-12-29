@@ -24,6 +24,9 @@ jobs:
           node --check scripts/site-schema.mjs
           node --check scripts/inject-site-schema.mjs
           node --check scripts/generate-feed.mjs
+          node --check scripts/generate-english-jobs.mjs
+          node --check js/home.js
+          node --check js/home-en.js
           node --check tg-sb.js
           node --check services/tools.js
       - name: Check generated page routing references
