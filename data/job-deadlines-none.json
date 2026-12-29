@@ -1,0 +1,2121 @@
+{
+  "_comment": "Live adverts whose source publishes no closing date, or whose page cannot be read for one. They stay open on the site (there is nothing to close them by), and this list is the record of what was checked and why each one has no date. Anything here that later shows a date on its source belongs in job-deadlines.json instead.",
+  "jobs": {
+    "32": {
+      "host": "dohaacademy.sch.qa",
+      "reason": "not-readable-without-a-browser"
+    },
+    "41": {
+      "host": "dpsdubai.iycworld.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "49": {
+      "host": "paceeducation.com",
+      "reason": "listing-page-with-many-dates"
+    },
+    "55": {
+      "host": "webmaster.qis.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "57": {
+      "host": "www.misqatar.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "58": {
+      "host": "www.bbs.edu.kw",
+      "reason": "not-readable-without-a-browser"
+    },
+    "59": {
+      "host": "jobs.inspirededu.com",
+      "reason": "month-only"
+    },
+    "64": {
+      "host": "careers.sabis.net",
+      "reason": "not-readable-without-a-browser"
+    },
+    "65": {
+      "host": "omanprivateschool.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "71": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "72": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "73": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "76": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "77": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "104": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "112": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "113": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "121": {
+      "host": "www.britishschoolbahrain.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "134": {
+      "host": "careers.nordanglia.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "161": {
+      "host": "www.stepbystepqatar.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "162": {
+      "host": "oxfordschoolqatar.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "163": {
+      "host": "oxfordschoolqatar.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "164": {
+      "host": "www.hopeschool.edu.kw",
+      "reason": "not-readable-without-a-browser"
+    },
+    "165": {
+      "host": "www.hopeschool.edu.kw",
+      "reason": "not-readable-without-a-browser"
+    },
+    "166": {
+      "host": "aisdubai.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "167": {
+      "host": "vis.sch.qa",
+      "reason": "not-readable-without-a-browser"
+    },
+    "185": {
+      "host": "mac-eg.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "186": {
+      "host": "mac-eg.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "187": {
+      "host": "mac-eg.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "188": {
+      "host": "mac-eg.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "189": {
+      "host": "mac-eg.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "190": {
+      "host": "mac-eg.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "191": {
+      "host": "hayahacademy.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "192": {
+      "host": "hayahacademy.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "193": {
+      "host": "hayahacademy.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "194": {
+      "host": "hayahacademy.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "195": {
+      "host": "hayahacademy.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "196": {
+      "host": "hayahacademy.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "197": {
+      "host": "paceeducation.com",
+      "reason": "listing-page-with-many-dates"
+    },
+    "198": {
+      "host": "paceeducation.com",
+      "reason": "listing-page-with-many-dates"
+    },
+    "199": {
+      "host": "paceeducation.com",
+      "reason": "listing-page-with-many-dates"
+    },
+    "200": {
+      "host": "paceeducation.com",
+      "reason": "listing-page-with-many-dates"
+    },
+    "201": {
+      "host": "paceeducation.com",
+      "reason": "listing-page-with-many-dates"
+    },
+    "204": {
+      "host": "paceeducation.com",
+      "reason": "listing-page-with-many-dates"
+    },
+    "205": {
+      "host": "paceeducation.com",
+      "reason": "listing-page-with-many-dates"
+    },
+    "209": {
+      "host": "jobs.inspirededu.com",
+      "reason": "month-only"
+    },
+    "210": {
+      "host": "jobs.inspirededu.com",
+      "reason": "month-only"
+    },
+    "211": {
+      "host": "jobs.inspirededu.com",
+      "reason": "month-only"
+    },
+    "212": {
+      "host": "jobs.inspirededu.com",
+      "reason": "month-only"
+    },
+    "213": {
+      "host": "www.misqatar.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "214": {
+      "host": "www.misqatar.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "215": {
+      "host": "www.bbs.edu.kw",
+      "reason": "not-readable-without-a-browser"
+    },
+    "216": {
+      "host": "www.bbs.edu.kw",
+      "reason": "not-readable-without-a-browser"
+    },
+    "217": {
+      "host": "www.bbs.edu.kw",
+      "reason": "not-readable-without-a-browser"
+    },
+    "218": {
+      "host": "www.bbs.edu.kw",
+      "reason": "not-readable-without-a-browser"
+    },
+    "219": {
+      "host": "www.bbs.edu.kw",
+      "reason": "not-readable-without-a-browser"
+    },
+    "220": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "221": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "222": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "223": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "224": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "225": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "226": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "228": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "229": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "231": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "234": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "237": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "239": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "240": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "242": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "243": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "244": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "245": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "255": {
+      "host": "careers.nordanglia.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "279": {
+      "host": "fa-etxx-saasfaprod1.fa.ocs.oraclecloud.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "280": {
+      "host": "fa-etxx-saasfaprod1.fa.ocs.oraclecloud.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "295": {
+      "host": "fa-etxx-saasfaprod1.fa.ocs.oraclecloud.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "296": {
+      "host": "fa-etxx-saasfaprod1.fa.ocs.oraclecloud.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "301": {
+      "host": "fa-etxx-saasfaprod1.fa.ocs.oraclecloud.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "309": {
+      "host": "fa-etxx-saasfaprod1.fa.ocs.oraclecloud.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "355": {
+      "host": "fa-etxx-saasfaprod1.fa.ocs.oraclecloud.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "357": {
+      "host": "fa-etxx-saasfaprod1.fa.ocs.oraclecloud.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "358": {
+      "host": "fa-etxx-saasfaprod1.fa.ocs.oraclecloud.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "359": {
+      "host": "fa-etxx-saasfaprod1.fa.ocs.oraclecloud.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "361": {
+      "host": "fa-etxx-saasfaprod1.fa.ocs.oraclecloud.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "365": {
+      "host": "fa-etxx-saasfaprod1.fa.ocs.oraclecloud.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "383": {
+      "host": "fa-etxx-saasfaprod1.fa.ocs.oraclecloud.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "387": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "388": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "390": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "391": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "392": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "393": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "394": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "395": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "396": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "397": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "398": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "400": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "405": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "410": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "411": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "412": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "413": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "414": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "415": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "416": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "417": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "418": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "419": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "420": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "421": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "422": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "423": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "424": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "425": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "426": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "427": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "428": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "429": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "430": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "431": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "432": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "433": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "434": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "435": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "436": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "437": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "438": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "439": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "441": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "442": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "443": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "445": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "446": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "449": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "450": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "451": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "452": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "453": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "454": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "455": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "456": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "457": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "458": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "459": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "460": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "461": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "462": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "463": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "464": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "465": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "466": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "467": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "468": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "469": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "471": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "472": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "473": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "474": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "475": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "476": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "477": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "478": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "479": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "480": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "481": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "484": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "485": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "486": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "489": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "490": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "491": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "494": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "495": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "496": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "497": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "498": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "499": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "500": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "502": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "503": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "504": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "505": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "508": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "509": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "512": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "513": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "514": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "515": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "518": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "519": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "520": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "521": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "522": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "524": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "525": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "526": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "527": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "528": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "529": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "530": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "532": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "534": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "535": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "536": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "537": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "538": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "539": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "540": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "542": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "545": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "546": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "547": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "548": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "549": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "550": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "551": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "553": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "554": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "557": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "558": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "559": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "560": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "561": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "569": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "571": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "572": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "573": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "574": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "575": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "576": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "578": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "580": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "581": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "582": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "583": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "584": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "587": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "588": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "589": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "590": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "591": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "592": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "593": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "594": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "595": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "597": {
+      "host": "careers.taaleem.ae",
+      "reason": "source-publishes-none"
+    },
+    "1043": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "1062": {
+      "host": "careers.nordanglia.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1063": {
+      "host": "careers.nordanglia.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1066": {
+      "host": "careers.nordanglia.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1069": {
+      "host": "jobs.inspirededu.com",
+      "reason": "month-only"
+    },
+    "1070": {
+      "host": "jobs.inspirededu.com",
+      "reason": "month-only"
+    },
+    "1071": {
+      "host": "jobs.inspirededu.com",
+      "reason": "month-only"
+    },
+    "1072": {
+      "host": "jobs.inspirededu.com",
+      "reason": "month-only"
+    },
+    "1075": {
+      "host": "careers.nordanglia.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1076": {
+      "host": "careers.nordanglia.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1079": {
+      "host": "careers.nordanglia.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1080": {
+      "host": "careers.nordanglia.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1174": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "1176": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "1177": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "1179": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "1180": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "1182": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "1183": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "1184": {
+      "host": "careers.gemseducation.com",
+      "reason": "source-publishes-none"
+    },
+    "1262": {
+      "host": "american-creativity-academy.skoolspotrecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1265": {
+      "host": "american-creativity-academy.skoolspotrecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1266": {
+      "host": "american-creativity-academy.skoolspotrecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1267": {
+      "host": "american-creativity-academy.skoolspotrecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1268": {
+      "host": "american-creativity-academy.skoolspotrecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1269": {
+      "host": "american-creativity-academy.skoolspotrecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1270": {
+      "host": "american-creativity-academy.skoolspotrecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1271": {
+      "host": "american-creativity-academy.skoolspotrecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1272": {
+      "host": "american-creativity-academy.skoolspotrecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1273": {
+      "host": "american-creativity-academy.skoolspotrecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1274": {
+      "host": "american-creativity-academy.skoolspotrecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1283": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "1287": {
+      "host": "islqatar.bamboohr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1288": {
+      "host": "islqatar.bamboohr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1289": {
+      "host": "islqatar.bamboohr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1290": {
+      "host": "islqatar.bamboohr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1291": {
+      "host": "islqatar.bamboohr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1292": {
+      "host": "islqatar.bamboohr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1293": {
+      "host": "islqatar.bamboohr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1294": {
+      "host": "islqatar.bamboohr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1295": {
+      "host": "islqatar.bamboohr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1296": {
+      "host": "islqatar.bamboohr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1297": {
+      "host": "islqatar.bamboohr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1298": {
+      "host": "webmaster.qis.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1299": {
+      "host": "taism.zohorecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1301": {
+      "host": "taism.zohorecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1302": {
+      "host": "taism.zohorecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1303": {
+      "host": "taism.zohorecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1312": {
+      "host": "international-schools-group.skoolspotrecruit.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1314": {
+      "host": "lyceefrancaisdjeddah.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1315": {
+      "host": "lyceefrancaisdjeddah.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1316": {
+      "host": "lyceefrancaisdjeddah.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1317": {
+      "host": "lyceefrancaisdjeddah.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1318": {
+      "host": "lyceefrancaisdjeddah.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1319": {
+      "host": "lyceefrancaisdjeddah.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1320": {
+      "host": "lyceefrancaisdjeddah.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1321": {
+      "host": "lyceefrancaisdjeddah.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1322": {
+      "host": "lyceefrancaisdjeddah.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1323": {
+      "host": "lyceefrancaisdjeddah.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1324": {
+      "host": "lyceefrancaisdjeddah.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1325": {
+      "host": "lyceefrancaisdjeddah.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1326": {
+      "host": "www.aisr.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1327": {
+      "host": "aisj.edu.sa",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1328": {
+      "host": "aisj.edu.sa",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1329": {
+      "host": "aisj.edu.sa",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1330": {
+      "host": "aisj.edu.sa",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1331": {
+      "host": "aisj.edu.sa",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1332": {
+      "host": "aisj.edu.sa",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1334": {
+      "host": "aisj.edu.sa",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1335": {
+      "host": "aisj.edu.sa",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1336": {
+      "host": "alsschools.edu.sa",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1337": {
+      "host": "alsschools.edu.sa",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1338": {
+      "host": "jobs.kfs.sch.sa",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1339": {
+      "host": "jobs.kfs.sch.sa",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1340": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1341": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1342": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1343": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1344": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1345": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1346": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1347": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1348": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1349": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1350": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1351": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1352": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1353": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1354": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1355": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1356": {
+      "host": "albassamschools.com",
+      "reason": "generic-careers-page"
+    },
+    "1366": {
+      "host": "www.mmisschools.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1367": {
+      "host": "www.mmisschools.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1368": {
+      "host": "elalsson.edu.eg",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1369": {
+      "host": "elalsson.edu.eg",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1370": {
+      "host": "elalsson.edu.eg",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1371": {
+      "host": "elalsson.edu.eg",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1372": {
+      "host": "elalsson.edu.eg",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1373": {
+      "host": "elalsson.edu.eg",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1374": {
+      "host": "elalsson.edu.eg",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1375": {
+      "host": "elalsson.edu.eg",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1376": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1377": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1378": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1379": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1380": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1381": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1382": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1383": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1384": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1385": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1386": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1387": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1388": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1389": {
+      "host": "www.gsatlas.ma",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1390": {
+      "host": "www.acsamman.edu.jo",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1391": {
+      "host": "www.acsamman.edu.jo",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1393": {
+      "host": "www.acsamman.edu.jo",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1398": {
+      "host": "jis.edu.jo",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1401": {
+      "host": "jis.edu.jo",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1402": {
+      "host": "www.nvsbh.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1403": {
+      "host": "www.nvsbh.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1404": {
+      "host": "www.nvsbh.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1405": {
+      "host": "www.nvsbh.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1406": {
+      "host": "www.capitalschoolbahrain.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1407": {
+      "host": "canadianschoolbh.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1408": {
+      "host": "canadianschoolbh.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1409": {
+      "host": "canadianschoolbh.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1410": {
+      "host": "canadianschoolbh.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1411": {
+      "host": "canadianschoolbh.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1412": {
+      "host": "canadianschoolbh.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1413": {
+      "host": "canadianschoolbh.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1414": {
+      "host": "qesbh.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1415": {
+      "host": "qesbh.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1416": {
+      "host": "qesbh.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1417": {
+      "host": "qesbh.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1418": {
+      "host": "qesbh.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1419": {
+      "host": "www.afs.edu.bh",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1420": {
+      "host": "www.afs.edu.bh",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1421": {
+      "host": "www.afs.edu.bh",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1422": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1423": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1424": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1425": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1427": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1428": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1429": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1430": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1431": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1432": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1435": {
+      "host": "mac-eg.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1436": {
+      "host": "mac-eg.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1437": {
+      "host": "mac-eg.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1438": {
+      "host": "www.gis-cairo.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1439": {
+      "host": "www.gis-cairo.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1440": {
+      "host": "asm.ac.ma",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1443": {
+      "host": "www.cesegypt.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1469": {
+      "host": "hayahacademy.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1470": {
+      "host": "www.mescairo.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1471": {
+      "host": "www.bayanschool.edu.bh",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1472": {
+      "host": "www.bayanschool.edu.bh",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1473": {
+      "host": "www.bayanschool.edu.bh",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1474": {
+      "host": "www.bayanschool.edu.bh",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1475": {
+      "host": "www.bayanschool.edu.bh",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1476": {
+      "host": "gsjc.ma",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1477": {
+      "host": "gsjc.ma",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1478": {
+      "host": "gsjc.ma",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1479": {
+      "host": "gsjc.ma",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1480": {
+      "host": "gsjc.ma",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1481": {
+      "host": "gsjc.ma",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1482": {
+      "host": "gsjc.ma",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1483": {
+      "host": "gsjc.ma",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1484": {
+      "host": "gsjc.ma",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1485": {
+      "host": "docs.google.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1486": {
+      "host": "docs.google.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1487": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1489": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1490": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1491": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1492": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1493": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1494": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1495": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1496": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1499": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1500": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1501": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1502": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1506": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1507": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1508": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1509": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1511": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1512": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1513": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1514": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1515": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1523": {
+      "host": "aus.applytojob.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1524": {
+      "host": "aus.applytojob.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1531": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1532": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1533": {
+      "host": "islqatar.bamboohr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1534": {
+      "host": "islqatar.bamboohr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1535": {
+      "host": "the-english-school.breezy.hr",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1536": {
+      "host": "the-english-school.breezy.hr",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1537": {
+      "host": "the-english-school.breezy.hr",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1541": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1542": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1543": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1544": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1545": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1546": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1547": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1548": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1549": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1550": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1551": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1552": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1553": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1554": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1555": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1557": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1558": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1559": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1561": {
+      "host": "paceeducation.com",
+      "reason": "listing-page-with-many-dates"
+    },
+    "1562": {
+      "host": "paceeducation.com",
+      "reason": "listing-page-with-many-dates"
+    },
+    "1569": {
+      "host": "paceeducation.com",
+      "reason": "listing-page-with-many-dates"
+    },
+    "1570": {
+      "host": "paceeducation.com",
+      "reason": "listing-page-with-many-dates"
+    },
+    "1571": {
+      "host": "paceeducation.com",
+      "reason": "listing-page-with-many-dates"
+    },
+    "1575": {
+      "host": "jobs.inspirededu.com",
+      "reason": "month-only"
+    },
+    "1576": {
+      "host": "jobs.inspirededu.com",
+      "reason": "month-only"
+    },
+    "1577": {
+      "host": "jobs.inspirededu.com",
+      "reason": "month-only"
+    },
+    "1578": {
+      "host": "jobs.inspirededu.com",
+      "reason": "month-only"
+    },
+    "1579": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1580": {
+      "host": "ecolealjabr.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1581": {
+      "host": "jis.edu.jo",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1582": {
+      "host": "jis.edu.jo",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1583": {
+      "host": "jis.edu.jo",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1584": {
+      "host": "jis.edu.jo",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1585": {
+      "host": "jis.edu.jo",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1586": {
+      "host": "jis.edu.jo",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1588": {
+      "host": "www.cacegypt.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1589": {
+      "host": "www.cacegypt.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1590": {
+      "host": "www.cacegypt.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1591": {
+      "host": "www.cacegypt.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1592": {
+      "host": "www.cacegypt.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1593": {
+      "host": "www.cacegypt.org",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1594": {
+      "host": "internationalschools.wd3.myworkdayjobs.com",
+      "reason": "source-publishes-none"
+    },
+    "1605": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1606": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1607": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1608": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1609": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1610": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1611": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1612": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1614": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1615": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1616": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1617": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1620": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1621": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1622": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1623": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1624": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1625": {
+      "host": "apply.workable.com",
+      "reason": "source-publishes-none"
+    },
+    "1683": {
+      "host": "careers.bsk.edu.kw",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1685": {
+      "host": "",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1687": {
+      "host": "www.cesegypt.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1688": {
+      "host": "www.gis-cairo.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1689": {
+      "host": "www.gis-cairo.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1690": {
+      "host": "isee-eg.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1691": {
+      "host": "isee-eg.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1692": {
+      "host": "isee-eg.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1693": {
+      "host": "isee-eg.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1695": {
+      "host": "fa-etxx-saasfaprod1.fa.ocs.oraclecloud.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1729": {
+      "host": "isee-eg.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1730": {
+      "host": "isee-eg.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1731": {
+      "host": "hayahacademy.com",
+      "reason": "not-readable-without-a-browser"
+    },
+    "1732": {
+      "host": "hayahacademy.com",
+      "reason": "not-readable-without-a-browser"
+    }
+  }
+}
