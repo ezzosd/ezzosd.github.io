@@ -410,8 +410,12 @@ const TG_SNAP = {};
   const typeClass = isJob ? 'type-job' : 'type-scholarship';
   const badge = isJob ? (tgLanguage === 'en' ? 'Teaching job' : 'وظيفة تعليمية') : (tgLanguage === 'en' ? 'Scholarship' : 'منحة دراسية');
   const tgTr = (typeof TGX !== 'undefined' && TGX.get) ? (TGX.get(isJob ? 'jobs' : 'scholarships', item.id) || {}) : {};
-  const title = tgLanguage === 'en' && (item.title_en || tgTr.title_en) ? (item.title_en || tgTr.title_en) : item.title;
-  const company = tgLanguage === 'en' ? tgEnglishText(item.company_en || item.company) : item.company;
+  const titleEn = item.title_en || tgTr.title_en || '';
+  const title = tgLanguage === 'en' && titleEn ? titleEn : item.title;
+  const titleFallback = tgLanguage === 'en' && !titleEn && /[\\u0600-\\u06FF]/.test(String(item.title || ''));
+  const companyEn = item.company_en || tgTr.company_en || tgEnglishText(item.company_en || item.company) || '';
+  const company = tgLanguage === 'en' ? (companyEn || item.company || '') : item.company;
+  const companyFallback = tgLanguage === 'en' && !companyEn && /[\\u0600-\\u06FF]/.test(String(item.company || ''));
   const meta = isJob ? getJobMeta(item.description) : {};
   const location = tgLanguage === 'en' ? (item.location_en || tgEnglishLocation(isJob ? item.location : (item.country || item.location))) : item.location;
   const city = tgLanguage === 'en' ? (meta.city_en || tgEnglishLocation(meta.city || '')) : (meta.city || '');
@@ -439,8 +443,8 @@ const TG_SNAP = {};
   const statusText = statuses[effectiveStatus] || (tgLanguage === 'en' ? 'Not specified' : 'الحالة غير محددة');
   return `<article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type ${typeClass}">${badge}</span>${!isJob ? `<span class="tg-status-pill tg-status-${effectiveStatus}">${escapeHtml(statusText)}</span>` : ''}</div>
-    <h3>${escapeHtml(title || (tgLanguage === 'en' ? 'Opportunity' : 'فرصة متاحة'))}</h3>
-    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> ${escapeHtml(company || (tgLanguage === 'en' ? 'Organization not specified' : 'الجهة غير محددة'))}</div>
+    <h3>${titleFallback ? '<span lang="ar" dir="rtl">' + escapeHtml(title) + '</span>' : escapeHtml(title || (tgLanguage === 'en' ? 'Opportunity' : 'فرصة متاحة'))}</h3>
+    <div class="card-company"><i class="fas fa-building" aria-hidden="true"></i> ${companyFallback ? '<span lang="ar" dir="rtl">' + escapeHtml(company) + '</span>' : escapeHtml(company || (tgLanguage === 'en' ? 'Organization not specified' : 'الجهة غير محددة'))}</div>
     ${summary ? `<p class="tg-card-summary">${escapeHtml(summary)}${summary.length >= 165 ? '…' : ''}</p>` : ''}
     <div class="card-details">
       <span><i class="fas fa-globe" aria-hidden="true"></i> ${escapeHtml(location || (tgLanguage === 'en' ? 'Not specified' : 'غير محدد'))}</span>
