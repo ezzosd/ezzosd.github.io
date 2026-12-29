@@ -176,7 +176,10 @@ const REQUIREMENT_LIKE = /\b(?:previous experience|years? of experience|must hav
 
 function applyStepsFromAd(en) {
   const steps = [];
-  for (const raw of [en.description, en.requirements].filter(Boolean).join(' ').split(/(?<=[.!?])\s+/)) {
+  // A sentence that ends inside a quotation is still a sentence: splitting only on the stop would
+  // glue a quoted requirement onto the instruction that follows it, and the pair was then dropped
+  // as one requirement.
+  for (const raw of [en.description, en.requirements].filter(Boolean).join(' ').split(/(?<=[.!?]["'\u201d\u2019]?)\s+/)) {
     const sentence = raw.replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim();
     if (sentence.length < 40 || !APPLY_WORDING.test(sentence)) continue;
     if (/^application link/i.test(sentence)) continue;
