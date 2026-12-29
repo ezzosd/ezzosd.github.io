@@ -45,6 +45,7 @@ export const GUIDES = {
   'uae-graduate-scholarships-expats': { label: 'منح الدراسات العليا في الإمارات للوافدين', desc: 'خليفة وجامعة الإمارات: الفئات والشروط.' },
   'chevening-scholarship-teachers': { label: 'منحة تشيفنينج البريطانية', desc: 'ماجستير كامل في أي تخصص: الشروط والمواعيد.' },
   'daad-masters-scholarship': { label: 'منحة DAAD للماجستير', desc: 'برنامجا المنح: الشروط والمبالغ والوثائق.' },
+  'korea-gks-graduate-scholarship': { label: 'منحة كوريا GKS للدراسات العليا', desc: 'المقاعد والمبالغ والوثائق والمواعيد.' },
 };
 
 // The one guide that fits a job in each country best. Countries without a licence guide of
@@ -120,6 +121,10 @@ export function guidesForJob(isoCode, subjectText) {
   const cheveningFit = (isoCode === 'EG' && /إنجليزي|انجليزي|الإنجليزية|لغة عربية|اللغة العربية|اجتماعيات|دراسات اجتماعية/.test(subj))
     ? ['chevening-scholarship-teachers'] : [];
   // DAAD's development-related courses fit science and computing teachers with two years in post.
+  // GKS funds graduate study in Korea for teachers in the same countries DAAD targets.
+  const gksFit = (['EG', 'SD', 'JO', 'MA', 'TN', 'DZ', 'IQ', 'PS'].includes(isoCode)
+    && ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(subj))
+    ? ['korea-gks-graduate-scholarship'] : [];
   const daadFit = (['EG', 'SD', 'JO', 'MA', 'TN', 'DZ', 'IQ', 'PS'].includes(isoCode)
     && ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(subj))
     ? ['daad-masters-scholarship'] : [];
@@ -132,7 +137,7 @@ export function guidesForJob(isoCode, subjectText) {
   // The UAE's funded graduate places are in science and technology programs.
   const uaeFunded = (isoCode === 'AE' && ['الرياضيات', 'العلوم', 'الحاسب الآلي'].includes(subj))
     ? ['uae-graduate-scholarships-expats'] : [];
-  return pick([country, subject, ...cheveningFit, ...daadFit, ...extra, ...tea, ...qatarFunded, ...saudiFunded, ...uaeFunded, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 4);
+  return pick([country, subject, ...cheveningFit, ...gksFit, ...daadFit, ...extra, ...tea, ...qatarFunded, ...saudiFunded, ...uaeFunded, 'teacher-interview-questions', 'teacher-cv-guide']).slice(0, 4);
 }
 
 export function guidesForSchool(isoCode) {
