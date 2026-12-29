@@ -51,33 +51,49 @@ function setRobots(html, noindex) {
 }
 
 const files = await walk(path.join(ROOT, 'en'));
+const translationData = JSON.parse(await readFile(path.join(ROOT, 'data', 'translations.json'), 'utf8'));
+const translatedJobs = translationData.jobs || {};
+const translatedScholarships = translationData.scholarships || {};
 let changed = 0;
 let indexed = 0;
 let kept = 0;
 let forwarding = 0;
+let thinNoindex = 0;
 for (const file of files) {
   const rel = '/' + path.relative(ROOT, file).split(path.sep).join('/');
   const html = await readFile(file, 'utf8');
   const isForwarding = /This (?:page|listing) has moved/.test(html);
+  const jobPair = /^\\/en\\/job\\/(\\d+)\\/index\\.html$/.exec(rel);
+  const scholarshipPair = /^\\/en\\/scholarship\\/(\\d+)\\/index\\.html$/.exec(rel);
+  const translation = jobPair
+    ? (translatedJobs[jobPair[1]] || {})
+    : scholarshipPair ? (translatedScholarships[scholarshipPair[1]] || {}) : {};
+  // A title and a short card summary alone are not enough for an indexable detail page.
+  // Keep the English URL available to visitors, but leave it out of Google's index until
+  // a verified English description or requirements section exists.
+  const thinEnglishDetail = Boolean(jobPair || scholarshipPair) &&
+    !String(translation.description_en || '').trim() &&
+    !String(translation.requirements_en || '').trim();
   // A scholarship that has closed is out of the index in both languages: the English page follows
   // whatever the Arabic page of the same id says, so the two can never disagree.
   let closedScholarship = false;
-  const pair = /^\/en\/scholarship\/(\d+)\/index\.html$/.exec(rel);
-  if (pair) {
+  if (scholarshipPair) {
     try {
-      const ar = await readFile(path.join(ROOT, 'scholarship', pair[1], 'index.html'), 'utf8');
-      closedScholarship = /<meta\s+name=["']robots["'][^>]*content=["']noindex/i.test(ar);
+      const ar = await readFile(path.join(ROOT, 'scholarship', scholarshipPair[1], 'index.html'), 'utf8');
+      closedScholarship = /<meta\\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(ar);
     } catch { /* No Arabic page: leave the English one indexed. */ }
   }
-  const noindex = KEEP_NOINDEX.has(rel) || isForwarding || closedScholarship;
+  const noindex = KEEP_NOINDEX.has(rel) || isForwarding || closedScholarship || thinEnglishDetail;
   if (noindex) kept += 1; else indexed += 1;
   if (isForwarding) forwarding += 1;
+  if (thinEnglishDetail) thinNoindex += 1;
   const next = setRobots(html, noindex);
   if (next !== html) { changed += 1; if (!DRY) await writeFile(file, next, 'utf8'); }
 }
 console.log('English pages: ' + files.length + ', set indexable: ' + indexed +
-  ', kept noindex (templates and forwarding stubs): ' + kept +
-  ' (forwarding stubs: ' + forwarding + '), meta changed: ' + changed);
+  ', kept noindex (templates, forwarding stubs and thin detail pages): ' + kept +
+  ' (forwarding stubs: ' + forwarding + ', thin detail pages: ' + thinNoindex +
+  '), meta changed: ' + changed);
 
 // The Arabic pages keep the reciprocal hreflang="en" alternate now that the English page is
 // indexable again. The generators write it on the pages they build; this pass restores it on the
