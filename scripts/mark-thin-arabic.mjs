@@ -92,9 +92,11 @@ for (const type of ['job', 'scholarship', 'school']) {
   const own = ownWordCount(pages);
   pages.forEach(async (p, i) => {});
   for (let i = 0; i < pages.length; i += 1) {
-    // Hand-added schools are left exactly as the generator wrote them: it already decides between
-    // index and noindex for them (EMPTY_SCHOOL_SLUGS), and this pass must not overrule that.
-    if (EXTRA_SCHOOLS.has(pages[i].rel)) continue;
+    // School pages are the generator's call alone: one rule, the length of the school's own profile
+    // in data/schools-info.json, the same for the Arabic and the English page. Measuring the rendered
+    // page here would overrule it, because a school with a full profile can still render few of its
+    // own words. Hand-added schools are covered by the same rule.
+    if (type === 'school') continue;
     // Job pages are re-measured on every run. The generator alone decides the noindex state of a
     // page that is not a live advert (expired, closed, or a merged stub): those carry no
     // JobPosting and are left exactly as generated. Everything else is measured here, so a page
