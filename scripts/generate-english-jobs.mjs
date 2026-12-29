@@ -116,6 +116,74 @@ function paragraphs(text) {
     .map((block) => '<p>' + escapeHtml(block) + '</p>').join('');
 }
 
+// ---- School block, not job description ------------------------------------
+// A school's adverts repeat the same paragraph about the school itself: its inspection record, how
+// many students it has, the curriculum, the package it offers. That text belongs to the school, so
+// it is rendered once in a school block on the page instead of sitting inside "About this role",
+// where it made twenty adverts of one school read as twenty copies of one page.
+//
+// Nothing is rewritten or shortened: only paragraphs that literally repeat across at least two of
+// the school's own adverts are moved, and they move word for word. An advert with a unique
+// description keeps it untouched.
+const SCHOOL_PARAGRAPH_MIN = 150;
+
+function splitParagraphs(text) {
+  return String(text || '').split(/\n{2,}/).map((block) => block.replace(/\s+/g, ' ').trim()).filter(Boolean);
+}
+
+function schoolProfileParagraphs(ready, slugMap) {
+  const bySchool = new Map();
+  for (const entry of ready) {
+    const slug = slugMap[String(entry.row.id)] || '';
+    if (!slug) continue;
+    if (!bySchool.has(slug)) bySchool.set(slug, []);
+    bySchool.get(slug).push(entry);
+  }
+  const profiles = new Map();
+  for (const [slug, entries] of bySchool) {
+    if (entries.length < 2) continue;
+    const counts = new Map();
+    for (const entry of entries) {
+      for (const para of splitParagraphs(entry.en.description)) {
+        if (para.length < SCHOOL_PARAGRAPH_MIN) continue;
+        counts.set(para, (counts.get(para) || 0) + 1);
+      }
+    }
+    const repeated = new Set([...counts].filter(([, n]) => n >= 2).map(([para]) => para));
+    if (repeated.size) profiles.set(slug, repeated);
+  }
+  return profiles;
+}
+
+// ---- How to apply ---------------------------------------------------------
+// The four generic steps used to be identical on every English page, which is shared text on 900
+// pages. Where the advert itself says how to apply (a portal, an account, a supporting statement,
+// an email address), those sentences are used instead, word for word, with the link taken out
+// because the apply button already carries it. An advert that states nothing keeps the general
+// steps: a page never invents a step the advert did not state.
+const GENERIC_APPLY_STEPS = [
+  'Prepare an up-to-date CV in English, plus copies of your qualifications and your teaching experience.',
+  'Read the requirements above and make sure you meet them before you apply, and note the closing date.',
+  'Apply through the employer\'s own link only, and never pay anyone to apply for or receive a job.',
+  'Keep a copy of your application and follow up by email afterwards.',
+];
+const APPLY_WORDING = /\b(applications?|apply|applying)\b/i;
+const APPLY_DETAIL = /statement|e-?mail|send|submit|portal|form|attach|cover letter|\bCV\b|resume|r\u00e9sum\u00e9|portfolio|interview|register|account|online/i;
+
+function applyStepsFromAd(en) {
+  const steps = [];
+  for (const raw of [en.description, en.requirements].filter(Boolean).join(' ').split(/(?<=[.!?])\s+/)) {
+    const sentence = raw.replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (sentence.length < 40 || !APPLY_WORDING.test(sentence)) continue;
+    if (/^application link/i.test(sentence)) continue;
+    if (!APPLY_DETAIL.test(sentence)) continue;
+    if (steps.some((seen) => seen.toLowerCase() === sentence.toLowerCase())) continue;
+    steps.push(sentence);
+    if (steps.length === 3) break;
+  }
+  return steps;
+}
+
 function short(value, n) {
   const text = String(value || '').replace(/\s+/g, ' ').trim();
   return text.length > n ? text.slice(0, n).replace(/\s+\S*$/, '') + '…' : text.replace(/[.،。]+$/, '');
@@ -148,7 +216,7 @@ function salaryEn(meta) {
   return currency + ' ' + amount + (unit ? ' ' + unit : '');
 }
 
-const CSS = '.updated{margin:0 0 18px;font-size:.85rem;color:#64748b}.faq{margin:26px 0;padding:18px 20px;background:#f7fafd;border:1px solid #e2eaf3;border-radius:16px}.faq h2{margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid #e8edf4}.faq details{border-top:1px solid #e9eff7;padding:11px 0}.faq details:first-of-type{border-top:0;padding-top:4px}.faq summary{font-weight:800;color:#102b46;cursor:pointer}.faq summary::marker{color:#d9a441}.faq p{margin:8px 0 0;color:#354a61;font-size:.95rem}*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172b43;font-family:Cairo,"Segoe UI",system-ui,Arial,sans-serif;line-height:1.85}a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:20;background:#102b46;color:#fff;padding:14px max(4%,calc((100% - 1180px)/2));min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 5px 22px rgba(16,43,70,.12)}.brand{font-size:1.25rem;font-weight:900;color:#f0c36b}.top nav{display:flex;align-items:center;gap:12px}.top nav a{font-weight:800}.top nav a:last-child{border:1px solid #64748b;border-radius:9px;padding:5px 10px}main{width:min(960px,92%);margin:30px auto 52px}.crumb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;color:#64748b;font-weight:600}.crumb a{color:#2563eb}article{position:relative;background:#fff;border:1px solid #e2eaf3;border-radius:22px;padding:clamp(22px,4.5vw,48px);box-shadow:0 16px 45px rgba(16,43,70,.075);overflow:hidden}article:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#d9a441,#2563eb)}.tag{display:inline-block;padding:5px 14px;border-radius:30px;background:#eaf2ff;color:#1d5cc2;font-size:.85rem;font-weight:800}h1{font-size:clamp(1.55rem,3.7vw,2.3rem);line-height:1.35;margin:12px 0 8px;color:#102b46;overflow-wrap:anywhere;text-wrap:balance}.org{color:#52657b;font-weight:700;margin-bottom:20px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:22px 0 28px}.fact{border:1px solid #e3eaf3;border-radius:14px;padding:14px 16px;background:#f5f8fc;min-height:78px}.fact b{display:block;color:#64748b;font-size:.8rem}.fact span{display:block;font-weight:800;overflow-wrap:anywhere}.overview{margin:18px 0;padding:14px 18px;background:#eef5fd;border-radius:14px}.overview p{margin:0}.copy{color:#354a61;font-size:.98rem;line-height:1.9;overflow-wrap:anywhere}.copy p{margin:0 0 13px}h2{font-size:1.18rem;color:#102b46;margin:28px 0 10px;padding-bottom:8px;border-bottom:1px solid #e8edf4}.howto{margin:22px 0;padding:16px 18px;background:#fff;border:1px solid #dde6f0;border-radius:14px}.howto ol{margin:0;padding-inline-start:22px}.howto a{color:#0b6bcb;font-weight:700}.apply{display:flex;justify-content:center;align-items:center;min-height:54px;margin-top:24px;padding:12px 18px;border-radius:13px;background:#0f9f75;color:#fff;font-weight:900}.source{display:inline-block;margin-top:16px;padding:8px 12px;border:1px solid #d9e5f5;border-radius:10px;background:#f6f9ff;color:#2563eb;font-weight:700}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}.actions button,.actions a.act{border:1px solid #dce6f1;background:#fff;color:#29445f;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer;display:inline-block}.actions button:hover,.actions a.act:hover{background:#f2f7fd}.related{margin-top:30px;padding-top:22px;border-top:1px solid #e5ebf3}.related-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.related-item{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.related-item strong{display:block;color:#102b46;line-height:1.5}.related-item span{display:block;color:#64748b;font-size:.85rem;margin-top:4px}.related-item:hover{border-color:#b8ccec;background:#fff}.notemp{margin:10px 0 0;font-size:.85rem;line-height:1.7;color:#64748b}.notemp a{color:#2563eb;text-decoration:underline}footer{text-align:center;color:#64748b;padding:20px;font-size:.9rem}@media(max-width:650px){.top{padding:12px 4%}.top nav{gap:8px}.top nav a{font-size:.86rem}main{margin:20px auto 36px}article{border-radius:17px;padding:22px 18px}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fact{padding:12px}.fact span{font-size:.9rem}}@media print{.top,.crumb,.actions,.apply,.source,footer{display:none!important}body{background:#fff}main{width:100%;margin:0}article{box-shadow:none;border:0;padding:0}}';
+const CSS = '.updated{margin:0 0 18px;font-size:.85rem;color:#64748b}.faq{margin:26px 0;padding:18px 20px;background:#f7fafd;border:1px solid #e2eaf3;border-radius:16px}.faq h2{margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid #e8edf4}.faq details{border-top:1px solid #e9eff7;padding:11px 0}.faq details:first-of-type{border-top:0;padding-top:4px}.faq summary{font-weight:800;color:#102b46;cursor:pointer}.faq summary::marker{color:#d9a441}.faq p{margin:8px 0 0;color:#354a61;font-size:.95rem}*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172b43;font-family:Cairo,"Segoe UI",system-ui,Arial,sans-serif;line-height:1.85}a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:20;background:#102b46;color:#fff;padding:14px max(4%,calc((100% - 1180px)/2));min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 5px 22px rgba(16,43,70,.12)}.brand{font-size:1.25rem;font-weight:900;color:#f0c36b}.top nav{display:flex;align-items:center;gap:12px}.top nav a{font-weight:800}.top nav a:last-child{border:1px solid #64748b;border-radius:9px;padding:5px 10px}main{width:min(960px,92%);margin:30px auto 52px}.crumb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;color:#64748b;font-weight:600}.crumb a{color:#2563eb}article{position:relative;background:#fff;border:1px solid #e2eaf3;border-radius:22px;padding:clamp(22px,4.5vw,48px);box-shadow:0 16px 45px rgba(16,43,70,.075);overflow:hidden}article:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#d9a441,#2563eb)}.tag{display:inline-block;padding:5px 14px;border-radius:30px;background:#eaf2ff;color:#1d5cc2;font-size:.85rem;font-weight:800}h1{font-size:clamp(1.55rem,3.7vw,2.3rem);line-height:1.35;margin:12px 0 8px;color:#102b46;overflow-wrap:anywhere;text-wrap:balance}.org{color:#52657b;font-weight:700;margin-bottom:20px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:22px 0 28px}.fact{border:1px solid #e3eaf3;border-radius:14px;padding:14px 16px;background:#f5f8fc;min-height:78px}.fact b{display:block;color:#64748b;font-size:.8rem}.fact span{display:block;font-weight:800;overflow-wrap:anywhere}.overview{margin:18px 0;padding:14px 18px;background:#eef5fd;border-radius:14px}.overview p{margin:0}.copy{color:#354a61;font-size:.98rem;line-height:1.9;overflow-wrap:anywhere}.copy p{margin:0 0 13px}h2{font-size:1.18rem;color:#102b46;margin:28px 0 10px;padding-bottom:8px;border-bottom:1px solid #e8edf4}.howto{margin:22px 0;padding:16px 18px;background:#fff;border:1px solid #dde6f0;border-radius:14px}.schoolblock{margin:22px 0;padding:16px 18px;background:#f7f9fc;border:1px solid #e2eaf3;border-radius:14px}.schoolblock h2{margin-top:0}.schoolblock p{color:#354a61;font-size:.95rem;margin:0 0 12px}.schoolblock-link{margin:0!important;font-weight:800}.schoolblock-link a{color:#1d5cc2}.howto ol{margin:0;padding-inline-start:22px}.howto a{color:#0b6bcb;font-weight:700}.apply{display:flex;justify-content:center;align-items:center;min-height:54px;margin-top:24px;padding:12px 18px;border-radius:13px;background:#0f9f75;color:#fff;font-weight:900}.source{display:inline-block;margin-top:16px;padding:8px 12px;border:1px solid #d9e5f5;border-radius:10px;background:#f6f9ff;color:#2563eb;font-weight:700}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}.actions button,.actions a.act{border:1px solid #dce6f1;background:#fff;color:#29445f;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer;display:inline-block}.actions button:hover,.actions a.act:hover{background:#f2f7fd}.related{margin-top:30px;padding-top:22px;border-top:1px solid #e5ebf3}.related-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.related-item{display:block;padding:13px 15px;border:1px solid #e2eaf3;border-radius:12px;background:#f7f9fc}.related-item strong{display:block;color:#102b46;line-height:1.5}.related-item span{display:block;color:#64748b;font-size:.85rem;margin-top:4px}.related-item:hover{border-color:#b8ccec;background:#fff}.notemp{margin:10px 0 0;font-size:.85rem;line-height:1.7;color:#64748b}.notemp a{color:#2563eb;text-decoration:underline}footer{text-align:center;color:#64748b;padding:20px;font-size:.9rem}@media(max-width:650px){.top{padding:12px 4%}.top nav{gap:8px}.top nav a{font-size:.86rem}main{margin:20px auto 36px}article{border-radius:17px;padding:22px 18px}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fact{padding:12px}.fact span{font-size:.9rem}}@media print{.top,.crumb,.actions,.apply,.source,footer{display:none!important}body{background:#fff}main{width:100%;margin:0}article{box-shadow:none;border:0;padding:0}}';
 
 function schemaScript(schema) {
   return '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>';
@@ -232,7 +300,7 @@ function renderEnglishRedirect(target) {
   ].join('');
 }
 
-function renderEnglish(row, en, related, schoolSlug) {
+function renderEnglish(row, en, related, schoolSlug, profileParagraphs) {
   const id = encodeURIComponent(String(row.id));
   const canonical = SITE + '/en/job/' + id + '/';
   const arabicUrl = SITE + '/job/' + id + '/';
@@ -259,19 +327,31 @@ function renderEnglish(row, en, related, schoolSlug) {
   else overview.push('The advert does not state a closing date, so check the school\'s own page before you apply.');
   overview.push('Pay, benefits and nationality requirements differ by employer. Only what the original advert states appears here, so confirm the rest on the official link.');
 
-  const steps = [
-    'Prepare an up-to-date CV in English, plus copies of your qualifications and your teaching experience.',
-    'Read the requirements above and make sure you meet them before you apply, and note the closing date.',
-    'Apply through the employer\'s own link only, and never pay anyone to apply for or receive a job.',
-    'Keep a copy of your application and follow up by email afterwards.',
-  ];
+  const steps = GENERIC_APPLY_STEPS;
+
+  // The school's own paragraphs leave the job description and go into the school block below.
+  // They are never dropped: the page keeps every word, in the block that owns it.
+  const descriptionParas = splitParagraphs(en.description);
+  const schoolParas = profileParagraphs ? descriptionParas.filter((para) => profileParagraphs.has(para)) : [];
+  const roleParas = profileParagraphs ? descriptionParas.filter((para) => !profileParagraphs.has(para)) : descriptionParas;
+  // Only split when the advert keeps a description of its own afterwards; a page left with nothing
+  // but a school profile stays as it is rather than becoming a stub.
+  const splitProfile = schoolParas.length > 0 && roleParas.length > 0;
+  const keptDescription = splitProfile ? roleParas.join('\n\n') : en.description;
+  const schoolBlockParas = splitProfile ? schoolParas : [];
 
   const bodyHtml = en.hasEnglishBody
-    ? '<h2>About this role</h2><div class="copy">' + (paragraphs(en.description) || '<p>The advert did not include a long description. Use the official link to read it in full.</p>') + '</div>' +
+    ? '<h2>About this role</h2><div class="copy">' + (paragraphs(keptDescription) || '<p>The advert did not include a long description. Use the official link to read it in full.</p>') + '</div>' +
       '<h2>Requirements</h2><div class="copy">' + (paragraphs(en.requirements) || '<p>Read the requirements published by the school on its official page before you apply.</p>') + '</div>'
     : '<h2>About this role</h2><div class="copy"><p>' + escapeHtml(en.summary) + '</p><p>The employer wrote this advert in Arabic, and the full text is on the Arabic page of this listing. <a href="' + arabicUrl + '">Read the full advert in Arabic</a>.</p></div>';
+  const schoolBlockHtml = schoolBlockParas.length
+    ? '<section class="schoolblock"><h2>About ' + escapeHtml(en.company || 'the school') + '</h2>' + paragraphs(schoolBlockParas.join('\n\n')) +
+      (schoolSlug ? '<p class="schoolblock-link"><a href="/en/school/' + schoolSlug + '/">The school profile and all its open roles →</a></p>' : '') +
+      '</section>'
+    : '';
+  const adApplySteps = applyStepsFromAd(en);
   const howtoHtml = expired ? '' : '<section class="howto"><h2>How to apply</h2>' + (W && W.note ? '<p>' + escapeHtml(W.note) + '</p>' : '') +
-    '<ol>' + steps.map((step) => '<li>' + step + '</li>').join('') + '</ol>' +
+    '<ol>' + (adApplySteps.length ? adApplySteps : steps).map((step) => '<li>' + escapeHtml(step) + '</li>').join('') + '</ol>' +
     '<p>Looking for more? <a href="/en/jobs/">Browse all teaching jobs</a></p></section>';
 
   const summary = en.summary.slice(0, 158);
@@ -359,7 +439,7 @@ const seoTitle = (() => {
   };
   const schema = {
     '@context': 'https://schema.org', '@type': 'JobPosting', title: en.title,
-    description: [en.description, en.requirements].filter(Boolean).join(' ') || summary,
+    description: [keptDescription, en.requirements].filter(Boolean).join(' ') || summary,
     hiringOrganization: { '@type': 'Organization', name: englishEmployerName(en.company, slugMap[String(row.id)] || '') || 'TeachGrant listing' },
     url: canonical, inLanguage: 'en', directApply: Boolean(apply), industry: 'Education',
     identifier: { '@type': 'PropertyValue', name: 'TeachGrant', value: String(row.id) },
@@ -451,7 +531,7 @@ const seoTitle = (() => {
       '<button type="button" onclick="copyLink(this)">Copy link</button></div>',
     '<div class="facts">' + facts.map((fact) => '<div class="fact"><b>' + escapeHtml(fact[0]) + '</b><span>' + escapeHtml(fact[1]) + '</span></div>').join('') + '</div>',
     '<section class="overview"><h2>Overview</h2><p>' + escapeHtml(overview.join(' ')) + '</p></section>',
-    bodyHtml + howtoHtml,
+    schoolBlockHtml + bodyHtml + howtoHtml,
     (source ? '<a class="source" href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">View the original advert ↗</a>' : ''),
     (expired ? '' : apply
       ? '<a class="apply" href="' + escapeHtml(apply) + '" target="_blank" rel="noopener noreferrer">Apply on the official website ↗</a>'
@@ -546,6 +626,12 @@ for (const [id, target] of arabicFallback) {
 }
 if (arabicForwarding) console.log('English forwarding pages to the Arabic page (no English copy): ' + arabicForwarding);
 
+const schoolProfiles = schoolProfileParagraphs(ready, slugMap);
+let profileBlocks = 0;
+for (const entry of ready) {
+  if (schoolProfiles.has(slugMap[String(entry.row.id)] || '')) profileBlocks += 1;
+}
+
 for (const entry of ready) {
   const id = String(entry.row.id);
   if (!/^\d+$/.test(id)) fail('Invalid job id encountered; refusing to generate a path.');
@@ -561,7 +647,8 @@ for (const entry of ready) {
     .slice(0, 3);
   const dir = path.join(base, id);
   await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, 'index.html'), renderEnglish(entry.row, entry.en, related, slugMap[id] || ''), 'utf8');
+  const slug = slugMap[id] || '';
+  await writeFile(path.join(dir, 'index.html'), renderEnglish(entry.row, entry.en, related, slug, schoolProfiles.get(slug) || null), 'utf8');
 }
 
 // Forwarding pages last, so a listing that still exists always wins over a merged id.
@@ -600,4 +687,5 @@ if (forwarding) console.log('English forwarding pages for merged ids: ' + forwar
 }
 
 console.log('English job pages: ' + ready.length + ' written, ' + skipped.length + ' skipped for having no English title.');
+console.log('School blocks: ' + schoolProfiles.size + ' schools, ' + profileBlocks + ' pages carry one.');
 if (skipped.length) console.log('Skipped ids: ' + skipped.slice(0, 40).join(', ') + (skipped.length > 40 ? ' …' : ''));
