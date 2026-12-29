@@ -198,7 +198,7 @@ function englishJob(row, translations) {
   const summary = String(entry.summary_en || '').trim() || short(description, 155);
   return {
     title,
-    company: employerEn(row.company),
+    company: String(entry.company_en || '').trim() || employerEn(row.company),
     country,
     countryKey,
     city,
