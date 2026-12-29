@@ -3,15 +3,15 @@
   "jobs": {
     "32": {
       "host": "dohaacademy.sch.qa",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "41": {
       "host": "dpsdubai.iycworld.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "49": {
       "host": "paceeducation.com",
-      "reason": "listing-page-with-many-dates"
+      "reason": "generic-careers-page"
     },
     "55": {
       "host": "webmaster.qis.org",
@@ -19,11 +19,11 @@
     },
     "57": {
       "host": "www.misqatar.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "58": {
       "host": "www.bbs.edu.kw",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "59": {
       "host": "jobs.inspirededu.com",
@@ -35,7 +35,7 @@
     },
     "65": {
       "host": "omanprivateschool.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "71": {
       "host": "careers.gemseducation.com",
@@ -71,7 +71,7 @@
     },
     "121": {
       "host": "www.britishschoolbahrain.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "134": {
       "host": "careers.nordanglia.com",
@@ -79,107 +79,107 @@
     },
     "161": {
       "host": "www.stepbystepqatar.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "162": {
       "host": "oxfordschoolqatar.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "163": {
       "host": "oxfordschoolqatar.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "164": {
       "host": "www.hopeschool.edu.kw",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "165": {
       "host": "www.hopeschool.edu.kw",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "166": {
       "host": "aisdubai.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "167": {
       "host": "vis.sch.qa",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "185": {
       "host": "mac-eg.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "186": {
       "host": "mac-eg.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "187": {
       "host": "mac-eg.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "188": {
       "host": "mac-eg.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "189": {
       "host": "mac-eg.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "190": {
       "host": "mac-eg.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "191": {
       "host": "hayahacademy.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "192": {
       "host": "hayahacademy.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "193": {
       "host": "hayahacademy.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "194": {
       "host": "hayahacademy.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "195": {
       "host": "hayahacademy.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "196": {
       "host": "hayahacademy.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "197": {
       "host": "paceeducation.com",
-      "reason": "listing-page-with-many-dates"
+      "reason": "generic-careers-page"
     },
     "198": {
       "host": "paceeducation.com",
-      "reason": "listing-page-with-many-dates"
+      "reason": "generic-careers-page"
     },
     "199": {
       "host": "paceeducation.com",
-      "reason": "listing-page-with-many-dates"
+      "reason": "generic-careers-page"
     },
     "200": {
       "host": "paceeducation.com",
-      "reason": "listing-page-with-many-dates"
+      "reason": "generic-careers-page"
     },
     "201": {
       "host": "paceeducation.com",
-      "reason": "listing-page-with-many-dates"
+      "reason": "generic-careers-page"
     },
     "204": {
       "host": "paceeducation.com",
-      "reason": "listing-page-with-many-dates"
+      "reason": "generic-careers-page"
     },
     "205": {
       "host": "paceeducation.com",
-      "reason": "listing-page-with-many-dates"
+      "reason": "generic-careers-page"
     },
     "209": {
       "host": "jobs.inspirededu.com",
@@ -199,103 +199,103 @@
     },
     "213": {
       "host": "www.misqatar.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "214": {
       "host": "www.misqatar.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "215": {
       "host": "www.bbs.edu.kw",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "216": {
       "host": "www.bbs.edu.kw",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "217": {
       "host": "www.bbs.edu.kw",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "218": {
       "host": "www.bbs.edu.kw",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "219": {
       "host": "www.bbs.edu.kw",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "220": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "221": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "222": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "223": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "224": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "225": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "226": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "228": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "229": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "231": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "234": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "237": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "239": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "240": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "242": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "243": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "244": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "245": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "255": {
       "host": "careers.nordanglia.com",
@@ -999,7 +999,7 @@
     },
     "1043": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "1062": {
       "host": "careers.nordanglia.com",
@@ -1123,51 +1123,51 @@
     },
     "1283": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "1287": {
       "host": "islqatar.bamboohr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1288": {
       "host": "islqatar.bamboohr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1289": {
       "host": "islqatar.bamboohr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1290": {
       "host": "islqatar.bamboohr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1291": {
       "host": "islqatar.bamboohr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1292": {
       "host": "islqatar.bamboohr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1293": {
       "host": "islqatar.bamboohr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1294": {
       "host": "islqatar.bamboohr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1295": {
       "host": "islqatar.bamboohr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1296": {
       "host": "islqatar.bamboohr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1297": {
       "host": "islqatar.bamboohr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1298": {
       "host": "webmaster.qis.org",
@@ -1195,95 +1195,95 @@
     },
     "1314": {
       "host": "lyceefrancaisdjeddah.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1315": {
       "host": "lyceefrancaisdjeddah.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1316": {
       "host": "lyceefrancaisdjeddah.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1317": {
       "host": "lyceefrancaisdjeddah.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1318": {
       "host": "lyceefrancaisdjeddah.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1319": {
       "host": "lyceefrancaisdjeddah.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1320": {
       "host": "lyceefrancaisdjeddah.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1321": {
       "host": "lyceefrancaisdjeddah.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1322": {
       "host": "lyceefrancaisdjeddah.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1323": {
       "host": "lyceefrancaisdjeddah.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1324": {
       "host": "lyceefrancaisdjeddah.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1325": {
       "host": "lyceefrancaisdjeddah.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1326": {
       "host": "www.aisr.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1327": {
       "host": "aisj.edu.sa",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1328": {
       "host": "aisj.edu.sa",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1329": {
       "host": "aisj.edu.sa",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1330": {
       "host": "aisj.edu.sa",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1331": {
       "host": "aisj.edu.sa",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1332": {
       "host": "aisj.edu.sa",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1334": {
       "host": "aisj.edu.sa",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1335": {
       "host": "aisj.edu.sa",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1336": {
       "host": "alsschools.edu.sa",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1337": {
       "host": "alsschools.edu.sa",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1338": {
       "host": "jobs.kfs.sch.sa",
@@ -1363,95 +1363,95 @@
     },
     "1366": {
       "host": "www.mmisschools.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1367": {
       "host": "www.mmisschools.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1368": {
       "host": "elalsson.edu.eg",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1369": {
       "host": "elalsson.edu.eg",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1370": {
       "host": "elalsson.edu.eg",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1371": {
       "host": "elalsson.edu.eg",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1372": {
       "host": "elalsson.edu.eg",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1373": {
       "host": "elalsson.edu.eg",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1374": {
       "host": "elalsson.edu.eg",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1375": {
       "host": "elalsson.edu.eg",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1376": {
       "host": "ecolealjabr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1377": {
       "host": "ecolealjabr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1378": {
       "host": "ecolealjabr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1379": {
       "host": "ecolealjabr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1380": {
       "host": "ecolealjabr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1381": {
       "host": "ecolealjabr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1382": {
       "host": "ecolealjabr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1383": {
       "host": "ecolealjabr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1384": {
       "host": "ecolealjabr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1385": {
       "host": "ecolealjabr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1386": {
       "host": "ecolealjabr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1387": {
       "host": "ecolealjabr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1388": {
       "host": "ecolealjabr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1389": {
       "host": "www.gsatlas.ma",
@@ -1459,15 +1459,15 @@
     },
     "1390": {
       "host": "www.acsamman.edu.jo",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1391": {
       "host": "www.acsamman.edu.jo",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1393": {
       "host": "www.acsamman.edu.jo",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1398": {
       "host": "jis.edu.jo",
@@ -1479,23 +1479,23 @@
     },
     "1402": {
       "host": "www.nvsbh.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1403": {
       "host": "www.nvsbh.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1404": {
       "host": "www.nvsbh.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1405": {
       "host": "www.nvsbh.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1406": {
       "host": "www.capitalschoolbahrain.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1407": {
       "host": "canadianschoolbh.com",
@@ -1527,35 +1527,35 @@
     },
     "1414": {
       "host": "qesbh.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1415": {
       "host": "qesbh.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1416": {
       "host": "qesbh.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1417": {
       "host": "qesbh.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1418": {
       "host": "qesbh.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1419": {
       "host": "www.afs.edu.bh",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1420": {
       "host": "www.afs.edu.bh",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1421": {
       "host": "www.afs.edu.bh",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1422": {
       "host": "apply.workable.com",
@@ -1599,23 +1599,23 @@
     },
     "1435": {
       "host": "mac-eg.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1436": {
       "host": "mac-eg.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1437": {
       "host": "mac-eg.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1438": {
       "host": "www.gis-cairo.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1439": {
       "host": "www.gis-cairo.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1440": {
       "host": "asm.ac.ma",
@@ -1623,15 +1623,15 @@
     },
     "1443": {
       "host": "www.cesegypt.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1469": {
       "host": "hayahacademy.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1470": {
       "host": "www.mescairo.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1471": {
       "host": "www.bayanschool.edu.bh",
@@ -1803,11 +1803,11 @@
     },
     "1533": {
       "host": "islqatar.bamboohr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1534": {
       "host": "islqatar.bamboohr.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "source-publishes-none"
     },
     "1535": {
       "host": "the-english-school.breezy.hr",
@@ -1895,23 +1895,23 @@
     },
     "1561": {
       "host": "paceeducation.com",
-      "reason": "listing-page-with-many-dates"
+      "reason": "generic-careers-page"
     },
     "1562": {
       "host": "paceeducation.com",
-      "reason": "listing-page-with-many-dates"
+      "reason": "generic-careers-page"
     },
     "1569": {
       "host": "paceeducation.com",
-      "reason": "listing-page-with-many-dates"
+      "reason": "generic-careers-page"
     },
     "1570": {
       "host": "paceeducation.com",
-      "reason": "listing-page-with-many-dates"
+      "reason": "generic-careers-page"
     },
     "1571": {
       "host": "paceeducation.com",
-      "reason": "listing-page-with-many-dates"
+      "reason": "generic-careers-page"
     },
     "1575": {
       "host": "jobs.inspirededu.com",
@@ -1963,31 +1963,31 @@
     },
     "1588": {
       "host": "www.cacegypt.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1589": {
       "host": "www.cacegypt.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1590": {
       "host": "www.cacegypt.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1591": {
       "host": "www.cacegypt.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1592": {
       "host": "www.cacegypt.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1593": {
       "host": "www.cacegypt.org",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1594": {
       "host": "internationalschools.wd3.myworkdayjobs.com",
-      "reason": "source-publishes-none"
+      "reason": "generic-careers-page"
     },
     "1605": {
       "host": "apply.workable.com",
@@ -2071,15 +2071,15 @@
     },
     "1687": {
       "host": "www.cesegypt.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1688": {
       "host": "www.gis-cairo.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1689": {
       "host": "www.gis-cairo.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1690": {
       "host": "isee-eg.com",
@@ -2111,11 +2111,11 @@
     },
     "1731": {
       "host": "hayahacademy.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     },
     "1732": {
       "host": "hayahacademy.com",
-      "reason": "not-readable-without-a-browser"
+      "reason": "generic-careers-page"
     }
   }
 }
