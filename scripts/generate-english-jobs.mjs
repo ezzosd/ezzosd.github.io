@@ -170,6 +170,7 @@ const EMPLOYER_EN = {
   'ASQ International (جهة توظيف لمدارس في قطر)': 'ASQ International',
   'مدارس GEMS في الإمارات (أبوظبي)': 'GEMS schools in the UAE (Abu Dhabi)',
   'ISP Middle East (شبكة مدارس في الإمارات)': 'ISP Middle East',
+  'ليسيه جان ميرموز (Mlf) – أبيدجان': 'Lycée Jean Mermoz (MLF) – Abidjan',
 };
 
 function employerEn(raw) {
