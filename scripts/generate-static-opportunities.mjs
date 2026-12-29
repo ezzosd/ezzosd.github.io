@@ -2158,6 +2158,16 @@ for (const row of jobs) {
   titleOverrides += 1;
 }
 if (titleOverrides) console.log('Corrected job titles applied: ' + titleOverrides + '.');
+const JOB_DEADLINE_OVERRIDE = await readFile(path.join(ROOT, 'data', 'job-deadlines.json'), 'utf8')
+  .then((raw) => JSON.parse(raw).jobs || {}).catch(() => ({}));
+let deadlineOverrides = 0;
+for (const row of jobs) {
+  const own = JOB_DEADLINE_OVERRIDE[String(row.id)];
+  if (typeof own !== 'string' || !own.trim()) continue;
+  row.deadline = own.trim();
+  deadlineOverrides += 1;
+}
+if (deadlineOverrides) console.log('Closing dates from the source applied: ' + deadlineOverrides + '.');
 const publicScholarships = scholarships.filter(isPublicScholarship);
 if (jobs.length < 10 || publicScholarships.length < 5) {
   fail('Supabase returned suspiciously little public content (jobs: ' + jobs.length + ', scholarships: ' + publicScholarships.length + '); no generated files were changed.');

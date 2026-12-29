@@ -47,6 +47,10 @@ const jobs = (await fetchAll('jobs')).filter(open).filter((row) => !mergedJobs.h
 // generated pages and the client-rendered cards all show the same corrected title.
 const TITLE_OVERRIDES = JSON.parse(await readFile(path.join(ROOT, 'data', 'job-titles.json'), 'utf8').catch(() => '{}')).jobs || {};
 for (const row of jobs) { const own = TITLE_OVERRIDES[String(row.id)]; if (typeof own === 'string' && own.trim()) row.title = own.trim(); }
+// Closing dates read from the advert's own page (data/job-deadlines.json). Without this a listing whose
+// source never sent a date stays open on the site forever, even after the advert has ended.
+const DEADLINE_OVERRIDES = JSON.parse(await readFile(path.join(ROOT, 'data', 'job-deadlines.json'), 'utf8').catch(() => '{}')).jobs || {};
+for (const row of jobs) { const own = DEADLINE_OVERRIDES[String(row.id)]; if (typeof own === 'string' && own.trim()) row.deadline = own.trim(); }
 const scholarships = (await fetchAll('scholarships')).filter(open).filter((row) => !mergedScholarships.has(String(row.id)));
 const settings = await fetchAll('settings', '');
 // Paid scholarship listings: data/featured.json {"scholarships":["7","12"]} (ids). Off unless an id is listed.
