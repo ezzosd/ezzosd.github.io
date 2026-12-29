@@ -262,7 +262,14 @@ function englishJob(row, translations) {
   const city = TGFilters.en(cityAr) || '';
   // Never fall back to the Arabic body on an English page: a half-Arabic page is worse than one
   // that says the rest of the advert is on the Arabic page.
-  const description = String(entry.description_en || '').trim();
+  // Some English descriptions end with the label of the apply link and nothing after it
+  // ("Application link: "), because the link itself lives in the advert's own field. A dangling
+  // label is not a sentence, so it is dropped here rather than shown to a reader or put into the
+  // structured data. Only a label with nothing behind it is removed; the rest of the text is
+  // untouched.
+  const description = String(entry.description_en || '').trim()
+    .replace(/\s*(?:Application|Apply)\s+link\s*:\s*$/i, '')
+    .trim();
   const requirements = String(entry.requirements_en || '').trim();
   const summary = String(entry.summary_en || '').trim() || short(description, 155);
   return {
