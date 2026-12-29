@@ -63,8 +63,8 @@ for (const file of files) {
   const rel = '/' + path.relative(ROOT, file).split(path.sep).join('/');
   const html = await readFile(file, 'utf8');
   const isForwarding = /This (?:page|listing) has moved/.test(html);
-  const jobPair = /^\\/en\\/job\\/(\\d+)\\/index\\.html$/.exec(rel);
-  const scholarshipPair = /^\\/en\\/scholarship\\/(\\d+)\\/index\\.html$/.exec(rel);
+  const jobPair = /^\/en\/job\/(\d+)\/index\.html$/.exec(rel);
+  const scholarshipPair = /^\/en\/scholarship\/(\d+)\/index\.html$/.exec(rel);
   const translation = jobPair
     ? (translatedJobs[jobPair[1]] || {})
     : scholarshipPair ? (translatedScholarships[scholarshipPair[1]] || {}) : {};
@@ -80,7 +80,7 @@ for (const file of files) {
   if (scholarshipPair) {
     try {
       const ar = await readFile(path.join(ROOT, 'scholarship', scholarshipPair[1], 'index.html'), 'utf8');
-      closedScholarship = /<meta\\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(ar);
+      closedScholarship = /<meta\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(ar);
     } catch { /* No Arabic page: leave the English one indexed. */ }
   }
   const noindex = KEEP_NOINDEX.has(rel) || isForwarding || closedScholarship || thinEnglishDetail;
