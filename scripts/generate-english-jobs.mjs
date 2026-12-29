@@ -344,12 +344,32 @@ function renderEnglish(row, en, related, schoolSlug, profileParagraphs) {
   // Only split when the advert keeps a description of its own afterwards; a page left with nothing
   // but a school profile stays as it is rather than becoming a stub.
   const splitProfile = schoolParas.length > 0 && roleParas.length > 0;
-  const keptDescription = splitProfile ? roleParas.join('\n\n') : en.description;
+  const descriptionAfterProfile = splitProfile ? roleParas.join('\n\n') : en.description;
   const schoolBlockParas = splitProfile ? schoolParas : [];
+
+  // A "Requirements: …" paragraph inside the advert belongs in the Requirements section, not in the
+  // middle of the role description. It is moved, not copied and not rewritten, and only when the
+  // description keeps something of its own afterwards.
+  const REQUIREMENTS_PARA = /^(requirements?|qualifications?)\b/i;
+  const descriptionBlocks = splitParagraphs(descriptionAfterProfile);
+  const movedRequirements = descriptionBlocks.filter((para) => REQUIREMENTS_PARA.test(para));
+  const roleBlocks = descriptionBlocks.filter((para) => !REQUIREMENTS_PARA.test(para));
+  const moveRequirements = movedRequirements.length > 0 && roleBlocks.length > 0;
+  const keptDescription = moveRequirements ? roleBlocks.join('\n\n') : descriptionAfterProfile;
+  // The advert's own requirements: the moved paragraph first, then a hand-written English
+  // requirements field. "See the official TES listing…" is a placeholder, not a requirement.
+  const statedRequirements = (() => {
+    const fromAdvert = movedRequirements
+      .map((para) => para.replace(REQUIREMENTS_PARA, '').replace(/^\s*[:–-]\s*/, '').trim())
+      .join(' ').trim();
+    if (fromAdvert) return fromAdvert;
+    const field = String(en.requirements || '').trim();
+    return field && !/^See the official/i.test(field) ? field : '';
+  })();
 
   const bodyHtml = en.hasEnglishBody
     ? '<h2>About this role</h2><div class="copy">' + (paragraphs(keptDescription) || '<p>The advert did not include a long description. Use the official link to read it in full.</p>') + '</div>' +
-      '<h2>Requirements</h2><div class="copy">' + (paragraphs(en.requirements) || '<p>Read the requirements published by the school on its official page before you apply.</p>') + '</div>'
+      '<h2>Requirements</h2><div class="copy">' + (paragraphs(statedRequirements) || '<p>Read the requirements published by the school on its official page before you apply.</p>') + '</div>'
     : '<h2>About this role</h2><div class="copy"><p>' + escapeHtml(en.summary) + '</p><p>The employer wrote this advert in Arabic, and the full text is on the Arabic page of this listing. <a href="' + arabicUrl + '">Read the full advert in Arabic</a>.</p></div>';
   const schoolBlockHtml = schoolBlockParas.length
     ? '<section class="schoolblock"><h2>About ' + escapeHtml(en.company || 'the school') + '</h2>' + paragraphs(schoolBlockParas.join('\n\n')) +
@@ -417,27 +437,77 @@ const seoTitle = (() => {
   const addedHtml = updatedLabel
     ? '<p class="updated">Added to the site on <time datetime="' + updatedIso + '">' + updatedLabel + '</time>' + (sourceAgeLabel ? ' · On the source: ' + sourceAgeLabel : '') + '</p>'
     : '';
-  const deadlineAnswer = expired
-    ? 'Applications for this listing have closed.'
-    : (row.deadline
-      ? 'The deadline is ' + String(row.deadline).slice(0, 10) + '.'
-      : 'The advert does not state a deadline; check the school\'s official page before applying.');
-  const placeAnswer = (en.city || en.country) ? [en.city, en.country].filter(Boolean).join(', ') + '.' : 'The advert does not state a location; check the official advert.';
-  const applyAnswer = expired
-    ? 'This listing is closed.'
-    : (apply
-      ? 'Apply on the school\'s official page through the apply button on this page. TeachGrant charges no fees.'
-      : 'The application link has not been added yet; check the official advert.');
-  const faqPairs = [
-    ['When is the deadline for this job?', deadlineAnswer],
-    ['Where is the job located?', placeAnswer],
-    ['What does the advert require?', en.requirements ? String(en.requirements).replace(/\s+/g, ' ').slice(0, 180) : 'The advert does not list requirements in detail; check the official advert.'],
-    ['Does the advert state a salary?', 'Salaries and benefits vary by school and are listed only when the original advert states a figure; check the official advert.'],
-    ['How do I apply?', applyAnswer],
+  // Every answer carries this listing's own facts: the record's deadline, city, salary and link, or
+  // the advert's own sentences. Where the advert says nothing, the answer says so in one short line
+  // instead of repeating a paragraph of general advice on all 1,400 pages.
+  const closingLabel = deadlineEn(row.deadline, '').replace(/\s*\(.*\)$/, '');
+  // A question the advert answers carries that answer. A question it does not answer is dropped,
+  // not answered with "the advert does not say": two real answers read better than five where three
+  // say nothing. The page never loses words over it (see the guard below).
+  const faqEntries = [
+    {
+      q: 'When is the deadline for this job?',
+      backed: Boolean(expired || row.deadline),
+      a: expired ? 'Applications for this listing have closed.' : 'Applications close on ' + closingLabel + '.',
+      fallback: 'The advert does not state a closing date; the school\'s own page is the place to check.',
+    },
+    {
+      q: 'Where is the job located?',
+      backed: Boolean(en.city || en.country),
+      a: [en.city, en.country].filter(Boolean).join(', ') + '.',
+      fallback: 'The advert does not state a location; check the official advert.',
+    },
+    {
+      q: 'What does the advert require?',
+      backed: Boolean(statedRequirements),
+      a: statedRequirements || '',
+      fallback: 'The advert does not list the requirements in detail; the official advert does.',
+    },
+    {
+      q: 'Does the advert state a salary?',
+      backed: Boolean(en.salary),
+      a: en.salary ? 'The advert states a salary of ' + en.salary + '.' : '',
+      fallback: 'The advert does not state a salary figure.',
+    },
+    {
+      q: 'How do I apply?',
+      backed: Boolean(expired || adApplySteps.length || apply),
+      a: expired ? 'This listing is closed.' : (adApplySteps.length
+        ? adApplySteps.slice(0, 2).join(' ')
+        : 'The advert points to the employer\'s own application page, linked from the button on this page.'),
+      fallback: 'The application link has not been added yet; check the official advert.',
+    },
   ];
-  const faqHtml = '<section class="faq"><h2>Frequently asked questions</h2>' +
-    faqPairs.map(([q, a], i) => '<details open><summary>' + escapeHtml(q) + '</summary><p>' + escapeHtml(a) + '</p></details>').join('') +
-    '</section>';
+  const renderFaq = (entries) => entries.length
+    ? '<section class="faq"><h2>Frequently asked questions</h2>' +
+      entries.map((entry) => '<details open><summary>' + escapeHtml(entry.q) + '</summary><p>' + escapeHtml(entry.a) + '</p></details>').join('') +
+      '</section>'
+    : '';
+  const visibleWords = (html) => String(html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean).length;
+  const answeredEntries = faqEntries.filter((entry) => entry.backed && entry.a);
+  const allEntries = faqEntries.map((entry) => ({ ...entry, a: entry.a || entry.fallback }));
+  // The page must not get shorter. If dropping the unanswered questions would leave fewer words on
+  // the page than it carries today, the questions stay with a one-line answer instead.
+  const faqBefore = renderFaq([
+    { q: faqEntries[0].q, a: expired ? 'Applications for this listing have closed.' : 'The deadline is ' + String(row.deadline || '').slice(0, 10) + '.' },
+    { q: faqEntries[1].q, a: allEntries[1].a },
+    { q: faqEntries[2].q, a: String(en.requirements || '').replace(/\s+/g, ' ').slice(0, 180) || faqEntries[2].fallback },
+    { q: faqEntries[3].q, a: 'Salaries and benefits vary by school and are listed only when the original advert states a figure; check the official advert.' },
+    { q: faqEntries[4].q, a: expired ? 'This listing is closed.' : (apply ? 'Apply on the school\'s official page through the apply button on this page. TeachGrant charges no fees.' : faqEntries[4].fallback) },
+  ]);
+  // "Before" is the page as the previous build rendered it: the same school block, the description
+  // with its requirements paragraph still inside it, the requirements field as it was, and the five
+  // fixed answers.
+  const bodyBefore = visibleWords(overview.join(' ')) + visibleWords(schoolBlockHtml) +
+    visibleWords('<h2>About this role</h2>' + paragraphs(roleParas.join('\n\n')) + '<h2>Requirements</h2>' + paragraphs(en.requirements)) +
+    visibleWords(howtoHtml) + visibleWords(faqBefore);
+  const bodyAfterWith = (faqHtml) => visibleWords(overview.join(' ')) + visibleWords(schoolBlockHtml) +
+    visibleWords('<h2>About this role</h2>' + paragraphs(keptDescription) + '<h2>Requirements</h2>' + paragraphs(statedRequirements)) +
+    visibleWords(howtoHtml) + visibleWords(faqHtml);
+  const trimmedFaqHtml = renderFaq(answeredEntries);
+  const fullFaqHtml = renderFaq(allEntries);
+  const faqHtml = trimmedFaqHtml && bodyAfterWith(trimmedFaqHtml) >= bodyBefore ? trimmedFaqHtml : fullFaqHtml;
+  const faqPairs = (faqHtml === trimmedFaqHtml ? answeredEntries : allEntries).map((entry) => [entry.q, entry.a]);
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -446,7 +516,7 @@ const seoTitle = (() => {
   };
   const schema = {
     '@context': 'https://schema.org', '@type': 'JobPosting', title: en.title,
-    description: [keptDescription, en.requirements].filter(Boolean).join(' ') || summary,
+    description: [keptDescription, statedRequirements].filter(Boolean).join(' ') || summary,
     hiringOrganization: { '@type': 'Organization', name: englishEmployerName(en.company, slugMap[String(row.id)] || '') || 'TeachGrant listing' },
     url: canonical, inLanguage: 'en', directApply: Boolean(apply), industry: 'Education',
     identifier: { '@type': 'PropertyValue', name: 'TeachGrant', value: String(row.id) },
