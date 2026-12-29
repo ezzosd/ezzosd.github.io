@@ -146,17 +146,6 @@
       "checked": "2026-12-24"
     },
     {
-      "slug": "gems-firstpoint-school-the-villa",
-      "name": "GEMS FirstPoint School – The Villa",
-      "cityAr": "دبي",
-      "cityEn": "Dubai",
-      "countryAr": "الإمارات العربية المتحدة",
-      "countryEn": "United Arab Emirates",
-      "iso": "AE",
-      "website": "https://www.gemsfirstpointschool-dubai.com/",
-      "checked": "2026-12-24"
-    },
-    {
       "slug": "mesaieed-international-school",
       "name": "Mesaieed International School",
       "cityAr": "مسيعيد",
@@ -209,17 +198,6 @@
       "countryEn": "United Arab Emirates",
       "iso": "AE",
       "website": "https://alrabeeh.sch.ae/",
-      "checked": "2026-12-24"
-    },
-    {
-      "slug": "etqan-global-academy-ega-doha",
-      "name": "Etqan Global Academy",
-      "cityAr": "الخيسة",
-      "cityEn": "Al Kheesa",
-      "countryAr": "قطر",
-      "countryEn": "Qatar",
-      "iso": "QA",
-      "website": "https://www.nordangliaeducation.com/ega-doha",
       "checked": "2026-12-24"
     },
     {

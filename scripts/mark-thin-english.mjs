@@ -14,7 +14,9 @@
 // ("This page has moved" / "This listing has moved"):
 // a canonical to the live school page plus an instant meta refresh. Those are duplicate
 // forwarding stubs, not content, so they stay noindex,follow even though every real English
-// page is now indexable. The school pages themselves are never touched by this rule.
+// page is now indexable. Real school pages are not decided here: each one copies the robots
+// directive of its Arabic twin, so the school index rule (the 300-word profile in
+// data/schools-info.json) is the same in both languages.
 //
 // Runs after the English generators, the head optimiser and the schema injector, before the
 // workflow commits. Idempotent.
@@ -83,10 +85,25 @@ for (const file of files) {
       closedScholarship = /<meta\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(ar);
     } catch { /* No Arabic page: leave the English one indexed. */ }
   }
-  const noindex = KEEP_NOINDEX.has(rel) || isForwarding || closedScholarship || thinEnglishDetail;
+  // A school page is one rule in both languages: the Arabic page of the same slug carries the
+  // decision the generator made from the profile in data/schools-info.json (300 words or more),
+  // and the English page follows it instead of being indexed on its own. A merged-away slug is a
+  // forwarding stub on both sides, so it stays out of the index here too.
+  let schoolMirror = null;
+  const schoolPair = /^\/en\/school\/([^/]+)\/index\.html$/.exec(rel);
+  if (schoolPair) {
+    try {
+      const ar = await readFile(path.join(ROOT, 'school', schoolPair[1], 'index.html'), 'utf8');
+      const arRobots = /<meta\s+name=["']robots["'][^>]*content=["']([^"']*)["']/i.exec(ar);
+      if (arRobots) schoolMirror = /noindex/i.test(arRobots[1]);
+    } catch { /* No Arabic twin: leave the page as it is. */ }
+  }
+  const noindex = KEEP_NOINDEX.has(rel) || isForwarding || closedScholarship || thinEnglishDetail ||
+    schoolMirror === true;
   if (noindex) kept += 1; else indexed += 1;
   if (isForwarding) forwarding += 1;
   if (thinEnglishDetail) thinNoindex += 1;
+  if (schoolMirror === true && !isForwarding) thinNoindex += 1;
   const next = setRobots(html, noindex);
   if (next !== html) { changed += 1; if (!DRY) await writeFile(file, next, 'utf8'); }
 }
