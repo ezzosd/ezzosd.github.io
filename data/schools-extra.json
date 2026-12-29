@@ -135,17 +135,6 @@
       "checked": "2026-12-24"
     },
     {
-      "slug": "the-american-international-school-muscat",
-      "name": "The American International School of Muscat",
-      "cityAr": "مسقط",
-      "cityEn": "Muscat",
-      "countryAr": "عُمان",
-      "countryEn": "Oman",
-      "iso": "OM",
-      "website": "https://www.taism.com/",
-      "checked": "2026-12-24"
-    },
-    {
       "slug": "mesaieed-international-school",
       "name": "Mesaieed International School",
       "cityAr": "مسيعيد",
@@ -231,28 +220,6 @@
       "countryEn": "Qatar",
       "iso": "QA",
       "website": "https://www.hamiltoninternationalschool.qa/",
-      "checked": "2026-12-24"
-    },
-    {
-      "slug": "our-own-english-high-school-dubai",
-      "name": "GEMS Our Own English High School – Dubai",
-      "cityAr": "دبي",
-      "cityEn": "Dubai",
-      "countryAr": "الإمارات العربية المتحدة",
-      "countryEn": "United Arab Emirates",
-      "iso": "AE",
-      "website": "https://www.gemsoo-dubai.com/",
-      "checked": "2026-12-24"
-    },
-    {
-      "slug": "gems-founders-school",
-      "name": "GEMS Founders School – Dubai",
-      "cityAr": "دبي",
-      "cityEn": "Dubai",
-      "countryAr": "الإمارات العربية المتحدة",
-      "countryEn": "United Arab Emirates",
-      "iso": "AE",
-      "website": "https://www.gemsfoundersschool-dubai.com/",
       "checked": "2026-12-24"
     },
     {
