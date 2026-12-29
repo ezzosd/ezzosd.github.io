@@ -37,6 +37,11 @@ const NATIONAL_ONLY = new Set(
   await readFile(path.join(ROOT, 'data', 'national-only-adverts.json'), 'utf8')
     .then((raw) => (JSON.parse(raw).jobs || []).map(String)).catch(() => []),
 );
+// The language the employer wrote the advert in, per listing id. It decides whether an English
+// page may say "the employer wrote this advert in Arabic": an advert whose source is English or
+// French is not an Arabic advert, whatever the site's own Arabic page says.
+const SOURCE_LANGUAGE = await readFile(path.join(ROOT, 'data', 'job-source-language.json'), 'utf8')
+  .then((raw) => JSON.parse(raw)).catch(() => ({}));
 const POOLED_ADVERTS = new Set(
   await readFile(path.join(ROOT, 'data', 'pooled-adverts.json'), 'utf8')
     .then((raw) => (JSON.parse(raw).jobs || []).map(String)).catch(() => []),
@@ -275,6 +280,7 @@ function englishJob(row, translations) {
   // label is not a sentence, so it is dropped here rather than shown to a reader or put into the
   // structured data. Only a label with nothing behind it is removed; the rest of the text is
   // untouched.
+  const howToApply = String(entry.how_to_apply_en || '').trim();
   const description = String(entry.description_en || '').trim()
     .replace(/\s*(?:Application|Apply)\s+link\s*:\s*$/i, '')
     .trim();
@@ -288,6 +294,7 @@ function englishJob(row, translations) {
     city,
     description,
     requirements,
+    howToApply,
     hasEnglishBody: Boolean(description || requirements),
     summary,
     curriculum: CURRICULUM_EN[String(meta.curriculum || '').toLowerCase()] || '',
@@ -378,13 +385,22 @@ function renderEnglish(row, en, related, schoolSlug, profileParagraphs) {
   const bodyHtml = en.hasEnglishBody
     ? '<h2>About this role</h2><div class="copy">' + (paragraphs(keptDescription) || '<p>The advert did not include a long description. Use the official link to read it in full.</p>') + '</div>' +
       '<h2>Requirements</h2><div class="copy">' + (paragraphs(statedRequirements) || '<p>Read the requirements published by the school on its official page before you apply.</p>') + '</div>'
-    : '<h2>About this role</h2><div class="copy"><p>' + escapeHtml(en.summary) + '</p><p>The employer wrote this advert in Arabic, and the full text is on the Arabic page of this listing. <a href="' + arabicUrl + '">Read the full advert in Arabic</a>.</p></div>';
+    : '<h2>About this role</h2><div class="copy"><p>' + escapeHtml(en.summary) + '</p>' +
+      (String(SOURCE_LANGUAGE[String(row.id)] || 'ar') === 'ar'
+        ? '<p>The employer wrote this advert in Arabic, and the full text is on the Arabic page of this listing. <a href="' + arabicUrl + '">Read the full advert in Arabic</a>.</p>'
+        : '<p>The employer published this advert on its own page, and the full text and the application form are there.</p>') + '</div>';
   const schoolBlockHtml = schoolBlockParas.length
     ? '<section class="schoolblock"><h2>About ' + escapeHtml(en.company || 'the school') + '</h2>' + paragraphs(schoolBlockParas.join('\n\n')) +
       (schoolSlug ? '<p class="schoolblock-link"><a href="/en/school/' + schoolSlug + '/">The school profile and all its open roles →</a></p>' : '') +
       '</section>'
     : '';
-  const adApplySteps = applyStepsFromAd(en);
+  // The advert's own "how to apply" text, when the page has it, is the steps: split on line
+  // breaks and sentence ends, and keep each step as the advert wrote it.
+  const statedApplySteps = String(en.howToApply || '')
+    .split(/\n+|(?<=[.!?])\s+/)
+    .map((step) => step.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim())
+    .filter((step) => step.length > 12);
+  const adApplySteps = statedApplySteps.length ? statedApplySteps.slice(0, 6) : applyStepsFromAd(en);
   const howtoHtml = expired ? '' : '<section class="howto"><h2>How to apply</h2>' + (W && W.note ? '<p>' + escapeHtml(W.note) + '</p>' : '') +
     '<ol>' + (adApplySteps.length ? adApplySteps : steps).map((step) => '<li>' + escapeHtml(step) + '</li>').join('') + '</ol>' +
     '<p>Looking for more? <a href="/en/jobs/">Browse all teaching jobs</a></p></section>';
