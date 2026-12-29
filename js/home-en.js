@@ -308,11 +308,11 @@ async function loadJobsLive() {
   const tgTr = (typeof TGX !== 'undefined' && TGX.get) ? (TGX.get(isJob ? 'jobs' : 'scholarships', item.id) || {}) : {};
   const titleEn = item.title_en || tgTr.title_en || '';
   const title = tgLanguage === 'en' && titleEn ? titleEn : item.title;
-  const titleFallback = tgLanguage === 'en' && !titleEn && /[\u0600-\u06FF]/.test(String(item.title || ''));
+  const titleFallback = tgLanguage === 'en' && /[\u0600-\u06FF]/.test(String(title || ''));
   const _en = (typeof TGX !== 'undefined' && TGX.en) ? TGX : null;
   const companyEn = item.company_en || tgTr.company_en || (tgFiltersApi().en(item.company) || '') || (_en ? _en.en(item.company) : '') || '';
   const company = tgLanguage === 'en' ? (companyEn || item.company || '') : item.company;
-  const companyFallback = tgLanguage === 'en' && !companyEn && /[\u0600-\u06FF]/.test(String(item.company || ''));
+  const companyFallback = tgLanguage === 'en' && /[\u0600-\u06FF]/.test(String(company || ''));
   const location = tgLanguage === 'en' ? (item.location_en || (isJob ? (tgFiltersApi().en(String(item.location||'').split(/[،,]/).pop().trim()) || (_en ? _en.en(String(item.location||'').split(/[،,]/).pop()) : '')) : (tgTr.country_en || tgTr.location_en)) || '') : item.location;
   const meta = isJob ? getJobMeta(item.description) : {};
   const city = tgLanguage === 'en' ? (meta.city_en || (tgFiltersApi().en(meta.city) || '') || (_en ? _en.en(meta.city) : '') || '') : (meta.city || '');
