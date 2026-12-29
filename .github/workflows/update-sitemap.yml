@@ -30,6 +30,7 @@ on:
       - 'scripts/mark-thin-english.mjs'
       - 'scripts/fix-hreflang.mjs'
       - 'scripts/lib/en-school-names.mjs'
+      - '.github/workflows/update-sitemap.yml'
       - 'tg-filters.js'
       - 'scripts/inject-job-insights.mjs'
       - 'scripts/site-footer.mjs'
@@ -55,9 +56,11 @@ on:
 permissions:
   contents: write
 
+# Every run rebuilds from the newest main and is safe to repeat. A newer source/workflow
+# change supersedes an older queued or stuck run instead of waiting behind stale work.
 concurrency:
   group: update-sitemap
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   sitemap:
