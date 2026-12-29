@@ -30,6 +30,7 @@ on:
       - 'scripts/mark-thin-english.mjs'
       - 'scripts/fix-hreflang.mjs'
       - 'scripts/lib/en-school-names.mjs'
+      - 'tg-filters.js'
       - 'scripts/inject-job-insights.mjs'
       - 'scripts/site-footer.mjs'
       - 'scripts/generate-success-stories.mjs'
