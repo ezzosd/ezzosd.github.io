@@ -30,6 +30,13 @@
   var tf = [];    // URL filter: subject words
   var tl = '';
 
+  // A record's location is a full place string ('الدوحة، قطر'); the country filter groups them by
+  // country, so one option per country, the way the page has always listed them.
+  function countryOf(location) {
+    if (window.TGFilters && window.TGFilters.countryOf) return window.TGFilters.countryOf(location);
+    return location || '';
+  }
+
   function safe(x) {
     return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -90,7 +97,8 @@
   function fillFilters() {
     var locations = {}, roles = {}, curricula = {}, curriculumCount = {};
     state.index.forEach(function (r) {
-      if (r.l && !locations[r.l]) { locations[r.l] = 1; addOption(countrySel, r.l, r.l); }
+      var co = countryOf(r.l);
+      if (co && !locations[co]) { locations[co] = 1; addOption(countrySel, co, co); }
       var role = categoryOf(r);
       if (role && !roles[role]) { roles[role] = 1; addOption(roleSel, role, role); }
       if (r.cu && !curricula[r.cu]) { curricula[r.cu] = 1; curriculumCount[r.cu] = 0; }
@@ -145,7 +153,7 @@
     var role = roleSel ? roleSel.value : '';
     var curriculum = curSel ? curSel.value : '';
     return state.index.filter(function (r) {
-      if (country && r.l !== country) return false;
+      if (country && countryOf(r.l) !== country) return false;
       if (role && categoryOf(r) !== role) return false;
       if (curriculum && r.cu !== curriculum) return false;
       if (loc.length && !loc.some(function (w) { return norm(r.l).indexOf(w) >= 0; })) return false;
