@@ -22,6 +22,16 @@ function words(html) {
 function h1(html) { const m = /<h1>([\s\S]*?)<\/h1>/.exec(html); return m ? m[1].replace(/\s+/g, ' ').trim() : ''; }
 function schoolHref(html) { const m = /href="(\/school\/[^"]+\/)"/.exec(html); return m ? m[1] : ''; }
 function jobHrefs(html) { return [...html.matchAll(/href="(\/job\/\d+\/)"/g)].map(m => m[1]); }
+// The advert's own application link. Two adverts with different links are different offers even
+// when the school and the title match: Mission laïque française publishes the same post twice, once
+// "Offre de détachement réservée aux personnels titulaires" for tenured French civil servants and
+// once as an open recruitment, and merging those hid one route from the people it was meant for.
+function applyHref(html) {
+  const m = /<a class="apply" href="([^"]+)"/.exec(html) || /href="(https?:\/\/[^"]+)"/.exec(html);
+  return m ? m[1].trim().replace(/\/$/, '') : '';
+}
+// A page that quotes the détachement line is that route and must never be merged with the open one.
+function isDetachement(html) { return /Offre de d[ée]tachement r[ée]serv[ée]e aux personnels titulaires/i.test(html); }
 
 function redirectPage(target, label) {
   return '<!doctype html><html lang="ar" dir="rtl" ' + STUB_MARK + '="1"><head><meta charset="utf-8">' +
@@ -103,7 +113,9 @@ for (const [id, p] of pages) {
   // Key Stage 1 and Key Stage 2 ads, and merging those deleted a real vacancy.
   const role = title.trim().toLowerCase();
   const school = schoolHref(p.html) || (parts.length > 1 ? parts[parts.length - 1].trim().toLowerCase() : title.toLowerCase());
-  const key = school + '||' + role;
+  // Same school and same title is not enough: the application link has to match too, and the two
+  // MLF routes (détachement against open recruitment) are never the same advert.
+  const key = school + '||' + role + '||' + applyHref(p.html) + '||' + (isDetachement(p.html) ? 'detachement' : 'open');
   if (!groups.has(key)) groups.set(key, []);
   groups.get(key).push({ id, words: words(p.html) });
 }
