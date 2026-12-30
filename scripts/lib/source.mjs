@@ -19,10 +19,10 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const cache = new Map();
 
 // Listings added by hand while the database is unreachable live in data/<name>-extra.json, in the
-// same row shape. The sync only ever writes data/<name>.json, so a successful pull replaces the
+// same row shape. jobs-en takes the same treatment so a hand-added listing keeps its English page. The sync only ever writes data/<name>.json, so a successful pull replaces the
 // snapshot and leaves these alone; the build reads both. A row whose advert is already in the
 // snapshot is skipped, so the same advert can be hand-added and later pulled without a double page.
-const EXTRA_TABLES = new Set(['jobs', 'scholarships']);
+const EXTRA_TABLES = new Set(['jobs', 'scholarships', 'jobs-en']);
 const linkKey = (row) => String(row && (row.apply_link || row.link) || '').trim().toLowerCase().replace(/\/+$/, '');
 
 async function readExtra(name) {

@@ -1,0 +1,18 @@
+{
+  "_comment": "English rows for listings added by hand in data/jobs-extra.json, in the same shape as data/jobs-en.json. Read by scripts/lib/source.mjs and merged into jobs-en by id and apply link, so a hand-added listing gets an English page as well as an Arabic one.",
+  "rows": [
+    {
+      "id": 900001,
+      "title": "Learning Support Assistant (LSA) | GEMS British International School Madinaty",
+      "company": "GEMS British International School Madinaty",
+      "location": "Cairo, Egypt",
+      "country": "Egypt",
+      "type": "Full-time",
+      "curriculum": "",
+      "category": "Education support",
+      "summary": "Learning Support Assistant (LSA) at GEMS British International School Madinaty in Cairo, Egypt, for the 2026-2027 academic year, posted on the group's official Workable careers portal on 2026-12-09. The advert covers supporting students with diverse learning needs, helping build and maintain Individual Education Plans, adapting lessons and resources with teachers, monitoring progress and encouraging positive social interaction. It asks for a degree or relevant qualification in education, special education or a related field, prefers earlier experience as a learning support assistant, and offers a tuition discount for dependents, medical insurance and transport.",
+      "deadline": "",
+      "closedNeutral": false
+    }
+  ]
+}
