@@ -68,6 +68,12 @@ const CLOSED_NEUTRAL = new Set(
     .catch(() => []),
 );
 
+// Adverts the user decided to take down on 30 Dec 2026 because their source page is closed. The page
+// itself stays: it says the application has ended, carries no apply button and is noindex, so an old
+// link still lands somewhere useful. The ids also leave the listing, the hubs and the sitemap.
+const ARCHIVED_JOB_IDS = new Set(
+  JSON.parse(await readFile(path.join(ROOT, 'data', 'archived-job-ids.json'), 'utf8')).jobs.map(String),
+);
 // National-only adverts: the employer restricts the post to citizens of the country.
 const NATIONAL_ONLY = new Set(
   await readFile(path.join(ROOT, 'data', 'national-only-adverts.json'), 'utf8')
@@ -1846,6 +1852,17 @@ async function writeGenerated(kind, rows, relatedRows = rows) {
       if (!oldContent.includes(GENERATED_MARKER)) continue;
       // Forwarding pages for merged ids carry their own job; leave them alone.
       if (oldContent.includes('data-tg-merged')) continue;
+      // An archived advert keeps its page by the user's decision: it says the application has
+      // ended, drops the apply button and is noindex. It must never be deleted like a stale stub.
+      if (kind === 'job' && ARCHIVED_JOB_IDS.has(name.name)) {
+        const archived = staleItemFromPage(oldContent, name.name);
+        if (archived) {
+          await writeFile(oldFile, renderPage(kind, archived, relatedRows.filter((row) => !isExpired(row)), { closedByRemoval: true, meta: archived.meta, siblingShared }), 'utf8');
+        } else {
+          await writeFile(oldFile, renderGone(kind), 'utf8');
+        }
+        continue;
+      }
       // No record behind this page at all: take the page down instead of leaving a closed stub.
       if (PRUNE_STALE[kind] && !retained.has(name.name)) {
         await rm(path.join(base, name.name), { recursive: true, force: true });
@@ -2226,7 +2243,7 @@ if (jobs.length < 10 || publicScholarships.length < 5) {
 // A merged id is never rendered as a listing of its own, even while its source row still exists:
 // it gets the forwarding page from data/redirects.json instead, so it cannot show up as a
 // duplicate listing, in hub cards, in related links or in the sitemap.
-const archivedJobIds = new Set(JSON.parse(await readFile(path.join(ROOT, 'data', 'archived-job-ids.json'), 'utf8')).jobs.map(String));
+const archivedJobIds = ARCHIVED_JOB_IDS;
 const jobRedirects = redirectsFor('job');
 const scholarshipRedirects = redirectsFor('scholarship');
 const liveJobs = jobs.filter((row) => !archivedJobIds.has(String(row.id)) && !jobRedirects[String(row.id)]);
