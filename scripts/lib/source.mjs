@@ -18,6 +18,41 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 
 const cache = new Map();
 
+// Listings added by hand while the database is unreachable live in data/<name>-extra.json, in the
+// same row shape. The sync only ever writes data/<name>.json, so a successful pull replaces the
+// snapshot and leaves these alone; the build reads both. A row whose advert is already in the
+// snapshot is skipped, so the same advert can be hand-added and later pulled without a double page.
+const EXTRA_TABLES = new Set(['jobs', 'scholarships']);
+const linkKey = (row) => String(row && (row.apply_link || row.link) || '').trim().toLowerCase().replace(/\/+$/, '');
+
+async function readExtra(name) {
+  let parsed;
+  try {
+    parsed = JSON.parse(await readFile(path.join(ROOT, 'data', name + '-extra.json'), 'utf8'));
+  } catch {
+    return [];
+  }
+  const rows = Array.isArray(parsed) ? parsed : parsed && parsed.rows;
+  return Array.isArray(rows) ? rows : [];
+}
+
+function mergeExtra(base, extra) {
+  if (!extra.length) return base;
+  const ids = new Set(base.map((row) => String(row && row.id)));
+  const links = new Set(base.map(linkKey).filter(Boolean));
+  const merged = base.slice();
+  for (const row of extra) {
+    if (!row || typeof row !== 'object') continue;
+    const id = String(row.id == null ? '' : row.id);
+    const link = linkKey(row);
+    if (!id || ids.has(id) || (link && links.has(link))) continue;
+    ids.add(id);
+    if (link) links.add(link);
+    merged.push(row);
+  }
+  return merged;
+}
+
 // Reads data/<name>.json and returns its rows array. Every snapshot is {rows:[...]}; a bare array
 // is accepted too so a hand-edited file cannot break the build.
 export async function readTable(name) {
@@ -37,8 +72,9 @@ export async function readTable(name) {
   }
   const rows = Array.isArray(parsed) ? parsed : parsed && parsed.rows;
   if (!Array.isArray(rows)) throw new Error('data/' + name + '.json holds no rows array.');
-  cache.set(name, rows);
-  return rows;
+  const all = EXTRA_TABLES.has(name) ? mergeExtra(rows, await readExtra(name)) : rows;
+  cache.set(name, all);
+  return all;
 }
 
 // Writes the snapshot back in the same shape. No timestamp: a file that changes on every run makes
