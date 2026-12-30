@@ -25,6 +25,10 @@
   var EMPTY = '<div class="empty tg-owl-empty"><img src="/owl/t3.webp" alt="" width="110" height="165"><span>لا توجد نتائج مطابقة الآن.</span></div>';
   var BADGE = '<span class="tg-feat" style="display:inline-block;background:#d9a441;color:#172b43;font-weight:800;font-size:12px;line-height:1;padding:5px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle">إعلان مميز</span>';
 
+  // The number the build printed into the page (the count of listings that have an indexable page).
+  // The heading above the filters carries the same figure, so an unfiltered view must not replace it
+  // with the number of rows the index happens to hold.
+  var buildCount = countEl ? countEl.textContent : '';
   var state = { index: null, pending: null, cards: {}, chunks: {}, limit: PAGE };
   var loc = [];   // URL filter: a city/region list
   var tf = [];    // URL filter: subject words
@@ -178,7 +182,15 @@
     if (!state.index) return;
     var list = matches();
     if (window.tgSetHubCount) window.tgSetHubCount(list.length);
-    if (countEl) countEl.textContent = 'الوظائف المتاحة: ' + list.length + (tf.length && tl ? ' · المادة: ' + tl : '');
+    var filtered = !!(qInput && qInput.value) || !!(countrySel && countrySel.value) ||
+      !!(roleSel && roleSel.value) || !!(curSel && curSel.value) || loc.length > 0 || tf.length > 0;
+    if (countEl) {
+      // Unfiltered: keep the build's figure, which the heading repeats. Filtered: the number of
+      // listings that match what the visitor asked for.
+      countEl.textContent = filtered
+        ? 'الوظائف المتاحة: ' + list.length + (tf.length && tl ? ' · المادة: ' + tl : '')
+        : buildCount;
+    }
     if (!list.length) { grid.innerHTML = EMPTY; moreBtn.hidden = true; return; }
     var visible = list.slice(0, state.limit);
     loadCards(visible, !(countrySel && countrySel.value)).then(function () {
