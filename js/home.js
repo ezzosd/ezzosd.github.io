@@ -171,13 +171,25 @@
         }
         // Arabic counted noun: 3-10 takes the plural, everything else the singular.
         function tgArUnit(n, one, few) { const k = Number(n) || 0; return (k >= 3 && k <= 10) ? few : one; }
+        // The number the build printed counts the listings that actually have an indexable page -
+        // the same set the sitemap lists. The rows loaded in the browser can run ahead of it between
+        // builds, and printing both put two different job counts on one page (the stats block said
+        // 1,332 while the map legend under it said 1,294). Keep the build's figure when the page
+        // carries one, and fall back to the loaded rows only when it does not.
+        function tgBuiltTotal(id) {
+            const el = document.getElementById(id);
+            const m = el && String(el.textContent || '').match(/([\d,]+)/);
+            const n = m ? Number(m[1].replace(/,/g, '')) : 0;
+            return Number.isFinite(n) && n > 0 ? n : 0;
+        }
+        const TG_JOBS_TOTAL = tgBuiltTotal('tgStatJobs') || tgBuiltTotal('count');
         function updatePlatformStats() {
             try { renderLatestRails(); heroFillSelects(); } catch (e) { console.error(e); }
             const jobsEl = document.getElementById('tgStatJobs');
             const scholarshipsEl = document.getElementById('tgStatScholarships');
             const countriesEl = document.getElementById('tgStatCountries');
             const locale = tgLanguage === 'en' ? 'en' : 'ar';
-            if (jobsEl) jobsEl.textContent = jobsData.length.toLocaleString(locale);
+            if (jobsEl) jobsEl.textContent = (TG_JOBS_TOTAL || jobsData.length).toLocaleString(locale);
             if (scholarshipsEl) scholarshipsEl.textContent = scholarshipsData.length.toLocaleString(locale);
             if (countriesEl) { const F = tgFiltersApi(); const keys = new Set(); jobsData.concat(scholarshipsData).forEach(x => { const key = F.countryOf(x && x.location); if (key) keys.add(key); }); countriesEl.textContent = keys.size.toLocaleString(locale); }
         }
@@ -804,7 +816,7 @@ const TG_SNAP = {};
                         if (!jobsGrid.children.length) {
                             jobsGrid.innerHTML = "<div class='tg-owl-empty'><img src='/owl/t3.webp' alt='' width='110' height='165' loading='lazy'><p>لا توجد وظائف تطابق عوامل البحث والتصفية.</p></div>";
                         }
-                        tgMore(jobsGrid, fJobs.length, 'jobs'); document.getElementById('jobsCount').textContent = tgLanguage === 'en' ? 'Showing ' + jobsGrid.querySelectorAll('.card').length + ' of ' + jobsData.length + ' jobs' : 'عرض ' + jobsGrid.querySelectorAll('.card').length + ' من أصل ' + jobsData.length + ' ' + tgArUnit(jobsData.length, 'وظيفة', 'وظائف');
+                        tgMore(jobsGrid, fJobs.length, 'jobs'); document.getElementById('jobsCount').textContent = tgLanguage === 'en' ? 'Showing ' + jobsGrid.querySelectorAll('.card').length + ' of ' + (TG_JOBS_TOTAL || jobsData.length) + ' jobs' : 'عرض ' + jobsGrid.querySelectorAll('.card').length + ' من أصل ' + (TG_JOBS_TOTAL || jobsData.length) + ' ' + tgArUnit(TG_JOBS_TOTAL || jobsData.length, 'وظيفة', 'وظائف');
                     } catch (jobsRenderError) {
                         console.error('TeachGrant jobs rendering error:', jobsRenderError);
                         if (!jobsGrid.querySelector('.card')) jobsGrid.innerHTML = '<p class="loading-text" role="alert">تعذر عرض الوظائف. يرجى تحديث الصفحة.</p>';
