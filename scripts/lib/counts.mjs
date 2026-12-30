@@ -38,12 +38,34 @@ async function indexable(dir) {
   return out;
 }
 
+// The listings the site counts and offers: an open advert whose page is indexable and that has not
+// been merged into another one. Both the printed numbers and the files the hubs read in the browser
+// come from this one set, so the heading, the counter and "عرض المزيد" cannot disagree.
+export async function openIndexableJobIds(ROOT, knownArIds = null) {
+  const [arIds, rows] = await Promise.all([
+    knownArIds || indexable(path.join(ROOT, 'job')),
+    readFile(path.join(ROOT, 'data', 'jobs.json'), 'utf8').then((raw) => JSON.parse(raw).rows || []).catch(() => []),
+  ]);
+  const merged = JSON.parse(await readFile(path.join(ROOT, 'data', 'redirects.json'), 'utf8').catch(() => '{}'));
+  const mergedJobs = new Set(Object.keys((merged && merged.jobs) || {}).map(String));
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+  const openIds = new Set(rows
+    .filter((row) => !mergedJobs.has(String(row.id)))
+    .filter((row) => {
+      const deadline = String(row.deadline || '').slice(0, 10);
+      return !deadline || deadline >= today;
+    })
+    .map((row) => String(row.id)));
+  return new Set([...arIds].filter((id) => openIds.has(id)));
+}
+
 export async function computeCounts(ROOT) {
   const [arIds, enIds, scholarshipIds] = await Promise.all([
     indexable(path.join(ROOT, 'job')),
     indexable(path.join(ROOT, 'en', 'job')),
     indexable(path.join(ROOT, 'scholarship')),
   ]);
+  const countedJobIds = await openIndexableJobIds(ROOT, arIds);
 
   // Country comes from the listing's own place text, through the same resolver the pages use, so a
   // country hub's number cannot drift from the adverts that hub actually shows.
@@ -74,8 +96,7 @@ export async function computeCounts(ROOT) {
   const enByCountry = {};
   let arTotal = 0;
   let enTotal = 0;
-  for (const id of arIds) {
-    if (!openIds.has(id)) continue;
+  for (const id of countedJobIds) {
     arTotal += 1;
     const slug = countryById.get(id);
     if (slug) arByCountry[slug] = (arByCountry[slug] || 0) + 1;

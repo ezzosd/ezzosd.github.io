@@ -20,6 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readTable } from './lib/source.mjs';
 import { isoCountry } from './lib/country-iso.mjs';
+import { openIndexableJobIds } from './lib/counts.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHUNK = 60;
@@ -101,11 +102,11 @@ const featuredScholarships = new Set(((await readJson('featured', {})).scholarsh
 
 const open = (row) => { const d = String(row.deadline || '').slice(0, 10); return !d || d >= today; };
 
-const arPages = await indexablePages(path.join(ROOT, 'job'));
+// The same set scripts/lib/counts.mjs counts, so the hub cannot hold a listing the page's own
+// number leaves out (or the other way round).
+const offered = await openIndexableJobIds(ROOT);
 const jobs = jobRows
-  .filter((row) => !mergedJobs.has(String(row.id)))
-  .filter(open)
-  .filter((row) => arPages.has(String(row.id)))
+  .filter((row) => offered.has(String(row.id)))
   .map((row) => {
     const id = String(row.id);
     const job = { ...row };
