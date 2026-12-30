@@ -13,6 +13,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { isoCountry } from './country-iso.mjs';
+import { readTable } from './source.mjs';
 
 // The country hubs the site publishes, by ISO code. Egypt has a hub but no HUB_COUNTRY entry in the
 // page generator, so it is listed here rather than being silently left out of the count.
@@ -44,7 +45,9 @@ async function indexable(dir) {
 export async function openIndexableJobIds(ROOT, knownArIds = null) {
   const [arIds, rows] = await Promise.all([
     knownArIds || indexable(path.join(ROOT, 'job')),
-    readFile(path.join(ROOT, 'data', 'jobs.json'), 'utf8').then((raw) => JSON.parse(raw).rows || []).catch(() => []),
+    // readTable merges data/jobs-extra.json, the hand-added adverts that never reach the database
+    // snapshot. Reading data/jobs.json here directly dropped their pages from every printed number.
+    readTable('jobs').catch(() => []),
   ]);
   const merged = JSON.parse(await readFile(path.join(ROOT, 'data', 'redirects.json'), 'utf8').catch(() => '{}'));
   const mergedJobs = new Set(Object.keys((merged && merged.jobs) || {}).map(String));
@@ -69,7 +72,7 @@ export async function computeCounts(ROOT) {
 
   // Country comes from the listing's own place text, through the same resolver the pages use, so a
   // country hub's number cannot drift from the adverts that hub actually shows.
-  const rows = JSON.parse(await readFile(path.join(ROOT, 'data', 'jobs.json'), 'utf8')).rows || [];
+  const rows = await readTable('jobs').catch(() => []);
 
   // A page can outlive its advert: a closed listing keeps its page and drops out of the lists. The
   // sitemap counts open adverts with an indexable page, so the counters use the same rule rather
