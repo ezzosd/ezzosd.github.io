@@ -1899,21 +1899,21 @@ async function writeGenerated(kind, rows, relatedRows = rows) {
   // Any numeric id the site has ever used with no listing of its own gets a redirect page to the
   // hub. Without this a deleted listing's old link is a 404 for every id nobody remembered to list,
   // which is exactly what Search Console kept reporting.
-  // Ids added by hand live in data/<kind>-extra.json and start at 900001: they sit far outside the
-  // database's dense id range, so they neither raise this ceiling nor need a hub redirect (their own
-  // page is written above). Without this the loop filled 1..900001 and wrote 898,576 pages.
-  const handAdded = new Set(await readFile(path.join(ROOT, 'data', kind + '-extra.json'), 'utf8')
-    .then((raw) => (JSON.parse(raw).rows || []).map((row) => String(row.id)))
-    .catch(() => []));
-  const numeric = [];
-  for (const name of await readdir(base, { withFileTypes: true })) {
-    if (name.isDirectory() && /^\d+$/.test(name.name) && !handAdded.has(name.name)) numeric.push(Number(name.name));
-  }
-  for (const row of rows) {
-    const id = String(row.id);
-    if (/^\d+$/.test(id) && !handAdded.has(id)) numeric.push(Number(id));
-  }
-  const top = numeric.length ? numeric.reduce((a, b) => (b > a ? b : a), 0) : 0;
+  // The ceiling of this fill loop comes from the database's own snapshot and nothing else. It is
+  // not read from the folders on disk (a stray folder must never raise it) and not from the rows
+  // above (readTable merges data/<table>-extra.json into them, and those ids start at 900001).
+  // The table name is spelled out: an earlier version built it from `kind` and read a file that
+  // does not exist, which left the ceiling at 900001 and wrote 898,576 pages on 30 Dec 2026.
+  const table = kind === 'job' ? 'jobs' : 'scholarships';
+  const synced = await readFile(path.join(ROOT, 'data', table + '.json'), 'utf8')
+    .then((raw) => (JSON.parse(raw).rows || []))
+    .catch(() => []);
+  const top = synced.reduce((a, row) => {
+    const id = String(row && row.id != null ? row.id : '');
+    if (!/^\d+$/.test(id)) return a;
+    const n = Number(id);
+    return n > a && n < 900000 ? n : a;
+  }, 0);
   const forwarded = new Set(Object.keys(redirects));
   const goneTitle = kind === 'job' ? 'هذا الإعلان لم يعد متاحًا' : 'هذه المنحة لم تعد متاحة';
   let filled = 0;
