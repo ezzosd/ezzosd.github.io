@@ -381,11 +381,19 @@ for (const id of arabicIds) {
 }
 if (toArabic) console.log('English forwarding pages to the Arabic scholarship page: ' + toArabic);
 // Any remaining numeric id in the range the site has used forwards to the English hub.
+// The ceiling comes from the database snapshot alone: data/scholarships.json is what the sync
+// writes, while data/scholarships-extra.json holds hand-added ids from 900001 up. Reading the
+// rows or the folders here filled 1..900003 and wrote 899,723 pages on 30 Dec 2026.
 {
-  const numeric = [];
-  for (const name of await readdir(base, { withFileTypes: true })) if (name.isDirectory() && /^\d+$/.test(name.name)) numeric.push(Number(name.name));
-  for (const row of detail) if (/^\d+$/.test(String(row.id))) numeric.push(Number(row.id));
-  const top = numeric.length ? Math.max(...numeric) : 0;
+  const synced = await readFile(path.join(ROOT, 'data', 'scholarships.json'), 'utf8')
+    .then((raw) => (JSON.parse(raw).rows || []))
+    .catch(() => []);
+  const top = synced.reduce((a, row) => {
+    const id = String(row && row.id != null ? row.id : '');
+    if (!/^\d+$/.test(id)) return a;
+    const n = Number(id);
+    return n > a && n < 900000 ? n : a;
+  }, 0);
   let filled = 0;
   for (let n = 1; n <= top; n += 1) {
     const id = String(n);

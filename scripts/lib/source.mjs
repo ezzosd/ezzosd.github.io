@@ -22,7 +22,7 @@ const cache = new Map();
 // same row shape. jobs-en takes the same treatment so a hand-added listing keeps its English page. The sync only ever writes data/<name>.json, so a successful pull replaces the
 // snapshot and leaves these alone; the build reads both. A row whose advert is already in the
 // snapshot is skipped, so the same advert can be hand-added and later pulled without a double page.
-const EXTRA_TABLES = new Set(['jobs', 'scholarships', 'jobs-en']);
+const EXTRA_TABLES = new Set(['jobs', 'scholarships', 'jobs-en', 'scholarships-en']);
 const linkKey = (row) => String(row && (row.apply_link || row.link) || '').trim().toLowerCase().replace(/\/+$/, '');
 
 async function readExtra(name) {
