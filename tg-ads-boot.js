@@ -23,11 +23,27 @@
     }
     w.removeEventListener('scroll', load, true);
   }
+  // AdSense (and with it Auto ads) stays off the pages that carry too little of their own text.
+  // A page under 300 words of its own visible text, or a page the build marked noindex, gets
+  // analytics but no ad request, so the ad code never sits on a thin page.
+  function thinPage() {
+    try {
+      var r = d.querySelector('meta[name="robots"]');
+      if (r && /noindex/i.test(r.getAttribute('content') || '')) return true;
+      var m = d.querySelector('main') || d.body;
+      var text = m ? (m.innerText || m.textContent || '') : '';
+      var words = text.match(/[\p{L}\p{N}]+/gu);
+      return !words || words.length < 300;
+    } catch (e) {
+      return false;
+    }
+  }
   function load() {
     if (done) return;
     done = true;
     off();
     try { add(GA, false); } catch (e) {}
+    if (thinPage()) return;
     try { add(AS, true); } catch (e) {}
   }
   for (var i = 0; i < events.length; i++) {

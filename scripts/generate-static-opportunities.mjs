@@ -688,9 +688,9 @@ const SCHOOL_SLUG_BY_EMPLOYER = new Map([
   ['الثانوية الفرنسية الدولية أندريه مالرو (LFIAM) – الرباط', 'lfiam'],
   ['الليسيه الفرنسي الدولي أندريه مالرو (Mlf) – الرباط', 'lfiam'],
   ['الثانوية الفرنسية الدولية أندريه مالرو', 'lfiam'],
-  ['الليسيه الفرنسي الدولي لويس ماسينيون كازا أنفا (Mlf) – الدار البيضاء', 'mlf-2'],
-  ['الثانوية الفرنسية الدولية لويس ماسينيون كازا أنفا', 'mlf-2'],
-  ['الثانوية الفرنسية الدولية لويس ماسينيون – كازا أنفا، الدار البيضاء', 'mlf-2'],
+  ['الليسيه الفرنسي الدولي لويس ماسينيون كازا أنفا (Mlf) – الدار البيضاء', 'mlf-4'],
+  ['الثانوية الفرنسية الدولية لويس ماسينيون كازا أنفا', 'mlf-4'],
+  ['الثانوية الفرنسية الدولية لويس ماسينيون – كازا أنفا، الدار البيضاء', 'mlf-4'],
   ['الليسيه الفرنسي الدولي لويس ماسينيون (Mlf) – الدار البيضاء', 'mlf-6'],
   ['الثانوية الفرنسية الدولية لويس ماسينيون – الدار البيضاء', 'mlf-6'],
   ["Lycée Léon l'Africain – الدار البيضاء", 'lycee-leon-l-africain'],
@@ -714,6 +714,12 @@ const SCHOOL_SLUG_BY_EMPLOYER = new Map([
   ['GSJC', 'groupe-scolaire-jacques-chirac'],
   ['École Al Jabr', 'ecole-al-jabr'],
   ['Écoles Al Jabr – دار بوعزة، الدار البيضاء', 'ecole-al-jabr'],
+  ['الليسيه الفرنسي الدولي بأكادير (Mlf)', 'lfia-mlfmonde'],
+  ['الليسيه الفرنسي الدولي أوديت دي بويغودو (Mlf) – الدخلة', 'mlf-3'],
+  ['مدرسة بول باسكون (Mlf) – العيون', 'mlf-7'],
+  ['مدرسة فرنسية شريكة للأيفي – الدار البيضاء', 'school-16'],
+  ['Aldar Education – أكاديمية العين البريطانية', 'al-ain-british-academy'],
+  ['Mubarak Bin Mohammed Cycle 2 Charter School', 'aldar-education-4'],
 ].map(([name, slug]) => [schoolKey(name), slug]));
 // One spelling carries no town and is posted for two different schools, so the advert's own town
 // decides which page it belongs to.
@@ -723,7 +729,7 @@ const SCHOOL_SLUG_BY_EMPLOYER_AND_TOWN = new Map([
 // The name each merged page keeps in its H1 and title, so a page that already ranks keeps its name.
 const SCHOOL_DISPLAY_NAME = new Map([
   ['lfiam', 'الثانوية الفرنسية الدولية أندريه مالرو (LFIAM) – الرباط'],
-  ['mlf-2', 'الليسيه الفرنسي الدولي لويس ماسينيون كازا أنفا (Mlf) – الدار البيضاء'],
+  ['mlf-4', 'الليسيه الفرنسي الدولي لويس ماسينيون كازا أنفا (Mlf) – الدار البيضاء'],
   ['mlf-6', 'الليسيه الفرنسي الدولي لويس ماسينيون (Mlf) – الدار البيضاء'],
   ['lycee-leon-l-africain', "Lycée Léon l'Africain – الدار البيضاء"],
   ['lycee-leon-l-africain-2', "Lycée Léon l'Africain – الرباط"],
