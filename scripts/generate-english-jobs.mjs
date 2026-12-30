@@ -661,6 +661,11 @@ const [jobs, translations, redirects, schoolSlugs, schoolCities] = await Promise
   readFile(path.join(ROOT, 'data', 'school-cities.json'), 'utf8').then((raw) => JSON.parse(raw).schools || {}).catch(() => ({})),
 ]);
 const mergedJobs = new Set(Object.keys((redirects && redirects.jobs) || {}).map((id) => String(id).trim()));
+// A listing archived because its advert page closed keeps its Arabic page (marked انتهى التقديم) but
+// gets no English copy: the English URL forwards to the Arabic page, so it never shows an open
+// vacancy that no longer exists.
+const ARCHIVED = new Set(await readFile(path.join(ROOT, 'data', 'archived-job-ids.json'), 'utf8')
+  .then((raw) => (JSON.parse(raw).jobs || []).map(String)).catch(() => []));
 const slugMap = schoolSlugs.map || {};
 // Careers copy is on for every school (approved 18 Dec 2026); the switch keeps one place to turn
 // it off if it ever needs to be reverted.
@@ -670,6 +675,7 @@ const CAREERS_COPY = true;
 // page's language switch never points at a 404.
 const live = jobs.filter((row) => !isExpired(row))
   .filter((row) => !mergedJobs.has(String(row.id)))
+  .filter((row) => !ARCHIVED.has(String(row.id)))
   .filter((row) => !CLOSED_NEUTRAL.has(String(row.id)))
   .filter((row) => !POOLED_ADVERTS.has(String(row.id)))
   .filter((row) => !NATIONAL_ONLY.has(String(row.id)));
