@@ -14,6 +14,7 @@ on:
       - 'scripts/merge-duplicate-jobs.mjs'
       - 'scripts/generate-listings.mjs'
       - 'scripts/sync-source-data.mjs'
+      - 'scripts/generate-client-data.mjs'
       - 'scripts/lib/source.mjs'
       - 'js/hub.js'
       - 'js/hub-more.js'
@@ -188,6 +189,12 @@ jobs:
       - name: Write the site counters from one source
         run: node scripts/sync-counts.mjs
 
+      # The files the hubs read in the browser. Built after the counters and the sitemap because the
+      # set they hold is the set every printed number counts: a listing is offered in /jobs/ only when
+      # its page is indexable. This also rewrites the hub's first screen of cards from that list.
+      - name: Build the client listing data (index and card files)
+        run: node scripts/generate-client-data.mjs
+
       - name: Generate the RSS feed of new listings
         run: node scripts/generate-feed.mjs
 
@@ -239,6 +246,8 @@ jobs:
             node scripts/mark-thin-english.mjs
             node scripts/fix-hreflang.mjs
             node scripts/generate-sitemap.mjs
+            node scripts/sync-counts.mjs
+            node scripts/generate-client-data.mjs
             node scripts/generate-feed.mjs
             # Same guard as before the commit: the regenerated map after taking the newest main
             # must pass too, or this run stops without pushing.

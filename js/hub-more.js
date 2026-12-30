@@ -45,18 +45,22 @@
     return chunks[key];
   }
 
+  // The index holds the listings the hub offers (those with an indexable page). A country page also
+  // carries ids from the wider open set, so the batch is narrowed to what the index has: the label
+  // then counts cards that really exist.
   function load(batch) {
     return loadIndex().then(function (map) {
+      var usable = batch.filter(function (id) { return !!map[String(id)]; });
       var want = {};
-      batch.forEach(function (id) {
+      usable.forEach(function (id) {
         var row = map[String(id)];
-        if (row) want[row.k + '/' + (Math.floor(row.p / CHUNK) + 1)] = 1;
+        want[row.k + '/' + (Math.floor(row.p / CHUNK) + 1)] = 1;
       });
       var keys = Object.keys(want);
       return Promise.all(keys.map(loadChunk)).then(function (lists) {
         var byId = {};
         lists.forEach(function (rows) { rows.forEach(function (row) { byId[String(row.i)] = row; }); });
-        return batch.map(function (id) { return byId[String(id)]; }).filter(Boolean);
+        return { rows: usable.map(function (id) { return byId[String(id)]; }).filter(Boolean), usable: usable };
       });
     });
   }
@@ -85,17 +89,29 @@
     btn.textContent = 'عرض المزيد (' + shown + ' من ' + total + ')';
   }
 
+  var narrowed = false;
   btn.addEventListener('click', function () {
     if (!pending.length) return;
     btn.disabled = true;
     var batch = pending.slice(0, PAGE);
-    load(batch).then(function (rows) {
+    load(batch).then(function (result) {
+      var rows = result.rows;
+      if (!narrowed) {
+        // First click: drop the ids this country page lists that the hub does not offer, so the
+        // remaining count matches the cards the visitor will actually get.
+        narrowed = true;
+        loadIndex().then(function (map) {
+          pending = pending.filter(function (id) { return !!map[String(id)]; });
+          total = shown + pending.length;
+          label();
+        });
+      }
       var html = '';
       rows.forEach(function (row) { html += card(row); });
       if (!html) throw new Error('nothing rendered');
       box.insertAdjacentHTML('beforeend', html);
       pending = pending.slice(PAGE);
-      shown += batch.length;
+      shown += result.usable.length;
       btn.disabled = false;
       if (!pending.length) {
         var wrap = btn.parentNode;
