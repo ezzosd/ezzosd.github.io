@@ -394,8 +394,28 @@ function renderEnglish(row, en, related, schoolSlug, profileParagraphs) {
   // Same rule as the Arabic pages: the employer goes before the title is shortened, and the title
   // itself only ever loses whole words.
   const EN_TITLE_CONNECTORS = new Set(['at','in','on','for','of','and','the','a','an','to','with','by','from','as','or','–','-','—','|',',']);
+const balanceParens = (value) => {
+  // A shortened title must never leave an opening bracket hanging: "Teacher (Middle" reads as a
+  // broken title in a search result, so the unfinished bracket group goes with the words cut.
+  let text = String(value || '');
+  while ((text.match(/\(/g) || []).length > (text.match(/\)/g) || []).length) {
+    const cut = text.lastIndexOf('(');
+    if (cut < 0) break;
+    text = text.slice(0, cut);
+  }
+  return text;
+};
+const cutEmployerTail = (value) => {
+  // The employer sits after " | " in the source title. A shortened title may keep a whole employer
+  // name, but never one word of it: "Teacher | GEMS" is a cut name, "Teacher | Yas American" is not.
+  const text = String(value || '');
+  const cut = text.lastIndexOf(' | ');
+  if (cut < 0) return text;
+  const tail = text.slice(cut + 3).trim().split(' ').filter(Boolean);
+  return tail.length < 2 ? text.slice(0, cut) : text;
+};
 const trimEnTitleTail = (value) => {
-  const words = String(value || '').trim().split(' ').filter(Boolean);
+  const words = cutEmployerTail(balanceParens(value)).trim().split(' ').filter(Boolean);
   while (words.length && EN_TITLE_CONNECTORS.has(words[words.length - 1])) words.pop();
   return words.join(' ');
 };
