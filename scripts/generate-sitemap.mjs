@@ -213,14 +213,24 @@ const schoolUrls = [
 // Guide pages are hand-written HTML, so they are listed from their folders with the page's own
 // last-modified date. They get a sitemap of their own: a small, rarely changing file Google can
 // read on its own schedule instead of waiting behind 1,271 job URLs.
+//
+// The date comes from the page's own Article schema (dateModified, then datePublished), which is
+// written for each guide when it is created. The article:modified_time / article:published_time
+// meta tags are only the fallback: a new guide copied from another guide's template used to keep
+// the template's meta dates, which put the template's date into the sitemap (AUC, published
+// 2026-12-30, was listed as 2026-12-24).
 const guideSlugs = await indexableDirs('guides');
 const guideUrls = [];
 for (const slug of guideSlugs) {
   let lastmod = '';
   try {
     const html = await readFile(path.join(ROOT, 'guides', slug, 'index.html'), 'utf8');
-    const meta = html.match(/<meta property="article:modified_time" content="([\d-]{10})"/);
-    if (meta) lastmod = '<lastmod>' + meta[1] + '</lastmod>';
+    const schema = html.match(/"dateModified"\s*:\s*"([\d]{4}-[\d]{2}-[\d]{2})"/)
+      || html.match(/"datePublished"\s*:\s*"([\d]{4}-[\d]{2}-[\d]{2})"/);
+    const meta = html.match(/<meta property="article:modified_time" content="([\d-]{10})"/)
+      || html.match(/<meta property="article:published_time" content="([\d-]{10})"/);
+    const date = (schema && schema[1]) || (meta && meta[1]) || '';
+    if (date) lastmod = '<lastmod>' + date + '</lastmod>';
   } catch {}
   guideUrls.push('  <url><loc>' + SITE + '/guides/' + slug + '/' + '</loc>' + lastmod + '<changefreq>monthly</changefreq><priority>0.7</priority></url>');
 }
