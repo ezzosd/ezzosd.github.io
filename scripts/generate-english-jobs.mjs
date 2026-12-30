@@ -777,10 +777,22 @@ if (forwarding) console.log('English forwarding pages for merged ids: ' + forwar
 // Any numeric id with no English page left after the passes above forwards to the English hub, so a
 // removed vacancy's English URL is never a 404.
 {
+  // Ids added by hand live in data/jobs-extra.json and start at 900001. They are not part of the
+  // database's dense id range, so they neither raise the ceiling of this fill loop nor get a
+  // forwarding page here: their own page is written above. Filling 1..900001 wrote 898,576 hub
+  // pages and killed the build on 30 Dec 2026.
+  const handAdded = new Set(await readFile(path.join(ROOT, 'data', 'jobs-extra.json'), 'utf8')
+    .then((raw) => (JSON.parse(raw).rows || []).map((row) => String(row.id)))
+    .catch(() => []));
   const numeric = [];
-  for (const name of await readdir(base, { withFileTypes: true })) if (name.isDirectory() && /^\d+$/.test(name.name)) numeric.push(Number(name.name));
-  for (const row of jobs) if (/^\d+$/.test(String(row.id))) numeric.push(Number(row.id));
-  const top = numeric.length ? Math.max(...numeric) : 0;
+  for (const name of await readdir(base, { withFileTypes: true })) {
+    if (name.isDirectory() && /^\d+$/.test(name.name) && !handAdded.has(name.name)) numeric.push(Number(name.name));
+  }
+  for (const row of jobs) {
+    const id = String(row.id);
+    if (/^\d+$/.test(id) && !handAdded.has(id)) numeric.push(Number(id));
+  }
+  const top = numeric.length ? numeric.reduce((a, b) => (b > a ? b : a), 0) : 0;
   let filled = 0;
   for (let n = 1; n <= top; n += 1) {
     const id = String(n);
