@@ -248,7 +248,11 @@ function employerEn(raw) {
 
 function englishJob(row, translations) {
   const entry = (translations.jobs || {})[String(row.id)] || {};
-  const title = String(entry.title_en || row.title_en || '').trim();
+  // data/translations.json is written by the sync, so a listing added by hand (data/jobs-extra.json)
+  // has no entry there. Its English row in data/jobs-en-extra.json carries the title, company and
+  // summary instead, and that is what gives the hand-added listing an English page.
+  const fallback = EN_EXTRA.get(String(row.id)) || {};
+  const title = String(entry.title_en || row.title_en || fallback.title || '').trim();
   if (!title) return null;
   const meta = jobMeta(row.description);
   const location = String(row.location || '').trim();
@@ -269,10 +273,10 @@ function englishJob(row, translations) {
     .replace(/\s*(?:Application|Apply)\s+link\s*:\s*$/i, '')
     .trim();
   const requirements = String(entry.requirements_en || '').trim();
-  const summary = String(entry.summary_en || '').trim() || short(description, 155);
+  const summary = String(entry.summary_en || '').trim() || String(fallback.summary || '').trim() || short(description, 155);
   return {
     title,
-    company: String(entry.company_en || '').trim() || employerEn(row.company),
+    company: String(entry.company_en || '').trim() || String(fallback.company || '').trim() || employerEn(row.company),
     country,
     countryKey,
     city,
@@ -660,6 +664,10 @@ const [jobs, translations, redirects, schoolSlugs, schoolCities] = await Promise
   readFile(path.join(ROOT, 'data', 'school-slugs.json'), 'utf8').then((raw) => JSON.parse(raw)).catch(() => ({})),
   readFile(path.join(ROOT, 'data', 'school-cities.json'), 'utf8').then((raw) => JSON.parse(raw).schools || {}).catch(() => ({})),
 ]);
+// English rows of hand-added listings, keyed by id. Read through the same table reader as the rest
+// of the build, so data/jobs-en-extra.json is merged in exactly like data/jobs-en.json.
+const EN_EXTRA = new Map((await fetchAll('jobs-en')).map((r) => [String(r && r.id), r || {}]));
+
 const mergedJobs = new Set(Object.keys((redirects && redirects.jobs) || {}).map((id) => String(id).trim()));
 // A listing archived because its advert page closed keeps its Arabic page (marked انتهى التقديم) but
 // gets no English copy: the English URL forwards to the Arabic page, so it never shows an open
