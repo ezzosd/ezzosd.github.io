@@ -13,6 +13,10 @@ on:
       - 'scripts/lib/country-iso.mjs'
       - 'scripts/merge-duplicate-jobs.mjs'
       - 'scripts/generate-listings.mjs'
+      - 'scripts/sync-source-data.mjs'
+      - 'scripts/lib/source.mjs'
+      - 'js/hub.js'
+      - 'js/hub-more.js'
       - 'scripts/generate-job-pagination.mjs'
       - 'scripts/lib/sibling-trim.mjs'
       - 'scripts/guides-links.mjs'
@@ -71,6 +75,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      # The build reads its listings from data/jobs.json and data/scholarships.json. This pull is
+      # the only step that talks to Supabase; when the database refuses it keeps the files it has
+      # and exits 0, so the build always continues from the snapshots in the repo.
+      - name: Refresh the listing snapshots from the database
+        run: node scripts/sync-source-data.mjs
 
       - name: Generate static opportunity pages
         run: node scripts/generate-static-opportunities.mjs
@@ -212,6 +222,7 @@ jobs:
             sleep $((attempt * 10))
             git fetch origin main
             git reset --hard origin/main
+            node scripts/sync-source-data.mjs
             node scripts/generate-static-opportunities.mjs
             node scripts/merge-duplicate-jobs.mjs
             node scripts/inject-job-insights.mjs

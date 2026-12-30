@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { computeCounts } from './lib/counts.mjs';
+import { readTable } from './lib/source.mjs';
 const TGFilters = createRequire(import.meta.url)('../tg-filters.js');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,8 +24,6 @@ const SITEMAP = path.join(ROOT, 'sitemap.xml');
 const SITE = 'https://teachgrant.tech';
 
 // Public (publishable) values, the same ones already shipped in index.html.
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://dutpuwqybdzhjbiwrvcc.supabase.co';
-const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk';
 
 const ID_ENTRY = /\/(job|scholarship)\.html\?id=|\/(job|scholarship)\/\d+\//;
 
@@ -33,26 +32,13 @@ function fail(message) {
   process.exit(1);
 }
 
-async function fetchAll(table, columns) {
-  const rows = [];
-  const pageSize = 1000;
-  for (let from = 0; ; from += pageSize) {
-    const url = `${SUPABASE_URL}/rest/v1/${table}?select=${columns}&order=created_at.desc,id.desc`;
-    const res = await fetch(url, {
-      headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-        Range: `${from}-${from + pageSize - 1}`,
-        'Range-Unit': 'items',
-      },
-    });
-    if (!res.ok) fail(`Supabase "${table}" request failed with HTTP ${res.status}`);
-    const page = await res.json();
-    if (!Array.isArray(page)) fail(`Unexpected response for "${table}"`);
-    rows.push(...page);
-    if (page.length < pageSize) break;
-  }
-  return rows;
+// Listings come from the repo snapshot, not the database (see scripts/sync-source-data.mjs).
+// The projection is kept so the caller asks for the same shape it always did.
+async function fetchAll(table, columns = '*') {
+  const rows = await readTable(table);
+  if (columns === '*') return rows;
+  const keys = columns.split(',').map((key) => key.trim()).filter(Boolean);
+  return rows.map((row) => Object.fromEntries(keys.map((key) => [key, row[key]])));
 }
 
 async function loadData() {

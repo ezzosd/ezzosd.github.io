@@ -139,6 +139,10 @@ def job_urls():
     snapshot = os.path.join(ROOT, "data", "jobs.json")
     if os.path.exists(snapshot):
         rows = json.load(open(snapshot, encoding="utf-8")).get("rows", [])
+        # data/jobs.json is the whole table (closed listings included), so the pool is filtered
+        # here: an expired page must not take one of the 200 daily submissions.
+        today = dt.date.today().isoformat()
+        rows = [r for r in rows if not str(r.get("deadline") or "")[:10] or str(r.get("deadline"))[:10] >= today]
         rows.sort(key=lambda r: str(r.get("created_at") or ""), reverse=True)
         for row in rows:
             url = f"{SITE}/job/{row['id']}/"
