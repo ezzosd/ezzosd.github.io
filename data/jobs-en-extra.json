@@ -194,6 +194,71 @@
       "summary": "Secondary school director post covering grades 6 to 12 at the International School of Boston, a partner of the Mlf network, open to any corps or function, starting 1 July 2027 with a 4 January 2027 deadline.",
       "deadline": "2027-01-04",
       "closedNeutral": false
+    },
+    {
+      "id": 900100,
+      "title": "Primary Music Teacher - British School Al Khubairat (BSAK), Abu Dhabi",
+      "company": "British School Al Khubairat (BSAK)",
+      "location": "Abu Dhabi, United Arab Emirates",
+      "country": "United Arab Emirates",
+      "type": "Full-time · Teaching",
+      "curriculum": "British",
+      "category": "Teaching",
+      "summary": "Primary music teacher covering Early Years to Key Stage 2 from September 2027 at BSAK in Abu Dhabi, closing 3 January 2027; the music department teaches about 680 instrumental students with 16 full-time specialists.",
+      "deadline": "2027-01-03",
+      "closedNeutral": false
+    },
+    {
+      "id": 900101,
+      "title": "Secondary Mathematics Teacher - British School Al Khubairat (BSAK), Abu Dhabi",
+      "company": "British School Al Khubairat (BSAK)",
+      "location": "Abu Dhabi, United Arab Emirates",
+      "country": "United Arab Emirates",
+      "type": "Full-time · Teaching",
+      "curriculum": "British",
+      "category": "Teaching",
+      "summary": "Secondary maths teacher from 1 September 2027 at BSAK, closing 3 January 2027; UK teaching qualification, at least three years of subject teaching and the ability to teach A Level to Year 13 are required.",
+      "deadline": "2027-01-03",
+      "closedNeutral": false
+    },
+    {
+      "id": 900102,
+      "title": "Design & Technology Teacher - British School Al Khubairat (BSAK), Abu Dhabi",
+      "company": "British School Al Khubairat (BSAK)",
+      "location": "Abu Dhabi, United Arab Emirates",
+      "country": "United Arab Emirates",
+      "type": "Full-time · Teaching",
+      "curriculum": "British",
+      "category": "Teaching",
+      "summary": "All-round Design & Technology specialist from 1 September 2027 at BSAK, closing 3 January 2027, teaching product design, robotics, textiles, food and engineering during a full departmental redevelopment.",
+      "deadline": "2027-01-03",
+      "closedNeutral": false
+    },
+    {
+      "id": 900103,
+      "title": "KS2 Primary Teachers - GEMS Wellington School Qatar",
+      "company": "GEMS Wellington School Qatar",
+      "location": "Doha, Qatar",
+      "country": "Qatar",
+      "type": "Full-time · Teaching",
+      "curriculum": "British",
+      "category": "Teaching",
+      "summary": "Key Stage 2 primary teachers from August 2027 at GEMS Wellington School Qatar, closing 14 January 2027; suitable teaching qualification, British curriculum primary experience and preferably QTS, with exceptional early career teachers welcome.",
+      "deadline": "2027-01-14",
+      "closedNeutral": false
+    },
+    {
+      "id": 900104,
+      "title": "Teaching opportunities - GEMS Adrak Global School, Barka, Oman (opening September 2027)",
+      "company": "GEMS Adrak Global School",
+      "location": "Barka, Oman",
+      "country": "Oman",
+      "type": "Expression of interest · Teaching",
+      "curriculum": "British",
+      "category": "Teaching",
+      "summary": "Expression of interest for teachers to join a new British curriculum school opening in Barka, Oman in September 2027, serving FS1 to Year 13 and growing towards about 1,690 students; no closing date is published.",
+      "deadline": null,
+      "closedNeutral": true
     }
   ]
 }

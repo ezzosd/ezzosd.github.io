@@ -47,6 +47,21 @@
       "deadline": "2027-01-27",
       "description": "RE:Anima is an Erasmus Mundus joint master in animation and the creative arts delivered by Lusofona University in Portugal, IADT in Ireland and LUCA School of Arts in Belgium within the FilmEU European alliance. The programme explores every field of animation, from narrative and non-narrative storytelling to experimental uses of animation in expanded fields, and aims to let students develop their own practice and investigate new ways of working. It is open to European and non-European students holding a bachelor degree related to animation or film production, while other areas are accepted where the applicant has relevant professional experience in animation. The programme states that it looks for candidates who already have advanced animation skills and a passion to deepen and broaden their knowledge. Required documents include the online application form, since applications sent by post are not accepted, a passport or identity card with details in English and preferably valid for the whole programme, a recent photograph, two recommendation letters, a final university diploma at national level 8 or at least European level 6, with a certified English translation bearing the university stamp when the diploma is not in English, and a CV setting out qualifications, experience, roles and work. The call is open now and the deadline for submission is 27 January 2027 at 23:59 Western European Time.",
       "requirements": "A bachelor degree related to animation or film production, or another field with relevant professional experience, at least equivalent to level 6 of the European Qualifications Framework. A passport or identity card with English details, a recent photograph, two recommendation letters, a certified English translation of the diploma where needed, a detailed CV and a complete online application submitted before 27 January 2027 at 23:59 Western European Time."
+    },
+    {
+      "id": 900100,
+      "title": "Türkiye Scholarships - Islamic Development Bank (IsDB) Joint Scholarship Programme 2027",
+      "country": "Türkiye",
+      "company": "Türkiye Scholarships (YTB) and the Islamic Development Bank (IsDB)",
+      "location": "Universities in Türkiye",
+      "type": "Associate, Bachelor's, Master's and PhD",
+      "level": "Associate, Bachelor's, Master's, PhD",
+      "levelKey": "bachelor,masters,phd",
+      "funding": "Fully funded",
+      "fundingKey": "fully_funded",
+      "summary": "Joint YTB-IsDB scholarship for 2027 open to students from IsDB member countries and Muslim communities elsewhere, applying 10 January to 20 February 2027 through the Türkiye Scholarships website, covering stipend, accommodation, tuition, health insurance, a one-year Turkish course and one round-trip flight.",
+      "deadline": "2027-02-20",
+      "description": "The Türkiye Scholarships - IsDB Joint Scholarship Programme is co-funded by the Presidency for Turks Abroad and Related Communities (YTB) and the Islamic Development Bank (IsDB). It supports high-achieving students from IsDB member countries and Muslim communities living in other countries to study at universities in Türkiye at associate, bachelor's, master's and PhD level. The award covers a monthly stipend, accommodation support, tuition fees, health insurance, a one-year Turkish language course and a one-time round-trip airfare. Applications run from 10 January to 20 February 2027 and are accepted only through the official Türkiye Scholarships website, where candidates must select 'Yes' under Joint Scholarship Programmes. Eligible fields and countries are listed on the official programme page and should be checked before applying."
     }
   ]
 }
