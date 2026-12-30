@@ -704,6 +704,25 @@ const SCHOOL_SLUG_BY_EMPLOYER = new Map([
   ['مدرسة فرنسية شريكة للأيفي – الدار البيضاء', 'school-16'],
   ['Aldar Education – أكاديمية العين البريطانية', 'al-ain-british-academy'],
   ['Mubarak Bin Mohammed Cycle 2 Charter School', 'aldar-education-4'],
+  ['الليسيه الفرنسي الدولي أوديت دي بويغودو (Mlf) – الداخلة', 'mlf-3'],
+  ['الليسيه الفرنسي الدولي لويس ماسينيون (Mlf) – كازا أنفا، الدار البيضاء', 'mlf-4'],
+  ['ليسيه جان ميرموز (Mlf) – أبيدجان', 'mlf-5'],
+  ['الليسيه الفرنسي الدولي بول باسكون (Mlf) – العيون', 'mlf-7'],
+  ['الثانوية الفرنسية (Mlf) – الإسكندرية', 'mlf-8'],
+  ['الليسيه الدولي أونوريه دو بلزاك (شبكة Mlf) – القاهرة', 'mlf-9'],
+  ['معهد البكالوريا الدولي (Mlf) – القاهرة', 'mlf-12'],
+  ['مدرسة أردينغلي البريطانية بالدار البيضاء (Ardingly Casablanca)', 'school-4'],
+  ['الليسيه الفرنسي الدولي فيكتور هوغو – جربة (شريك شبكة Mlf)', 'school-8'],
+  ['مدرسة الجيزة الدولية بالقاهرة (GEMS International School Cairo)', 'school-9'],
+  ['مدرسة جيمس ويلينغتون بقطر (GEMS Wellington School Qatar)', 'school-10'],
+  ['الثانوية الفرنسية الدولية جان شاركو', 'school-11'],
+  ['الليسيه الفرنسي الدولي بالخبر (شبكة Mlf)', 'school-12'],
+  ['المجتمع الأمريكي في عمّان (ACS Amman)', 'school-13'],
+  ['المدرسة البريطانية الدولية بالخبر (BISAK)', 'school-14'],
+  ['المدرسة البريطانية بمسقط (British School Muscat)', 'school-15'],
+  ['مؤسسة فرنسية شريكة للأيفي بالدار البيضاء (85–89 شارع 2 مارس)', 'school-16'],
+  ['مدرسة القاهرة الإنجليزية (Cairo English School)', 'school-17'],
+  ['وزارة التربية والتعليم الإماراتية (Ministry of Education)', 'school-20'],
 ].map(([name, slug]) => [schoolKey(name), slug]));
 // One spelling carries no town and is posted for two different schools, so the advert's own town
 // decides which page it belongs to.
@@ -718,7 +737,27 @@ const SCHOOL_DISPLAY_NAME = new Map([
   ['lycee-leon-l-africain', "Lycée Léon l'Africain – الدار البيضاء"],
   ['lycee-leon-l-africain-2', "Lycée Léon l'Africain – الرباط"],
   ['ecole-al-jabr', 'École Al Jabr'],
-]);
+
+  ['lfia-mlfmonde', 'الثانوية الفرنسية الدولية بأكادير (LFIA) – شبكة MLFMonde'],
+  ['mlf-3', 'الليسيه الفرنسي الدولي أوديت دي بويغودو (Mlf) – الداخلة'],
+  ['mlf-5', 'ليسيه جان ميرموز (Mlf) – أبيدجان'],
+  ['mlf-7', 'الليسيه الفرنسي الدولي بول باسكون (Mlf) – العيون'],
+  ['mlf-8', 'الثانوية الفرنسية (Mlf) – الإسكندرية'],
+  ['mlf-9', 'الليسيه الدولي أونوريه دو بلزاك (شبكة Mlf) – القاهرة'],
+  ['mlf-12', 'معهد البكالوريا الدولي (Mlf) – القاهرة'],
+  ['school-4', 'مدرسة أردينغلي البريطانية بالدار البيضاء (Ardingly Casablanca)'],
+  ['school-8', 'الليسيه الفرنسي الدولي فيكتور هوغو – جربة (شريك شبكة Mlf)'],
+  ['school-9', 'مدرسة الجيزة الدولية بالقاهرة (GEMS International School Cairo)'],
+  ['school-10', 'مدرسة جيمس ويلينغتون بقطر (GEMS Wellington School Qatar)'],
+  ['school-11', 'الثانوية الفرنسية الدولية جان شاركو'],
+  ['school-12', 'الليسيه الفرنسي الدولي بالخبر (شبكة Mlf)'],
+  ['school-13', 'المجتمع الأمريكي في عمّان (ACS Amman)'],
+  ['school-14', 'المدرسة البريطانية الدولية بالخبر (BISAK)'],
+  ['school-15', 'المدرسة البريطانية بمسقط (British School Muscat)'],
+  ['school-16', 'مؤسسة فرنسية شريكة للأيفي بالدار البيضاء (85–89 شارع 2 مارس)'],
+  ['school-17', 'مدرسة القاهرة الإنجليزية (Cairo English School)'],
+  ['al-ain-british-academy', 'Al Ain British Academy'],
+  ['aldar-education-4', 'Aldar Education – مدرسة مبارك بن محمد'],]);
 const pinnedSchoolSlug = (job) => {
   const key = schoolKeyForJob(job);
   const byTown = SCHOOL_SLUG_BY_EMPLOYER_AND_TOWN.get(key);
