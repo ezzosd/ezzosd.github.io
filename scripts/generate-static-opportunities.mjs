@@ -1831,7 +1831,7 @@ function renderSchoolSlugRedirect(target, ar) {
   ].join('');
 }
 
-async function writeGenerated(kind, rows, relatedRows = rows) {
+async function writeGenerated(kind, rows, relatedRows = rows, extraClosedRows = []) {
   const base = path.join(ROOT, kind);
   // Which adverts of the same school repeat each other's wording. Jobs only: scholarships are not
   // posted in batches by one funder the way a school posts its vacancies.
@@ -1841,6 +1841,8 @@ async function writeGenerated(kind, rows, relatedRows = rows) {
   const keep = new Set(rows.map((row) => String(row.id)));
   // Merged ids keep their forwarding page, so they are never pruned as stale.
   for (const from of Object.keys(redirects)) keep.add(from);
+  // Archived ids are written as closed pages below, so the prune pass must not delete their folder.
+  for (const id of ARCHIVED_JOB_IDS) keep.add(id);
   // Remove only old numeric folders that carry this generator's marker.
   const retained = new Set((LISTING_RETAINED[kind] || []).map(String));
   const pruned = [];
@@ -1898,6 +1900,15 @@ async function writeGenerated(kind, rows, relatedRows = rows) {
     const dir = path.join(base, id);
     await mkdir(dir, { recursive: true });
     await writeFile(path.join(dir, 'index.html'), renderPage(kind, row, relatedRows.filter((r) => !isExpired(r)), { siblingShared }), 'utf8');
+  }
+  // An archived advert is out of the live list but still needs its own page: closed, no apply
+  // button, noindex. Written here so it is rebuilt from data even after a build that deleted it.
+  for (const row of extraClosedRows) {
+    const id = String(row.id || '');
+    if (!/^\d+$/.test(id)) continue;
+    const dir = path.join(base, id);
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, 'index.html'), renderPage(kind, row, relatedRows.filter((r) => !isExpired(r)), { closedByRemoval: true }), 'utf8');
   }
   // Forwarding pages, written after the live rows so a listing that still exists always wins.
   const live = new Set(rows.map((row) => String(row.id)));
@@ -2256,7 +2267,8 @@ if (merged) console.log('Skipping ' + merged + ' merged id(s) that have a forwar
 const publicJobs = liveJobs;
 const schools = withExtraSchools(buildSchools(publicJobs));
 for (const school of schools) SCHOOL_BY_SLUG.set(school.slug, school);
-await writeGenerated('job', liveJobs, publicJobs);
+const archivedRows = jobs.filter((row) => archivedJobIds.has(String(row.id)) && !jobRedirects[String(row.id)]);
+await writeGenerated('job', liveJobs, publicJobs, archivedRows);
 await writeGenerated('scholarship', detailScholarships, liveScholarships);
 await writeSchools(schools);
 await updateHubPages(publicJobs);
