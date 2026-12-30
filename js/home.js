@@ -184,43 +184,8 @@
         function toggleLanguage() { const target = tgLanguage === "ar" ? "/en/" : "/"; window.location.href = target + window.location.hash; }
         (function() { let lang = location.pathname.indexOf("/en/") === 0 ? "en" : ""; if (!lang) { try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("teachgrant-language") || ""; } catch (e) {} } applyTeachGrantLanguage(lang === "en" ? "en" : "ar", false); })();
 
-        const SUPABASE_URL = "https://dutpuwqybdzhjbiwrvcc.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk";
-        const supabaseClient = {
-            from: function (table) {
-                const q = { cols: '*', ord: '', or: '' };
-                const api = {
-                    select: function (c) { q.cols = c.replace(/\s+/g, ''); return api; },
-                    or: function (expr) { q.or = '&or=' + encodeURIComponent('(' + expr + ')'); return api; },
-                    order: function (col, o) { q.ord = '&order=' + encodeURIComponent(col) + '.' + ((o && o.ascending === false) ? 'desc' : 'asc'); return api; },
-                    then: function (ok, bad) {
-                        // PostgREST answers with at most 1000 rows per request. Without paging the page
-                        // reported "1,000" as the total while the snapshot held more.
-                        var base = SUPABASE_URL + '/rest/v1/' + table + '?select=' + encodeURIComponent(q.cols) + q.or + q.ord;
-                        var auth = { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY };
-                        function page(from) {
-                            return fetch(base, { headers: Object.assign({ Range: from + '-' + (from + 999), 'Range-Unit': 'items' }, auth) })
-                                .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, rows: j }; }); });
-                        }
-                        return page(0).then(function (first) {
-                            if (!first.ok) return { data: null, error: first.rows };
-                            if (!Array.isArray(first.rows) || first.rows.length < 1000) return { data: first.rows, error: null };
-                            var rows = first.rows.slice();
-                            function next(from) {
-                                return page(from).then(function (res) {
-                                    if (!res.ok || !Array.isArray(res.rows) || !res.rows.length) return rows;
-                                    rows = rows.concat(res.rows);
-                                    return res.rows.length < 1000 ? rows : next(from + 1000);
-                                });
-                            }
-                            return next(1000).then(function (all) { return { data: all, error: null }; });
-                        }).catch(function (e) { return { data: null, error: e }; }).then(ok, bad);
-                    }
-                };
-                return api;
-            }
-        };
-
+        // Listings come from the snapshot files the build writes; there is no client here that
+        // could reach the database, so the page has one source and it cannot hang on a query.
         let jobsData = [];
         let scholarshipsData = [];
         let socialsData = { fb: "#", li: "#", wa: "#", tg: "#", bot: "#", ig: "#" };
@@ -260,20 +225,17 @@ const TG_SNAP = {};
         function tgCairoToday() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
         function tgSig(rows) { return (rows || []).map(function (x) { return [x.id, x.title, x.deadline, x.company, x.location, String(x.description || '').length].join('|'); }).join('~'); }
         function tgOpen(rows) { const t = tgCairoToday(); return rows.filter(function (x) { const d = String(x.deadline || '').slice(0, 10); return !d || d >= t; }); }
-        // Listings come from the static snapshot first (no database round trip before first paint);
-        // the live table is re-read after load and the page re-renders only if something changed.
-        function tgRevalidate(key, first, liveFn) {
-            const run = function () { setTimeout(function () { liveFn().then(function (rows) { if (tgSig(rows) !== tgSig(first)) { publicDataRequests[key] = Promise.resolve(rows); renderPublicData(); } }).catch(function () {}); }, 1500); };
-            if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
-        }
+        // Listings come from the snapshot files the build writes. The page used to re-read the
+        // database after load and re-render if anything had changed; since 30 Dec 2026 the files
+        // are the source, so there is nothing to revalidate against.
         async function loadJobs() {
             // The build writes a small homepage snapshot (open rows, short card text); the full
             // table is only read if that file is missing.
-            let rows; try { rows = tgOpen(await tgSnap('home-jobs')); } catch (e) { try { rows = tgOpen(await tgSnap('jobs')); } catch (e2) { return loadJobsLive(); } }
+            let rows; try { rows = tgOpen(await tgSnap('home-jobs')); } catch (e) { try { rows = tgOpen(await tgSnap('jobs')); } catch (e2) { return []; } }
             return rows;
         }
         async function loadScholarships() {
-            let rows; try { rows = tgFilterScholarships(tgOpen(await tgSnap('home-scholarships'))); } catch (e) { try { rows = tgFilterScholarships(tgOpen(await tgSnap('scholarships'))); } catch (e2) { return loadScholarshipsLive(); } }
+            let rows; try { rows = tgFilterScholarships(tgOpen(await tgSnap('home-scholarships'))); } catch (e) { try { rows = tgFilterScholarships(tgOpen(await tgSnap('scholarships'))); } catch (e2) { return []; } }
             return rows;
         }
         function tgFilterScholarships(rows) {
@@ -282,67 +244,13 @@ const TG_SNAP = {};
             return rows.filter(item => item.is_verified === true && item.eligibility_confirmed === true && item.status === 'open' && (!item.deadline || String(item.deadline).slice(0,10) >= todayLocal));
         }
         async function loadSocials() {
-            let data; try { data = await tgSnap('settings'); } catch (e) { return loadSocialsLive(); }
+            let data; try { data = await tgSnap('settings'); } catch (e) { return; }
             const map = {}; data.forEach(function (row) { map[row.key] = row.value; });
             socialsData.fb = "https://www.facebook.com/teachgrant.tech";
             socialsData.li = map.li || "#"; socialsData.wa = map.wa || "#"; socialsData.tg = map.tg || "#"; socialsData.bot = map.bot || "#"; socialsData.ig = map.ig || "#";
         }
-        async function loadJobsLive() {
-            const { data, error } = await supabaseClient.from('jobs').select('*').or('deadline.is.null,deadline.gte.'+new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})).order('created_at', { ascending: false });
-            if (error) {
-                console.error('خطأ في تحميل الوظائف:', error);
-                throw new Error('تعذر تحميل الوظائف. تحقق من الاتصال وحاول مرة أخرى.');
-            }
-            if (!Array.isArray(data)) return [];
-            // Match the generated snapshot: merged duplicate records must never inflate the homepage count.
-            const response = await fetch('/data/redirects.json', { cache: 'no-store' });
-            if (!response.ok) throw new Error('تعذر التحقق من الوظائف المدمجة.');
-            const redirects = await response.json();
-            const mergedIds = new Set(Object.keys((redirects && redirects.jobs) || {}).map(String));
-            return data.filter(row => !mergedIds.has(String(row.id)));
-        }
 
-        async function loadScholarshipsLive() {
-            const { data, error } = await supabaseClient.from('scholarships').select('*').order('created_at', { ascending: false });
-            if (error) {
-                console.error('خطأ في تحميل المنح:', error);
-                throw new Error('تعذر تحميل المنح. تحقق من الاتصال وحاول مرة أخرى.');
-            }
-            const rows = Array.isArray(data) ? data : [];
-            // Merged duplicate records must never inflate the homepage count: the build writes the
-            // same exclusion into the server-rendered numbers.
-            let schMerged = new Set();
-            try {
-                const redRes = await fetch('/data/redirects.json', { cache: 'no-store' });
-                if (redRes.ok) { const red = await redRes.json(); schMerged = new Set(Object.keys((red && red.scholarships) || {}).map(String)); }
-            } catch (e) {}
-            const now = new Date();
-            const todayLocal = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
-            return rows.filter(item =>
-                item.is_verified === true &&
-                item.eligibility_confirmed === true &&
-                item.status === 'open' &&
-                !schMerged.has(String(item.id)) &&
-                (!item.deadline || String(item.deadline).slice(0,10) >= todayLocal)
-            );
-        }
 
-        async function loadSocialsLive() {
-            const { data, error } = await supabaseClient.from('settings').select('key, value');
-            if (error) {
-                console.error('خطأ في تحميل الإعدادات:', error);
-                throw new Error('تعذر تحميل إعدادات الموقع.');
-            }
-            const map = {};
-            (data || []).forEach(row => map[row.key] = row.value);
-            // Facebook link is pinned to the official Page (the settings table still holds the personal profile). To use the settings value again, delete the next line and restore "map.fb || '#'".
-            socialsData.fb = "https://www.facebook.com/teachgrant.tech";
-            socialsData.li = map.li || "#";
-            socialsData.wa = map.wa || "#";
-            socialsData.tg = map.tg || "#";
-            socialsData.bot = map.bot || "#";
-            socialsData.ig = map.ig || "#";
-        }
 
         const JOB_META_MARKER = '<!--TG_JOB_META:';
         function getJobMeta(description) {

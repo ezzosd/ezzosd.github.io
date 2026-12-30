@@ -5,24 +5,17 @@
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readTable } from './lib/source.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://teachgrant.tech';
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://dutpuwqybdzhjbiwrvcc.supabase.co';
-const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk';
 const MAX_ITEMS = 40;
 
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
 
+// Listings come from the repo snapshot, not the database (see scripts/sync-source-data.mjs).
 async function rows(table) {
-  const url = SUPABASE_URL + '/rest/v1/' + table + '?select=*&order=created_at.desc,id.desc';
-  const response = await fetch(url, {
-    headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY },
-  });
-  if (!response.ok) throw new Error(table + ' HTTP ' + response.status);
-  const data = await response.json();
-  if (!Array.isArray(data)) throw new Error('unexpected ' + table + ' payload');
-  return data;
+  return readTable(table);
 }
 
 const esc = (value) =>

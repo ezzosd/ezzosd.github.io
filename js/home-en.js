@@ -198,11 +198,11 @@ const TG_SNAP = {};
         }
         async function loadJobs() {
             let rows; try { rows = tgOpen(await tgSnap('jobs')); } catch (e) { return loadJobsLive(); }
-            tgRevalidate('jobs', rows, loadJobsLive); return rows;
+            return rows;
         }
         async function loadScholarships() {
             let rows; try { rows = tgFilterScholarships(tgOpen(await tgSnap('scholarships'))); } catch (e) { return loadScholarshipsLive(); }
-            tgRevalidate('scholarships', rows, loadScholarshipsLive); return rows;
+            return rows;
         }
         function tgFilterScholarships(rows) {
             const now = new Date();

@@ -5,32 +5,23 @@
 // loaders in index.html). Read-only against Supabase; writes only data/ and the marked
 // <!--TG_SSR:...--> blocks of the three pages.
 
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { readTable } from './lib/source.mjs';
+import { isoCountry } from './lib/country-iso.mjs';
 const { tgWin } = createRequire(import.meta.url)('../tg-windows.js');
 const TGFilters = createRequire(import.meta.url)('../tg-filters.js');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://dutpuwqybdzhjbiwrvcc.supabase.co';
-const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk';
 
 function fail(m) { console.error('ERROR: ' + m); process.exit(1); }
 
-async function fetchAll(table, order = '&order=created_at.desc') {
-  const rows = [];
-  for (let from = 0; ; from += 500) {
-    const r = await fetch(SUPABASE_URL + '/rest/v1/' + table + '?select=*' + order + (order ? ',id.desc' : ''), {
-      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, Range: from + '-' + (from + 499), 'Range-Unit': 'items' },
-    });
-    if (!r.ok) fail('Supabase "' + table + '" failed with HTTP ' + r.status);
-    const page = await r.json();
-    if (!Array.isArray(page)) fail('Unexpected response for ' + table);
-    rows.push(...page);
-    if (page.length < 500) break;
-  }
-  return rows;
+// The source rows come from the repo snapshots (data/jobs.json, data/scholarships.json,
+// data/settings.json) that scripts/sync-source-data.mjs writes. The build never reads the database.
+async function fetchAll(table) {
+  return readTable(table);
 }
 
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
@@ -68,8 +59,8 @@ await mkdir(path.join(ROOT, 'data'), { recursive: true });
 // No build timestamp in these files: a timestamp that changes on every run makes
 // every scheduled run commit even when no listing changed. Nothing reads it.
 const put = (name, rows) => writeFile(path.join(ROOT, 'data', name + '.json'), JSON.stringify({ rows }));
-await put('jobs', jobs);
-await put('scholarships', scholarships);
+// data/jobs.json and data/scholarships.json are the source snapshots now (written by
+// scripts/sync-source-data.mjs), so this pass no longer rewrites them with the open subset.
 // The settings table still carries pre-rebrand handles: the old Facebook profile, an X handle that
 // no longer exists, a LinkedIn group and an Instagram account the site does not use. The build
 // writes the live set instead, so a stale row can never reach a page.
@@ -150,6 +141,109 @@ const featuredFirst = (list) => list.filter(isFeatured).concat(list.filter((j) =
 const jobCard = (j) => { const s = clean(j.description).slice(0, 150); return '<article class="card"><h2><a class="scholarship-title" href="/job/' + encodeURIComponent(j.id) + '/">' + esc(j.title || 'وظيفة تعليمية') + '</a>' + (isFeatured(j) ? FEATURED_BADGE : '') + '</h2><div class="muted">' + esc(j.company || 'الجهة المعلنة') + '</div><div class="tags"><span class="tag">' + esc(j.location || 'غير محدد') + '</span>' + (j.type ? '<span class="tag">' + esc(j.type) + '</span>' : '') + '</div>' + (s ? '<p class="muted">' + esc(s) + '…</p>' : '') + '<a class="apply" href="/job/' + encodeURIComponent(j.id) + '/">عرض تفاصيل الوظيفة ←</a></article>'; };
 const url = (x) => { try { const u = new URL(x); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch { return ''; } };
 const schCard = (s) => { const l = url(s.apply_link || s.link), W = tgWin(s.id, 'ar'); return '<article class="card"><h2><a class="scholarship-title" href="/scholarship/' + encodeURIComponent(s.id) + '/">' + esc(s.title || 'منحة دراسية') + '</a>' + (s.featured === true ? FEATURED_BADGE : '') + '</h2><div class="muted">' + esc(s.company || 'الجهة المعلنة') + '</div><div class="tags"><span class="tag">' + esc(s.country || s.location || 'الدولة غير محددة') + '</span><span class="tag">' + esc(s.funding || s.type || 'تفاصيل التمويل بالإعلان') + '</span></div><p class="muted">' + (W && W.cardDeadline ? esc(W.status) : 'آخر موعد: ' + esc(s.deadline || 'راجع المصدر')) + '</p>' + (l ? '<a class="apply" target="_blank" rel="noopener noreferrer" href="' + esc(l) + '">' + (W ? W.applyLabel : 'التفاصيل والتقديم الرسمي ↗') + '</a>' : '<span class="apply">رابط التقديم غير متوفر</span>') + '</article>'; };
+
+// ---- Client data: one compact index, then card chunks ----
+// /jobs/ used to download the whole open set (1.7 MB) before it could draw a card, and the country
+// hubs asked the database on every click. Both read files built here instead: an index of every
+// open job with no description in it, and cards in chunks of 60 inside a folder per country, so a
+// visitor on /jobs/qatar/ fetches Qatar's cards and nothing else. Nothing here is a new design:
+// the records carry exactly the fields the existing card markup reads.
+const metaOf = (value) => {
+  const m = /<!--TG_JOB_META:([A-Za-z0-9+/=]+)-->/.exec(String(value || ''));
+  if (!m) return {};
+  try { return JSON.parse(Buffer.from(m[1], 'base64').toString('utf8')); } catch { return {}; }
+};
+// ISO country code as a file name: ae, qa, sa, us, gb ... and xx when the advert names no country.
+const countryKeyOf = (location) => (isoCountry(location) || 'xx').toLowerCase();
+const CHUNK = 60;
+const snippet = (value) => clean(value).slice(0, 150);
+const writeChunks = async (dir, records, size) => {
+  await mkdir(dir, { recursive: true });
+  const files = Math.ceil(records.length / size);
+  for (let n = 0; n < files; n += 1) {
+    await writeFile(path.join(dir, (n + 1) + '.json'), JSON.stringify({ rows: records.slice(n * size, (n + 1) * size) }), 'utf8');
+  }
+  // A country that shrank must not leave its old last chunk behind, or the client would keep
+  // drawing cards for listings that have closed.
+  for (let n = files + 1; ; n += 1) {
+    try { await rm(path.join(dir, n + '.json')); } catch { break; }
+  }
+  return files;
+};
+
+const orderedJobs = featuredFirst(jobs);
+const jobIndex = [];
+const jobBuckets = new Map();
+for (const job of orderedJobs) {
+  const key = countryKeyOf(job.location);
+  const meta = metaOf(job.description);
+  const bucket = jobBuckets.get(key) || [];
+  const record = {
+    i: job.id,
+    t: job.title || '',
+    c: job.company || '',
+    l: job.location || '',
+    ci: String(meta.city || '').trim(),
+    sp: String(meta.specialty || '').trim(),
+    cu: String(meta.curriculum || '').trim().toLowerCase(),
+    ty: job.type || '',
+    d: String(job.deadline || '').slice(0, 10),
+    ca: job.created_at || '',
+    f: isFeatured(job) ? 1 : 0,
+    k: key,
+    p: bucket.length,
+    g: jobIndex.length,
+  };
+  jobIndex.push(record);
+  // The country-hub card also prints the city, the subject and the employer's own apply link, so
+  // the card record carries them too; /jobs/ simply ignores the extra fields.
+  bucket.push({
+    i: job.id, t: record.t, c: record.c, l: record.l, ty: record.ty,
+    ci: record.ci, sp: record.sp,
+    sn: snippet(job.description),
+    al: String(job.apply_link || job.link || job.url || ''),
+    f: record.f,
+  });
+  jobBuckets.set(key, bucket);
+}
+await mkdir(path.join(ROOT, 'data', 'idx'), { recursive: true });
+await writeFile(path.join(ROOT, 'data', 'idx', 'jobs.json'), JSON.stringify({ rows: jobIndex }), 'utf8');
+let jobChunks = 0;
+for (const [key, cards] of jobBuckets) jobChunks += await writeChunks(path.join(ROOT, 'data', 'cards', 'jobs', key), cards, CHUNK);
+// The same cards again in one global order, so the unfiltered hub draws its first screen from two
+// files instead of one per country. A country page keeps using its own folder.
+const globalCards = [];
+for (const record of jobIndex) {
+  const bucket = jobBuckets.get(record.k);
+  globalCards.push(bucket[record.p]);
+}
+jobChunks += await writeChunks(path.join(ROOT, 'data', 'cards', 'jobs', 'all'), globalCards, CHUNK);
+
+const orderedScholarships = scholarships.filter((s) => s.featured === true).concat(scholarships.filter((s) => s.featured !== true));
+// The scholarship page renders a plain link list and filters on these fields, so the file carries
+// exactly them (plus a short description for the search box) and nothing else.
+const scholarshipCards = orderedScholarships.map((s) => ({
+  id: s.id,
+  title: s.title || '',
+  company: s.company || '',
+  country: s.country || '',
+  location: s.location || '',
+  funding: s.funding || '',
+  funding_type: s.funding_type || '',
+  study_level: s.study_level || '',
+  type: s.type || '',
+  deadline: String(s.deadline || '').slice(0, 10),
+  created_at: s.created_at || '',
+  is_verified: s.is_verified,
+  eligibility_confirmed: s.eligibility_confirmed,
+  status: s.status || '',
+  featured: s.featured === true ? 1 : 0,
+  description: snippet(s.description),
+}));
+await mkdir(path.join(ROOT, 'data', 'idx'), { recursive: true });
+await writeFile(path.join(ROOT, 'data', 'idx', 'scholarships.json'), JSON.stringify({ rows: scholarshipCards }), 'utf8');
+console.log('Client data: ' + jobIndex.length + ' jobs in ' + jobBuckets.size + ' countries (' + jobChunks + ' card files), ' + scholarshipCards.length + ' scholarships.');
+
 await inject('jobs/index.html', 'grid', featuredFirst(jobs).slice(0, 12).map(jobCard).join(''));
 await inject('jobs/index.html', 'count', 'الوظائف المتاحة: ' + jobs.length);
 await inject('scholarships/index.html', 'grid', scholarships.filter((s) => s.featured === true).concat(scholarships.filter((s) => s.featured !== true)).map((s) => '<li><a href="/scholarship/' + encodeURIComponent(s.id) + '/">' + esc(s.title || 'منحة دراسية') + '</a>' + (s.featured === true ? FEATURED_BADGE : '') + (s.country || s.location ? ' — ' + esc(s.country || s.location) : '') + '</li>').join(''));

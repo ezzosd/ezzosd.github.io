@@ -1,0 +1,61 @@
+name: Sync listing data from the database
+
+# The site is built from data/jobs.json, data/scholarships.json and data/settings.json. This is the
+# only workflow that refreshes them from Supabase, once a day. The admin panel keeps writing to the
+# database exactly as before; this pulls what it wrote into the repo.
+#
+# A database that refuses — over its egress quota (HTTP 402), paused, rate-limited, unreachable —
+# must never leave the site unbuildable: the sync step keeps the files it already has, exits 0, and
+# the commit step simply finds nothing to commit. Nothing else in the build talks to the database.
+
+on:
+  schedule:
+    # 03:17 UTC = 05:17 in Cairo (06:17 in Cairo's summer time). Away from the sitemap runs at
+    # :07 so the two workflows do not queue behind each other.
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Exits 0 when the database is unavailable: the existing snapshots stay in place.
+      - name: Pull jobs, scholarships and settings into data/
+        run: node scripts/sync-source-data.mjs
+
+      - name: Commit the refreshed snapshots
+        run: |
+          if git diff --quiet -- data/jobs.json data/scholarships.json data/settings.json; then
+            echo "No listing changed since the last pull."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jobs.json data/scholarships.json data/settings.json
+          git commit -m "chore: refresh listing snapshots from the database"
+          # Another push can land between the checkout and this push (a person, the sitemap run).
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected on attempt $attempt; taking the newest main and retrying."
+            sleep $((attempt * 10))
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+          done
+          echo "Push was still rejected after 5 attempts."
+          exit 1
