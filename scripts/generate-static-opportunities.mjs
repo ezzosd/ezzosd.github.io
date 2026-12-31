@@ -984,17 +984,24 @@ function renderSchool(school, lang, all) {
           : count + ' وظيفة شاغرة';
   const withBrand = (core, brand) => (core.length + brand.length <= 62 ? core + brand : core);
   const sampleTitle = (() => {
-    if (!sample) return titleTag;
     if (ar) {
+      // One pattern for every school page: the English "<school> careers" phrase people search
+      // leads and the Arabic "وظائف" sits in the tail with the count. A title never ends on a
+      // dangling fragment: when the Arabic tail cannot hold the school name, the whole "وظائف"
+      // part is dropped instead of being left half-written. "Careers" is never dropped.
       const brand = ' | تيتش جرانت';
-      const cores = (count
-        ? [
-          'وظائف ' + displayName + ' ' + CAREER_YEAR + ' – ' + arOpenPhrase,
-          'وظائف ' + displayName + ' ' + CAREER_YEAR,
-        ]
-        : ['وظائف ' + displayName + ' ' + CAREER_YEAR]).concat(['وظائف ' + displayName]);
-      const core = cores.find((value) => value.length <= 58) || cores[cores.length - 1];
-      return withBrand(core, brand);
+      const enName = schoolNameEn(school) || displayName;
+      const lead = enName + ' Careers ' + CAREER_YEAR;
+      const cores = [
+        lead + ' | وظائف ' + displayName + ' – ' + arOpenPhrase + brand,
+        lead + ' | وظائف ' + displayName + ' – ' + arOpenPhrase,
+        lead + ' | وظائف ' + displayName,
+        lead + brand,
+        lead,
+        enName + ' Careers | ' + brand.slice(3),
+        enName + ' Careers',
+      ];
+      return cores.find((value) => value.length <= 75) || cores[cores.length - 1];
     }
     const brand = ' | TeachGrant';
     const cores = (count
@@ -1007,8 +1014,8 @@ function renderSchool(school, lang, all) {
     const core = cores.find((value) => value.length <= 60) || cores[cores.length - 1];
     return withBrand(core, brand);
   })();
-  const sampleSummary = !sample ? summary : (ar
-    ? 'وظائف ' + displayName + ' الشاغرة' + (place ? ' في ' + place : '') + ': ' + arOpenPhrase + '، مع تاريخ الإغلاق المعلن ورابط التقديم الرسمي لدى المدرسة. تُحدَّث الصفحة أولًا بأول.'
+  const sampleSummary = (ar
+    ? 'وظائف ' + displayName + ' الشاغرة' + (place ? ' في ' + place : '') + ' — ' + (schoolNameEn(school) || displayName) + ' careers and vacancies: ' + arOpenPhrase + '، مع تاريخ الإغلاق المعلن ورابط التقديم الرسمي لدى المدرسة. تُحدَّث الصفحة أولًا بأول.'
     : countText.charAt(0).toUpperCase() + countText.slice(1) + ' at ' + displayName + (place ? ' in ' + place : '') + ': teaching and leadership vacancies with the closing date each advert states and the school\'s own application link. Updated as roles are posted.');
   const h1Text = !sample ? displayName : (ar ? 'وظائف ' + displayName : displayName + ' Careers');
   const facts = (ar
