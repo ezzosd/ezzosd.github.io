@@ -1797,15 +1797,20 @@ function renderPage(kind, item, allRows = [], opts = {}) {
 // Forwarding page for a merged id. GitHub Pages cannot answer with a real 301, so this is the
 // closest it gets: an instant redirect plus a canonical link to the surviving listing.
 // A merged id whose survivor has since been deleted: land on the hub rather than a dead page.
-function renderGone(kind) {
+function renderGone(kind, id) {
   const isJob = kind === 'job';
   const target = isJob ? '/jobs/' : '/scholarships/';
+  // A page that still renders (this one shows the advert ended and offers the open listings) is its
+  // own canonical. Pointing it at the hub while also sending noindex,follow was two signals that
+  // contradicted each other; the pure redirect stubs keep the hub, because they have no content of
+  // their own and send the visitor straight on.
+  const selfCanonical = id ? SITE + '/' + kind + '/' + id + '/' : SITE + target;
   const title = isJob ? 'هذا الإعلان لم يعد متاحًا' : 'هذه المنحة لم تعد متاحة';
   return [
     '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width,initial-scale=1">',
     '<meta name="robots" content="noindex,follow">',
-    '<link rel="canonical" href="' + SITE + target + '">',
+    '<link rel="canonical" href="' + selfCanonical + '">',
     '<title>' + title + ' | تيتش جرانت</title>',
     '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#dcecfb,#bfe0fa);font-family:Cairo,Arial,sans-serif;color:#0a2864;text-align:center;padding:24px}h1{font-size:1.5rem;margin:0 0 8px}p{margin:0}a.b{display:inline-block;margin-top:14px;padding:11px 22px;border-radius:12px;background:#1e6fd0;color:#fff;text-decoration:none;font-weight:800}.en{opacity:.75;font-size:.95rem;margin-top:14px}</style>',
     '</head><body><main><h1>' + title + '</h1><p>انتهى هذا الإعلان وأُزيل من الموقع. تصفّح ' + (isJob ? 'الوظائف' : 'المنح') + ' المفتوحة حاليًا.</p>',
@@ -1906,7 +1911,7 @@ async function writeGenerated(kind, rows, relatedRows = rows, extraClosedRows = 
         if (archived) {
           await writeFile(oldFile, renderPage(kind, archived, relatedRows.filter((row) => !isExpired(row)), { closedByRemoval: true, meta: archived.meta, siblingShared }), 'utf8');
         } else {
-          await writeFile(oldFile, renderGone(kind), 'utf8');
+          await writeFile(oldFile, renderGone(kind, name.name), 'utf8');
         }
         continue;
       }
@@ -1929,7 +1934,7 @@ async function writeGenerated(kind, rows, relatedRows = rows, extraClosedRows = 
       // out of the index, and points at listings that are still open.
       const stale = staleItemFromPage(oldContent, name.name);
       if (!stale) {
-        await writeFile(oldFile, renderGone(kind), 'utf8');
+        await writeFile(oldFile, renderGone(kind, name.name), 'utf8');
         continue;
       }
       const openRows = relatedRows.filter((row) => !isExpired(row));
@@ -1963,7 +1968,7 @@ async function writeGenerated(kind, rows, relatedRows = rows, extraClosedRows = 
     await mkdir(dir, { recursive: true });
     // The survivor can itself disappear later (its row is deleted from the database). A forwarder
     // must never point at a page that no longer exists, so it falls back to the hub instead.
-    const html = (/^\//.test(to) || live.has(to)) ? renderRedirect(kind, from, to) : renderGone(kind);
+    const html = (/^\//.test(to) || live.has(to)) ? renderRedirect(kind, from, to) : renderGone(kind, from);
     await writeFile(path.join(dir, 'index.html'), html, 'utf8');
   }
   if (pairs.length) {
