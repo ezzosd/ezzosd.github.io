@@ -14,6 +14,7 @@
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readTable } from './lib/source.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://teachgrant.tech';
@@ -27,11 +28,14 @@ const clamp = (text, n) => {
   return t.length > n ? t.slice(0, n).replace(/[\s،.,؛:-]+\S*$/, '') + '…' : t;
 };
 
-const snapshot = JSON.parse(await readFile(path.join(ROOT, 'data', 'jobs.json'), 'utf8'));
+// readTable merges data/jobs-extra.json (the hand-added adverts, ids from 900001) into the
+// snapshot, so the pre-rendered pages and the /jobs/ first screen show the same open set the
+// counters and the client index already use.
+const jobRows = await readTable('jobs');
 const redirects = JSON.parse(await readFile(path.join(ROOT, 'data', 'redirects.json'), 'utf8').catch(() => '{}'));
 const merged = new Set(Object.keys((redirects && redirects.jobs) || {}).map(String));
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
-const jobs = (snapshot.rows || [])
+const jobs = (jobRows || [])
   .filter((j) => !merged.has(String(j.id)))
   .filter((j) => {
     const d = String(j.deadline || '').slice(0, 10);
@@ -90,7 +94,19 @@ const PAGER_CSS = '<style id="tg-pager">.pager{display:flex;flex-wrap:wrap;gap:6
   '.pager a:hover{background:#eef5fd}.pager .pg-current{background:#1e6fd0;border-color:#1e6fd0;color:#fff}' +
   '.pager .pg-gap{border:0;background:none}.pager .pg-step{background:#f4f8fd}</style>';
 
-const pages = Math.ceil(jobs.length / PER_PAGE);
+// The /jobs/ first screen is written by scripts/generate-listings.mjs from featuredFirst(jobs), which
+// is not this list's order: a featured advert can sit in the twelve cards while the plain list has it
+// hundreds of rows down. Reading the ids actually in that grid and paginating what is left keeps every
+// advert on exactly one page — no card shown twice, and no advert reachable only from the client
+// loader that a crawler never runs.
+const gridHtml = hub.slice(gridAt, gridEndAt);
+const gridIds = new Set();
+for (const part of gridHtml.split('href="/job/').slice(1)) {
+  const id = part.slice(0, part.indexOf('/'));
+  if (/^\d+$/.test(id)) gridIds.add(id);
+}
+const rest = jobs.filter((j) => !gridIds.has(String(j.id)));
+const pages = 1 + Math.ceil(rest.length / PER_PAGE);
 const totalLabel = jobs.length.toLocaleString('en-US');
 
 await rm(PAGE_DIR, { recursive: true, force: true });
@@ -107,7 +123,7 @@ const tail = hub.slice(gridEndAt + '<!--/TG_SSR:grid-->'.length)
   .replace(/<script>[\s\S]*?tgInitRan[\s\S]*?<\/script>/, '');
 
 for (let n = 2; n <= pages; n += 1) {
-  const slice = jobs.slice((n - 1) * PER_PAGE, n * PER_PAGE);
+  const slice = rest.slice((n - 2) * PER_PAGE, (n - 1) * PER_PAGE);
   const title = 'وظائف تعليمية للمعلمين — صفحة ' + n + ' من ' + pages + ' | تيتش جرانت';
   const description = 'صفحة ' + n + ' من ' + pages + ' في قائمة الوظائف التعليمية: ' + totalLabel +
     ' وظيفة مفتوحة للمعلمين في الخليج، كل واحدة برابط إعلانها الرسمي وموعد التقديم.';

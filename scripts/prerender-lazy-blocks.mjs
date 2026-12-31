@@ -17,6 +17,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { readTable } from './lib/source.mjs';
 
 const { tgWin } = createRequire(import.meta.url)('../tg-windows.js');
 
@@ -24,8 +25,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
 
 const readJson = (rel) => readFile(path.join(ROOT, rel), 'utf8').then((raw) => JSON.parse(raw)).catch(() => ({ rows: [] }));
-const jobs = (await readJson('data/jobs.json')).rows;
-const scholarships = (await readJson('data/scholarships.json')).rows;
+// readTable merges data/<table>-extra.json, so the hand-added adverts (ids from 900001) reach
+// the country hubs and the related-jobs panels instead of only their own pages.
+const jobs = await readTable('jobs');
+const scholarships = await readTable('scholarships');
 const homeJobs = (await readJson('data/home-jobs.json')).rows;
 const homeScholarships = (await readJson('data/home-scholarships.json')).rows;
 

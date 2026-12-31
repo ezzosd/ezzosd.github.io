@@ -36,6 +36,14 @@ async function readExtra(name) {
   return Array.isArray(rows) ? rows : [];
 }
 
+// Newest first. The synced snapshot arrives sorted newest-first, but the hand-added rows in
+// data/<table>-extra.json are appended after that sort, so a plain merge leaves a brand-new
+// advert at the bottom of every listing, country page and search result. Sorting after the merge
+// puts it where its own date says it belongs. Ties keep the incoming order (Array#sort is stable).
+function newestFirst(rows) {
+  return rows.slice().sort((a, b) => String((b && b.created_at) || '').localeCompare(String((a && a.created_at) || '')));
+}
+
 function mergeExtra(base, extra) {
   if (!extra.length) return base;
   const ids = new Set(base.map((row) => String(row && row.id)));
@@ -72,7 +80,7 @@ export async function readTable(name) {
   }
   const rows = Array.isArray(parsed) ? parsed : parsed && parsed.rows;
   if (!Array.isArray(rows)) throw new Error('data/' + name + '.json holds no rows array.');
-  const all = EXTRA_TABLES.has(name) ? mergeExtra(rows, await readExtra(name)) : rows;
+  const all = EXTRA_TABLES.has(name) ? newestFirst(mergeExtra(rows, await readExtra(name))) : rows;
   cache.set(name, all);
   return all;
 }

@@ -1514,9 +1514,19 @@ function initMatch() {
   }
   function jobRows() {
     if (rows.length) return Promise.resolve(rows);
-    return fetch('/data/jobs.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    // The hand-added adverts live in /data/jobs-extra.json (ids from 900001) and are merged into the
+    // snapshot by the build, not written into /data/jobs.json. Read both, so the tracker can pick a
+    // listing whose page exists but whose row is not in the snapshot.
+    return Promise.all([
+      fetch('/data/jobs.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch('/data/jobs-extra.json').then(function (r) { return r.ok ? r.json() : { rows: [] }; }).catch(function () { return { rows: [] }; })
+    ]).then(function (files) {
+      var seen = {}, all = [];
+      files.forEach(function (file) {
+        (((file || {}).rows) || []).forEach(function (x) { if (x && !seen[String(x.id)]) { seen[String(x.id)] = 1; all.push(x); } });
+      });
       var today = new Date(); today = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
-      rows = ((d && d.rows) || []).filter(function (x) { var dl = String(x.deadline || '').slice(0, 10); return !dl || dl >= today; });
+      rows = all.filter(function (x) { var dl = String(x.deadline || '').slice(0, 10); return !dl || dl >= today; });
       return rows;
     });
   }
@@ -1943,9 +1953,16 @@ function initApply() {
   function load() {
     if (rows) return Promise.resolve(rows);
     $('apMsg').textContent = U.load;
-    return fetch('/data/jobs.json').then(function (r) { return r.json(); }).then(function (d) {
+    return Promise.all([
+      fetch('/data/jobs.json').then(function (r) { return r.json(); }),
+      fetch('/data/jobs-extra.json').then(function (r) { return r.ok ? r.json() : { rows: [] }; }).catch(function () { return { rows: [] }; })
+    ]).then(function (files) {
+      var seen = {}, all = [];
+      files.forEach(function (file) {
+        (((file || {}).rows) || []).forEach(function (x) { if (x && !seen[String(x.id)]) { seen[String(x.id)] = 1; all.push(x); } });
+      });
       var today = new Date(); today = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
-      rows = ((d && d.rows) || []).filter(function (x) { var dl = String(x.deadline || '').slice(0, 10); return !dl || dl >= today; });
+      rows = all.filter(function (x) { var dl = String(x.deadline || '').slice(0, 10); return !dl || dl >= today; });
       $('apMsg').textContent = '';
       return rows;
     }).catch(function () { $('apMsg').textContent = U.none; return []; });
