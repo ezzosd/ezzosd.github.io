@@ -13,6 +13,7 @@ export const GUIDES = {
   'uae-public-schools-teaching': { label: 'مدارس الإمارات الحكومية', desc: 'الشروط وكيف تتقدم.' },
   'apply-uae-schools': { label: 'التقديم لمدارس الإمارات', desc: 'خطوات من الإعلان إلى المقابلة والمستندات.' },
   'switching-schools-uae': { label: 'الانتقال بين مدارس الإمارات', desc: 'الإشعار ومستحقات نهاية الخدمة.' },
+  'sponsorship-transfer-gulf': { label: 'نقل الكفالة بين المدارس', desc: 'تصريح الانتقال ونقل الخدمات وتغيير صاحب العمل.' },
   'qatar-teacher-licence': { label: 'الترخيص المهني في قطر', desc: 'ما أعلنته الوزارة عن نظام الترخيص.' },
   'saudi-teacher-licence': { label: 'الرخصة المهنية في السعودية', desc: 'ما تقوله المصادر عن الرخصة والتغييرات.' },
   'saudi-work-conditions-egyptian-teachers': { label: 'شروط العمل في السعودية للمصريين', desc: 'العقد والإقامة والرخصة ونقل الخدمة.' },
