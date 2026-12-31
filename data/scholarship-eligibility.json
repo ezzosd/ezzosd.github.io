@@ -1,0 +1,12 @@
+{
+  "note": "Fields the advert states in its own words while the database row left them empty. Applied by scripts/lib/source.mjs after the snapshot merge, and only where the row is empty, so a later re-sync never drops them. Each entry was read off the advert's own title, description or requirements; nothing here is inferred.",
+  "scholarships": {
+    "226": { "eligible_countries": ["مصر"], "study_level": "masters", "evidence": "العنوان: «منحة جامعة ساسكس للمصريين – ماجستير»؛ الوصف: «لطلاب الماجستير من حاملي الجنسية المصرية»؛ الشروط: «الجنسية المصرية»." },
+    "63": { "eligible_countries": ["مصر"], "evidence": "الشروط: «أن يكون المتقدم مصري الجنسية ولا يحمل الجنسية الفرنسية»." },
+    "270": { "study_level": "masters", "evidence": "العنوان والنوع: «منحة Dundee Global Excellence – ماجستير»." },
+    "260": { "study_level": "bachelor", "evidence": "العنوان والنوع: «منحة Dundee Global Excellence – بكالوريوس»." },
+    "50": { "study_level": "masters", "evidence": "النوع: «ماجستير»." },
+    "49": { "study_level": "masters", "evidence": "العنوان: «Queen Elizabeth Commonwealth Scholarships 2027/2028 – ماجستير ممول»." },
+    "48": { "study_level": "masters", "evidence": "العنوان: «منحة التميز للماجستير بجامعة ريدينغ»." }
+  }
+}

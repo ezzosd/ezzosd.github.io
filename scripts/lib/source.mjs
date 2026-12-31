@@ -61,6 +61,25 @@ function mergeExtra(base, extra) {
   return merged;
 }
 
+// Fields an advert states in its own words while the database row left them empty
+// (data/scholarship-eligibility.json). Applied after the merge and only where the row is empty, so a
+// later re-sync cannot drop them and a value the database carries always wins.
+async function applyScholarshipEligibility(rows) {
+  const map = await readFile(path.join(ROOT, 'data', 'scholarship-eligibility.json'), 'utf8')
+    .then((raw) => JSON.parse(raw).scholarships || {})
+    .catch(() => ({}));
+  for (const row of rows) {
+    const fix = map[String(row && row.id)];
+    if (!fix) continue;
+    const hasCountries = Array.isArray(row.eligible_countries) && row.eligible_countries.filter(Boolean).length;
+    if (!hasCountries && Array.isArray(fix.eligible_countries) && fix.eligible_countries.length) {
+      row.eligible_countries = fix.eligible_countries.slice();
+    }
+    if (!row.study_level && fix.study_level) row.study_level = fix.study_level;
+  }
+  return rows;
+}
+
 // Reads data/<name>.json and returns its rows array. Every snapshot is {rows:[...]}; a bare array
 // is accepted too so a hand-edited file cannot break the build.
 export async function readTable(name) {
@@ -81,6 +100,7 @@ export async function readTable(name) {
   const rows = Array.isArray(parsed) ? parsed : parsed && parsed.rows;
   if (!Array.isArray(rows)) throw new Error('data/' + name + '.json holds no rows array.');
   const all = EXTRA_TABLES.has(name) ? newestFirst(mergeExtra(rows, await readExtra(name))) : rows;
+  if (name === 'scholarships') await applyScholarshipEligibility(all);
   cache.set(name, all);
   return all;
 }
