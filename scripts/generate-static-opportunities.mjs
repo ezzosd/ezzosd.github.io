@@ -1456,13 +1456,21 @@ function renderPage(kind, item, allRows = [], opts = {}) {
   // listing already carries (eligible_countries, study_level, funding_type, funding), and only on
   // scholarship pages: a listing with no eligible_countries gets no block rather than an invented
   // one. The warning line is dropped when the advert says every nationality may apply.
-  const ARAB_COUNTRIES = /مصر|السعودية|الإمارات|قطر|الكويت|البحرين|عمان|الأردن|لبنان|سوريا|العراق|فلسطين|اليمن|السودان|ليبيا|تونس|الجزائر|المغرب|موريتانيا|الصومال|جيبوتي|جزر القمر/;
+  // The warning line is only for a real restriction. Most adverts write the eligibility as a
+  // sentence ("مفتوحة للمتقدمين من جميع دول العالم", "مفتوحة للطلاب الأوروبيين وغير الأوروبيين"),
+  // and printing "باقي الجنسيات غير مؤهلة" under those would be false on a public page. So a
+  // plain list of country names, or a phrase that itself restricts (باستثناء/فقط/مخصص/حصريًا/
+  // لجنسية بعينها), earns the line; anything else is shown without it.
+  const COUNTRY_ONLY = /^(مصر|السعودية|الإمارات|قطر|الكويت|البحرين|عمان|سلطنة عمان|الأردن|لبنان|سوريا|العراق|فلسطين|اليمن|السودان|ليبيا|تونس|الجزائر|المغرب|موريتانيا|الصومال|جيبوتي|جزر القمر)$/;
+  const RESTRICTED_PHRASE = /باستثناء|فقط|مخصص|حصري|للمصريين|للسودانيين|للسوريين|للفلسطينيين|لليمنيين|للمغاربة|للتونسيين|للجزائريين|للأردنيين|للبنانيين|للعراقيين/;
   const eligScopeOf = (row) => {
-    const e = (row.eligible_countries || []).join(' | ').trim();
-    if (!e) return 'unspecified';
+    const list = (row.eligible_countries || []).map((x) => String(x).trim()).filter(Boolean);
+    if (!list.length) return 'unspecified';
+    const e = list.join(' | ');
     if (/جميع الجنسيات|كل الجنسيات/.test(e)) return 'all';
-    if (ARAB_COUNTRIES.test(e)) return 'arab';
-    return 'specific';
+    if (list.every((x) => COUNTRY_ONLY.test(x))) return 'listed';
+    if (RESTRICTED_PHRASE.test(e)) return 'restricted';
+    return 'openish';
   };
   const WHO_LEVEL = {high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'البكالوريوس',masters:'الماجستير',phd:'الدكتوراه',other:'الزمالة أو برامج أخرى'};
   const WHO_FUNDING = {fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'تفاصيل التمويل وفق الإعلان'};
@@ -1477,7 +1485,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     '<div class="who-row"><b>الجنسية</b><span>' + escapeHtml(eligList.join('، ')) + '</span></div>' +
     '<div class="who-row"><b>المرحلة</b><span>' + escapeHtml(whoLevel) + '</span></div>' +
     '<div class="who-row"><b>التمويل</b><span>' + escapeHtml(whoFunding) + '</span></div>' +
-    (eligScope === 'all' ? '' : '<p class="who-note">المنحة مخصصة للفئات أو الدول المذكورة أعلاه، وباقي الجنسيات غير مؤهلة.</p>') +
+    (eligScope === 'listed' || eligScope === 'restricted' ? '<p class="who-note">المنحة مخصصة للفئات أو الدول المذكورة أعلاه، وباقي الجنسيات غير مؤهلة.</p>' : '') +
     '</section>'
   ) : '';
   const content = isJob
