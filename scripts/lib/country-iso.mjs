@@ -52,6 +52,13 @@ export const COUNTRY_ALIASES = {
   IN: ['الهند', 'India'],
   PK: ['باكستان', 'Pakistan'],
   NG: ['نيجيريا', 'Nigeria'],
+  // Added 31 Dec 2026: adverts from the French school network in West and Central Africa reached the
+  // site with these place names and were left with no country at all, so their cards carried no
+  // country and the country filter could not group them.
+  SN: ['السنغال', 'Senegal', 'Sénégal'],
+  CD: ['الكونغو الديمقراطية', 'الكونغو', 'جمهورية الكونغو الديمقراطية', 'DR Congo', 'Democratic Republic of the Congo', 'Congo'],
+  CG: ['الكونغو برازافيل', 'جمهورية الكونغو', 'Congo-Brazzaville'],
+  CI: ['كوت ديفوار', 'ساحل العاج', "Côte d'Ivoire", 'Ivory Coast'],
   KE: ['كينيا', 'Kenya'],
 };
 
