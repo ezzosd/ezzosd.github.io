@@ -66,6 +66,30 @@
             return { data: out, error: null };
           });
         }
+        /* Freshness check without the egress bill: the live table is compared on
+           id, deadline and title only (a few kilobytes) instead of downloading every
+           column of every row on each visit. The full table is fetched only when that
+           small signature really differs from the snapshot the page is already showing. */
+        function sigQuery() {
+          var cols = t === 'jobs' ? 'id,deadline,title' : 'id,is_verified,eligibility_confirmed,status';
+          return url + '/rest/v1/' + t + '?select=' + encodeURIComponent(cols) + q.or + q.lim;
+        }
+        function liveSignature() {
+          return fetch(sigQuery(), { headers: { apikey: key, Authorization: 'Bearer ' + key } })
+            .then(function (r) { return r.json().then(function (j) { return (r.ok && Array.isArray(j)) ? j : null; }); })
+            .catch(function () { return null; });
+        }
+        function sigOf(rows) {
+          return (rows || []).map(function (x) {
+            return String(x.id) + '|' + String(x.deadline || '') + '|' + String(x.title || '');
+          }).sort().join(',');
+        }
+        function withoutMerged(rows) {
+          if (t !== 'jobs') return Promise.resolve(rows);
+          return mergedJobIds().then(function (ids) {
+            return rows.filter(function (row) { return !ids.has(String(row.id)); });
+          }).catch(function () { return rows; });
+        }
         var api = {
           select: function (c) { q.cols = String(c || '*').replace(/\s+/g, ''); return api; },
           or: function (expr) { q.orExpr = expr; q.or = '&or=' + encodeURIComponent('(' + expr + ')'); return api; },
@@ -78,8 +102,16 @@
             p.then(function () {
               if (!first) return;
               var run = function () {
-                live().then(function (r) {
-                  if (r && !r.error && Array.isArray(r.data) && sig(r.data) !== sig(first.data)) { try { ok(r); } catch (e) { console.error(e); } }
+                liveSignature().then(function (rows) {
+                  if (!rows) return;
+                  withoutMerged(publicRows(t, rows)).then(function (liveRows) {
+                    withoutMerged(first.data).then(function (snapRows) {
+                      if (sigOf(liveRows) === sigOf(snapRows)) return;
+                      live().then(function (r) {
+                        if (r && !r.error && Array.isArray(r.data) && sig(r.data) !== sig(first.data)) { try { ok(r); } catch (e) { console.error(e); } }
+                      });
+                    });
+                  });
                 });
               };
               if (document.readyState === 'complete') setTimeout(run, 1500);
