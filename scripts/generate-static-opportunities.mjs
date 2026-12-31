@@ -502,7 +502,9 @@ const CSS = '.updated{margin:0 0 18px;font-size:.85rem;color:#64748b}.faq{margin
 // The job page shows its employer's school card; without these rules the span and the link run
 // together on one unstyled line.
 const SCHOOL_CARD_CSS = '.school-card2{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 22px;padding:14px 16px;border:1px solid #e2eaf3;border-radius:14px;background:#f7f9fc}.school-card2 a{color:#1d5cc2;font-weight:800;text-decoration:underline;text-underline-offset:3px}.school-card2 span{color:#64748b;font-size:.9rem}';
-const CSS_ALL = CSS + GUIDES_CSS + SCHOOL_CARD_CSS;
+// "مين يقدر يقدم؟" block on scholarship pages (approved 31 Dec 2026).
+const WHO_CSS = '.who{margin:0 0 22px;padding:16px 18px;border:1px solid #dbe7f5;border-radius:14px;background:#f7fbff}.who h2{margin:0 0 10px;font-size:1.05rem;border:0;padding:0}.who-row{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid #e7eef7;font-size:.95rem}.who-row:first-of-type{border-top:0}.who-row b{color:#64748b;font-size:.82rem;min-width:70px}.who-row span{font-weight:800;color:#102b46}.who-note{margin:10px 0 0;font-size:.86rem;color:#8a5a00;background:#fff7e6;border:1px solid #f3e0b5;border-radius:10px;padding:8px 10px}';
+const CSS_ALL = CSS + GUIDES_CSS + SCHOOL_CARD_CSS + WHO_CSS;
 
 
 
@@ -1450,6 +1452,34 @@ function renderPage(kind, item, allRows = [], opts = {}) {
     : '';
   const eligible = !isJob && Array.isArray(item.eligible_countries) && item.eligible_countries.length
     ? '<h2>الدول والجنسيات المؤهلة</h2><div class="copy">' + escapeHtml(item.eligible_countries.join('، ')) + '</div>' : '';
+  // "مين يقدر يقدم؟" — who the advert itself says may apply. Built only from the columns the
+  // listing already carries (eligible_countries, study_level, funding_type, funding), and only on
+  // scholarship pages: a listing with no eligible_countries gets no block rather than an invented
+  // one. The warning line is dropped when the advert says every nationality may apply.
+  const ARAB_COUNTRIES = /مصر|السعودية|الإمارات|قطر|الكويت|البحرين|عمان|الأردن|لبنان|سوريا|العراق|فلسطين|اليمن|السودان|ليبيا|تونس|الجزائر|المغرب|موريتانيا|الصومال|جيبوتي|جزر القمر/;
+  const eligScopeOf = (row) => {
+    const e = (row.eligible_countries || []).join(' | ').trim();
+    if (!e) return 'unspecified';
+    if (/جميع الجنسيات|كل الجنسيات/.test(e)) return 'all';
+    if (ARAB_COUNTRIES.test(e)) return 'arab';
+    return 'specific';
+  };
+  const WHO_LEVEL = {high_school:'الثانوية العامة',vocational:'التعليم المهني',bachelor:'البكالوريوس',masters:'الماجستير',phd:'الدكتوراه',other:'الزمالة أو برامج أخرى'};
+  const WHO_FUNDING = {fully_funded:'ممولة بالكامل',partially_funded:'ممولة جزئيًا',tuition_only:'تغطية الرسوم الدراسية',unfunded:'بدون تمويل',unknown:'تفاصيل التمويل وفق الإعلان'};
+  const eligScope = !isJob ? eligScopeOf(item) : '';
+  const eligList = !isJob && Array.isArray(item.eligible_countries) ? item.eligible_countries.filter(Boolean) : [];
+  const whoLevel = item.study_level
+    ? levelParts(item.study_level).map((k) => WHO_LEVEL[k] || k).join(' و')
+    : 'غير محددة';
+  const whoFunding = (item.funding_type && WHO_FUNDING[item.funding_type]) || item.funding || 'راجع التفاصيل';
+  const whoHtml = eligList.length ? (
+    '<section class="who"><h2>مين يقدر يقدم؟</h2>' +
+    '<div class="who-row"><b>الجنسية</b><span>' + escapeHtml(eligList.join('، ')) + '</span></div>' +
+    '<div class="who-row"><b>المرحلة</b><span>' + escapeHtml(whoLevel) + '</span></div>' +
+    '<div class="who-row"><b>التمويل</b><span>' + escapeHtml(whoFunding) + '</span></div>' +
+    (eligScope === 'all' ? '' : '<p class="who-note">المنحة مخصصة للفئات أو الدول المذكورة أعلاه، وباقي الجنسيات غير مؤهلة.</p>') +
+    '</section>'
+  ) : '';
   const content = isJob
     ? '<h2>وصف الوظيفة</h2><div class="copy">' + (richText(descriptionRaw) || 'لم تتم إضافة وصف تفصيلي لهذه الوظيفة بعد.') + '</div><h2>المؤهلات والمتطلبات</h2><div class="copy">' + (PT.requirements ? '<p>' + escapeHtml(PT.requirements) + '</p>' : (richText(requirements) || 'يرجى مراجعة شروط جهة العمل عبر رابط التقديم الرسمي.')) + '</div>'
     : eligible + '<h2>نبذة عن المنحة</h2><div class="copy">' + (richText(descriptionRaw) || 'لم تتم إضافة وصف تفصيلي لهذه المنحة بعد.') + '</div><h2>شروط ومتطلبات التقديم</h2><div class="copy">' + (richText(requirements) || 'يرجى مراجعة شروط القبول المنشورة لدى الجهة المانحة.') + '</div>';
@@ -1738,7 +1768,7 @@ function renderPage(kind, item, allRows = [], opts = {}) {
       '<button type="button" onclick="copyLink(this)">نسخ الرابط</button>' +
       (expired ? '' : remindersHtml(W, title, item.deadline, canonical)) +
       '<button type="button" onclick="window.print()">طباعة</button></div>',
-    '<div class="facts">' + factsHtml + '</div>' + hubLinksHtml + overviewHtml + content + checklistMarkup + extra,
+    '<div class="facts">' + factsHtml + '</div>' + hubLinksHtml + whoHtml + overviewHtml + content + checklistMarkup + extra,
     (source ? '<a class="source" href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">' + (isJob ? 'عرض المصدر الأصلي للإعلان' : 'عرض المصدر الرسمي للتحقق') + ' ↗</a>' : ''),
     (expired ? '' : apply ? '<a class="apply" href="' + escapeHtml(apply) + '" target="_blank" rel="noopener noreferrer">' + applyLabel + '</a>' : '<p>لم يتم إضافة رابط التقديم بعد.</p>'),
     (expired ? '' : '<p class="notemp">TeachGrant ليست جهة توظيف. التقديم يتم لدى المدرسة أو الجهة المعلنة عبر صفحتها الرسمية، ولا تدفع مالًا مقابل وظيفة أو منحة. <a href="/contact/">تواصل معنا</a></p>'),
