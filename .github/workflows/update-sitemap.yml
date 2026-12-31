@@ -124,6 +124,9 @@ jobs:
       - name: Pre-render the blocks that used to load from JavaScript
         run: node scripts/prerender-lazy-blocks.mjs
 
+      - name: Cross-link every country hub in both languages
+        run: node scripts/inject-country-nav.mjs
+
       # Run after pre-rendering so translated card text is baked into the final English HTML.
       - name: Write the English UI text into /en/
         run: node scripts/localize-english-home.mjs

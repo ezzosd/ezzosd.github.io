@@ -97,6 +97,9 @@ const RICH = {
       ['/jobs/oman/', 'وظائف معلمين في عُمان ' + YEAR],
       ['/jobs/bahrain/', 'وظائف معلمين في البحرين ' + YEAR],
       ['/jobs/jordan/', 'وظائف معلمين في الأردن ' + YEAR],
+      ['/jobs/egypt/', 'وظائف معلمين في مصر ' + YEAR],
+      ['/jobs/morocco/', 'وظائف معلمين في المغرب ' + YEAR],
+      ['/jobs/tunisia/', 'وظائف معلمين في تونس ' + YEAR],
     ],
     legal: [
       ['/about/', 'من نحن'],
@@ -139,7 +142,15 @@ const RICH = {
     countriesTitle: 'Jobs by country',
     countries: [
       ['/en/jobs/uae/', 'Teaching jobs in the UAE'],
+      ['/en/jobs/saudi-arabia/', 'Teaching jobs in Saudi Arabia'],
       ['/en/jobs/qatar/', 'Teaching jobs in Qatar'],
+      ['/en/jobs/kuwait/', 'Teaching jobs in Kuwait'],
+      ['/en/jobs/oman/', 'Teaching jobs in Oman'],
+      ['/en/jobs/bahrain/', 'Teaching jobs in Bahrain'],
+      ['/en/jobs/jordan/', 'Teaching jobs in Jordan'],
+      ['/en/jobs/egypt/', 'Teaching jobs in Egypt'],
+      ['/en/jobs/morocco/', 'Teaching jobs in Morocco'],
+      ['/en/jobs/tunisia/', 'Teaching jobs in Tunisia'],
     ],
     legal: [
       ['/en/about/', 'About'],
