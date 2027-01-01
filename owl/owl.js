@@ -489,9 +489,10 @@
   });
 
   // ---- v6: the guide. One conversation that remembers the visitor (subject, country, level, intent) ----
-  var SUPA = 'https://dutpuwqybdzhjbiwrvcc.supabase.co/rest/v1';
-  var SKEY = 'sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk';
-  var HOOD = { apikey: SKEY, Authorization: 'Bearer ' + SKEY };
+  // The listings come from the static files the build already writes for the hub pages
+  // (/data/idx/jobs.json and /data/idx/scholarships.json). They used to be read from Supabase,
+  // which left the guide with an empty list whenever the database refused a request.
+  var IDX = '/data/idx/';
   var GX = { jobs: null, sch: null, busy: 0, q: [] };
   GX.st = { subj: null, country: null, level: null, degree: null, scy: null, sfield: null, intent: 'jobs' };
   try { var gsv = JSON.parse(sessionStorage.getItem('tg_guide') || 'null'); if (gsv && gsv.st) GX.st = gsv.st; } catch (e) {}
@@ -584,12 +585,14 @@
     if (GX[which]) return cb(GX[which]);
     if (GX.busy === which) { GX.q.push(cb); return; }
     GX.busy = which; GX.q = [cb];
-    var url = which === 'jobs'
-      ? SUPA + '/jobs?select=id,title,company,location,type,deadline&limit=2000'
-      : SUPA + '/scholarships?select=id,title,country,location,type,deadline&limit=600';
-    fetch(url, { headers: HOOD })
+    fetch(IDX + (which === 'jobs' ? 'jobs' : 'scholarships') + '.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (d) { GX[which] = d || []; })
+      .then(function (d) {
+        var rows = (d && d.rows) || [];
+        GX[which] = which === 'jobs'
+          ? rows.map(function (j) { return { id: j.i, title: j.t, company: j.c, location: j.l, type: j.ty, deadline: j.d }; })
+          : rows.map(function (s) { return { id: s.id, title: s.title, country: s.country, location: s.location, type: s.type, deadline: s.deadline }; });
+      })
       .catch(function () { GX[which] = []; })
       .then(function () {
         GX.busy = 0;
