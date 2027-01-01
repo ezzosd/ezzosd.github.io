@@ -43,6 +43,7 @@ export const siteGraph = {
         'https://t.me/TeachGrant',
         'https://t.me/TeachGrantScholarships',
         'https://www.facebook.com/teachgrant.tech',
+        'https://www.linkedin.com/company/%D8%A8%D9%88%D8%A7%D8%A8%D9%87-%D8%A7%D9%84%D9%88%D8%B8%D8%A7%D8%A6%D9%81-%D9%88-%D8%A7%D9%84%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D9%8A%D8%A9',
         'https://chat.whatsapp.com/HWUy3e9omDr44DoD3vJWfL',
         'https://x.com/Teachgrn',
         'https://www.youtube.com/@TeachGrantTech',

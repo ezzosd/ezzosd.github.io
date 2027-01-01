@@ -57,7 +57,7 @@ const SOCIAL = [
   { icon: 'cap', url: 'https://t.me/TeachGrantScholarships', ar: 'قناة المنح على تلجرام', en: 'Scholarships channel on Telegram', gold: true },
   { icon: 'x', url: 'https://x.com/Teachgrn', ar: 'إكس', en: 'X' },
   { icon: 'youtube', url: 'https://www.youtube.com/@TeachGrantTech', ar: 'يوتيوب', en: 'YouTube' },
-  { icon: 'linkedin', url: 'https://www.linkedin.com/in/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2-%D9%85%D8%B9%D8%AA%D8%B5%D9%85-4baa15459/', ar: 'لينكد إن', en: 'LinkedIn' },
+  { icon: 'linkedin', url: 'https://www.linkedin.com/company/%D8%A8%D9%88%D8%A7%D8%A8%D9%87-%D8%A7%D9%84%D9%88%D8%B8%D8%A7%D8%A6%D9%81-%D9%88-%D8%A7%D9%84%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D9%8A%D8%A9', ar: 'صفحة لينكد إن', en: 'LinkedIn page' },
 ];
 
 const CHANNEL = 'https://t.me/TeachGrantScholarships';
