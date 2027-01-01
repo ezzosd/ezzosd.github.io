@@ -830,10 +830,19 @@
     if (isQ && !filterish && q) {
       gview({ say: GS.ai, chips: [] });
       askAI(q, function (ans) {
+        // When the assistant answers that it has nothing, answer from the site's own listings instead:
+        // an empty answer from that service is not proof that the site has no matching job or scholarship.
+        if (aiNoData(ans)) {
+          gfetch('jobs', function () {
+            if (needsSch(q)) gfetch('sch', function () { gview(guideReply(q, opts)); pose('t4'); });
+            else { gview(guideReply(q, opts)); pose('t4'); }
+          });
+          return;
+        }
         var R = guideReply('');
-        R.say = ans || R.say;
-        R.items = ans ? [] : R.items;
-        if (ans) R.chips = [chip('وظائف ' + (GX.st.subj ? byKey(SUBJ, GX.st.subj).ar : 'تعليمية'), 'jobs'), chip('منح', 'sch')];
+        R.say = ans;
+        R.items = [];
+        R.chips = [chip('وظائف ' + (GX.st.subj ? byKey(SUBJ, GX.st.subj).ar : 'تعليمية'), 'jobs'), chip('منح', 'sch')];
         gview(R);
       });
       return;
@@ -843,6 +852,11 @@
       if (needsSch(q)) gfetch('sch', function () { gview(guideReply(q, opts)); pose('t4'); });
       else { gview(guideReply(q, opts)); pose('t4'); }
     });
+  }
+
+  function aiNoData(a) {
+    if (!a) return true;
+    return /(لا توجد|لا يوجد|لا تتوفر|لم\s*(?:أ|ا|ن)جد|لا نملك|couldn't find|could not find|no (?:matching|available)|not find any)/i.test(String(a));
   }
 
   function askAI(text, cb) {
