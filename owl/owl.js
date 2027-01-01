@@ -499,62 +499,63 @@
   function gsave() { try { sessionStorage.setItem('tg_guide', JSON.stringify({ st: GX.st })); } catch (e) {} }
 
   var SUBJ = [
-    { k: 'math', ar: 'رياضيات', w: ['رياضيات', 'رياضه بحته', 'ماث', 'حساب', 'math', 'mathematics', 'maths'] },
-    { k: 'sci', ar: 'علوم', w: ['علوم', 'فيزياء', 'كيمياء', 'احياء', 'science', 'physics', 'chemistry', 'biology'] },
-    { k: 'eng', ar: 'لغة إنجليزية', w: ['انجليزي', 'انجليزيه', 'لغة انجليزية', 'english', 'esl', 'efl', 'ielts'] },
-    { k: 'ara', ar: 'لغة عربية', w: ['عربي', 'عربيه', 'لغة عربية', 'arabic'] },
-    { k: 'isl', ar: 'تربية إسلامية', w: ['اسلاميه', 'اسلامي', 'دين', 'قران', 'islamic', 'religion'] },
-    { k: 'soc', ar: 'دراسات اجتماعية', w: ['اجتماعيات', 'دراسات اجتماعية', 'تاريخ', 'جغرافيا', 'social studies', 'history', 'geography'] },
-    { k: 'cs', ar: 'حاسوب', w: ['حاسوب', 'كمبيوتر', 'تكنولوجيا', 'computer', 'ict', 'computing', 'coding', 'technology'] },
-    { k: 'pri', ar: 'صف ابتدائي', w: ['صف ابتدائي', 'هوم رووم', 'homeroom', 'elementary'] },
-    { k: 'kg', ar: 'رياض أطفال', w: ['رياض اطفال', 'روضه', 'كي جي', 'kindergarten', 'early years', 'eyfs', 'nursery'] },
-    { k: 'fre', ar: 'لغة فرنسية', w: ['فرنسي', 'فرنسيه', 'french'] },
-    { k: 'art', ar: 'فنون', w: ['فنون', 'فن ', 'art', 'design'] },
-    { k: 'pe', ar: 'تربية رياضية', w: ['تربية رياضيه', 'رياضه بدنيه', 'بدنيه', 'physical education', ' pe '] },
-    { k: 'mus', ar: 'موسيقى', w: ['موسيقى', 'موسيقي', 'music'] },
-    { k: 'sen', ar: 'تربية خاصة', w: ['تربية خاصه', 'احتياجات خاصه', 'special needs', 'special education', ' sen '] },
-    { k: 'lib', ar: 'أمين مكتبة', w: ['مكتبه', 'مكتبات', 'librarian', 'library'] },
-    { k: 'lead', ar: 'قيادة مدرسية', w: ['مدير', 'وكيل', 'قياده', 'رئيس قسم', 'principal', 'head of', 'coordinator'] }
+    { k: 'math', ar: 'رياضيات', w: ['رياضيات', 'رياضه بحته', 'ماث', 'حساب', 'math', 'mathematics', 'maths'] , en: 'Maths' },
+    { k: 'sci', ar: 'علوم', w: ['علوم', 'فيزياء', 'كيمياء', 'احياء', 'science', 'physics', 'chemistry', 'biology'] , en: 'Science' },
+    { k: 'eng', ar: 'لغة إنجليزية', w: ['انجليزي', 'انجليزيه', 'لغة انجليزية', 'english', 'esl', 'efl', 'ielts'] , en: 'English' },
+    { k: 'ara', ar: 'لغة عربية', w: ['عربي', 'عربيه', 'لغة عربية', 'arabic'] , en: 'Arabic' },
+    { k: 'isl', ar: 'تربية إسلامية', w: ['اسلاميه', 'اسلامي', 'دين', 'قران', 'islamic', 'religion'] , en: 'Islamic studies' },
+    { k: 'soc', ar: 'دراسات اجتماعية', w: ['اجتماعيات', 'دراسات اجتماعية', 'تاريخ', 'جغرافيا', 'social studies', 'history', 'geography'] , en: 'Social studies' },
+    { k: 'cs', ar: 'حاسوب', w: ['حاسوب', 'كمبيوتر', 'تكنولوجيا', 'computer', 'ict', 'computing', 'coding', 'technology'] , en: 'Computer science' },
+    { k: 'pri', ar: 'صف ابتدائي', w: ['صف ابتدائي', 'هوم رووم', 'homeroom', 'elementary'] , en: 'Primary' },
+    { k: 'kg', ar: 'رياض أطفال', w: ['رياض اطفال', 'روضه', 'كي جي', 'kindergarten', 'early years', 'eyfs', 'nursery'] , en: 'Kindergarten' },
+    { k: 'fre', ar: 'لغة فرنسية', w: ['فرنسي', 'فرنسيه', 'french'] , en: 'French' },
+    { k: 'art', ar: 'فنون', w: ['فنون', 'فن ', 'art', 'design'] , en: 'Art' },
+    { k: 'pe', ar: 'تربية رياضية', w: ['تربية رياضيه', 'رياضه بدنيه', 'بدنيه', 'physical education', ' pe '] , en: 'Physical education' },
+    { k: 'mus', ar: 'موسيقى', w: ['موسيقى', 'موسيقي', 'music'] , en: 'Music' },
+    { k: 'sen', ar: 'تربية خاصة', w: ['تربية خاصه', 'احتياجات خاصه', 'special needs', 'special education', ' sen '] , en: 'Special needs' },
+    { k: 'lib', ar: 'أمين مكتبة', w: ['مكتبه', 'مكتبات', 'librarian', 'library'] , en: 'Librarian' },
+    { k: 'lead', ar: 'قيادة مدرسية', w: ['مدير', 'وكيل', 'قياده', 'رئيس قسم', 'principal', 'head of', 'coordinator'] , en: 'School leadership' }
   ];
   var CTY = [
-    { k: 'ae', ar: 'الإمارات', w: ['الامارات', 'امارات', 'دبي', 'ابوظبي', 'الشارقه', 'عجمان', 'uae', 'dubai', 'abu dhabi', 'sharjah'] },
-    { k: 'qa', ar: 'قطر', w: ['قطر', 'الدوحه', 'الوكره', 'qatar', 'doha'] },
-    { k: 'sa', ar: 'السعودية', w: ['السعوديه', 'الرياض', 'جده', 'الدمام', 'مكه', 'saudi', 'riyadh', 'jeddah'] },
-    { k: 'kw', ar: 'الكويت', w: ['الكويت', 'kuwait'] },
-    { k: 'om', ar: 'عمان', w: ['سلطنه عمان', 'مسقط', 'oman', 'muscat'] },
-    { k: 'bh', ar: 'البحرين', w: ['البحرين', 'المنامه', 'bahrain', 'manama'] },
-    { k: 'eg', ar: 'مصر', w: ['مصر', 'القاهره', 'الجيزه', 'الاسكندريه', 'egypt', 'cairo'] },
-    { k: 'jo', ar: 'الأردن', w: ['الاردن', 'amman', 'jordan'] },
-    { k: 'ma', ar: 'المغرب', w: ['المغرب', 'الرباط', 'الدار البيضاء', 'morocco', 'rabat', 'casablanca'] }
+    { k: 'ae', ar: 'الإمارات', w: ['الامارات', 'امارات', 'دبي', 'ابوظبي', 'الشارقه', 'عجمان', 'uae', 'dubai', 'abu dhabi', 'sharjah'] , en: 'UAE' },
+    { k: 'qa', ar: 'قطر', w: ['قطر', 'الدوحه', 'الوكره', 'qatar', 'doha'] , en: 'Qatar' },
+    { k: 'sa', ar: 'السعودية', w: ['السعوديه', 'الرياض', 'جده', 'الدمام', 'مكه', 'saudi', 'riyadh', 'jeddah'] , en: 'Saudi Arabia' },
+    { k: 'kw', ar: 'الكويت', w: ['الكويت', 'kuwait'] , en: 'Kuwait' },
+    { k: 'om', ar: 'عمان', w: ['سلطنه عمان', 'مسقط', 'oman', 'muscat'] , en: 'Oman' },
+    { k: 'bh', ar: 'البحرين', w: ['البحرين', 'المنامه', 'bahrain', 'manama'] , en: 'Bahrain' },
+    { k: 'eg', ar: 'مصر', w: ['مصر', 'القاهره', 'الجيزه', 'الاسكندريه', 'egypt', 'cairo'] , en: 'Egypt' },
+    { k: 'jo', ar: 'الأردن', w: ['الاردن', 'amman', 'jordan'] , en: 'Jordan' },
+    { k: 'ma', ar: 'المغرب', w: ['المغرب', 'الرباط', 'الدار البيضاء', 'morocco', 'rabat', 'casablanca'] , en: 'Morocco' }
   ];
   var LVL = [
-    { k: 'kg', ar: 'رياض أطفال', w: ['رياض اطفال', 'روضه', 'kindergarten', 'early years', 'eyfs'] },
-    { k: 'pri', ar: 'ابتدائي', w: ['ابتدائي', 'primary', 'elementary', 'homeroom'] },
-    { k: 'mid', ar: 'إعدادي', w: ['اعدادي', 'متوسط', 'middle', 'preparatory'] },
-    { k: 'sec', ar: 'ثانوي', w: ['ثانوي', 'secondary', 'high school'] }
+    { k: 'kg', ar: 'رياض أطفال', w: ['رياض اطفال', 'روضه', 'kindergarten', 'early years', 'eyfs'] , en: 'Kindergarten' },
+    { k: 'pri', ar: 'ابتدائي', w: ['ابتدائي', 'primary', 'elementary', 'homeroom'] , en: 'Primary' },
+    { k: 'mid', ar: 'إعدادي', w: ['اعدادي', 'متوسط', 'middle', 'preparatory'] , en: 'Middle school' },
+    { k: 'sec', ar: 'ثانوي', w: ['ثانوي', 'secondary', 'high school'] , en: 'Secondary' }
   ];
   var DEG = [
-    { k: 'b', ar: 'بكالوريوس', w: ['بكالوريوس', 'بachelor', 'undergraduate'] },
-    { k: 'm', ar: 'ماجستير', w: ['ماجستير', 'master', 'msc'] },
-    { k: 'p', ar: 'دكتوراه', w: ['دكتوراه', 'phd', 'doctorate'] }
+    { k: 'b', ar: 'بكالوريوس', w: ['بكالوريوس', 'بachelor', 'undergraduate'] , en: 'Bachelor\'s' },
+    { k: 'm', ar: 'ماجستير', w: ['ماجستير', 'master', 'msc'] , en: 'Master\'s' },
+    { k: 'p', ar: 'دكتوراه', w: ['دكتوراه', 'phd', 'doctorate'] , en: 'PhD' }
   ];
   var SCY = [
-    { k: 'uk', ar: 'بريطانيا', w: ['بريطانيا', 'المملكه المتحده', 'لندن', 'uk', 'united kingdom', 'britain', 'england'] },
-    { k: 'us', ar: 'أمريكا', w: ['امريكا', 'الولايات المتحده', 'usa', 'united states', 'america'] },
-    { k: 'ca', ar: 'كندا', w: ['كندا', 'canada'] },
-    { k: 'de', ar: 'ألمانيا', w: ['المانيا', 'germany', 'daad'] },
-    { k: 'tr', ar: 'تركيا', w: ['تركيا', 'turkiye', 'turkey'] },
-    { k: 'cn', ar: 'الصين', w: ['الصين', 'china'] },
-    { k: 'au', ar: 'أستراليا', w: ['استراليا', 'australia'] },
-    { k: 'nl', ar: 'هولندا', w: ['هولندا', 'netherlands', 'holland'] },
-    { k: 'se', ar: 'السويد', w: ['السويد', 'sweden'] },
-    { k: 'fr', ar: 'فرنسا', w: ['فرنسا', 'france'] },
-    { k: 'jp', ar: 'اليابان', w: ['اليابان', 'japan'] },
-    { k: 'kr', ar: 'كوريا', w: ['كوريا', 'korea'] },
-    { k: 'my', ar: 'ماليزيا', w: ['ماليزيا', 'malaysia'] },
-    { k: 'eu', ar: 'أوروبا', w: ['اوروبا', 'europe'] }
+    { k: 'uk', ar: 'بريطانيا', w: ['بريطانيا', 'المملكه المتحده', 'لندن', 'uk', 'united kingdom', 'britain', 'england'] , en: 'the UK' },
+    { k: 'us', ar: 'أمريكا', w: ['امريكا', 'الولايات المتحده', 'usa', 'united states', 'america'] , en: 'the USA' },
+    { k: 'ca', ar: 'كندا', w: ['كندا', 'canada'] , en: 'Canada' },
+    { k: 'de', ar: 'ألمانيا', w: ['المانيا', 'germany', 'daad'] , en: 'Germany' },
+    { k: 'tr', ar: 'تركيا', w: ['تركيا', 'turkiye', 'turkey'] , en: 'Turkey' },
+    { k: 'cn', ar: 'الصين', w: ['الصين', 'china'] , en: 'China' },
+    { k: 'au', ar: 'أستراليا', w: ['استراليا', 'australia'] , en: 'Australia' },
+    { k: 'nl', ar: 'هولندا', w: ['هولندا', 'netherlands', 'holland'] , en: 'the Netherlands' },
+    { k: 'se', ar: 'السويد', w: ['السويد', 'sweden'] , en: 'Sweden' },
+    { k: 'fr', ar: 'فرنسا', w: ['فرنسا', 'france'] , en: 'France' },
+    { k: 'jp', ar: 'اليابان', w: ['اليابان', 'japan'] , en: 'Japan' },
+    { k: 'kr', ar: 'كوريا', w: ['كوريا', 'korea'] , en: 'Korea' },
+    { k: 'my', ar: 'ماليزيا', w: ['ماليزيا', 'malaysia'] , en: 'Malaysia' },
+    { k: 'eu', ar: 'أوروبا', w: ['اوروبا', 'europe'] , en: 'Europe' }
   ];
   function byKey(list, k) { for (var i = 0; i < list.length; i++) if (list[i].k === k) return list[i]; return null; }
+  function nm(o) { return !o ? '' : (en ? (o.en || o.ar) : o.ar); }
 
   function gnorm(s) {
     return String(s == null ? '' : s).toLowerCase()
@@ -577,7 +578,7 @@
     SCY.forEach(function (c) { if (!out.scy && c.w.some(function (w) { return hit(t, w); })) out.scy = c.k; });
     DEG.forEach(function (d) { if (!out.degree && d.w.some(function (w) { return hit(t, w); })) out.degree = d.k; });
     if (/(منح|بعث|scholar)/.test(t)) out.intent = 'sch';
-    else if (/(وظاي|وظيف|شغل|job|vacanc|تدريس)/.test(t)) out.intent = 'jobs';
+    else if (/(وظاي|وظيف|شغل|job|vacanc|تدريس|teach)/.test(t)) out.intent = 'jobs';
     return out;
   }
 
@@ -585,13 +586,21 @@
     if (GX[which]) return cb(GX[which]);
     if (GX.busy === which) { GX.q.push(cb); return; }
     GX.busy = which; GX.q = [cb];
-    fetch(IDX + (which === 'jobs' ? 'jobs' : 'scholarships') + '.json', { cache: 'no-cache' })
+    // The English pages read the English data files, so the guide answers in English too.
+    var url = en
+      ? '/data/' + (which === 'jobs' ? 'jobs-en' : 'scholarships-en') + '.json'
+      : IDX + (which === 'jobs' ? 'jobs' : 'scholarships') + '.json';
+    fetch(url, { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
         var rows = (d && d.rows) || [];
-        GX[which] = which === 'jobs'
-          ? rows.map(function (j) { return { id: j.i, title: j.t, company: j.c, location: j.l, type: j.ty, deadline: j.d }; })
-          : rows.map(function (s) { return { id: s.id, title: s.title, country: s.country, location: s.location, type: s.type, deadline: s.deadline }; });
+        GX[which] = en
+          ? (which === 'jobs'
+            ? rows.filter(function (j) { return !j.closedNeutral; }).map(function (j) { return { id: j.id, title: j.title, company: j.company, location: j.location, type: j.type, deadline: j.deadline }; })
+            : rows.map(function (s) { return { id: s.id, title: s.title, country: s.country, location: s.country, type: s.level, deadline: s.deadline, funding: s.funding }; }))
+          : (which === 'jobs'
+            ? rows.map(function (j) { return { id: j.i, title: j.t, company: j.c, location: j.l, type: j.ty, deadline: j.d }; })
+            : rows.map(function (s) { return { id: s.id, title: s.title, country: s.country, location: s.location, type: s.type, deadline: s.deadline }; }));
       })
       .catch(function () { GX[which] = []; })
       .then(function () {
@@ -656,14 +665,14 @@
   function memItems() {
     var m = [];
     if (GX.st.intent === 'sch') {
-      if (GX.st.sfield) m.push(['sfield', byKey(SUBJ, GX.st.sfield).ar]);
-      if (GX.st.degree) m.push(['degree', byKey(DEG, GX.st.degree).ar]);
-      if (GX.st.scy) m.push(['scy', byKey(SCY, GX.st.scy).ar]);
+      if (GX.st.sfield) m.push(['sfield', nm(byKey(SUBJ, GX.st.sfield))]);
+      if (GX.st.degree) m.push(['degree', nm(byKey(DEG, GX.st.degree))]);
+      if (GX.st.scy) m.push(['scy', nm(byKey(SCY, GX.st.scy))]);
       return m;
     }
-    if (GX.st.subj) m.push(['subj', byKey(SUBJ, GX.st.subj).ar]);
-    if (GX.st.level) m.push(['level', byKey(LVL, GX.st.level).ar]);
-    if (GX.st.country) m.push(['country', byKey(CTY, GX.st.country).ar]);
+    if (GX.st.subj) m.push(['subj', nm(byKey(SUBJ, GX.st.subj))]);
+    if (GX.st.level) m.push(['level', nm(byKey(LVL, GX.st.level))]);
+    if (GX.st.country) m.push(['country', nm(byKey(CTY, GX.st.country))]);
     return m;
   }
 
@@ -693,6 +702,7 @@
   }
 
   function replyJobs(R, changed, d) {
+    if (en) return replyJobsEn(R, changed, d);
     var st = GX.st, s = st.subj && byKey(SUBJ, st.subj), c = st.country && byKey(CTY, st.country), l = st.level && byKey(LVL, st.level);
     var all = (GX.jobs || []).filter(function (j) { return isOpen(j) && jobMatch(j); });
     var n = all.length;
@@ -761,7 +771,104 @@
     return R;
   }
 
+  // English replies for the English pages: same flow and same design, English wording.
+  function replyJobsEn(R, changed, d) {
+    var st = GX.st, s = st.subj && byKey(SUBJ, st.subj), c = st.country && byKey(CTY, st.country), l = st.level && byKey(LVL, st.level);
+    var all = (GX.jobs || []).filter(function (j) { return isOpen(j) && jobMatch(j); });
+    var n = all.length;
+    function cards(list) {
+      return list.slice(0, 2).map(function (j) {
+        return { url: '/job/' + encodeURIComponent(j.id) + '/', title: String(j.title || '').slice(0, 90), sub: String(j.company || '').slice(0, 46) + (j.location ? ' · ' + j.location : '') };
+      });
+    }
+    if (!GX.jobs || !GX.jobs.length) {
+      R.say = "Couldn't load the listings right now. You can browse all jobs on the jobs page.";
+      R.chips = [chip('All jobs', 'jobs')];
+      R.more = '/jobs/'; R.moreLabel = 'Jobs page';
+      return R;
+    }
+    if (!st.subj && !st.country) {
+      R.say = "Hi! I'm Tegy. Tell me the subject you teach and I'll find open jobs on the site.";
+      R.chips = subjChips(6);
+      return R;
+    }
+    if (!st.subj) {
+      R.say = nm(c) + ' has ' + n + ' open teaching jobs. Which subject do you teach?';
+      R.chips = subjChips(6);
+      R.more = jobsUrl(); R.moreLabel = 'Show all ' + n + ' jobs in ' + nm(c);
+      return R;
+    }
+    if (!st.country && R.listAll) {
+      R.say = nm(s) + ' — I have ' + n + ' open jobs across all countries. Latest:';
+      R.items = cards(all);
+      R.more = jobsUrl(); R.moreLabel = 'Show all ' + n + ' jobs';
+      R.chips = [chip('A specific country', 'c:none'), chip('Scholarships in the same field', 'sch')];
+      return R;
+    }
+    if (!st.country) {
+      var cc = countJobsBy('country'), order = Object.keys(cc).sort(function (a, b) { return cc[b] - cc[a]; }).slice(0, 4);
+      R.say = nm(s) + ' — got it. I have ' + n + ' open ' + nm(s) + ' jobs in ' + order.length + ' countries. Where would you prefer?';
+      R.chips = order.map(function (k) { return chip(nm(byKey(CTY, k)) + ' (' + cc[k] + ')', 'c:' + k); });
+      R.chips.push(chip('All countries', 'c:any'));
+      if (l) R.say = nm(s) + ' ' + nm(l) + ' — I have ' + n + ' open jobs. Which country?';
+      return R;
+    }
+    if (!n) {
+      var cc2 = countJobsBy('country'), alt = Object.keys(cc2).sort(function (a, b) { return cc2[b] - cc2[a]; })[0];
+      var withoutLevel = 0;
+      if (l) withoutLevel = (GX.jobs || []).filter(function (j) { return isOpen(j) && jobMatchNoLevel(j); }).length;
+      R.say = 'No ' + nm(s) + (l ? ' ' + nm(l) : '') + ' jobs in ' + nm(c) + ' right now.';
+      if (l && withoutLevel) R.say += ' There are ' + withoutLevel + ' ' + nm(s) + ' jobs in ' + nm(c) + ' without the stage filter.';
+      else if (alt) R.say += ' Closest: ' + nm(byKey(CTY, alt)) + ' with ' + cc2[alt] + ' ' + nm(s) + ' jobs.';
+      R.chips = [];
+      if (l && withoutLevel) R.chips.push(chip('Remove the stage filter', 'l:none'));
+      if (alt) R.chips.push(chip(nm(byKey(CTY, alt)), 'c:' + alt));
+      R.chips.push(chip('Change subject', 's:none'));
+      return R;
+    }
+    var lead;
+    if (changed.country && !changed.subj) lead = 'Got it, ' + nm(c) + '. I have ' + n + ' ' + nm(s) + (l ? ' ' + nm(l) : '') + ' jobs there.';
+    else if (changed.subj && !changed.country) lead = nm(s) + ' in ' + nm(c) + ': ' + n + ' open jobs.';
+    else if (changed.level && l) lead = nm(l) + ' only in ' + nm(c) + ': ' + n + ' ' + nm(s) + ' jobs.';
+    else lead = nm(s) + ' in ' + nm(c) + ': ' + n + ' open jobs.';
+    R.say = lead + ' Latest:';
+    R.items = cards(all);
+    R.more = jobsUrl(); R.moreLabel = 'Show all ' + n + ' jobs';
+    var chipsOut = [];
+    if (!l) chipsOut.push(chip('Primary stage', 'l:pri'));
+    chipsOut.push(chip('Scholarships in the same field', 'sch'));
+    chipsOut.push(chip('Another country', 'c:none'));
+    R.chips = chipsOut;
+    return R;
+  }
+
+  function replySchEn(R, changed, d) {
+    var st = GX.st, dg = st.degree && byKey(DEG, st.degree), cy = st.scy && byKey(SCY, st.scy), s = st.sfield && byKey(SUBJ, st.sfield);
+    var all = (GX.sch || []).filter(function (x) { return isOpen(x) && schMatch(x); });
+    var n = all.length;
+    var where = cy ? ' in ' + nm(cy) : '';
+    var what = (dg ? nm(dg) : 'scholarships') + (s ? ' ' + nm(s) : '');
+    if (!n) {
+      R.say = 'No ' + what + where + ' open right now.';
+      R.chips = [chip('All scholarships', 'sch:any'), chip('Look for jobs', 'jobs')];
+      return R;
+    }
+    R.say = what + where + ': ' + n + ' open scholarships. Closest deadlines:';
+    var sorted = all.slice().sort(function (a, b) { return String(a.deadline || '9999').localeCompare(String(b.deadline || '9999')); });
+    R.items = sorted.slice(0, 3).map(function (x) {
+      return { url: '/scholarship/' + encodeURIComponent(x.id) + '/', title: String(x.title || '').slice(0, 90), sub: [x.country || x.location, x.deadline ? 'Deadline ' + x.deadline : ''].filter(Boolean).join(' · ') };
+    });
+    R.more = schUrl(); R.moreLabel = 'Show all ' + n + ' scholarships';
+    var ch = [];
+    if (!dg) ch.push(chip("Master's", 'dg:m'));
+    if (!cy) ch.push(chip('the UK', 'sc:uk'), chip('the USA', 'sc:us'));
+    ch.push(chip('Back to jobs', 'jobs'));
+    R.chips = ch;
+    return R;
+  }
+
   function replySch(R, changed, d) {
+    if (en) return replySchEn(R, changed, d);
     var st = GX.st, dg = st.degree && byKey(DEG, st.degree), cy = st.scy && byKey(SCY, st.scy), s = st.sfield && byKey(SUBJ, st.sfield);
     var all = (GX.sch || []).filter(function (x) { return isOpen(x) && schMatch(x); });
     var n = all.length;
@@ -788,7 +895,7 @@
 
   function subjChips(n) {
     var cc = countJobsBy('subj'), order = Object.keys(cc).sort(function (a, b) { return cc[b] - cc[a]; }).slice(0, n);
-    return order.map(function (k) { return chip(byKey(SUBJ, k).ar + ' (' + cc[k] + ')', 's:' + k); });
+    return order.map(function (k) { return chip(nm(byKey(SUBJ, k)) + ' (' + cc[k] + ')', 's:' + k); });
   }
 
   // ---- v6: guide UI inside the bubble ----
