@@ -46,6 +46,7 @@ export const GUIDES = {
   'uae-graduate-scholarships-expats': { label: 'منح الدراسات العليا في الإمارات للوافدين', desc: 'خليفة وجامعة الإمارات: الفئات والشروط.' },
   'chevening-scholarship-teachers': { label: 'منحة تشيفنينج البريطانية', desc: 'ماجستير كامل في أي تخصص: الشروط والمواعيد.' },
   'goi-ies-ireland-scholarship': { label: 'منحة الحكومة الأيرلندية GOI-IES', desc: 'الشروط والمبالغ وتوزيع الدرجات.' },
+  'si-scholarship-sweden': { label: 'منحة المعهد السويدي SI', desc: 'ماجستير كامل في السويد: الشروط والمبالغ والمواعيد.' },
   'daad-masters-scholarship': { label: 'منحة DAAD للماجستير', desc: 'برنامجا المنح: الشروط والمبالغ والوثائق.' },
   'korea-gks-graduate-scholarship': { label: 'منحة كوريا GKS للدراسات العليا', desc: 'المقاعد والمبالغ والوثائق والمواعيد.' },
   'auc-graduate-fellowships': { label: 'زمالات الجامعة الأمريكية بالقاهرة', desc: 'الرسوم والزمالات والمواعيد.' },
