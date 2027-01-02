@@ -387,6 +387,16 @@ for (const file of files) {
   if (!isHome && lang === 'ar' && !links.some(([href]) => href === '/teacher-supplies/')) {
     links.push(['/teacher-supplies/', 'مستلزمات المعلم']);
   }
+  // Every page carries the same four legal/about links. Job and scholarship detail pages used to
+  // show only "advertise" and "teacher supplies", which the 23 Dec audit flagged (point 11).
+  const REQUIRED_LINKS = lang === 'ar'
+    ? [['/about/', 'من نحن'], ['/contact/', 'تواصل معنا'], ['/privacy-policy/', 'سياسة الخصوصية'], ['/terms/', 'الشروط والأحكام']]
+    : [['/en/about/', 'About'], ['/en/contact/', 'Contact'], ['/en/privacy-policy/', 'Privacy policy'], ['/en/terms/', 'Terms and conditions']];
+  if (!isHome) {
+    for (const [href, text] of REQUIRED_LINKS) {
+      if (!links.some(([h]) => h === href)) links.push([href, text]);
+    }
+  }
   const next = isHome
     ? richFooter(L)
     : compactFooter(L, links, disclaimerOf(inner));

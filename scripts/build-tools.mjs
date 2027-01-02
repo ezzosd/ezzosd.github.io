@@ -122,7 +122,7 @@ function head(lang, title, desc, slug, extra = '') {
 <link rel="stylesheet" href="/services/tools.css?v=${V}">
 ${extra}</head>
 <body>
-<header class="top"><div class="top-inner"><a class="brand" href="${lang === 'en' ? '/en/' : '/'}">TeachGrant</a><nav class="nav"><a href="${lang === 'en' ? '/en/' : '/'}">${U.home}</a><a href="${U.base}">${U.hub}</a><a href="${slug ? UI[other].base + slug + '/' : UI[other].base}" lang="${other}">${U.other}</a></nav></div></header>
+<header class="top"><div class="top-inner"><a class="brand" href="${lang === 'en' ? '/en/' : '/'}">TeachGrant</a><nav class="nav"><a href="${lang === 'en' ? '/en/' : '/'}">${U.home}</a><a href="${lang === 'en' ? '/en/#jobs' : '/#jobs'}">${lang === 'en' ? 'Jobs' : 'الوظائف'}</a><a href="${lang === 'en' ? '/en/#scholarships' : '/#scholarships'}">${lang === 'en' ? 'Scholarships' : 'المنح'}</a><a href="${U.base}">${U.hub}</a><a href="${lang === 'en' ? '/en/guides/' : '/guides/'}">${lang === 'en' ? 'Guides' : 'الأدلة'}</a><a href="${lang === 'en' ? '/en/about/' : '/about/'}">${lang === 'en' ? 'About' : 'من نحن'}</a><a href="${lang === 'en' ? '/en/contact/' : '/contact/'}">${lang === 'en' ? 'Contact' : 'تواصل معنا'}</a><a href="${slug ? UI[other].base + slug + '/' : UI[other].base}" lang="${other}">${U.other}</a></nav></div></header>
 `;
 }
 function foot(lang, scripts) {
