@@ -645,7 +645,41 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
 .tg-community-tools{font-weight:800;color:var(--tg-navy)!important;text-decoration:underline;font-size:.9rem}
 @media(max-width:760px){.tg-why-grid,.tg-stories-grid{grid-template-columns:1fr}.tg-hero-actions .tg-btn{flex:1 1 100%}.tg-story-cta{padding:18px 18px 22px}.tg-story-cta .tg-btn{width:100%}.tg-community-actions{width:100%;justify-content:center}.tg-community-actions a{flex:1 1 auto;text-align:center}}
 </style>
-<script src="/tg-ads-boot.js" defer></script><link rel="alternate" type="application/rss+xml" title="TeachGrant" href="https://teachgrant.tech/feed.xml"><script src="/consent.js" defer></script><style id="heromap">
+<script src="/tg-ads-boot.js" defer></script><link rel="alternate" type="application/rss+xml" title="TeachGrant" href="https://teachgrant.tech/feed.xml"><script src="/consent.js" defer></script><style id="tg-featured-css">
+/* الإعلان المميز (٢ يناير ٢٠٢٧): مكان مدفوع تحت الأرقام وفوق «أحدث الوظائف». */
+.tg-feat-block{margin-top:26px}
+.tg-feat-card{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px 28px;padding:20px 24px;border:1px solid #efdcb0;border-inline-start:5px solid var(--tg-gold);border-radius:18px;background:linear-gradient(180deg,#fffdf7,#fff8e8);box-shadow:0 14px 30px rgba(16,43,70,.07)}
+.tg-feat-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 9px}
+.tg-feat-pill{display:inline-flex;align-items:center;background:var(--tg-gold);color:#172b43;font-weight:900;font-size:.78rem;line-height:1;padding:7px 12px;border-radius:999px}
+.tg-feat-kind{font-size:.82rem;font-weight:800;color:#8a6a1f;display:inline-flex;align-items:center;gap:6px}
+.tg-feat-title{margin:0 0 7px;font-size:1.2rem;line-height:1.6;color:var(--tg-navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tg-feat-title a{color:inherit;text-decoration:none}
+.tg-feat-title a:hover{text-decoration:underline}
+.tg-feat-org{margin:0 0 12px;font-size:.9rem;font-weight:700;color:#3c526b;display:flex;align-items:center;gap:7px}
+.tg-feat-org i{color:#94a3b8}
+.tg-feat-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.84rem;color:var(--text-muted)}
+.tg-feat-meta span{display:inline-flex;align-items:center;gap:6px}
+.tg-feat-meta .tg-feat-due{color:#b45309;font-weight:800}
+.tg-feat-side{display:flex;flex-direction:column;gap:8px;min-width:212px}
+.tg-feat-side .tg-btn{min-height:48px;white-space:nowrap}
+.tg-feat-paid{font-size:.72rem;color:#8a94a6;text-align:center}
+.tg-feat-house{display:none;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;border:1px dashed #c9d6e6;border-radius:14px;background:#f8fafd;text-decoration:none;color:var(--tg-navy)}
+.tg-feat-house-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tg-feat-house strong{font-size:.95rem;color:var(--tg-navy)}
+.tg-feat-house .tg-feat-house-sub{display:block;font-size:.82rem;color:var(--text-muted);margin-top:3px;font-weight:400}
+.tg-feat-house-cta{font-weight:900;font-size:.86rem;color:var(--tg-navy);white-space:nowrap;border:1px solid #c9d6e6;border-radius:999px;padding:8px 14px;background:#fff}
+.tg-feat-block.is-empty .tg-feat-card{display:none}
+.tg-feat-block.is-empty .tg-feat-house{display:flex}
+@media(max-width:768px){
+.tg-feat-block{margin-top:14px}
+.tg-feat-card{grid-template-columns:1fr;gap:14px;padding:16px}
+.tg-feat-title{font-size:1.06rem;-webkit-line-clamp:3}
+.tg-feat-side{min-width:0}
+.tg-feat-house{flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px}
+.tg-feat-house-cta{text-align:center}
+}
+</style>
+<style id="heromap">
 .tg-hero{position:relative;overflow:hidden;background:#0d2439!important}
 .tg-hero-map{position:absolute;inset:0;z-index:0;pointer-events:none}
 .tg-hero-map::before{content:"";position:absolute;inset:0;background-image:url(/hero-map.svg);background-repeat:no-repeat;background-position:left center;background-size:contain}
@@ -696,6 +730,29 @@ body{background:var(--tg-bg);color:var(--tg-ink)}.tg-header{position:sticky;top:
 <div class="tg-hero-filter" id="heroFilter"><div class="tg-hero-tabs" role="tablist"><button type="button" class="active" id="heroTabJobs" role="tab" aria-selected="true" onclick="heroSetTab('jobs')" data-i18n="heroTabJobs">وظائف</button><button type="button" id="heroTabSch" role="tab" aria-selected="false" onclick="heroSetTab('scholarships')" data-i18n="heroTabSch">منح دراسية</button></div><div class="tg-hero-selects"><select id="heroCountry" aria-label="Country"><option value="" data-i18n="heroAllCountries">كل الدول</option></select><select id="heroType" aria-label="Type"><option value="" data-i18n="heroAllTypes">كل الأنواع</option></select><button type="button" onclick="heroGo()" data-i18n="heroGo">عرض النتائج</button></div></div><div class="tg-hero-actions"><a class="tg-btn tg-btn-primary" href="#jobs" data-i18n="heroBrowseJobs">تصفح الوظائف</a><a class="tg-btn tg-btn-ghost" href="#scholarships" data-i18n="heroBrowseSch">تصفح المنح الدراسية</a></div><div class="tg-map-legend"><i class="j"></i><span>وظائف <b><!--TG_SSR:tgMapJobs-->1,157<!--/TG_SSR:tgMapJobs--></b> في <!--TG_SSR:tgMapJobCountries-->12<!--/TG_SSR:tgMapJobCountries--> دول فيها وظائف</span><i class="s"></i><span>منح <b><!--TG_SSR:tgMapScholarships-->208<!--/TG_SSR:tgMapScholarships--></b> في <!--TG_SSR:tgMapSchCountries-->29<!--/TG_SSR:tgMapSchCountries--> دولة فيها منح</span></div><div class="tg-hero-mapstrip"><img src="/hero-map-mobile.svg" width="760" height="299" alt="خريطة توزيع الوظائف والمنح على دول العالم" loading="lazy" decoding="async"><div class="tg-strip-legend"><span><i class="j"></i>وظائف <b><!--TG_SSR:tgMapJobsM-->1,157<!--/TG_SSR:tgMapJobsM--></b> — <!--TG_SSR:tgMapJobCountriesM-->12<!--/TG_SSR:tgMapJobCountriesM--> دول</span><span><i class="s"></i>منح <b><!--TG_SSR:tgMapScholarshipsM-->208<!--/TG_SSR:tgMapScholarshipsM--></b> — <!--TG_SSR:tgMapSchCountriesM-->29<!--/TG_SSR:tgMapSchCountriesM--> دولة</span></div></div></div>
 <div class="tg-hero-visual" aria-hidden="true"><img class="tg-hero-owl" src="/owl/t4.webp" alt="" width="150" height="163" loading="eager" decoding="async"><div class="tg-visual-orbit"></div><div class="tg-visual-main"><img class="tg-visual-logo" src="/teachgrant-logo-186.webp" srcset="/teachgrant-logo-186.webp 1x, /teachgrant-logo-372.webp 2x" alt="TeachGrant" width="186" height="186" loading="lazy" decoding="async"></div><div class="tg-visual-card tg-visual-card-one"><i class="fas fa-briefcase"></i><span data-i18n="visualJobs">فرص مهنية</span></div><div class="tg-visual-card tg-visual-card-two"><i class="fas fa-award"></i><span data-i18n="visualScholarships">منح أكاديمية</span></div></div></div></section>
 <section class="container tg-stats" aria-label="Platform statistics"><div class="tg-stat"><strong id="tgStatJobs"><!--TG_SSR:tgStatJobs-->1,157<!--/TG_SSR:tgStatJobs--></strong><span data-i18n="statJobs">وظيفة تعليمية</span></div><div class="tg-stat"><strong id="tgStatScholarships"><!--TG_SSR:tgStatScholarships-->208<!--/TG_SSR:tgStatScholarships--></strong><span data-i18n="statScholarships">منحة دراسية</span></div><div class="tg-stat"><strong id="tgStatCountries"><!--TG_SSR:tgStatCountries-->36<!--/TG_SSR:tgStatCountries--></strong><span data-i18n="statCountries">دولة ووجهة فيها وظائف أو منح</span></div></section>
+<!-- الإعلان المميز: المكان المدفوع تحت الأرقام وفوق «أحدث الوظائف» (طلب المستخدم ٢ يناير ٢٠٢٧).
+     المحتوى هنا نموذج للتجربة: وظيفة حقيقية من الموقع. في التنفيذ النهائي الكارت بيتبني من
+     بيانات الإعلان المدفوع، ولو مفيش إعلان بيظهر مكانه الشريط الرفيع «اعلن هنا» بدل فراغ. -->
+<section class="container tg-feat-block" id="featuredListing" aria-label="إعلان مميز">
+<article class="tg-feat-card" data-kind="job">
+<div class="tg-feat-main">
+<div class="tg-feat-top"><span class="tg-feat-pill">إعلان مميز</span><span class="tg-feat-kind"><i class="fas fa-briefcase" aria-hidden="true"></i> وظيفة تعليمية</span></div>
+<h2 class="tg-feat-title"><a href="/job/792/">مساعد مدير المدرسة للمرحلة الابتدائية العليا (الصفان 5 و6) – Assistant Head Teacher</a></h2>
+<p class="tg-feat-org"><i class="fas fa-building" aria-hidden="true"></i> Al Jazeera Academy</p>
+<div class="tg-feat-meta"><span><i class="fas fa-location-dot" aria-hidden="true"></i> الدوحة، قطر</span><span class="tg-feat-due"><i class="fas fa-calendar-days" aria-hidden="true"></i> تغلق ٣٠ يناير ٢٠٢٧ – باقي ٢٨ يومًا</span></div>
+</div>
+<div class="tg-feat-side">
+<a class="tg-btn tg-btn-primary" href="/job/792/">التفاصيل والتقديم <span aria-hidden="true">←</span></a>
+<span class="tg-feat-paid">إعلان مدفوع من الجهة المعلنة</span>
+</div>
+</article>
+<a class="tg-feat-house" href="/for-schools/">
+<span><span class="tg-feat-house-head"><span class="tg-feat-pill">إعلان مميز</span><strong>مكان متاح</strong></span><span class="tg-feat-house-sub">وظيفتك أو منحتك تظهر هنا، أول حاجة يشوفها زائر الصفحة — ١٥ دولار للإعلان.</span></span>
+<span class="tg-feat-house-cta">اعرف التفاصيل ←</span>
+</a>
+</section>
+<script>/* لو مفيش إعلان مدفوع (مفيش كارت) الشريط الرفيع بياخد المكان بدل ما يفضل فراغ */ (function(){var b=document.getElementById('featuredListing');if(b&&!b.querySelector('.tg-feat-card'))b.classList.add('is-empty');})();</script>
+
 <section class="container tg-latest" id="latest"><div class="tg-latest-head"><h2 data-i18n="latestJobsHome">أحدث الوظائف</h2><a href="/jobs/" data-i18n="viewAllJobs">عرض كل الوظائف ←</a></div><div class="tg-rail" id="latestJobsRail"><!--TG_SSR:latestJobsRail--><article class="card tg-opportunity-card">
     <div class="tg-card-topline"><span class="card-type type-job">وظيفة تعليمية</span></div>
     <h3>معلم موسيقى – المرحلة الابتدائية | BSAK أبوظبي</h3>
