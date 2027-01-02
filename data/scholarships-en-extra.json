@@ -254,6 +254,22 @@
       "deadline": "2027-02-28",
       "description": "The Excellence Master Fellowships at the University of Geneva's Faculty of Science support outstanding students who wish to pursue a Master of Science in one of the faculty's disciplines: astronomy, biology, chemistry and biochemistry, computer science, mathematics, physics, pharmaceutical sciences or earth sciences.\n\nEach fellowship is worth between CHF 10,000 and CHF 15,000 a year, carries no teaching duties, is awarded for the first year and is extended for the regular duration of the programme (three or four semesters) provided the student passes the first semester successfully. Selection is based on academic excellence and the quality of the application file, not on nationality or on the applicant's home university, and candidates must meet the admission requirements of the chosen master's programme.\n\nApplications open at the beginning of January each year and close on 28 February 2027 for entry in September 2027. Applicants must first complete the registration procedure for the master's programme, then submit the fellowship file as a single PDF containing a passport, a CV of no more than two pages, bachelor's transcripts, a motivation letter and two reference letters from professors, plus any supporting documents such as GRE or TOEFL results. Incomplete files are not considered.",
       "requirements": "- An outstanding bachelor's degree in a discipline of the Faculty of Science.\n- Meet the admission requirements of the chosen master's programme and complete its registration.\n- One PDF file: passport, CV, transcripts, motivation letter and two reference letters.\n- Deadline: 28 February 2027 for September 2027 entry."
+    },
+    {
+      "id": 900113,
+      "title": "Central European University (CEU) Vienna graduate scholarships 2027: tuition award and monthly stipend",
+      "country": "Austria",
+      "company": "Central European University – Vienna",
+      "location": "Vienna, Austria",
+      "type": "Master's (separate doctoral route)",
+      "level": "Master's",
+      "levelKey": "masters",
+      "funding": "Master's: 50% to 80% tuition award (full tuition only in exceptional cases) plus a monthly stipend of 300 to 750 euros. Doctoral: full tuition and a 2,002 euro monthly stipend for 48 months.",
+      "fundingKey": "partially_funded",
+      "summary": "Merit-based aid for master's study in Vienna open to all nationalities: 50-80% tuition award and 300-750 euros a month, awarded in the first two admission rounds only, with round two closing on 2 February 2027.",
+      "deadline": "2027-02-02",
+      "description": "Central European University is an international university based in Vienna that teaches its graduate programmes in English and accepts applicants from any country. CEU awards financial aid on academic merit for most full-time master's programmes, in two forms that can combine: a tuition award covering 50% to 80% of the fee, with full tuition possible only in exceptional cases, and a monthly stipend of 300 to 750 euros towards living costs. Applicants must indicate their interest in financial aid in the Funding section of the CEU application form; an application that does not ask for aid is not considered for it. Admission runs in four rounds, and institutional financial aid is awarded in the first two rounds only, which is the binding limit: round one closed on 15 October 2026 and round two closes on 2 February 2027 at 23:59 Central European Time, and later applications are not eligible for institutional aid whatever their merit. The doctoral route is separate: the CEU Doctoral Scholarship covers full tuition and pays a stipend of 2,002 euros gross a month for 48 months, awarded to those who apply by the doctoral financial aid deadline, and the stipend is taxable in Austria because doctoral students are treated as self-employed. Some programmes such as MESPOM and Mundus MAPP set their own deadlines outside the four rounds, so check the programme page before applying.",
+      "requirements": "A recognised bachelor's degree or equivalent in a field related to the chosen programme, proof of English proficiency at the level each programme sets, a CV and motivation letter, usually two academic references, and a complete application through the CEU online form with financial aid requested in the Funding section. The application must arrive before 2 February 2027, 23:59 Central European Time, for round two, the last round in which institutional financial aid is awarded."
     }
   ]
 }
