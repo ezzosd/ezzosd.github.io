@@ -1,0 +1,5 @@
+{
+  "_comment": "قصص نجاح حقيقية فقط. كل قصة تصل من صاحبها وبموافقته الصريحة على النشر، وتُراجع قبل النشر. لا تُضاف قصة متألفة أو اقتباس مكتوب نيابة عن أحد. الحقول المطلوبة لكل قصة: slug, role, country, year, headline, summary, body (300 كلمة على الأقل), verified.method, consent.name_published (true/false), consent.date, published. الاسم name مطلوب فقط عندما يكون name_published = true، وإلا استخدم anonymous_label مثل «معلمة في قطر».",
+  "updated": "2026-12-23",
+  "stories": []
+}

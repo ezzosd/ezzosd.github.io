@@ -1,0 +1,15 @@
+{
+  "_comment": "Adverts that look like duplicates but are deliberately left as they are, with the reason. Nothing reads this file; it exists so a later pass does not re-litigate the same case.",
+  "cases": [
+    {
+      "id": "kenana-english-language-arts-pair",
+      "recorded": "2026-12-30",
+      "school": "international-schools-of-kenana",
+      "kept": "1457",
+      "keptAdvert": "https://kenana.easy.jobs/english-language-arts-teacher-middle-high-school/apply",
+      "otherAdvert": "https://kenana.easy.jobs/english-language-arts-teacher-middle-and-high-school/apply",
+      "finding": "The school publishes the same English Language Arts post twice, once with 5 vacancies and once with 10, at two different easy.jobs links. Both pages are live. Our listing 1457 uses the link the school's own jobs page puts under 'English Language Arts Teacher (Middle & High School)'.",
+      "decision": "Do not add the second copy. One page per vacancy is the point of the duplicate cleanup, and the user asked to leave it. Revisit only if the school drops 1457 and keeps the other."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+name: Daily Indexing API batch
+
+# Submits up to 200 open job pages a day to Google's Indexing API.
+# The Indexing API only accepts pages carrying JobPosting structured data, so
+# this covers /job/ pages; scholarships, guides and school pages are requested
+# in Search Console instead.
+#
+# Priority (owner instruction, 24 Dec 2026): the newest open job pages first.
+# data/indexing-submitted.txt records what was sent in the last 30 days, so no
+# URL is submitted twice and the pool moves on to older open jobs once the new
+# ones are covered.
+#
+# Needs the repository secret INDEXING_SA_JSON: the teachgrant-indexing
+# service account key JSON (the account is Owner of teachgrant.tech in Search
+# Console). Until the secret exists the run exits green and does nothing.
+
+on:
+  schedule:
+    # 11:17 Cairo (UTC+2 in winter, UTC+3 in summer). Google's Indexing API
+    # quota resets at midnight Pacific, which is 10:00 Cairo in winter, so this
+    # lands after the reset. Minutes are off the hour because GitHub delays or
+    # drops scheduled runs at the top of the hour.
+    - cron: '17 9 * * *'
+  workflow_dispatch:       # lets you run it manually from the Actions tab
+    inputs:
+      limit:
+        description: 'Maximum URLs to submit in this run'
+        required: false
+        default: '200'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: indexing-daily
+  cancel-in-progress: false
+
+jobs:
+  indexing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Submit today's batch
+        env:
+          INDEXING_SA_JSON: ${{ secrets.INDEXING_SA_JSON }}
+          LIMIT: ${{ inputs.limit || '200' }}
+        run: python3 scripts/indexing-batch.py --limit "$LIMIT"
+
+      - name: Record what was submitted
+        run: |
+          if git diff --quiet -- data/indexing-submitted.txt; then
+            echo "No new submissions."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/indexing-submitted.txt
+          git commit -m "chore: record submitted indexing URLs"
+          for attempt in 1 2 3; do
+            if git push; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected on attempt $attempt; taking the newest main."
+            sleep $((attempt * 10))
+            git fetch origin main
+            git rebase origin/main || git checkout --theirs data/indexing-submitted.txt
+          done
+          echo "Push was still rejected after 3 attempts."
+          exit 1

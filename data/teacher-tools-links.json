@@ -1,0 +1,46 @@
+{
+  "_comment": "المصدر الوحيد لكل روابط أمازون في صفحة أدوات المعلم. لإضافة تاج الأفلييت لاحقًا: ضع التاج في store.affiliate_tag ثم شغّل node scripts/build-teacher-tools.mjs. كل الروابط تُبنى من store.search_url + كلمة البحث q.",
+  "updated": "2026-12-25",
+  "store": {
+    "domain": "amazon.ae",
+    "search_url": "https://www.amazon.ae/s?k=",
+    "affiliate_tag": ""
+  },
+  "sections": [
+    {
+      "id": "classroom",
+      "links": [
+        { "q": "whiteboard markers", "ar": "أقلام سبورة", "en": "Whiteboard markers" },
+        { "q": "mini whiteboards", "ar": "سبورات صغيرة للفصل", "en": "Mini whiteboards" }
+      ]
+    },
+    {
+      "id": "paperwork",
+      "links": [
+        { "q": "document wallet a4", "ar": "ملفات أوراق A4", "en": "A4 document wallets" },
+        { "q": "sheet protectors a4", "ar": "أغلفة بلاستيكية بجيوب", "en": "A4 sheet protectors" }
+      ]
+    },
+    {
+      "id": "planning",
+      "links": [
+        { "q": "planner notebook", "ar": "دفاتر تحضير ومفكرات", "en": "Planner notebooks" },
+        { "q": "sticky notes", "ar": "ملاحظات لاصقة", "en": "Sticky notes" }
+      ]
+    },
+    {
+      "id": "stationery",
+      "links": [
+        { "q": "a4 paper 80 gsm", "ar": "ورق طباعة A4", "en": "A4 printer paper" },
+        { "q": "laminating pouches a4", "ar": "أكياس تغليف حراري", "en": "A4 laminating pouches" }
+      ]
+    },
+    {
+      "id": "desk",
+      "links": [
+        { "q": "desk organizer", "ar": "منظم مكتب", "en": "Desk organizers" },
+        { "q": "storage basket", "ar": "صناديق وسلال تخزين", "en": "Storage baskets" }
+      ]
+    }
+  ]
+}

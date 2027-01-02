@@ -1,0 +1,23 @@
+name = "tg-refresh"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Four times a day, the same times as the GitHub cron in
+# .github/workflows/update-sitemap.yml: 06:07, 12:07, 18:07 and 23:07 Cairo
+# (UTC+2 in winter; an hour later in Cairo summer time). The Worker only
+# dispatches the workflow when Supabase data differs from what the site serves,
+# so batching its checks keeps one publish window instead of a queue.
+[triggers]
+crons = ["7 4,10,16,21 * * *"]
+
+[vars]
+GH_OWNER = "ezzosd"
+GH_REPO = "ezzosd.github.io"
+GH_WORKFLOW = "update-sitemap.yml"
+GH_REF = "main"
+# The publishable Supabase key, the same one the site ships in its own HTML.
+SUPABASE_KEY = "sb_publishable_oB9EVKpBUfRJMKMtF60D4Q_cDFKwtFk"
+
+# Secrets, set with `wrangler secret put`, never in this file:
+#   GH_TOKEN   fine-grained GitHub token, Actions: read and write on ezzosd/ezzosd.github.io
+#   MANUAL_KEY optional, lets you test by opening the Worker URL with ?key=

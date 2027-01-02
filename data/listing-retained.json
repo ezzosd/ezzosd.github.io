@@ -1,0 +1,5 @@
+{
+  "_comment": "Listing ids whose row still exists in Supabase but is hidden from the public key (RLS exposes only open and verified rows), so their pages must not be deleted by the stale-page cleanup. Drop an id once its row is really deleted.",
+  "scholarships": [57, 73, 222, 224, 225],
+  "jobs": []
+}

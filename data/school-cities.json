@@ -1,0 +1,9 @@
+{
+ "_comment": "Cities read from each school's own website (contact or home page), used only for a JobPosting address when none of the school's adverts names a city. A school is absent when its own site does not state one: the address then keeps the country alone rather than a guessed city.",
+ "schools": {
+  "al-basma-british-school": {"cityAr": "أبوظبي", "cityEn": "Abu Dhabi", "source": "https://www.albasmaschool.ae/", "checked": "2026-12-28"},
+  "bahrain-bayan-school": {"cityAr": "مدينة عيسى", "cityEn": "Isa Town", "source": "https://www.bayanschool.edu.bh/page/view/17", "checked": "2026-12-28"},
+  "british-school-of-bahrain": {"cityAr": "الهملة", "cityEn": "Hamala", "source": "https://www.britishschoolbahrain.com/contact-us", "checked": "2026-12-28"},
+  "the-english-academy-kuwait": {"cityAr": "حولي", "cityEn": "Hawalli", "source": "https://www.tea.edu.kw/contact/", "checked": "2026-12-28"}
+ }
+}
